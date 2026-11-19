@@ -14,9 +14,14 @@ anthropic = ["anthropic>=0.100"]
 
 [project.scripts]
 mh = "metaharness.cli:main"
+vibe = "vibeagent.cli:main"
 
 [tool.setuptools]
-packages = ["metaharness", "metaharness.domains"]
+packages = ["metaharness", "metaharness.domains", "vibeagent"]
 
 [tool.setuptools.package-data]
 metaharness = ["SKILL.md", "seeds/*/*.py", "domains/*.md"]
+vibeagent = ["AGENTS.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

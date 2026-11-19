@@ -1,0 +1,65 @@
+{
+  "id": "tinyshop-caller-supplied-tax-rate",
+  "prompt": "The shop now sells in regions with different sales tax. Make the tax rate a value the caller supplies instead of a constant in the pricing code: the tax functions must require a rate, a cart should carry its own tax rate (default 8% so current behaviour is unchanged), and receipts must use the cart's rate. Keep the test suite passing.",
+  "keywords": ["tax", "rate"],
+  "symbols": ["TAX_RATE", "tax_on", "total_with_tax"],
+  "test_cmd": ["python", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-q"],
+  "acceptance": "acceptance.py",
+  "history": [
+    {
+      "date": "2026-01-05T10:00:00",
+      "message": "Add catalog and pricing",
+      "body": "All money arithmetic lives in pricing so rounding rules are in one place.",
+      "paths": ["tinyshop/__init__.py", "tinyshop/catalog.py", "tinyshop/pricing.py", "tests/__init__.py", "tests/test_pricing.py"]
+    },
+    {
+      "date": "2026-01-12T10:00:00",
+      "message": "Add cart and inventory",
+      "body": "The cart validates SKUs against the catalog when items are added, not at checkout, so errors surface early.",
+      "paths": ["tinyshop/cart.py", "tinyshop/inventory.py", "tests/test_cart.py"]
+    },
+    {
+      "date": "2026-02-02T10:00:00",
+      "message": "Add checkout, receipts and CLI",
+      "body": "Checkout verifies every line is in stock before reserving any, so a failed order leaves inventory untouched.",
+      "paths": ["."]
+    }
+  ],
+  "edits": [
+    {
+      "file": "tinyshop/pricing.py",
+      "old": "TAX_RATE = 0.08\n\n\n",
+      "new": ""
+    },
+    {
+      "file": "tinyshop/pricing.py",
+      "old": "def tax_on(subtotal):\n    \"\"\"Sales tax due on a subtotal.\"\"\"\n    return round(subtotal * TAX_RATE, 2)\n\n\ndef total_with_tax(subtotal):\n    \"\"\"Subtotal plus sales tax.\"\"\"\n    return round(subtotal + tax_on(subtotal), 2)",
+      "new": "def tax_on(subtotal, rate):\n    \"\"\"Sales tax due on a subtotal at the given rate (0.08 means 8%).\"\"\"\n    return round(subtotal * rate, 2)\n\n\ndef total_with_tax(subtotal, rate):\n    \"\"\"Subtotal plus sales tax at the given rate.\"\"\"\n    return round(subtotal + tax_on(subtotal, rate), 2)"
+    },
+    {
+      "file": "tinyshop/cart.py",
+      "old": "    \"\"\"Quantities by SKU, with an optional percentage discount.\"\"\"\n\n    def __init__(self, discount_percent=0):\n        self.items = {}\n        self.discount_percent = discount_percent",
+      "new": "    \"\"\"Quantities by SKU, with an optional percentage discount and the tax rate that applies.\"\"\"\n\n    def __init__(self, discount_percent=0, tax_rate=0.08):\n        self.items = {}\n        self.discount_percent = discount_percent\n        self.tax_rate = tax_rate"
+    },
+    {
+      "file": "tinyshop/cart.py",
+      "old": "return pricing.total_with_tax(self.subtotal())",
+      "new": "return pricing.total_with_tax(self.subtotal(), self.tax_rate)"
+    },
+    {
+      "file": "tinyshop/receipts.py",
+      "old": "format_money(tax_on(subtotal))",
+      "new": "format_money(tax_on(subtotal, cart.tax_rate))"
+    },
+    {
+      "file": "tinyshop/receipts.py",
+      "old": "format_money(total_with_tax(subtotal))",
+      "new": "format_money(total_with_tax(subtotal, cart.tax_rate))"
+    },
+    {
+      "file": "tests/test_pricing.py",
+      "old": "self.assertEqual(pricing.tax_on(100), 8.00)\n        self.assertEqual(pricing.total_with_tax(100), 108.00)",
+      "new": "self.assertEqual(pricing.tax_on(100, 0.08), 8.00)\n        self.assertEqual(pricing.total_with_tax(100, 0.08), 108.00)"
+    }
+  ]
+}

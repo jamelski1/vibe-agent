@@ -1,4 +1,40 @@
-# metaharness
+# Vibe Agent
+
+Vibe Agent generates and maintains a machine-readable **architecture map** inside a software
+repository. For every module the map records its responsibility, its public interface, what it
+depends on, what depends on it, which tests cover it, and the provenance of past changes (what
+changed, when, and why, as far as git history tells). Coding agents consult the map before acting,
+so they share one persistent picture of the codebase across sessions instead of rebuilding it from
+source each time.
+
+```bash
+pip install -e .
+vibe init  path/to/repo     # scan the repo and write the map to path/to/repo/.vibe/
+vibe update path/to/repo    # after code changes: refresh only what changed
+vibe check path/to/repo     # report where map and code disagree (exit 1 on drift)
+vibe eval  evals/tinyshop   # run one task with and without the map and compare
+```
+
+Without installing, use `python -m vibeagent` in place of `vibe`.
+
+| File in the target repo | Purpose |
+|---|---|
+| `.vibe/MAP.md` | Index: every module with its responsibility and dependencies. |
+| `.vibe/modules/<module>.md` | One file per module. |
+| `.vibe/AGENTS.md` | How a coding agent should consult and update the map. |
+| `.vibe/state.json` | Structured record behind the Markdown; drives `update` and `check`. |
+| `.vibe/config.json` | Optional: `{"exclude": ["path/prefix"]}`. |
+
+`SUMMARY.md` describes what is built, what is still a stub, and how to run the evaluation.
+`PLAN.md` is the design. This repository is mapped with its own tool; see `.vibe/`.
+
+Python standard library only. Python modules only, for now.
+
+---
+
+# metaharness (earlier work, kept)
+
+The repository also contains the first thing built here, which is separate from the map above.
 
 An operational implementation of **Meta-Harness** (Lee et al., [arXiv:2603.28052](https://arxiv.org/abs/2603.28052)):
 an outer loop that searches over *harness code* — the program that decides what a fixed LLM sees —

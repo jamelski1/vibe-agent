@@ -1,0 +1,66 @@
+"""vibe — generate, maintain and evaluate a repository's architecture map."""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from . import layer
+
+
+def _report_build(rep: dict, verb: str) -> None:
+    print(f"{verb} map for {rep['modules']} module(s): "
+          f"{len(rep['reanalysed'])} analysed, {rep['reused']} unchanged and reused, "
+          f"{rep['new_commits']} commit(s) read from git.")
+    if not rep["git"]:
+        print("note: not a git repository (or no commits); change history is empty.")
+    for name, msgs in rep["changes"].items():
+        for m in msgs:
+            print(f"  {name}: {m}")
+    if rep["written"]:
+        print(f"wrote {len(rep['written'])} file(s) in .vibe/: " + ", ".join(rep["written"][:12])
+              + (" ..." if len(rep["written"]) > 12 else ""))
+    else:
+        print("map already up to date; nothing written.")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="vibe", description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name, help_ in (("init", "scan the repository and write the full map to .vibe/"),
+                        ("update", "refresh the map incrementally after files change"),
+                        ("check", "report where the map disagrees with the code (exit 1 on drift)")):
+        p = sub.add_parser(name, help=help_)
+        p.add_argument("repo", nargs="?", default=".")
+    p = sub.add_parser("eval", help="run a task with and without the map and compare")
+    p.add_argument("task_dir", help="directory holding task.json and the fixture repo/")
+    p.add_argument("--out", default="", help="where to keep workspaces and results (default: a temp dir)")
+    p.add_argument("--agent-cmd", default="", help="shell command to use as the agent instead of the scripted stand-in")
+    a = ap.parse_args(argv)
+
+    if a.cmd == "eval":
+        from . import evalkit
+        return evalkit.main(Path(a.task_dir), a.out, a.agent_cmd)
+
+    repo = Path(a.repo).resolve()
+    if not repo.is_dir():
+        raise SystemExit(f"not a directory: {repo}")
+    if a.cmd == "init":
+        _report_build(layer.build(repo, incremental=False), "generated")
+    elif a.cmd == "update":
+        _report_build(layer.build(repo, incremental=True), "updated")
+    else:
+        res = layer.check(repo)
+        for name, msg in res["drift"]:
+            print(f"DRIFT  {name}: {msg}")
+        for name, msg in res["notes"]:
+            print(f"note   {name}: {msg}")
+        if res["drift"]:
+            print(f"{len(res['drift'])} disagreement(s) between map and code. Run `vibe update` to refresh.")
+            return 1
+        print("map agrees with the code." + (" Run `vibe update` to refresh the noted items." if res["notes"] else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
