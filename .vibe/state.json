@@ -1,0 +1,1782 @@
+{
+ "head": "1e09909e4782b6f62bd0238712d8657b283d8b03",
+ "modules": {
+  "evals.tinyshop.acceptance": {
+   "depends_on": {},
+   "external": [
+    "sys",
+    "tinyshop"
+   ],
+   "interface": [],
+   "kind": "source",
+   "lines": 28,
+   "name": "evals.tinyshop.acceptance",
+   "path": "evals/tinyshop/acceptance.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Decides whether the tax-rate task succeeded. Run with the workspace as the current directory.",
+   "responsibility_source": "docstring",
+   "sha": "9fd1f1b3c4e70364",
+   "summary": "Decides whether the tax-rate task succeeded. Run with the workspace as the current directory."
+  },
+  "metaharness": {
+   "depends_on": {},
+   "external": [],
+   "interface": [],
+   "kind": "package",
+   "lines": 1,
+   "name": "metaharness",
+   "path": "metaharness/__init__.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Operational Meta-Harness (after Lee et al., arXiv:2603.28052).",
+   "responsibility_source": "docstring",
+   "sha": "f3181e7b3431b016",
+   "summary": "Operational Meta-Harness (after Lee et al., arXiv:2603.28052)."
+  },
+  "metaharness.cli": {
+   "depends_on": {
+    "metaharness.domains": [
+     "NAMES"
+    ],
+    "metaharness.engine": [
+     "PKG",
+     "Run",
+     "add_candidate",
+     "heldout_eval",
+     "init_run",
+     "step"
+    ]
+   },
+   "external": [
+    "__future__",
+    "argparse",
+    "pathlib",
+    "sys"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(argv=None) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 99,
+   "name": "metaharness.cli",
+   "path": "metaharness/cli.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "mh \u2014 command line for the Meta-Harness search loop.",
+   "responsibility_source": "docstring",
+   "sha": "f7ac4472791ae50f",
+   "summary": "mh \u2014 command line for the Meta-Harness search loop."
+  },
+  "metaharness.domains": {
+   "depends_on": {},
+   "external": [
+    "importlib"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "NAMES",
+     "signature": "NAMES"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load",
+     "signature": "load(name: str)"
+    }
+   ],
+   "kind": "package",
+   "lines": 22,
+   "name": "metaharness.domains",
+   "path": "metaharness/domains/__init__.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Task domains. Each module defines what a harness looks like and how it is scored.",
+   "responsibility_source": "docstring",
+   "sha": "8b005faf82b609bf",
+   "summary": "Task domains. Each module defines what a harness looks like and how it is scored."
+  },
+  "metaharness.domains.rag": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "collections"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "METHODS",
+     "signature": "METHODS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SUPPORT_SPLIT",
+     "signature": "SUPPORT_SPLIT"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "mock_backend",
+     "signature": "mock_backend(support, evalrows)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "build",
+     "signature": "build(Harness, llm, support)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "answer",
+     "signature": "answer(harness, row)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "grade",
+     "signature": "grade(pred, row, support)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "summarize",
+     "signature": "summarize(results)"
+    }
+   ],
+   "kind": "source",
+   "lines": 77,
+   "name": "metaharness.domains.rag",
+   "path": "metaharness/domains/rag.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Retrieval-augmented problem solving: the harness owns a corpus of solved problems and decides what (if anything) to retrieve and show the model for each new problem.",
+   "responsibility_source": "docstring",
+   "sha": "a0bcd3aeef859b5e",
+   "summary": "Retrieval-augmented problem solving: the harness owns a corpus of solved problems and decides what (if anything) to retrieve and show the model for each new problem."
+  },
+  "metaharness.domains.textclf": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "collections",
+    "hashlib",
+    "re"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "METHODS",
+     "signature": "METHODS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SUPPORT_SPLIT",
+     "signature": "SUPPORT_SPLIT"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "mock_backend",
+     "signature": "mock_backend(support, evalrows)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "build",
+     "signature": "build(Harness, llm, support)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "answer",
+     "signature": "answer(harness, row)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "grade",
+     "signature": "grade(pred, row, support)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "summarize",
+     "signature": "summarize(results)"
+    }
+   ],
+   "kind": "source",
+   "lines": 80,
+   "name": "metaharness.domains.textclf",
+   "path": "metaharness/domains/textclf.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Online text classification: update() on a labeled stream, then predict() unseen examples.",
+   "responsibility_source": "docstring",
+   "sha": "f31b3aaf31d5c381",
+   "summary": "Online text classification: update() on a labeled stream, then predict() unseen examples."
+  },
+  "metaharness.engine": {
+   "depends_on": {
+    "metaharness.domains": [
+     "load"
+    ]
+   },
+   "external": [
+    "__future__",
+    "ast",
+    "json",
+    "os",
+    "pathlib",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "time"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PKG",
+     "signature": "PKG"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "DEFAULT_CONFIG",
+     "signature": "DEFAULT_CONFIG"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PROPOSER_TOOLS",
+     "signature": "PROPOSER_TOOLS"
+    },
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, path)"
+      },
+      {
+       "doc": "",
+       "name": "config",
+       "signature": "config(self) -> dict"
+      },
+      {
+       "doc": "",
+       "name": "state",
+       "signature": "state(self) -> dict"
+      },
+      {
+       "doc": "",
+       "name": "set_state",
+       "signature": "set_state(self, **kw) -> None"
+      },
+      {
+       "doc": "",
+       "name": "candidates",
+       "signature": "candidates(self) -> list[dict]"
+      },
+      {
+       "doc": "Pareto frontier: maximize accuracy, minimize context tokens per prediction.",
+       "name": "frontier",
+       "signature": "frontier(self) -> list[dict]"
+      },
+      {
+       "doc": "",
+       "name": "write_index",
+       "signature": "write_index(self) -> None"
+      }
+     ],
+     "name": "Run",
+     "signature": "class Run"
+    },
+    {
+     "doc": "Interface validation: static shape check, then a tiny smoke run on the mock backend.",
+     "kind": "function",
+     "name": "validate",
+     "signature": "validate(harness: Path, cfg: dict) -> tuple[bool, str]"
+    },
+    {
+     "doc": "Validate + evaluate a harness on the search split and file it in D.",
+     "kind": "function",
+     "name": "add_candidate",
+     "signature": "add_candidate(run: Run, harness_src: Path, name: str, iteration: int, notes: str='') -> dict"
+    },
+    {
+     "doc": "Ask the proposer agent to write k new harnesses into staging/iter_NNN/.",
+     "kind": "function",
+     "name": "propose",
+     "signature": "propose(run: Run, iteration: int, k: int) -> Path"
+    },
+    {
+     "doc": "One iteration of Algorithm 1: propose k harnesses, validate, evaluate, store.",
+     "kind": "function",
+     "name": "step",
+     "signature": "step(run: Run, k: int, say=print) -> list[dict]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "init_run",
+     "signature": "init_run(path, data: str, seeds: list[Path], overrides: dict, say=print) -> Run"
+    },
+    {
+     "doc": "Score the Pareto frontier on the test split. Results live outside the run dir so the proposer never sees them.",
+     "kind": "function",
+     "name": "heldout_eval",
+     "signature": "heldout_eval(run: Run, say=print) -> list[dict]"
+    }
+   ],
+   "kind": "source",
+   "lines": 266,
+   "name": "metaharness.engine",
+   "path": "metaharness/engine.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Filesystem store D, evaluator, proposer invocation and the outer search loop.",
+   "responsibility_source": "docstring",
+   "sha": "b8a2a8b344f82ad9",
+   "summary": "Filesystem store D, evaluator, proposer invocation and the outer search loop."
+  },
+  "metaharness.llm": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "anthropic",
+    "contextlib",
+    "json",
+    "pathlib",
+    "threading",
+    "time"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, model: str, effort: str | None)"
+      },
+      {
+       "doc": "",
+       "name": "complete",
+       "signature": "complete(self, prompt: str, system: str | None, max_tokens: int)"
+      }
+     ],
+     "name": "AnthropicBackend",
+     "signature": "class AnthropicBackend"
+    },
+    {
+     "doc": "What a harness sees. Thread-safe; attributes each call to the current task.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, backend, trace_dir: Path)"
+      },
+      {
+       "doc": "",
+       "name": "task",
+       "signature": "task(self, task_id: str)"
+      },
+      {
+       "doc": "Append any JSON record to the current task's trace (harnesses may use this too).",
+       "name": "log",
+       "signature": "log(self, record: dict) -> None"
+      },
+      {
+       "doc": "",
+       "name": "complete",
+       "signature": "complete(self, prompt: str, system: str | None=None, max_tokens: int=2048) -> str"
+      }
+     ],
+     "name": "TracedLLM",
+     "signature": "class TracedLLM"
+    }
+   ],
+   "kind": "source",
+   "lines": 88,
+   "name": "metaharness.llm",
+   "path": "metaharness/llm.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "The frozen base model M, wrapped so every call a harness makes is traced to disk.",
+   "responsibility_source": "docstring",
+   "sha": "6ff571287609d9f6",
+   "summary": "The frozen base model M, wrapped so every call a harness makes is traced to disk."
+  },
+  "metaharness.seeds.rag.no_retrieval": {
+   "depends_on": {},
+   "external": [
+    "re"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, llm, corpus)"
+      },
+      {
+       "doc": "",
+       "name": "solve",
+       "signature": "solve(self, problem)"
+      }
+     ],
+     "name": "Harness",
+     "signature": "class Harness"
+    }
+   ],
+   "kind": "source",
+   "lines": 14,
+   "name": "metaharness.seeds.rag.no_retrieval",
+   "path": "metaharness/seeds/rag/no_retrieval.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Seed: no retrieval. The model answers from the problem alone.",
+   "responsibility_source": "docstring",
+   "sha": "3f40d98aebd32dc8",
+   "summary": "Seed: no retrieval. The model answers from the problem alone."
+  },
+  "metaharness.seeds.rag.overlap_top4": {
+   "depends_on": {},
+   "external": [
+    "re"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "K",
+     "signature": "K"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "words",
+     "signature": "words(s)"
+    },
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, llm, corpus)"
+      },
+      {
+       "doc": "",
+       "name": "solve",
+       "signature": "solve(self, problem)"
+      }
+     ],
+     "name": "Harness",
+     "signature": "class Harness"
+    }
+   ],
+   "kind": "source",
+   "lines": 27,
+   "name": "metaharness.seeds.rag.overlap_top4",
+   "path": "metaharness/seeds/rag/overlap_top4.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Seed: naive retrieval. Shows the 4 corpus problems sharing the most words with the query.",
+   "responsibility_source": "docstring",
+   "sha": "89f8c6bcc19f64a3",
+   "summary": "Seed: naive retrieval. Shows the 4 corpus problems sharing the most words with the query."
+  },
+  "metaharness.seeds.textclf.few_shot": {
+   "depends_on": {},
+   "external": [],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "N_SHOTS",
+     "signature": "N_SHOTS"
+    },
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, llm, labels)"
+      },
+      {
+       "doc": "",
+       "name": "update",
+       "signature": "update(self, text, label)"
+      },
+      {
+       "doc": "",
+       "name": "predict",
+       "signature": "predict(self, text)"
+      }
+     ],
+     "name": "Harness",
+     "signature": "class Harness"
+    }
+   ],
+   "kind": "source",
+   "lines": 26,
+   "name": "metaharness.seeds.textclf.few_shot",
+   "path": "metaharness/seeds/textclf/few_shot.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Seed: fixed few-shot. Shows the first N training examples it saw, in arrival order.",
+   "responsibility_source": "docstring",
+   "sha": "8d1d73bbc2982ccb",
+   "summary": "Seed: fixed few-shot. Shows the first N training examples it saw, in arrival order."
+  },
+  "metaharness.seeds.textclf.zero_shot": {
+   "depends_on": {},
+   "external": [],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, llm, labels)"
+      },
+      {
+       "doc": "",
+       "name": "update",
+       "signature": "update(self, text, label)"
+      },
+      {
+       "doc": "",
+       "name": "predict",
+       "signature": "predict(self, text)"
+      }
+     ],
+     "name": "Harness",
+     "signature": "class Harness"
+    }
+   ],
+   "kind": "source",
+   "lines": 22,
+   "name": "metaharness.seeds.textclf.zero_shot",
+   "path": "metaharness/seeds/textclf/zero_shot.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Seed: zero-shot. Ignores the training stream entirely.",
+   "responsibility_source": "docstring",
+   "sha": "ce39fb68a0d76b84",
+   "summary": "Seed: zero-shot. Ignores the training stream entirely."
+  },
+  "metaharness.worker": {
+   "depends_on": {
+    "metaharness.domains": [
+     "load"
+    ],
+    "metaharness.llm": [
+     "AnthropicBackend",
+     "TracedLLM"
+    ]
+   },
+   "external": [
+    "__future__",
+    "argparse",
+    "concurrent",
+    "importlib",
+    "json",
+    "pathlib",
+    "sys",
+    "traceback"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_rows",
+     "signature": "load_rows(path: str) -> list[dict]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_harness",
+     "signature": "load_harness(path: str)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(argv=None) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 112,
+   "name": "metaharness.worker",
+   "path": "metaharness/worker.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Runs ONE harness on ONE split in its own process and writes scores + traces.",
+   "responsibility_source": "docstring",
+   "sha": "9607859e70902dd9",
+   "summary": "Runs ONE harness on ONE split in its own process and writes scores + traces."
+  },
+  "scripts.make_toy_data": {
+   "depends_on": {},
+   "external": [
+    "json",
+    "pathlib",
+    "random"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "QUEUES",
+     "signature": "QUEUES"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "OPENERS",
+     "signature": "OPENERS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CLOSERS",
+     "signature": "CLOSERS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "NAMES",
+     "signature": "NAMES"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PER_SPLIT",
+     "signature": "PER_SPLIT"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main()"
+    }
+   ],
+   "kind": "source",
+   "lines": 75,
+   "name": "scripts.make_toy_data",
+   "path": "scripts/make_toy_data.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Generate data/toy_tickets.jsonl: synthetic support tickets routed to opaque queue codes.",
+   "responsibility_source": "docstring",
+   "sha": "bb1b7c018e4a51b8",
+   "summary": "Generate data/toy_tickets.jsonl: synthetic support tickets routed to opaque queue codes."
+  },
+  "scripts.make_toy_rag_data": {
+   "depends_on": {},
+   "external": [
+    "json",
+    "pathlib",
+    "random"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "OPS",
+     "signature": "OPS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "FIRST",
+     "signature": "FIRST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SINGLE",
+     "signature": "SINGLE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "NESTED",
+     "signature": "NESTED"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main()"
+    }
+   ],
+   "kind": "source",
+   "lines": 79,
+   "name": "scripts.make_toy_rag_data",
+   "path": "scripts/make_toy_rag_data.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Generate data/toy_ops.jsonl: problems about invented arithmetic operations.",
+   "responsibility_source": "docstring",
+   "sha": "c5580063415da7a5",
+   "summary": "Generate data/toy_ops.jsonl: problems about invented arithmetic operations."
+  },
+  "tests.fake_eval_agent": {
+   "depends_on": {},
+   "external": [
+    "json",
+    "os",
+    "sys"
+   ],
+   "interface": [],
+   "kind": "test",
+   "lines": 8,
+   "name": "tests.fake_eval_agent",
+   "path": "tests/fake_eval_agent.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Stand-in external agent for the evaluation test: changes nothing, reports its token usage.",
+   "responsibility_source": "docstring",
+   "sha": "18487deebe72ac09",
+   "summary": "Stand-in external agent for the evaluation test: changes nothing, reports its token usage."
+  },
+  "tests.fake_proposer": {
+   "depends_on": {},
+   "external": [
+    "os",
+    "pathlib",
+    "sys"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RETRIEVAL",
+     "signature": "RETRIEVAL"
+    }
+   ],
+   "kind": "test",
+   "lines": 49,
+   "name": "tests.fake_proposer",
+   "path": "tests/fake_proposer.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Scripted stand-in for the proposer agent, used only by the offline test.",
+   "responsibility_source": "docstring",
+   "sha": "79eb826e1a661970",
+   "summary": "Scripted stand-in for the proposer agent, used only by the offline test."
+  },
+  "tests.rag_by_opname": {
+   "depends_on": {},
+   "external": [
+    "re"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "names",
+     "signature": "names(s)"
+    },
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, llm, corpus)"
+      },
+      {
+       "doc": "",
+       "name": "solve",
+       "signature": "solve(self, problem)"
+      }
+     ],
+     "name": "Harness",
+     "signature": "class Harness"
+    }
+   ],
+   "kind": "test",
+   "lines": 21,
+   "name": "tests.rag_by_opname",
+   "path": "tests/rag_by_opname.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Test fixture: retrieves two corpus problems per function-like name found in the query.",
+   "responsibility_source": "docstring",
+   "sha": "0e6cae7d8525f1e9",
+   "summary": "Test fixture: retrieves two corpus problems per function-like name found in the query."
+  },
+  "tests.test_e2e": {
+   "depends_on": {},
+   "external": [
+    "json",
+    "pathlib",
+    "subprocess",
+    "sys"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "mh",
+     "signature": "mh(*args)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_search_loop",
+     "signature": "test_search_loop(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_rag_domain",
+     "signature": "test_rag_domain(tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 64,
+   "name": "tests.test_e2e",
+   "path": "tests/test_e2e.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "2cab2e4",
+      "what": "Meta-Harness operational build (baseline)",
+      "why": "Search loop that rewrites the harness around a language model, after arXiv:2603.28052: evaluator, proposer integration, textclf and rag domains, toy data, offline tests and the project overview PDF."
+     }
+    ]
+   },
+   "responsibility": "Offline end-to-end test: mock model + scripted proposer. Run: python -m pytest tests -q",
+   "responsibility_source": "docstring",
+   "sha": "21581813ada235a7",
+   "summary": "Offline end-to-end test: mock model + scripted proposer. Run: python -m pytest tests -q"
+  },
+  "tests.test_vibe_eval": {
+   "depends_on": {
+    "vibeagent.evalkit": [
+     "evaluate"
+    ]
+   },
+   "external": [
+    "json",
+    "pathlib",
+    "shutil",
+    "subprocess",
+    "sys"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK_DIR",
+     "signature": "TASK_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_scripted_run_records_both_arms",
+     "signature": "test_scripted_run_records_both_arms(tmp_path)"
+    },
+    {
+     "doc": "An agent that never locates the code cannot edit it, and the task is recorded as failed.",
+     "kind": "function",
+     "name": "test_success_depends_on_what_the_agent_found",
+     "signature": "test_success_depends_on_what_the_agent_found(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_external_agent_command",
+     "signature": "test_external_agent_command(tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 52,
+   "name": "tests.test_vibe_eval",
+   "path": "tests/test_vibe_eval.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Offline tests for the with-map / without-map evaluation scaffold.",
+   "responsibility_source": "docstring",
+   "sha": "ebb177c6f30c2a99",
+   "summary": "Offline tests for the with-map / without-map evaluation scaffold."
+  },
+  "tests.test_vibe_map": {
+   "depends_on": {
+    "vibeagent.evalkit": [
+     "_GIT_ID",
+     "build_workspace"
+    ],
+    "vibeagent.layer": [
+     "NOTES_PLACEHOLDER",
+     "_sections",
+     "build",
+     "check"
+    ]
+   },
+   "external": [
+    "json",
+    "pathlib",
+    "pytest",
+    "shutil",
+    "subprocess",
+    "sys"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK_DIR",
+     "signature": "TASK_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK",
+     "signature": "TASK"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "vibe",
+     "signature": "vibe(*args)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "commit",
+     "signature": "commit(repo, message, body='')"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "edit",
+     "signature": "edit(repo, rel, old, new)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "repo",
+     "signature": "repo(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "module_md",
+     "signature": "module_md(repo, name)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_init_writes_map_from_structure_imports_and_git",
+     "signature": "test_init_writes_map_from_structure_imports_and_git(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_check_reports_disagreement_and_update_is_incremental",
+     "signature": "test_check_reports_disagreement_and_update_is_incremental(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_added_and_removed_modules",
+     "signature": "test_added_and_removed_modules(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_authored_sections_survive_and_generated_edits_are_flagged",
+     "signature": "test_authored_sections_survive_and_generated_edits_are_flagged(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_new_commits_extend_history_without_counting_as_drift",
+     "signature": "test_new_commits_extend_history_without_counting_as_drift(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_line_endings_and_plain_directories",
+     "signature": "test_line_endings_and_plain_directories(repo, tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 162,
+   "name": "tests.test_vibe_map",
+   "path": "tests/test_vibe_map.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Offline tests for the architecture map: generate, update incrementally, detect drift.",
+   "responsibility_source": "docstring",
+   "sha": "c4ee7c2976b3099a",
+   "summary": "Offline tests for the architecture map: generate, update incrementally, detect drift."
+  },
+  "vibeagent": {
+   "depends_on": {},
+   "external": [],
+   "interface": [],
+   "kind": "package",
+   "lines": 3,
+   "name": "vibeagent",
+   "path": "vibeagent/__init__.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Vibe Agent: generate and maintain an architecture metadata layer inside a repository.",
+   "responsibility_source": "docstring",
+   "sha": "d3e9cdf33e57d90c",
+   "summary": "Vibe Agent: generate and maintain an architecture metadata layer inside a repository."
+  },
+  "vibeagent.__main__": {
+   "depends_on": {
+    "vibeagent.cli": [
+     "main"
+    ]
+   },
+   "external": [
+    "sys"
+   ],
+   "interface": [],
+   "kind": "source",
+   "lines": 5,
+   "name": "vibeagent.__main__",
+   "path": "vibeagent/__main__.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Entry point for `python -m vibeagent`; delegates to `vibeagent.cli.main`.",
+   "responsibility_source": "authored",
+   "sha": "5190173298b45bc1",
+   "summary": ""
+  },
+  "vibeagent.cli": {
+   "depends_on": {
+    "vibeagent.evalkit": [
+     "main"
+    ],
+    "vibeagent.layer": [
+     "build",
+     "check"
+    ]
+   },
+   "external": [
+    "__future__",
+    "argparse",
+    "pathlib",
+    "sys"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(argv=None) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 66,
+   "name": "vibeagent.cli",
+   "path": "vibeagent/cli.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "vibe \u2014 generate, maintain and evaluate a repository's architecture map.",
+   "responsibility_source": "docstring",
+   "sha": "92007c6901dae76f",
+   "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
+  },
+  "vibeagent.evalkit": {
+   "depends_on": {
+    "vibeagent.layer": [
+     "_sections",
+     "build",
+     "check"
+    ],
+    "vibeagent.scan": [
+     "git"
+    ]
+   },
+   "external": [
+    "__future__",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ARMS",
+     "signature": "ARMS"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "tokens",
+     "signature": "tokens(text: str) -> int"
+    },
+    {
+     "doc": "Copy the fixture into `dest` and commit it with the history described by the task.",
+     "kind": "function",
+     "name": "build_workspace",
+     "signature": "build_workspace(task_dir: Path, task: dict, dest: Path) -> Path"
+    },
+    {
+     "doc": "Every action an agent takes, with the tokens it was charged for what it read.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, path: Path)"
+      },
+      {
+       "doc": "",
+       "name": "log",
+       "signature": "log(self, action: str, target: str, text: str='', **extra) -> None"
+      }
+     ],
+     "name": "Trace",
+     "signature": "class Trace"
+    },
+    {
+     "doc": "Deterministic stand-in for a coding agent. NOT a language model.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, repo: Path, task: dict, trace: Trace)"
+      },
+      {
+       "doc": "",
+       "name": "read",
+       "signature": "read(self, rel: str) -> str"
+      },
+      {
+       "doc": "",
+       "name": "grep",
+       "signature": "grep(self, words: list[str], files: list[str], whole_word: bool=False) -> list[str]"
+      },
+      {
+       "doc": "",
+       "name": "source_files",
+       "signature": "source_files(self) -> list[str]"
+      },
+      {
+       "doc": "",
+       "name": "explore_without_map",
+       "signature": "explore_without_map(self) -> None"
+      },
+      {
+       "doc": "",
+       "name": "explore_with_map",
+       "signature": "explore_with_map(self) -> None"
+      },
+      {
+       "doc": "",
+       "name": "run",
+       "signature": "run(self, with_map: bool) -> None"
+      }
+     ],
+     "name": "ScriptedAgent",
+     "signature": "class ScriptedAgent"
+    },
+    {
+     "doc": "Use an external agent: prompt on stdin, run in the workspace.",
+     "kind": "function",
+     "name": "run_command_agent",
+     "signature": "run_command_agent(cmd: str, repo: Path, task: dict, with_map: bool, trace: Trace) -> None"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "run_arm",
+     "signature": "run_arm(task_dir: Path, task: dict, out: Path, arm: str, agent_cmd: str='') -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "evaluate",
+     "signature": "evaluate(task_dir: Path, out: Path, agent_cmd: str='') -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(task_dir: Path, out: str='', agent_cmd: str='') -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 248,
+   "name": "vibeagent.evalkit",
+   "path": "vibeagent/evalkit.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Evaluation scaffold: run one modification task twice, with and without the architecture map.",
+   "responsibility_source": "docstring",
+   "sha": "a28a7b0c114fb116",
+   "summary": "Evaluation scaffold: run one modification task twice, with and without the architecture map."
+  },
+  "vibeagent.history": {
+   "depends_on": {
+    "vibeagent.scan": [
+     "git"
+    ]
+   },
+   "external": [
+    "__future__",
+    "pathlib"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RECENT",
+     "signature": "RECENT"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "head",
+     "signature": "head(repo: Path) -> str | None"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "is_ancestor",
+     "signature": "is_ancestor(repo: Path, old: str) -> bool"
+    },
+    {
+     "doc": "{path: [commit, ...]} newest first. With `since`, only commits after that revision.",
+     "kind": "function",
+     "name": "log",
+     "signature": "log(repo: Path, since: str | None=None) -> dict[str, list[dict]]"
+    },
+    {
+     "doc": "Merge newly seen commits (newest first) in front of a module's stored history.",
+     "kind": "function",
+     "name": "provenance",
+     "signature": "provenance(commits: list[dict], previous: dict | None=None) -> dict"
+    }
+   ],
+   "kind": "source",
+   "lines": 52,
+   "name": "vibeagent.history",
+   "path": "vibeagent/history.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Provenance from git: for each file, what changed, when, and why.",
+   "responsibility_source": "docstring",
+   "sha": "a9deb756cdfc36ad",
+   "summary": "Provenance from git: for each file, what changed, when, and why."
+  },
+  "vibeagent.layer": {
+   "depends_on": {
+    "vibeagent": [
+     "__version__"
+    ],
+    "vibeagent.history": [
+     "head",
+     "is_ancestor",
+     "log",
+     "provenance"
+    ],
+    "vibeagent.scan": [
+     "analyse",
+     "content_hash",
+     "list_sources",
+     "module_name"
+    ]
+   },
+   "external": [
+    "__future__",
+    "json",
+    "pathlib"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "VIBE",
+     "signature": "VIBE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SCHEMA",
+     "signature": "SCHEMA"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "NOTES_PLACEHOLDER",
+     "signature": "NOTES_PLACEHOLDER"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "NO_DOC",
+     "signature": "NO_DOC"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "DERIVED_KEYS",
+     "signature": "DERIVED_KEYS"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_state",
+     "signature": "load_state(repo: Path) -> dict | None"
+    },
+    {
+     "doc": "{module: {module that imports it: [names used]}}",
+     "kind": "function",
+     "name": "cross_refs",
+     "signature": "cross_refs(modules: dict) -> dict[str, dict[str, list[str]]]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "render_module",
+     "signature": "render_module(rec: dict, modules: dict, used_by: dict, notes: str) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "render_map",
+     "signature": "render_map(modules: dict, used_by: dict) -> str"
+    },
+    {
+     "doc": "Human-readable differences in the derived facts of one module.",
+     "kind": "function",
+     "name": "diff_records",
+     "signature": "diff_records(old: dict, new: dict) -> list[str]"
+    },
+    {
+     "doc": "Generate (incremental=False) or update (incremental=True) the map. Returns a report.",
+     "kind": "function",
+     "name": "build",
+     "signature": "build(repo: Path, incremental: bool) -> dict"
+    },
+    {
+     "doc": "Compare the stored map with the code. Writes nothing.",
+     "kind": "function",
+     "name": "check",
+     "signature": "check(repo: Path) -> dict"
+    }
+   ],
+   "kind": "source",
+   "lines": 351,
+   "name": "vibeagent.layer",
+   "path": "vibeagent/layer.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code.",
+   "responsibility_source": "docstring",
+   "sha": "f7063c12de60188f",
+   "summary": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code."
+  },
+  "vibeagent.scan": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "ast",
+    "hashlib",
+    "pathlib",
+    "subprocess"
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SKIP_DIRS",
+     "signature": "SKIP_DIRS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SOURCE_ROOTS",
+     "signature": "SOURCE_ROOTS"
+    },
+    {
+     "doc": "Run git in `repo`; None if git fails or the directory is not a repository.",
+     "kind": "function",
+     "name": "git",
+     "signature": "git(repo: Path, *args: str) -> str | None"
+    },
+    {
+     "doc": "Repo-relative posix paths of Python files, honouring .gitignore when git is available.",
+     "kind": "function",
+     "name": "list_sources",
+     "signature": "list_sources(repo: Path, exclude: list[str]) -> list[str]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "module_name",
+     "signature": "module_name(path: str) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "kind_of",
+     "signature": "kind_of(path: str) -> str"
+    },
+    {
+     "doc": "Hash with line endings normalised, so a CRLF checkout is not reported as a change.",
+     "kind": "function",
+     "name": "content_hash",
+     "signature": "content_hash(text: str) -> str"
+    },
+    {
+     "doc": "The derived facts for one module. `known` is the set of all module names in the repo.",
+     "kind": "function",
+     "name": "analyse",
+     "signature": "analyse(repo: Path, path: str, known: set[str]) -> dict"
+    }
+   ],
+   "kind": "source",
+   "lines": 202,
+   "name": "vibeagent.scan",
+   "path": "vibeagent/scan.py",
+   "provenance": {
+    "commits": 1,
+    "first": "2026-11-19",
+    "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "1e09909",
+      "what": "Add vibeagent: architecture metadata layer for repositories",
+      "why": "Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one "
+     }
+    ]
+   },
+   "responsibility": "Find a repository's Python modules and extract architecture facts from each with `ast`.",
+   "responsibility_source": "docstring",
+   "sha": "14e54872e2a4b710",
+   "summary": "Find a repository's Python modules and extract architecture facts from each with `ast`."
+  }
+ },
+ "schema": 1,
+ "tool": "vibeagent 0.1.0"
+}
