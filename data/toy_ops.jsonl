@@ -1,0 +1,204 @@
+{"id": "p0000", "problem": "Compute blen(zarn(6, 6), 9).", "answer": "1755", "split": "search", "topic": "blen+zarn"}
+{"id": "p0001", "problem": "What number do you get from feth(8, 10)?", "answer": "3", "split": "search", "topic": "feth"}
+{"id": "p0002", "problem": "Compute morv(7, 4).", "answer": "23", "split": "search", "topic": "morv"}
+{"id": "p0003", "problem": "What number do you get from plim(8, 10)?", "answer": "10", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(8, 10): take the gap between 8 and 10, which is 2, and multiply by 5. The result is 10."}
+{"id": "p0004", "problem": "In the Veldt number system, what is drume(5, 4)?", "answer": "14", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(5, 4): double the larger of 5 and 4 to get 10, then add the smaller. The result is 14."}
+{"id": "p0005", "problem": "A ledger entry reads drume(11, 9). What value does it record?", "answer": "31", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(11, 9): double the larger of 11 and 9 to get 22, then add the smaller. The result is 31."}
+{"id": "p0006", "problem": "Compute wend(3, 9).", "answer": "39", "split": "test", "topic": "wend"}
+{"id": "p0007", "problem": "A ledger entry reads drume(11, 7). What value does it record?", "answer": "29", "split": "search", "topic": "drume"}
+{"id": "p0008", "problem": "Compute morv(2, 11).", "answer": "27", "split": "search", "topic": "morv"}
+{"id": "p0009", "problem": "In the Veldt number system, what is oskar(11, 3)?", "answer": "119", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(11, 3): multiply 11 by 10 to get 110, then add the square of 3. The result is 119."}
+{"id": "p0010", "problem": "In the Veldt number system, what is wend(8, 10)?", "answer": "98", "split": "search", "topic": "wend"}
+{"id": "p0011", "problem": "A ledger entry reads feth(5, 6). What value does it record?", "answer": "2", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(5, 6): multiply 5 by 6 to get 30, then take the remainder mod 7. The result is 2."}
+{"id": "p0012", "problem": "A ledger entry reads oskar(11, 5). What value does it record?", "answer": "135", "split": "search", "topic": "oskar"}
+{"id": "p0013", "problem": "Evaluate the Veldt operation drume(5, 5) and give the result.", "answer": "15", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(5, 5): double the larger of 5 and 5 to get 10, then add the smaller. The result is 15."}
+{"id": "p0014", "problem": "What number do you get from zarn(11, 2)?", "answer": "33", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(11, 2): multiply 11 by 2 to get 22, then add 11. The result is 33."}
+{"id": "p0015", "problem": "In the Veldt number system, what is wend(3, 4)?", "answer": "19", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(3, 4): add 3 and 4 to get 7, then add their product. The result is 19."}
+{"id": "p0016", "problem": "Evaluate the Veldt operation blen(5, 2) and give the result.", "answer": "23", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(5, 2): square 5 to get 25, then subtract 2. The result is 23."}
+{"id": "p0017", "problem": "Evaluate feth(quist(5, 3), 9) and give the result.", "answer": "4", "split": "test", "topic": "feth+quist"}
+{"id": "p0018", "problem": "Evaluate oskar(plim(3, 5), 4) and give the result.", "answer": "116", "split": "test", "topic": "oskar+plim"}
+{"id": "p0019", "problem": "Evaluate the Veldt operation quist(6, 5) and give the result.", "answer": "8", "split": "test", "topic": "quist"}
+{"id": "p0020", "problem": "What number do you get from telk(3, 9)?", "answer": "15", "split": "search", "topic": "telk"}
+{"id": "p0021", "problem": "Compute telk(6, 11).", "answer": "49", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(6, 11): multiply 6 by 11 to get 66, then subtract both 6 and 11. The result is 49."}
+{"id": "p0022", "problem": "Evaluate the Veldt operation zarn(9, 10) and give the result.", "answer": "99", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(9, 10): multiply 9 by 10 to get 90, then add 9. The result is 99."}
+{"id": "p0023", "problem": "A ledger entry reads blen(3, 6). What value does it record?", "answer": "3", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(3, 6): square 3 to get 9, then subtract 6. The result is 3."}
+{"id": "p0024", "problem": "In the Veldt number system, what is plim(7, 7)?", "answer": "0", "split": "search", "topic": "plim"}
+{"id": "p0025", "problem": "What number do you get from zarn(9, 12)?", "answer": "117", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(9, 12): multiply 9 by 12 to get 108, then add 9. The result is 117."}
+{"id": "p0026", "problem": "Compute feth(drume(6, 2), 7).", "answer": "0", "split": "search", "topic": "feth+drume"}
+{"id": "p0027", "problem": "In the Veldt number system, what is zarn(6, 7)?", "answer": "48", "split": "test", "topic": "zarn"}
+{"id": "p0028", "problem": "In the Veldt number system, what is quist(4, 3)?", "answer": "6", "split": "test", "topic": "quist"}
+{"id": "p0029", "problem": "Compute feth(7, 6).", "answer": "0", "split": "test", "topic": "feth"}
+{"id": "p0030", "problem": "Compute morv(feth(2, 3), 4).", "answer": "21", "split": "search", "topic": "morv+feth"}
+{"id": "p0031", "problem": "Evaluate wend(quist(6, 4), 7) and give the result.", "answer": "87", "split": "test", "topic": "wend+quist"}
+{"id": "p0032", "problem": "A ledger entry reads telk(9, 5). What value does it record?", "answer": "31", "split": "test", "topic": "telk"}
+{"id": "p0033", "problem": "Evaluate the Veldt operation telk(8, 7) and give the result.", "answer": "41", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(8, 7): multiply 8 by 7 to get 56, then subtract both 8 and 7. The result is 41."}
+{"id": "p0034", "problem": "Compute oskar(3, 10).", "answer": "130", "split": "test", "topic": "oskar"}
+{"id": "p0035", "problem": "Compute wend(plim(5, 3), 8).", "answer": "98", "split": "search", "topic": "wend+plim"}
+{"id": "p0036", "problem": "A ledger entry reads drume(8, 12). What value does it record?", "answer": "32", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(8, 12): double the larger of 8 and 12 to get 24, then add the smaller. The result is 32."}
+{"id": "p0037", "problem": "A ledger entry reads telk(12, 3). What value does it record?", "answer": "21", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(12, 3): multiply 12 by 3 to get 36, then subtract both 12 and 3. The result is 21."}
+{"id": "p0038", "problem": "Evaluate the Veldt operation drume(6, 5) and give the result.", "answer": "17", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(6, 5): double the larger of 6 and 5 to get 12, then add the smaller. The result is 17."}
+{"id": "p0039", "problem": "In the Veldt number system, what is morv(10, 11)?", "answer": "43", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(10, 11): add 10 and 11 to get 21, double it, then add 1. The result is 43."}
+{"id": "p0040", "problem": "Evaluate the Veldt operation wend(8, 3) and give the result.", "answer": "35", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(8, 3): add 8 and 3 to get 11, then add their product. The result is 35."}
+{"id": "p0041", "problem": "Evaluate the Veldt operation feth(8, 4) and give the result.", "answer": "4", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(8, 4): multiply 8 by 4 to get 32, then take the remainder mod 7. The result is 4."}
+{"id": "p0042", "problem": "In the Veldt number system, what is blen(plim(6, 2), 5)?", "answer": "395", "split": "test", "topic": "blen+plim"}
+{"id": "p0043", "problem": "In the Veldt number system, what is zarn(12, 11)?", "answer": "144", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(12, 11): multiply 12 by 11 to get 132, then add 12. The result is 144."}
+{"id": "p0044", "problem": "What number do you get from feth(9, 3)?", "answer": "6", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(9, 3): multiply 9 by 3 to get 27, then take the remainder mod 7. The result is 6."}
+{"id": "p0045", "problem": "What number do you get from wend(10, 5)?", "answer": "65", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(10, 5): add 10 and 5 to get 15, then add their product. The result is 65."}
+{"id": "p0046", "problem": "Evaluate quist(wend(4, 5), 5) and give the result.", "answer": "77", "split": "search", "topic": "quist+wend"}
+{"id": "p0047", "problem": "Evaluate the Veldt operation drume(12, 4) and give the result.", "answer": "28", "split": "test", "topic": "drume"}
+{"id": "p0048", "problem": "Evaluate the Veldt operation blen(8, 8) and give the result.", "answer": "56", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(8, 8): square 8 to get 64, then subtract 8. The result is 56."}
+{"id": "p0049", "problem": "Compute zarn(9, 2).", "answer": "27", "split": "search", "topic": "zarn"}
+{"id": "p0050", "problem": "Compute morv(7, 6).", "answer": "27", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(7, 6): add 7 and 6 to get 13, double it, then add 1. The result is 27."}
+{"id": "p0051", "problem": "Evaluate oskar(telk(4, 6), 6) and give the result.", "answer": "176", "split": "test", "topic": "oskar+telk"}
+{"id": "p0052", "problem": "A ledger entry reads feth(5, 9). What value does it record?", "answer": "3", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(5, 9): multiply 5 by 9 to get 45, then take the remainder mod 7. The result is 3."}
+{"id": "p0053", "problem": "Compute telk(12, 9).", "answer": "87", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(12, 9): multiply 12 by 9 to get 108, then subtract both 12 and 9. The result is 87."}
+{"id": "p0054", "problem": "Evaluate the Veldt operation oskar(12, 4) and give the result.", "answer": "136", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(12, 4): multiply 12 by 10 to get 120, then add the square of 4. The result is 136."}
+{"id": "p0055", "problem": "What number do you get from quist(5, 4)?", "answer": "7", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(5, 4): triple 5 to get 15, then subtract twice 4. The result is 7."}
+{"id": "p0056", "problem": "In the Veldt number system, what is wend(12, 7)?", "answer": "103", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(12, 7): add 12 and 7 to get 19, then add their product. The result is 103."}
+{"id": "p0057", "problem": "Evaluate the Veldt operation feth(4, 2) and give the result.", "answer": "1", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(4, 2): multiply 4 by 2 to get 8, then take the remainder mod 7. The result is 1."}
+{"id": "p0058", "problem": "A ledger entry reads quist(12, 4). What value does it record?", "answer": "28", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(12, 4): triple 12 to get 36, then subtract twice 4. The result is 28."}
+{"id": "p0059", "problem": "Compute zarn(10, 12).", "answer": "130", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(10, 12): multiply 10 by 12 to get 120, then add 10. The result is 130."}
+{"id": "p0060", "problem": "In the Veldt number system, what is plim(7, 3)?", "answer": "20", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(7, 3): take the gap between 7 and 3, which is 4, and multiply by 5. The result is 20."}
+{"id": "p0061", "problem": "In the Veldt number system, what is quist(11, 9)?", "answer": "15", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(11, 9): triple 11 to get 33, then subtract twice 9. The result is 15."}
+{"id": "p0062", "problem": "Evaluate the Veldt operation morv(6, 8) and give the result.", "answer": "29", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(6, 8): add 6 and 8 to get 14, double it, then add 1. The result is 29."}
+{"id": "p0063", "problem": "What number do you get from plim(8, 9)?", "answer": "5", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(8, 9): take the gap between 8 and 9, which is 1, and multiply by 5. The result is 5."}
+{"id": "p0064", "problem": "A ledger entry reads plim(10, 11). What value does it record?", "answer": "5", "split": "test", "topic": "plim"}
+{"id": "p0065", "problem": "Evaluate the Veldt operation drume(3, 9) and give the result.", "answer": "21", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(3, 9): double the larger of 3 and 9 to get 18, then add the smaller. The result is 21."}
+{"id": "p0066", "problem": "Compute oskar(7, 10).", "answer": "170", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(7, 10): multiply 7 by 10 to get 70, then add the square of 10. The result is 170."}
+{"id": "p0067", "problem": "A ledger entry reads quist(11, 7). What value does it record?", "answer": "19", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(11, 7): triple 11 to get 33, then subtract twice 7. The result is 19."}
+{"id": "p0068", "problem": "In the Veldt number system, what is zarn(blen(5, 5), 8)?", "answer": "180", "split": "test", "topic": "zarn+blen"}
+{"id": "p0069", "problem": "A ledger entry reads wend(4, 3). What value does it record?", "answer": "19", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(4, 3): add 4 and 3 to get 7, then add their product. The result is 19."}
+{"id": "p0070", "problem": "What number do you get from morv(12, 11)?", "answer": "47", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(12, 11): add 12 and 11 to get 23, double it, then add 1. The result is 47."}
+{"id": "p0071", "problem": "Evaluate the Veldt operation telk(8, 2) and give the result.", "answer": "6", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(8, 2): multiply 8 by 2 to get 16, then subtract both 8 and 2. The result is 6."}
+{"id": "p0072", "problem": "Evaluate the Veldt operation feth(5, 3) and give the result.", "answer": "1", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(5, 3): multiply 5 by 3 to get 15, then take the remainder mod 7. The result is 1."}
+{"id": "p0073", "problem": "Compute oskar(3, 8).", "answer": "94", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(3, 8): multiply 3 by 10 to get 30, then add the square of 8. The result is 94."}
+{"id": "p0074", "problem": "A ledger entry reads telk(2, 7). What value does it record?", "answer": "5", "split": "search", "topic": "telk"}
+{"id": "p0075", "problem": "A ledger entry reads morv(4, 6). What value does it record?", "answer": "21", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(4, 6): add 4 and 6 to get 10, double it, then add 1. The result is 21."}
+{"id": "p0076", "problem": "A ledger entry reads wend(7, 11). What value does it record?", "answer": "95", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(7, 11): add 7 and 11 to get 18, then add their product. The result is 95."}
+{"id": "p0077", "problem": "Compute plim(3, 9).", "answer": "30", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(3, 9): take the gap between 3 and 9, which is 6, and multiply by 5. The result is 30."}
+{"id": "p0078", "problem": "In the Veldt number system, what is telk(5, 10)?", "answer": "35", "split": "test", "topic": "telk"}
+{"id": "p0079", "problem": "Evaluate the Veldt operation oskar(6, 6) and give the result.", "answer": "96", "split": "search", "topic": "oskar"}
+{"id": "p0080", "problem": "A ledger entry reads blen(12, 6). What value does it record?", "answer": "138", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(12, 6): square 12 to get 144, then subtract 6. The result is 138."}
+{"id": "p0081", "problem": "In the Veldt number system, what is feth(3, 12)?", "answer": "1", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(3, 12): multiply 3 by 12 to get 36, then take the remainder mod 7. The result is 1."}
+{"id": "p0082", "problem": "Compute quist(9, 6).", "answer": "15", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(9, 6): triple 9 to get 27, then subtract twice 6. The result is 15."}
+{"id": "p0083", "problem": "Compute quist(12, 5).", "answer": "26", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(12, 5): triple 12 to get 36, then subtract twice 5. The result is 26."}
+{"id": "p0084", "problem": "Compute telk(3, 3).", "answer": "3", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(3, 3): multiply 3 by 3 to get 9, then subtract both 3 and 3. The result is 3."}
+{"id": "p0085", "problem": "In the Veldt number system, what is telk(9, 2)?", "answer": "7", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(9, 2): multiply 9 by 2 to get 18, then subtract both 9 and 2. The result is 7."}
+{"id": "p0086", "problem": "Evaluate the Veldt operation telk(7, 12) and give the result.", "answer": "65", "split": "test", "topic": "telk"}
+{"id": "p0087", "problem": "A ledger entry reads plim(9, 4). What value does it record?", "answer": "25", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(9, 4): take the gap between 9 and 4, which is 5, and multiply by 5. The result is 25."}
+{"id": "p0088", "problem": "A ledger entry reads blen(8, 3). What value does it record?", "answer": "61", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(8, 3): square 8 to get 64, then subtract 3. The result is 61."}
+{"id": "p0089", "problem": "Compute quist(8, 2).", "answer": "20", "split": "search", "topic": "quist"}
+{"id": "p0090", "problem": "What number do you get from feth(3, 6)?", "answer": "4", "split": "test", "topic": "feth"}
+{"id": "p0091", "problem": "Compute oskar(11, 8).", "answer": "174", "split": "test", "topic": "oskar"}
+{"id": "p0092", "problem": "In the Veldt number system, what is morv(3, 6)?", "answer": "19", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(3, 6): add 3 and 6 to get 9, double it, then add 1. The result is 19."}
+{"id": "p0093", "problem": "Evaluate the Veldt operation blen(2, 2) and give the result.", "answer": "2", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(2, 2): square 2 to get 4, then subtract 2. The result is 2."}
+{"id": "p0094", "problem": "A ledger entry reads feth(12, 10). What value does it record?", "answer": "1", "split": "search", "topic": "feth"}
+{"id": "p0095", "problem": "Evaluate oskar(drume(6, 2), 4) and give the result.", "answer": "156", "split": "search", "topic": "oskar+drume"}
+{"id": "p0096", "problem": "A ledger entry reads oskar(2, 9). What value does it record?", "answer": "101", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(2, 9): multiply 2 by 10 to get 20, then add the square of 9. The result is 101."}
+{"id": "p0097", "problem": "What number do you get from feth(10, 10)?", "answer": "2", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(10, 10): multiply 10 by 10 to get 100, then take the remainder mod 7. The result is 2."}
+{"id": "p0098", "problem": "Compute zarn(10, 6).", "answer": "70", "split": "test", "topic": "zarn"}
+{"id": "p0099", "problem": "Compute drume(9, 7).", "answer": "25", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(9, 7): double the larger of 9 and 7 to get 18, then add the smaller. The result is 25."}
+{"id": "p0100", "problem": "A ledger entry reads oskar(4, 10). What value does it record?", "answer": "140", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(4, 10): multiply 4 by 10 to get 40, then add the square of 10. The result is 140."}
+{"id": "p0101", "problem": "A ledger entry reads drume(11, 2). What value does it record?", "answer": "24", "split": "search", "topic": "drume"}
+{"id": "p0102", "problem": "In the Veldt number system, what is quist(4, 8)?", "answer": "-4", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(4, 8): triple 4 to get 12, then subtract twice 8. The result is -4."}
+{"id": "p0103", "problem": "Compute blen(4, 5).", "answer": "11", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(4, 5): square 4 to get 16, then subtract 5. The result is 11."}
+{"id": "p0104", "problem": "In the Veldt number system, what is quist(5, 11)?", "answer": "-7", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(5, 11): triple 5 to get 15, then subtract twice 11. The result is -7."}
+{"id": "p0105", "problem": "In the Veldt number system, what is plim(2, 5)?", "answer": "15", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(2, 5): take the gap between 2 and 5, which is 3, and multiply by 5. The result is 15."}
+{"id": "p0106", "problem": "What number do you get from wend(3, 5)?", "answer": "23", "split": "search", "topic": "wend"}
+{"id": "p0107", "problem": "Evaluate the Veldt operation quist(5, 12) and give the result.", "answer": "-9", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(5, 12): triple 5 to get 15, then subtract twice 12. The result is -9."}
+{"id": "p0108", "problem": "In the Veldt number system, what is quist(morv(6, 6), 7)?", "answer": "61", "split": "search", "topic": "quist+morv"}
+{"id": "p0109", "problem": "What number do you get from wend(12, 5)?", "answer": "77", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(12, 5): add 12 and 5 to get 17, then add their product. The result is 77."}
+{"id": "p0110", "problem": "What number do you get from oskar(10, 10)?", "answer": "200", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(10, 10): multiply 10 by 10 to get 100, then add the square of 10. The result is 200."}
+{"id": "p0111", "problem": "In the Veldt number system, what is blen(12, 2)?", "answer": "142", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(12, 2): square 12 to get 144, then subtract 2. The result is 142."}
+{"id": "p0112", "problem": "What number do you get from telk(4, 12)?", "answer": "32", "split": "search", "topic": "telk"}
+{"id": "p0113", "problem": "A ledger entry reads wend(3, 10). What value does it record?", "answer": "43", "split": "test", "topic": "wend"}
+{"id": "p0114", "problem": "In the Veldt number system, what is drume(3, 6)?", "answer": "15", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(3, 6): double the larger of 3 and 6 to get 12, then add the smaller. The result is 15."}
+{"id": "p0115", "problem": "Compute zarn(3, 2).", "answer": "9", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(3, 2): multiply 3 by 2 to get 6, then add 3. The result is 9."}
+{"id": "p0116", "problem": "What number do you get from plim(4, 3)?", "answer": "5", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(4, 3): take the gap between 4 and 3, which is 1, and multiply by 5. The result is 5."}
+{"id": "p0117", "problem": "In the Veldt number system, what is oskar(6, 10)?", "answer": "160", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(6, 10): multiply 6 by 10 to get 60, then add the square of 10. The result is 160."}
+{"id": "p0118", "problem": "What number do you get from blen(9, 4)?", "answer": "77", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(9, 4): square 9 to get 81, then subtract 4. The result is 77."}
+{"id": "p0119", "problem": "In the Veldt number system, what is wend(10, 11)?", "answer": "131", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(10, 11): add 10 and 11 to get 21, then add their product. The result is 131."}
+{"id": "p0120", "problem": "Compute zarn(6, 4).", "answer": "30", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(6, 4): multiply 6 by 4 to get 24, then add 6. The result is 30."}
+{"id": "p0121", "problem": "Evaluate the Veldt operation oskar(6, 11) and give the result.", "answer": "181", "split": "search", "topic": "oskar"}
+{"id": "p0122", "problem": "In the Veldt number system, what is zarn(drume(5, 2), 2)?", "answer": "36", "split": "test", "topic": "zarn+drume"}
+{"id": "p0123", "problem": "What number do you get from morv(5, 9)?", "answer": "29", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(5, 9): add 5 and 9 to get 14, double it, then add 1. The result is 29."}
+{"id": "p0124", "problem": "In the Veldt number system, what is blen(6, 2)?", "answer": "34", "split": "test", "topic": "blen"}
+{"id": "p0125", "problem": "What number do you get from blen(4, 8)?", "answer": "8", "split": "test", "topic": "blen"}
+{"id": "p0126", "problem": "What number do you get from zarn(5, 4)?", "answer": "25", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(5, 4): multiply 5 by 4 to get 20, then add 5. The result is 25."}
+{"id": "p0127", "problem": "Compute zarn(8, 10).", "answer": "88", "split": "test", "topic": "zarn"}
+{"id": "p0128", "problem": "Evaluate drume(quist(6, 2), 3) and give the result.", "answer": "31", "split": "test", "topic": "drume+quist"}
+{"id": "p0129", "problem": "What number do you get from quist(3, 2)?", "answer": "5", "split": "search", "topic": "quist"}
+{"id": "p0130", "problem": "What number do you get from oskar(5, 8)?", "answer": "114", "split": "test", "topic": "oskar"}
+{"id": "p0131", "problem": "What number do you get from morv(11, 4)?", "answer": "31", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(11, 4): add 11 and 4 to get 15, double it, then add 1. The result is 31."}
+{"id": "p0132", "problem": "In the Veldt number system, what is plim(blen(2, 3), 4)?", "answer": "15", "split": "search", "topic": "plim+blen"}
+{"id": "p0133", "problem": "What number do you get from plim(10, 2)?", "answer": "40", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(10, 2): take the gap between 10 and 2, which is 8, and multiply by 5. The result is 40."}
+{"id": "p0134", "problem": "Compute morv(7, 7).", "answer": "29", "split": "test", "topic": "morv"}
+{"id": "p0135", "problem": "Compute quist(9, 11).", "answer": "5", "split": "search", "topic": "quist"}
+{"id": "p0136", "problem": "What number do you get from morv(3, 9)?", "answer": "25", "split": "test", "topic": "morv"}
+{"id": "p0137", "problem": "In the Veldt number system, what is morv(7, 2)?", "answer": "19", "split": "test", "topic": "morv"}
+{"id": "p0138", "problem": "Evaluate drume(quist(6, 5), 5) and give the result.", "answer": "21", "split": "test", "topic": "drume+quist"}
+{"id": "p0139", "problem": "In the Veldt number system, what is oskar(9, 2)?", "answer": "94", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(9, 2): multiply 9 by 10 to get 90, then add the square of 2. The result is 94."}
+{"id": "p0140", "problem": "Evaluate the Veldt operation telk(11, 9) and give the result.", "answer": "79", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(11, 9): multiply 11 by 9 to get 99, then subtract both 11 and 9. The result is 79."}
+{"id": "p0141", "problem": "A ledger entry reads oskar(10, 8). What value does it record?", "answer": "164", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(10, 8): multiply 10 by 10 to get 100, then add the square of 8. The result is 164."}
+{"id": "p0142", "problem": "In the Veldt number system, what is wend(5, 5)?", "answer": "35", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(5, 5): add 5 and 5 to get 10, then add their product. The result is 35."}
+{"id": "p0143", "problem": "Evaluate the Veldt operation feth(5, 5) and give the result.", "answer": "4", "split": "test", "topic": "feth"}
+{"id": "p0144", "problem": "In the Veldt number system, what is morv(3, 7)?", "answer": "21", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(3, 7): add 3 and 7 to get 10, double it, then add 1. The result is 21."}
+{"id": "p0145", "problem": "What number do you get from blen(2, 6)?", "answer": "-2", "split": "search", "topic": "blen"}
+{"id": "p0146", "problem": "What number do you get from telk(11, 2)?", "answer": "9", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(11, 2): multiply 11 by 2 to get 22, then subtract both 11 and 2. The result is 9."}
+{"id": "p0147", "problem": "A ledger entry reads plim(5, 2). What value does it record?", "answer": "15", "split": "search", "topic": "plim"}
+{"id": "p0148", "problem": "Evaluate the Veldt operation plim(5, 10) and give the result.", "answer": "25", "split": "test", "topic": "plim"}
+{"id": "p0149", "problem": "Compute plim(11, 9).", "answer": "10", "split": "search", "topic": "plim"}
+{"id": "p0150", "problem": "Compute drume(2, 12).", "answer": "26", "split": "test", "topic": "drume"}
+{"id": "p0151", "problem": "Evaluate drume(morv(4, 5), 8) and give the result.", "answer": "46", "split": "test", "topic": "drume+morv"}
+{"id": "p0152", "problem": "A ledger entry reads morv(9, 3). What value does it record?", "answer": "25", "split": "search", "topic": "morv"}
+{"id": "p0153", "problem": "Compute plim(8, 11).", "answer": "15", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(8, 11): take the gap between 8 and 11, which is 3, and multiply by 5. The result is 15."}
+{"id": "p0154", "problem": "What number do you get from wend(5, 10)?", "answer": "65", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(5, 10): add 5 and 10 to get 15, then add their product. The result is 65."}
+{"id": "p0155", "problem": "In the Veldt number system, what is wend(11, 4)?", "answer": "59", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(11, 4): add 11 and 4 to get 15, then add their product. The result is 59."}
+{"id": "p0156", "problem": "Compute blen(12, 11).", "answer": "133", "split": "test", "topic": "blen"}
+{"id": "p0157", "problem": "In the Veldt number system, what is feth(10, 2)?", "answer": "6", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(10, 2): multiply 10 by 2 to get 20, then take the remainder mod 7. The result is 6."}
+{"id": "p0158", "problem": "A ledger entry reads drume(5, 11). What value does it record?", "answer": "27", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(5, 11): double the larger of 5 and 11 to get 22, then add the smaller. The result is 27."}
+{"id": "p0159", "problem": "Compute blen(12, 8).", "answer": "136", "split": "search", "topic": "blen"}
+{"id": "p0160", "problem": "Compute quist(8, 3).", "answer": "18", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(8, 3): triple 8 to get 24, then subtract twice 3. The result is 18."}
+{"id": "p0161", "problem": "What number do you get from oskar(9, 10)?", "answer": "190", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(9, 10): multiply 9 by 10 to get 90, then add the square of 10. The result is 190."}
+{"id": "p0162", "problem": "Evaluate the Veldt operation drume(5, 12) and give the result.", "answer": "29", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(5, 12): double the larger of 5 and 12 to get 24, then add the smaller. The result is 29."}
+{"id": "p0163", "problem": "In the Veldt number system, what is oskar(drume(3, 5), 4)?", "answer": "146", "split": "search", "topic": "oskar+drume"}
+{"id": "p0164", "problem": "What number do you get from quist(6, 8)?", "answer": "2", "split": "test", "topic": "quist"}
+{"id": "p0165", "problem": "Evaluate the Veldt operation blen(5, 4) and give the result.", "answer": "21", "split": "search", "topic": "blen"}
+{"id": "p0166", "problem": "Evaluate the Veldt operation feth(11, 4) and give the result.", "answer": "2", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(11, 4): multiply 11 by 4 to get 44, then take the remainder mod 7. The result is 2."}
+{"id": "p0167", "problem": "Compute drume(9, 5).", "answer": "23", "split": "test", "topic": "drume"}
+{"id": "p0168", "problem": "Compute plim(9, 11).", "answer": "10", "split": "test", "topic": "plim"}
+{"id": "p0169", "problem": "Evaluate telk(plim(4, 5), 5) and give the result.", "answer": "15", "split": "search", "topic": "telk+plim"}
+{"id": "p0170", "problem": "What number do you get from blen(5, 9)?", "answer": "16", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(5, 9): square 5 to get 25, then subtract 9. The result is 16."}
+{"id": "p0171", "problem": "Compute plim(6, 4).", "answer": "10", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(6, 4): take the gap between 6 and 4, which is 2, and multiply by 5. The result is 10."}
+{"id": "p0172", "problem": "In the Veldt number system, what is wend(10, 12)?", "answer": "142", "split": "test", "topic": "wend"}
+{"id": "p0173", "problem": "In the Veldt number system, what is quist(2, 4)?", "answer": "-2", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(2, 4): triple 2 to get 6, then subtract twice 4. The result is -2."}
+{"id": "p0174", "problem": "Compute feth(9, 5).", "answer": "3", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(9, 5): multiply 9 by 5 to get 45, then take the remainder mod 7. The result is 3."}
+{"id": "p0175", "problem": "Compute blen(2, 8).", "answer": "-4", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(2, 8): square 2 to get 4, then subtract 8. The result is -4."}
+{"id": "p0176", "problem": "Evaluate the Veldt operation oskar(12, 9) and give the result.", "answer": "201", "split": "corpus", "topic": "oskar", "solution": "To evaluate oskar(12, 9): multiply 12 by 10 to get 120, then add the square of 9. The result is 201."}
+{"id": "p0177", "problem": "A ledger entry reads zarn(2, 9). What value does it record?", "answer": "20", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(2, 9): multiply 2 by 9 to get 18, then add 2. The result is 20."}
+{"id": "p0178", "problem": "Evaluate oskar(zarn(4, 6), 8) and give the result.", "answer": "344", "split": "test", "topic": "oskar+zarn"}
+{"id": "p0179", "problem": "Evaluate the Veldt operation morv(2, 2) and give the result.", "answer": "9", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(2, 2): add 2 and 2 to get 4, double it, then add 1. The result is 9."}
+{"id": "p0180", "problem": "In the Veldt number system, what is feth(9, 7)?", "answer": "0", "split": "search", "topic": "feth"}
+{"id": "p0181", "problem": "A ledger entry reads feth(12, 12). What value does it record?", "answer": "4", "split": "corpus", "topic": "feth", "solution": "To evaluate feth(12, 12): multiply 12 by 12 to get 144, then take the remainder mod 7. The result is 4."}
+{"id": "p0182", "problem": "Compute morv(5, 2).", "answer": "15", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(5, 2): add 5 and 2 to get 7, double it, then add 1. The result is 15."}
+{"id": "p0183", "problem": "Compute blen(3, 11).", "answer": "-2", "split": "corpus", "topic": "blen", "solution": "To evaluate blen(3, 11): square 3 to get 9, then subtract 11. The result is -2."}
+{"id": "p0184", "problem": "Compute telk(10, 10).", "answer": "80", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(10, 10): multiply 10 by 10 to get 100, then subtract both 10 and 10. The result is 80."}
+{"id": "p0185", "problem": "Evaluate the Veldt operation plim(9, 8) and give the result.", "answer": "5", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(9, 8): take the gap between 9 and 8, which is 1, and multiply by 5. The result is 5."}
+{"id": "p0186", "problem": "In the Veldt number system, what is zarn(9, 11)?", "answer": "108", "split": "search", "topic": "zarn"}
+{"id": "p0187", "problem": "A ledger entry reads drume(3, 2). What value does it record?", "answer": "8", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(3, 2): double the larger of 3 and 2 to get 6, then add the smaller. The result is 8."}
+{"id": "p0188", "problem": "Compute telk(9, 10).", "answer": "71", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(9, 10): multiply 9 by 10 to get 90, then subtract both 9 and 10. The result is 71."}
+{"id": "p0189", "problem": "A ledger entry reads zarn(10, 5). What value does it record?", "answer": "60", "split": "search", "topic": "zarn"}
+{"id": "p0190", "problem": "A ledger entry reads drume(9, 12). What value does it record?", "answer": "33", "split": "corpus", "topic": "drume", "solution": "To evaluate drume(9, 12): double the larger of 9 and 12 to get 24, then add the smaller. The result is 33."}
+{"id": "p0191", "problem": "Compute wend(5, 8).", "answer": "53", "split": "search", "topic": "wend"}
+{"id": "p0192", "problem": "Compute drume(12, 11).", "answer": "35", "split": "search", "topic": "drume"}
+{"id": "p0193", "problem": "What number do you get from quist(3, 5)?", "answer": "-1", "split": "corpus", "topic": "quist", "solution": "To evaluate quist(3, 5): triple 3 to get 9, then subtract twice 5. The result is -1."}
+{"id": "p0194", "problem": "Evaluate the Veldt operation wend(2, 8) and give the result.", "answer": "26", "split": "corpus", "topic": "wend", "solution": "To evaluate wend(2, 8): add 2 and 8 to get 10, then add their product. The result is 26."}
+{"id": "p0195", "problem": "What number do you get from zarn(5, 5)?", "answer": "30", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(5, 5): multiply 5 by 5 to get 25, then add 5. The result is 30."}
+{"id": "p0196", "problem": "Evaluate the Veldt operation plim(6, 5) and give the result.", "answer": "5", "split": "corpus", "topic": "plim", "solution": "To evaluate plim(6, 5): take the gap between 6 and 5, which is 1, and multiply by 5. The result is 5."}
+{"id": "p0197", "problem": "What number do you get from morv(9, 7)?", "answer": "33", "split": "corpus", "topic": "morv", "solution": "To evaluate morv(9, 7): add 9 and 7 to get 16, double it, then add 1. The result is 33."}
+{"id": "p0198", "problem": "In the Veldt number system, what is blen(morv(5, 2), 3)?", "answer": "222", "split": "test", "topic": "blen+morv"}
+{"id": "p0199", "problem": "Evaluate the Veldt operation zarn(4, 3) and give the result.", "answer": "16", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(4, 3): multiply 4 by 3 to get 12, then add 4. The result is 16."}
+{"id": "p0200", "problem": "Evaluate the Veldt operation zarn(11, 8) and give the result.", "answer": "99", "split": "corpus", "topic": "zarn", "solution": "To evaluate zarn(11, 8): multiply 11 by 8 to get 88, then add 11. The result is 99."}
+{"id": "p0201", "problem": "Evaluate the Veldt operation telk(12, 8) and give the result.", "answer": "76", "split": "corpus", "topic": "telk", "solution": "To evaluate telk(12, 8): multiply 12 by 8 to get 96, then subtract both 12 and 8. The result is 76."}
+{"id": "p0202", "problem": "Compute feth(drume(4, 4), 9).", "answer": "3", "split": "search", "topic": "feth+drume"}
+{"id": "p0203", "problem": "In the Veldt number system, what is telk(drume(2, 4), 8)?", "answer": "62", "split": "search", "topic": "telk+drume"}

@@ -1,0 +1,240 @@
+{"id": "ex0000", "text": "Hi there, my package never arrived. Regards, Diego", "label": "QX-218", "split": "train"}
+{"id": "ex0001", "text": "Urgent: is this product compatible with older models. I have been a customer for years.", "label": "QX-622", "split": "test"}
+{"id": "ex0002", "text": "Good morning, move me to the premium membership. Let me know what you need from me.", "label": "QX-512", "split": "search"}
+{"id": "ex0003", "text": "Hi there, someone else is using my account. I have been a customer for years.", "label": "QX-433", "split": "test"}
+{"id": "ex0004", "text": "Hello team, do you ship to Canada. Let me know what you need from me.", "label": "QX-622", "split": "test"}
+{"id": "ex0005", "text": "Good morning, the parcel has been stuck in transit for two weeks. Let me know what you need from me.", "label": "QX-218", "split": "search"}
+{"id": "ex0006", "text": "Hi, you billed me double this month. Let me know what you need from me.", "label": "QX-104", "split": "test"}
+{"id": "ex0007", "text": "Hi, how do I add more seats to my subscription. Order #89594.", "label": "QX-512", "split": "train"}
+{"id": "ex0008", "text": "Hi there, please refund the $1,400 television. This is the second time I am writing.", "label": "QX-203", "split": "search"}
+{"id": "ex0009", "text": "Urgent: my package never arrived. Order #45447.", "label": "QX-218", "split": "test"}
+{"id": "ex0010", "text": "To whom it may concern, there are orders on my account I did not place. This is the second time I am writing.", "label": "QX-433", "split": "search"}
+{"id": "ex0011", "text": "Hi, my account is locked after too many attempts. I have been a customer for years.", "label": "QX-420", "split": "train"}
+{"id": "ex0012", "text": "Quick question: end my membership before the next billing date. Thanks.", "label": "QX-509", "split": "search"}
+{"id": "ex0013", "text": "Hello team, I want a refund for an item under $50. Order #80335.", "label": "QX-117", "split": "search"}
+{"id": "ex0014", "text": "Good morning, the box arrived crushed and the item is broken. I have been a customer for years.", "label": "QX-306", "split": "search"}
+{"id": "ex0015", "text": "Hello team, this is not the size I ordered.", "label": "QX-311", "split": "train"}
+{"id": "ex0016", "text": "Hey, refund the $12 cable I returned. Regards, Tess", "label": "QX-117", "split": "train"}
+{"id": "ex0017", "text": "Quick question: I need a refund for my $900 laptop. Thanks.", "label": "QX-203", "split": "train"}
+{"id": "ex0018", "text": "Good morning, there are orders on my account I did not place. Order #78467.", "label": "QX-433", "split": "train"}
+{"id": "ex0019", "text": "Hey, I want a refund for an item under $50.", "label": "QX-117", "split": "train"}
+{"id": "ex0020", "text": "To whom it may concern, please refund the $1,400 television. Let me know what you need from me.", "label": "QX-203", "split": "train"}
+{"id": "ex0021", "text": "Hello team, this is not the size I ordered. I have been a customer for years.", "label": "QX-311", "split": "train"}
+{"id": "ex0022", "text": "To whom it may concern, I want a refund for an item under $50. Please help.", "label": "QX-117", "split": "test"}
+{"id": "ex0023", "text": "Hello team, the app crashes when I open it. Regards, Omar", "label": "QX-615", "split": "search"}
+{"id": "ex0024", "text": "Hi there, please cancel my subscription. This is the second time I am writing.", "label": "QX-509", "split": "train"}
+{"id": "ex0025", "text": "Urgent: the password reset email never comes. Thanks.", "label": "QX-420", "split": "test"}
+{"id": "ex0026", "text": "To whom it may concern, the box contained someone else's order. Please help.", "label": "QX-311", "split": "train"}
+{"id": "ex0027", "text": "someone else is using my account. Thanks.", "label": "QX-433", "split": "search"}
+{"id": "ex0028", "text": "Urgent: the item arrived damaged in shipping. Order #45457.", "label": "QX-306", "split": "train"}
+{"id": "ex0029", "text": "Hi there, the password reset email never comes. Regards, Diego", "label": "QX-420", "split": "test"}
+{"id": "ex0030", "text": "Quick question: the checkout page will not load. Regards, Omar", "label": "QX-615", "split": "train"}
+{"id": "ex0031", "text": "Hi, my package never arrived.", "label": "QX-218", "split": "train"}
+{"id": "ex0032", "text": "Urgent: my order came with a cracked screen. Please help.", "label": "QX-306", "split": "test"}
+{"id": "ex0033", "text": "Urgent: do you offer gift wrapping. Let me know what you need from me.", "label": "QX-622", "split": "test"}
+{"id": "ex0034", "text": "do you offer gift wrapping. Order #72025.", "label": "QX-622", "split": "train"}
+{"id": "ex0035", "text": "Hi, my account email was changed without me. I have been a customer for years.", "label": "QX-433", "split": "train"}
+{"id": "ex0036", "text": "Hello team, the website freezes on the cart screen. Please help.", "label": "QX-615", "split": "train"}
+{"id": "ex0037", "text": "is this product compatible with older models. Order #52446.", "label": "QX-622", "split": "search"}
+{"id": "ex0038", "text": "please cancel my subscription. I have been a customer for years.", "label": "QX-509", "split": "test"}
+{"id": "ex0039", "text": "To whom it may concern, my order came with a cracked screen. Order #45263.", "label": "QX-306", "split": "search"}
+{"id": "ex0040", "text": "Following up: I was charged twice for the same order. I have been a customer for years.", "label": "QX-104", "split": "train"}
+{"id": "ex0041", "text": "Following up: the app crashes when I open it. Order #62136.", "label": "QX-615", "split": "train"}
+{"id": "ex0042", "text": "Good morning, I want to upgrade my plan. Thanks.", "label": "QX-512", "split": "test"}
+{"id": "ex0043", "text": "Hi, please cancel my subscription. I have been a customer for years.", "label": "QX-509", "split": "train"}
+{"id": "ex0044", "text": "Hello team, do you ship to Canada. Order #56999.", "label": "QX-622", "split": "train"}
+{"id": "ex0045", "text": "Good morning, this is not the size I ordered.", "label": "QX-311", "split": "test"}
+{"id": "ex0046", "text": "Quick question: I need a refund for my $900 laptop. This is the second time I am writing.", "label": "QX-203", "split": "train"}
+{"id": "ex0047", "text": "Good morning, I returned a $650 camera and want my money back. This is the second time I am writing.", "label": "QX-203", "split": "search"}
+{"id": "ex0048", "text": "the box arrived crushed and the item is broken. Regards, Tess", "label": "QX-306", "split": "test"}
+{"id": "ex0049", "text": "Hi there, two-factor codes are not being accepted. Please help.", "label": "QX-420", "split": "train"}
+{"id": "ex0050", "text": "my account email was changed without me. Thanks.", "label": "QX-433", "split": "train"}
+{"id": "ex0051", "text": "Hey, refund the $12 cable I returned. I have been a customer for years.", "label": "QX-117", "split": "train"}
+{"id": "ex0052", "text": "To whom it may concern, move me to the premium membership. Order #40696.", "label": "QX-512", "split": "train"}
+{"id": "ex0053", "text": "Hi, the box contained someone else's order.", "label": "QX-311", "split": "search"}
+{"id": "ex0054", "text": "Hello team, the password reset email never comes.", "label": "QX-420", "split": "search"}
+{"id": "ex0055", "text": "do you ship to Canada. This is the second time I am writing.", "label": "QX-622", "split": "train"}
+{"id": "ex0056", "text": "Hey, end my membership before the next billing date.", "label": "QX-509", "split": "train"}
+{"id": "ex0057", "text": "Good morning, the package was soaked and the contents are ruined. I have been a customer for years.", "label": "QX-306", "split": "train"}
+{"id": "ex0058", "text": "Hello team, how do I add more seats to my subscription. Order #68866.", "label": "QX-512", "split": "test"}
+{"id": "ex0059", "text": "Hey, move me to the premium membership. Please help.", "label": "QX-512", "split": "train"}
+{"id": "ex0060", "text": "Hi, I want to stop my monthly plan. Regards, Omar", "label": "QX-509", "split": "train"}
+{"id": "ex0061", "text": "Urgent: you sent me a blue one but I ordered red. Thanks.", "label": "QX-311", "split": "train"}
+{"id": "ex0062", "text": "Good morning, end my membership before the next billing date. Thanks.", "label": "QX-509", "split": "search"}
+{"id": "ex0063", "text": "Urgent: you billed me double this month. Please help.", "label": "QX-104", "split": "test"}
+{"id": "ex0064", "text": "Hello team, the website freezes on the cart screen.", "label": "QX-615", "split": "test"}
+{"id": "ex0065", "text": "I received the wrong item. Order #78690.", "label": "QX-311", "split": "test"}
+{"id": "ex0066", "text": "Hello team, the package was soaked and the contents are ruined. Please help.", "label": "QX-306", "split": "test"}
+{"id": "ex0067", "text": "Hi there, my package never arrived. I have been a customer for years.", "label": "QX-218", "split": "test"}
+{"id": "ex0068", "text": "To whom it may concern, my account is locked after too many attempts.", "label": "QX-420", "split": "test"}
+{"id": "ex0069", "text": "Hello team, end my membership before the next billing date.", "label": "QX-509", "split": "test"}
+{"id": "ex0070", "text": "Good morning, the app crashes when I open it. Thanks.", "label": "QX-615", "split": "test"}
+{"id": "ex0071", "text": "I want to stop my monthly plan. This is the second time I am writing.", "label": "QX-509", "split": "train"}
+{"id": "ex0072", "text": "Hi there, I get an error code when uploading a photo. Order #91397.", "label": "QX-615", "split": "train"}
+{"id": "ex0073", "text": "Hi, I was charged twice for the same order. This is the second time I am writing.", "label": "QX-104", "split": "train"}
+{"id": "ex0074", "text": "you billed me double this month. I have been a customer for years.", "label": "QX-104", "split": "test"}
+{"id": "ex0075", "text": "Good morning, you sent me a blue one but I ordered red.", "label": "QX-311", "split": "train"}
+{"id": "ex0076", "text": "Hi, the parcel has been stuck in transit for two weeks.", "label": "QX-218", "split": "search"}
+{"id": "ex0077", "text": "Urgent: please cancel my subscription. Please help.", "label": "QX-509", "split": "test"}
+{"id": "ex0078", "text": "Hi, what are your store hours on holidays. Order #62883.", "label": "QX-622", "split": "search"}
+{"id": "ex0079", "text": "To whom it may concern, someone else is using my account. Thanks.", "label": "QX-433", "split": "train"}
+{"id": "ex0080", "text": "Urgent: someone else is using my account. This is the second time I am writing.", "label": "QX-433", "split": "test"}
+{"id": "ex0081", "text": "Urgent: the box contained someone else's order.", "label": "QX-311", "split": "search"}
+{"id": "ex0082", "text": "Hey, I want a refund for an item under $50. I have been a customer for years.", "label": "QX-117", "split": "test"}
+{"id": "ex0083", "text": "Hi there, the parcel has been stuck in transit for two weeks. I have been a customer for years.", "label": "QX-218", "split": "search"}
+{"id": "ex0084", "text": "Hi there, refund the $12 cable I returned. Regards, Jo", "label": "QX-117", "split": "train"}
+{"id": "ex0085", "text": "Hi there, my account is locked after too many attempts. Order #64549.", "label": "QX-420", "split": "train"}
+{"id": "ex0086", "text": "Hello team, the checkout page will not load. Thanks.", "label": "QX-615", "split": "train"}
+{"id": "ex0087", "text": "Urgent: how do I add more seats to my subscription. I have been a customer for years.", "label": "QX-512", "split": "train"}
+{"id": "ex0088", "text": "Following up: my account is locked after too many attempts. This is the second time I am writing.", "label": "QX-420", "split": "train"}
+{"id": "ex0089", "text": "Good morning, the website freezes on the cart screen. This is the second time I am writing.", "label": "QX-615", "split": "test"}
+{"id": "ex0090", "text": "Good morning, can I switch to the annual tier. This is the second time I am writing.", "label": "QX-512", "split": "search"}
+{"id": "ex0091", "text": "Hey, the parcel has been stuck in transit for two weeks. Order #71307.", "label": "QX-218", "split": "train"}
+{"id": "ex0092", "text": "Hi, two-factor codes are not being accepted. This is the second time I am writing.", "label": "QX-420", "split": "train"}
+{"id": "ex0093", "text": "Following up: the package was soaked and the contents are ruined. This is the second time I am writing.", "label": "QX-306", "split": "train"}
+{"id": "ex0094", "text": "Hello team, the item arrived damaged in shipping. Thanks.", "label": "QX-306", "split": "train"}
+{"id": "ex0095", "text": "Hello team, I need a refund for my $900 laptop. Regards, Jo", "label": "QX-203", "split": "train"}
+{"id": "ex0096", "text": "Urgent: I get an error code when uploading a photo. Regards, Sam", "label": "QX-615", "split": "train"}
+{"id": "ex0097", "text": "the checkout page will not load. Thanks.", "label": "QX-615", "split": "test"}
+{"id": "ex0098", "text": "Good morning, how do I turn off auto-renewal.", "label": "QX-509", "split": "search"}
+{"id": "ex0099", "text": "Hey, refund request for a $2,000 sofa. Let me know what you need from me.", "label": "QX-203", "split": "train"}
+{"id": "ex0100", "text": "Urgent: can I switch to the annual tier. This is the second time I am writing.", "label": "QX-512", "split": "search"}
+{"id": "ex0101", "text": "Following up: I returned a $650 camera and want my money back. This is the second time I am writing.", "label": "QX-203", "split": "train"}
+{"id": "ex0102", "text": "Hello team, how do I turn off auto-renewal. Let me know what you need from me.", "label": "QX-509", "split": "test"}
+{"id": "ex0103", "text": "Hi there, my account email was changed without me.", "label": "QX-433", "split": "train"}
+{"id": "ex0104", "text": "Hey, please refund my small $20 purchase. This is the second time I am writing.", "label": "QX-117", "split": "train"}
+{"id": "ex0105", "text": "Hey, the box arrived crushed and the item is broken. Let me know what you need from me.", "label": "QX-306", "split": "test"}
+{"id": "ex0106", "text": "Hi there, I want a refund for an item under $50. This is the second time I am writing.", "label": "QX-117", "split": "search"}
+{"id": "ex0107", "text": "Quick question: do you offer gift wrapping.", "label": "QX-622", "split": "train"}
+{"id": "ex0108", "text": "Good morning, refund the $12 cable I returned. Regards, Priya", "label": "QX-117", "split": "train"}
+{"id": "ex0109", "text": "Good morning, is this product compatible with older models. This is the second time I am writing.", "label": "QX-622", "split": "search"}
+{"id": "ex0110", "text": "Following up: the parcel has been stuck in transit for two weeks. This is the second time I am writing.", "label": "QX-218", "split": "train"}
+{"id": "ex0111", "text": "Quick question: you billed me double this month.", "label": "QX-104", "split": "search"}
+{"id": "ex0112", "text": "Urgent: the checkout page will not load. Thanks.", "label": "QX-615", "split": "search"}
+{"id": "ex0113", "text": "Hello team, my order came with a cracked screen. I have been a customer for years.", "label": "QX-306", "split": "train"}
+{"id": "ex0114", "text": "Quick question: how do I add more seats to my subscription. I have been a customer for years.", "label": "QX-512", "split": "train"}
+{"id": "ex0115", "text": "Quick question: do you ship to Canada.", "label": "QX-622", "split": "train"}
+{"id": "ex0116", "text": "Hi there, end my membership before the next billing date. Order #75082.", "label": "QX-509", "split": "test"}
+{"id": "ex0117", "text": "Quick question: you sent me a blue one but I ordered red. I have been a customer for years.", "label": "QX-311", "split": "test"}
+{"id": "ex0118", "text": "this is not the size I ordered. Let me know what you need from me.", "label": "QX-311", "split": "train"}
+{"id": "ex0119", "text": "Hello team, the item arrived damaged in shipping.", "label": "QX-306", "split": "train"}
+{"id": "ex0120", "text": "Urgent: refund request for a $2,000 sofa. Order #17982.", "label": "QX-203", "split": "test"}
+{"id": "ex0121", "text": "Following up: my order came with a cracked screen.", "label": "QX-306", "split": "train"}
+{"id": "ex0122", "text": "Hey, my order is lost in the mail. Regards, Mina", "label": "QX-218", "split": "search"}
+{"id": "ex0123", "text": "Urgent: my order came with a cracked screen. Thanks.", "label": "QX-306", "split": "train"}
+{"id": "ex0124", "text": "Quick question: how do I add more seats to my subscription. Order #15788.", "label": "QX-512", "split": "test"}
+{"id": "ex0125", "text": "Following up: end my membership before the next billing date. Thanks.", "label": "QX-509", "split": "train"}
+{"id": "ex0126", "text": "Hey, I get an error code when uploading a photo. I have been a customer for years.", "label": "QX-615", "split": "search"}
+{"id": "ex0127", "text": "I want to upgrade my plan. This is the second time I am writing.", "label": "QX-512", "split": "train"}
+{"id": "ex0128", "text": "Hi, the package was soaked and the contents are ruined. Thanks.", "label": "QX-306", "split": "train"}
+{"id": "ex0129", "text": "To whom it may concern, please refund my small $20 purchase. Please help.", "label": "QX-117", "split": "search"}
+{"id": "ex0130", "text": "I was charged twice for the same order. This is the second time I am writing.", "label": "QX-104", "split": "train"}
+{"id": "ex0131", "text": "Following up: I need a refund for my $900 laptop. Let me know what you need from me.", "label": "QX-203", "split": "test"}
+{"id": "ex0132", "text": "Hello team, tracking says delivered but nothing is here. Regards, Omar", "label": "QX-218", "split": "train"}
+{"id": "ex0133", "text": "To whom it may concern, what are your store hours on holidays. I have been a customer for years.", "label": "QX-622", "split": "search"}
+{"id": "ex0134", "text": "Hey, the app crashes when I open it. Thanks.", "label": "QX-615", "split": "train"}
+{"id": "ex0135", "text": "Hi, the website freezes on the cart screen. Order #65542.", "label": "QX-615", "split": "train"}
+{"id": "ex0136", "text": "To whom it may concern, I want to upgrade my plan. Please help.", "label": "QX-512", "split": "search"}
+{"id": "ex0137", "text": "To whom it may concern, I want a refund for an item under $50. This is the second time I am writing.", "label": "QX-117", "split": "train"}
+{"id": "ex0138", "text": "Hey, I received the wrong item.", "label": "QX-311", "split": "test"}
+{"id": "ex0139", "text": "you sent me a blue one but I ordered red. Thanks.", "label": "QX-311", "split": "search"}
+{"id": "ex0140", "text": "To whom it may concern, the package was soaked and the contents are ruined. This is the second time I am writing.", "label": "QX-306", "split": "test"}
+{"id": "ex0141", "text": "Hello team, I was charged twice for the same order. Let me know what you need from me.", "label": "QX-104", "split": "train"}
+{"id": "ex0142", "text": "Quick question: I cannot log in to my account. Let me know what you need from me.", "label": "QX-420", "split": "test"}
+{"id": "ex0143", "text": "Quick question: my account is locked after too many attempts. Regards, Omar", "label": "QX-420", "split": "train"}
+{"id": "ex0144", "text": "Hi, what are your store hours on holidays. Please help.", "label": "QX-622", "split": "train"}
+{"id": "ex0145", "text": "Hi there, the parcel has been stuck in transit for two weeks. Regards, Jo", "label": "QX-218", "split": "test"}
+{"id": "ex0146", "text": "Quick question: what are your store hours on holidays. Let me know what you need from me.", "label": "QX-622", "split": "test"}
+{"id": "ex0147", "text": "Urgent: my package never arrived. This is the second time I am writing.", "label": "QX-218", "split": "test"}
+{"id": "ex0148", "text": "To whom it may concern, I cannot log in to my account. Order #32382.", "label": "QX-420", "split": "search"}
+{"id": "ex0149", "text": "Urgent: please refund the $1,400 television. Let me know what you need from me.", "label": "QX-203", "split": "train"}
+{"id": "ex0150", "text": "Urgent: what are your store hours on holidays. This is the second time I am writing.", "label": "QX-622", "split": "train"}
+{"id": "ex0151", "text": "Hi there, two-factor codes are not being accepted. Order #94474.", "label": "QX-420", "split": "train"}
+{"id": "ex0152", "text": "To whom it may concern, please cancel my subscription. Thanks.", "label": "QX-509", "split": "search"}
+{"id": "ex0153", "text": "Hey, I need a refund for my $900 laptop. Order #87438.", "label": "QX-203", "split": "search"}
+{"id": "ex0154", "text": "Hello team, the website freezes on the cart screen. Let me know what you need from me.", "label": "QX-615", "split": "train"}
+{"id": "ex0155", "text": "To whom it may concern, refund the $12 cable I returned. I have been a customer for years.", "label": "QX-117", "split": "test"}
+{"id": "ex0156", "text": "To whom it may concern, refund request for a $2,000 sofa. Please help.", "label": "QX-203", "split": "search"}
+{"id": "ex0157", "text": "Hey, there are orders on my account I did not place. Please help.", "label": "QX-433", "split": "train"}
+{"id": "ex0158", "text": "Hi, do you offer gift wrapping.", "label": "QX-622", "split": "train"}
+{"id": "ex0159", "text": "Hi, I want to upgrade my plan. Let me know what you need from me.", "label": "QX-512", "split": "test"}
+{"id": "ex0160", "text": "please refund my small $20 purchase. I have been a customer for years.", "label": "QX-117", "split": "train"}
+{"id": "ex0161", "text": "Hi there, I want to upgrade my plan. Thanks.", "label": "QX-512", "split": "train"}
+{"id": "ex0162", "text": "Urgent: I want to upgrade my plan. This is the second time I am writing.", "label": "QX-512", "split": "test"}
+{"id": "ex0163", "text": "Hello team, my package never arrived. This is the second time I am writing.", "label": "QX-218", "split": "train"}
+{"id": "ex0164", "text": "I need a refund for my $900 laptop.", "label": "QX-203", "split": "train"}
+{"id": "ex0165", "text": "Hello team, I received the wrong item. Thanks.", "label": "QX-311", "split": "train"}
+{"id": "ex0166", "text": "Following up: there is a duplicate charge on my card. I have been a customer for years.", "label": "QX-104", "split": "train"}
+{"id": "ex0167", "text": "Hi there, the app crashes when I open it. Let me know what you need from me.", "label": "QX-615", "split": "search"}
+{"id": "ex0168", "text": "Hi, I was charged twice for the same order. Let me know what you need from me.", "label": "QX-104", "split": "test"}
+{"id": "ex0169", "text": "Hi there, is this product compatible with older models. This is the second time I am writing.", "label": "QX-622", "split": "train"}
+{"id": "ex0170", "text": "Hi there, I get an error code when uploading a photo. Please help.", "label": "QX-615", "split": "test"}
+{"id": "ex0171", "text": "Good morning, refund request for a $2,000 sofa. This is the second time I am writing.", "label": "QX-203", "split": "train"}
+{"id": "ex0172", "text": "Urgent: my order is lost in the mail.", "label": "QX-218", "split": "train"}
+{"id": "ex0173", "text": "Urgent: the password reset email never comes. This is the second time I am writing.", "label": "QX-420", "split": "train"}
+{"id": "ex0174", "text": "Urgent: two-factor codes are not being accepted. This is the second time I am writing.", "label": "QX-420", "split": "search"}
+{"id": "ex0175", "text": "Urgent: someone else is using my account. Thanks.", "label": "QX-433", "split": "search"}
+{"id": "ex0176", "text": "Hello team, you sent me a blue one but I ordered red. I have been a customer for years.", "label": "QX-311", "split": "search"}
+{"id": "ex0177", "text": "Good morning, someone else is using my account. I have been a customer for years.", "label": "QX-433", "split": "train"}
+{"id": "ex0178", "text": "Following up: can I switch to the annual tier. Regards, Omar", "label": "QX-512", "split": "train"}
+{"id": "ex0179", "text": "To whom it may concern, I got a login alert from another country. Let me know what you need from me.", "label": "QX-433", "split": "search"}
+{"id": "ex0180", "text": "Good morning, my order came with a cracked screen. Regards, Sam", "label": "QX-306", "split": "train"}
+{"id": "ex0181", "text": "Hi, there are orders on my account I did not place. Thanks.", "label": "QX-433", "split": "train"}
+{"id": "ex0182", "text": "Hello team, I want to stop my monthly plan. Let me know what you need from me.", "label": "QX-509", "split": "train"}
+{"id": "ex0183", "text": "Hey, my card shows two identical payments. Order #74089.", "label": "QX-104", "split": "search"}
+{"id": "ex0184", "text": "Following up: there is a duplicate charge on my card. Thanks.", "label": "QX-104", "split": "train"}
+{"id": "ex0185", "text": "Urgent: my package never arrived. Order #94339.", "label": "QX-218", "split": "train"}
+{"id": "ex0186", "text": "Following up: you sent me a blue one but I ordered red. Thanks.", "label": "QX-311", "split": "train"}
+{"id": "ex0187", "text": "Hello team, my order is lost in the mail.", "label": "QX-218", "split": "train"}
+{"id": "ex0188", "text": "Urgent: end my membership before the next billing date. Please help.", "label": "QX-509", "split": "search"}
+{"id": "ex0189", "text": "Hello team, can I get my $35 back for the phone case. I have been a customer for years.", "label": "QX-117", "split": "test"}
+{"id": "ex0190", "text": "Hi, I want to stop my monthly plan. Regards, Sam", "label": "QX-509", "split": "train"}
+{"id": "ex0191", "text": "you billed me double this month.", "label": "QX-104", "split": "test"}
+{"id": "ex0192", "text": "Hi there, please refund my small $20 purchase. Order #20876.", "label": "QX-117", "split": "train"}
+{"id": "ex0193", "text": "Urgent: this is not the size I ordered. This is the second time I am writing.", "label": "QX-311", "split": "test"}
+{"id": "ex0194", "text": "Urgent: is this product compatible with older models. Regards, Tess", "label": "QX-622", "split": "search"}
+{"id": "ex0195", "text": "Quick question: how do I add more seats to my subscription.", "label": "QX-512", "split": "train"}
+{"id": "ex0196", "text": "Hello team, my order is lost in the mail. Let me know what you need from me.", "label": "QX-218", "split": "train"}
+{"id": "ex0197", "text": "Hi there, I was charged twice for the same order. This is the second time I am writing.", "label": "QX-104", "split": "train"}
+{"id": "ex0198", "text": "Hi there, I get an error code when uploading a photo. I have been a customer for years.", "label": "QX-615", "split": "train"}
+{"id": "ex0199", "text": "Urgent: I returned a $650 camera and want my money back. Order #56621.", "label": "QX-203", "split": "train"}
+{"id": "ex0200", "text": "Hi there, my account is locked after too many attempts. Please help.", "label": "QX-420", "split": "train"}
+{"id": "ex0201", "text": "Urgent: there are orders on my account I did not place. This is the second time I am writing.", "label": "QX-433", "split": "test"}
+{"id": "ex0202", "text": "Hi, do you offer gift wrapping. Order #13389.", "label": "QX-622", "split": "train"}
+{"id": "ex0203", "text": "Hi, I need a refund for my $900 laptop. Please help.", "label": "QX-203", "split": "search"}
+{"id": "ex0204", "text": "Hey, can I get my $35 back for the phone case. Let me know what you need from me.", "label": "QX-117", "split": "search"}
+{"id": "ex0205", "text": "Urgent: there are orders on my account I did not place. Regards, Omar", "label": "QX-433", "split": "search"}
+{"id": "ex0206", "text": "Hi, the website freezes on the cart screen. Please help.", "label": "QX-615", "split": "search"}
+{"id": "ex0207", "text": "Following up: my account email was changed without me. Please help.", "label": "QX-433", "split": "train"}
+{"id": "ex0208", "text": "Hi, you sent me a blue one but I ordered red.", "label": "QX-311", "split": "train"}
+{"id": "ex0209", "text": "Following up: I need a refund for my $900 laptop.", "label": "QX-203", "split": "test"}
+{"id": "ex0210", "text": "Following up: the password reset email never comes. This is the second time I am writing.", "label": "QX-420", "split": "test"}
+{"id": "ex0211", "text": "Hi there, my order came with a cracked screen. Thanks.", "label": "QX-306", "split": "search"}
+{"id": "ex0212", "text": "Following up: two-factor codes are not being accepted. Please help.", "label": "QX-420", "split": "search"}
+{"id": "ex0213", "text": "Hey, refund the $12 cable I returned. Let me know what you need from me.", "label": "QX-117", "split": "train"}
+{"id": "ex0214", "text": "Quick question: my package never arrived. I have been a customer for years.", "label": "QX-218", "split": "test"}
+{"id": "ex0215", "text": "Hey, the box arrived crushed and the item is broken. Please help.", "label": "QX-306", "split": "search"}
+{"id": "ex0216", "text": "Following up: my account email was changed without me.", "label": "QX-433", "split": "train"}
+{"id": "ex0217", "text": "To whom it may concern, what are your store hours on holidays. Order #90658.", "label": "QX-622", "split": "test"}
+{"id": "ex0218", "text": "I was charged twice for the same order. Please help.", "label": "QX-104", "split": "search"}
+{"id": "ex0219", "text": "you billed me double this month. Thanks.", "label": "QX-104", "split": "train"}
+{"id": "ex0220", "text": "Good morning, there is a duplicate charge on my card. This is the second time I am writing.", "label": "QX-104", "split": "search"}
+{"id": "ex0221", "text": "Quick question: how do I turn off auto-renewal.", "label": "QX-509", "split": "train"}
+{"id": "ex0222", "text": "Quick question: there are orders on my account I did not place.", "label": "QX-433", "split": "test"}
+{"id": "ex0223", "text": "Hey, please refund the $1,400 television. Order #72061.", "label": "QX-203", "split": "test"}
+{"id": "ex0224", "text": "Urgent: I cannot log in to my account. I have been a customer for years.", "label": "QX-420", "split": "train"}
+{"id": "ex0225", "text": "Quick question: I want a refund for an item under $50. Please help.", "label": "QX-117", "split": "search"}
+{"id": "ex0226", "text": "Following up: you billed me double this month. Let me know what you need from me.", "label": "QX-104", "split": "search"}
+{"id": "ex0227", "text": "Hi, the package was soaked and the contents are ruined. Let me know what you need from me.", "label": "QX-306", "split": "search"}
+{"id": "ex0228", "text": "Hi there, my account is locked after too many attempts. I have been a customer for years.", "label": "QX-420", "split": "search"}
+{"id": "ex0229", "text": "To whom it may concern, I received the wrong item. Please help.", "label": "QX-311", "split": "train"}
+{"id": "ex0230", "text": "Hello team, you sent me a blue one but I ordered red. Let me know what you need from me.", "label": "QX-311", "split": "search"}
+{"id": "ex0231", "text": "Urgent: how do I turn off auto-renewal. Please help.", "label": "QX-509", "split": "train"}
+{"id": "ex0232", "text": "Hi there, I got a login alert from another country. Regards, Sam", "label": "QX-433", "split": "test"}
+{"id": "ex0233", "text": "Hello team, tracking says delivered but nothing is here. Please help.", "label": "QX-218", "split": "search"}
+{"id": "ex0234", "text": "Following up: I want a refund for an item under $50. This is the second time I am writing.", "label": "QX-117", "split": "test"}
+{"id": "ex0235", "text": "To whom it may concern, refund request for a $2,000 sofa. Order #79707.", "label": "QX-203", "split": "test"}
+{"id": "ex0236", "text": "Hello team, there is a duplicate charge on my card. Let me know what you need from me.", "label": "QX-104", "split": "train"}
+{"id": "ex0237", "text": "Urgent: can I switch to the annual tier. Let me know what you need from me.", "label": "QX-512", "split": "search"}
+{"id": "ex0238", "text": "Quick question: there is a duplicate charge on my card. Regards, Sam", "label": "QX-104", "split": "train"}
+{"id": "ex0239", "text": "Hi there, move me to the premium membership. This is the second time I am writing.", "label": "QX-512", "split": "train"}
