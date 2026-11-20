@@ -46,7 +46,8 @@ def module_md(repo, name):
 def test_init_writes_map_from_structure_imports_and_git(repo):
     index = (repo / ".vibe" / "MAP.md").read_text(encoding="utf-8")
     assert "| `tinyshop.pricing` | `tinyshop/pricing.py` | Money arithmetic" in index
-    assert (repo / ".vibe" / "AGENTS.md").exists()
+    assert (repo / "README-AI.md").read_text(encoding="utf-8").startswith("# README for AI agents")
+    assert not (repo / ".vibe" / "AGENTS.md").exists()
     assert len(list((repo / ".vibe" / "modules").glob("*.md"))) == 12
 
     sec = layer._sections(module_md(repo, "tinyshop.pricing"))
@@ -160,3 +161,29 @@ def test_line_endings_and_plain_directories(repo, tmp_path):
     assert rep["git"] is False and rep["modules"] == 12
     assert "_No committed history for this file._" in module_md(plain, "tinyshop.pricing")
     assert vibe("update", tmp_path / "nowhere").returncode != 0
+
+
+def test_init_points_readers_at_readme_ai(tmp_path):
+    r = evalkit.build_workspace(TASK_DIR, TASK, tmp_path / "repo")
+    (r / "README.md").write_text("# tinyshop\n\nA small shop.\n", encoding="utf-8")
+    (r / "CLAUDE.md").write_text("Use tabs.\n", encoding="utf-8")
+    rep = layer.build(r, incremental=False)
+    assert "../README.md (pointer)" in rep["written"] and "../CLAUDE.md (pointer)" in rep["written"]
+
+    readme = (r / "README.md").read_text(encoding="utf-8")
+    assert readme.startswith("# tinyshop\n\n" + layer.POINTER + "\n\nA small shop.")  # under the title, text kept
+    assert (r / "CLAUDE.md").read_text(encoding="utf-8").startswith(layer.POINTER + "\n\nUse tabs.")
+    assert not (r / "AGENTS.md").exists()  # never created, only edited where present
+
+    layer.build(r, incremental=False)  # idempotent
+    assert (r / "README.md").read_text(encoding="utf-8") == readme
+    assert layer.check(r) == {"drift": [], "notes": []}
+
+    # update leaves a removed pointer alone; check mentions it; a missing README-AI is drift
+    (r / "README.md").write_text("# tinyshop\n", encoding="utf-8")
+    (r / "README-AI.md").unlink()
+    res = layer.check(r)
+    assert ("(map)", "`README.md` has no pointer to `README-AI.md`; `vibe init` adds one") in res["notes"]
+    assert any("`README-AI.md` is missing" in m for _, m in res["drift"])
+    layer.build(r, incremental=True)
+    assert (r / "README.md").read_text(encoding="utf-8") == "# tinyshop\n" and (r / "README-AI.md").exists()

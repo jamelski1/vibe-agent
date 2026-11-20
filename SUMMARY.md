@@ -9,7 +9,7 @@ coding agents to consult before they act. The plan this followed is in `PLAN.md`
 |---|---|---|
 | Metadata generator | `vibeagent/scan.py`, `history.py`, `layer.py`; `vibe init` | Working |
 | Incremental maintenance and drift report | `vibeagent/layer.py`; `vibe update`, `vibe check` | Working |
-| Agent-facing instructions | `vibeagent/AGENTS.md`, copied to `.vibe/AGENTS.md` | Written |
+| Agent-facing instructions | `vibeagent/README-AI.md`, copied to `README-AI.md` at the target's root, with a pointer added to its `README.md` (and `CLAUDE.md` / `AGENTS.md` if present) | Written |
 | Evaluation scaffold | `vibeagent/evalkit.py`, `evals/tinyshop/`; `vibe eval` | Working with a scripted agent |
 | This repo mapped with its own tool | `.vibe/`, `CLAUDE.md` | Done |
 
@@ -31,8 +31,8 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 11 tests offline: the 2 existing Meta-Harness tests and 9 new ones
-(6 for the map, 3 for the evaluation scaffold). No API keys, no model calls, no new dependencies.
+`python -m pytest -q` runs 12 tests offline: the 2 existing Meta-Harness tests and 10 new ones
+(7 for the map, 3 for the evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
 
@@ -56,11 +56,11 @@ Current output with the scripted agent:
 | Arm | Context tokens | Files read | Task succeeded | Tests pass |
 |---|---|---|---|---|
 | without map | 1351 | 4 | yes | yes |
-| with map | 2215 | 7 | yes | yes |
+| with map | 2248 | 7 | yes | yes |
 
 Read this as a check that the scaffold works, not as a finding. The agent is a scripted stand-in
 that follows one fixed search-then-read policy, and the fixture has eight small source files.
-On a repo that size, reading the instructions and index (about 1,070 tokens) costs more than
+On a repo that size, reading the instructions and index (about 1,100 tokens) costs more than
 searching the source directly. Whether a map pays for itself on a larger codebase with a real
 agent is the open question this scaffold exists to answer.
 

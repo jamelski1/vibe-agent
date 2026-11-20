@@ -16,7 +16,7 @@ Written into the target repo under `.vibe/`:
 |---|---|
 | `.vibe/MAP.md` | Index: one row per module with path, responsibility and dependencies. Read first. |
 | `.vibe/modules/<dotted.name>.md` | One file per module: responsibility, public interface, depends on, used by, change history, notes. |
-| `.vibe/AGENTS.md` | Instructions for a coding agent: consult before a change, update after. |
+| `README-AI.md` (repo root) | Instructions for a coding agent: consult before a change, update after. Originally planned as `.vibe/AGENTS.md`. |
 | `.vibe/state.json` | Machine record behind the Markdown (content hashes, structured facts) used to update incrementally and detect drift. |
 
 A module is one Python source file, named by its dotted import path. Derived sections are
@@ -45,7 +45,8 @@ In `vibeagent/layer.py`, exposed as two commands:
 
 ## Piece 3: agent-facing instructions
 
-`vibeagent/AGENTS.md` is the template, copied to `.vibe/AGENTS.md` by `vibe init`. This repo is
+`vibeagent/README-AI.md` is the template, copied to `README-AI.md` at the target's root by `vibe init`,
+which also adds a pointer to it in the target's `README.md`. This repo is
 also mapped with its own tool (`.vibe/` committed) and gets a root `CLAUDE.md` that points to it.
 
 ## Piece 4: evaluation scaffold

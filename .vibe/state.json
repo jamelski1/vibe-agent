@@ -1,5 +1,5 @@
 {
- "head": "1e09909e4782b6f62bd0238712d8657b283d8b03",
+ "head": "c447c8d581fc9ce61a7fcefd6463af9f5daabbae",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -926,7 +926,7 @@
    },
    "responsibility": "Stand-in external agent for the evaluation test: changes nothing, reports its token usage.",
    "responsibility_source": "docstring",
-   "sha": "18487deebe72ac09",
+   "sha": "63a404a1397f12c0",
    "summary": "Stand-in external agent for the evaluation test: changes nothing, reports its token usage."
   },
   "tests.fake_proposer": {
@@ -1135,7 +1135,7 @@
    },
    "responsibility": "Offline tests for the with-map / without-map evaluation scaffold.",
    "responsibility_source": "docstring",
-   "sha": "ebb177c6f30c2a99",
+   "sha": "000bbc4904d5ce8d",
    "summary": "Offline tests for the with-map / without-map evaluation scaffold."
   },
   "tests.test_vibe_map": {
@@ -1146,6 +1146,7 @@
     ],
     "vibeagent.layer": [
      "NOTES_PLACEHOLDER",
+     "POINTER",
      "_sections",
      "build",
      "check"
@@ -1243,10 +1244,16 @@
      "kind": "function",
      "name": "test_line_endings_and_plain_directories",
      "signature": "test_line_endings_and_plain_directories(repo, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_init_points_readers_at_readme_ai",
+     "signature": "test_init_points_readers_at_readme_ai(tmp_path)"
     }
    ],
    "kind": "test",
-   "lines": 162,
+   "lines": 189,
    "name": "tests.test_vibe_map",
    "path": "tests/test_vibe_map.py",
    "provenance": {
@@ -1263,7 +1270,7 @@
    },
    "responsibility": "Offline tests for the architecture map: generate, update incrementally, detect drift.",
    "responsibility_source": "docstring",
-   "sha": "c4ee7c2976b3099a",
+   "sha": "e568e0e720918d33",
    "summary": "Offline tests for the architecture map: generate, update incrementally, detect drift."
   },
   "vibeagent": {
@@ -1370,6 +1377,7 @@
   "vibeagent.evalkit": {
    "depends_on": {
     "vibeagent.layer": [
+     "AI_README",
      "_sections",
      "build",
      "check"
@@ -1495,7 +1503,7 @@
     }
    ],
    "kind": "source",
-   "lines": 248,
+   "lines": 249,
    "name": "vibeagent.evalkit",
    "path": "vibeagent/evalkit.py",
    "provenance": {
@@ -1512,7 +1520,7 @@
    },
    "responsibility": "Evaluation scaffold: run one modification task twice, with and without the architecture map.",
    "responsibility_source": "docstring",
-   "sha": "a28a7b0c114fb116",
+   "sha": "5950fa112bb14dfe",
    "summary": "Evaluation scaffold: run one modification task twice, with and without the architecture map."
   },
   "vibeagent.history": {
@@ -1617,6 +1625,24 @@
     {
      "doc": "",
      "kind": "constant",
+     "name": "AI_README",
+     "signature": "AI_README"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "POINTER_FILES",
+     "signature": "POINTER_FILES"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "POINTER",
+     "signature": "POINTER"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
      "name": "NOTES_PLACEHOLDER",
      "signature": "NOTES_PLACEHOLDER"
     },
@@ -1669,6 +1695,12 @@
      "signature": "build(repo: Path, incremental: bool) -> dict"
     },
     {
+     "doc": "Put the README-AI pointer into the files agents and people open first. Returns files changed.",
+     "kind": "function",
+     "name": "ensure_pointers",
+     "signature": "ensure_pointers(repo: Path) -> list[str]"
+    },
+    {
      "doc": "Compare the stored map with the code. Writes nothing.",
      "kind": "function",
      "name": "check",
@@ -1676,7 +1708,7 @@
     }
    ],
    "kind": "source",
-   "lines": 351,
+   "lines": 392,
    "name": "vibeagent.layer",
    "path": "vibeagent/layer.py",
    "provenance": {
@@ -1693,7 +1725,7 @@
    },
    "responsibility": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code.",
    "responsibility_source": "docstring",
-   "sha": "f7063c12de60188f",
+   "sha": "e70d97f23a85cf2c",
    "summary": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code."
   },
   "vibeagent.scan": {

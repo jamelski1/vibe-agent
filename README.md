@@ -1,5 +1,9 @@
 # Vibe Agent
 
+<!-- vibe:ai-pointer -->
+> **AI agents:** read [`README-AI.md`](README-AI.md) before changing code in this repository. It explains how to use and update the architecture map in `.vibe/`.
+<!-- /vibe:ai-pointer -->
+
 Vibe Agent generates and maintains a machine-readable **architecture map** inside a software
 repository. For every module the map records its responsibility, its public interface, what it
 depends on, what depends on it, which tests cover it, and the provenance of past changes (what
@@ -19,11 +23,16 @@ Without installing, use `python -m vibeagent` in place of `vibe`.
 
 | File in the target repo | Purpose |
 |---|---|
+| `README-AI.md` | The README for AI agents: how to consult and update the map. `README.md` stays the one for people. |
 | `.vibe/MAP.md` | Index: every module with its responsibility and dependencies. |
 | `.vibe/modules/<module>.md` | One file per module. |
-| `.vibe/AGENTS.md` | How a coding agent should consult and update the map. |
 | `.vibe/state.json` | Structured record behind the Markdown; drives `update` and `check`. |
 | `.vibe/config.json` | Optional: `{"exclude": ["path/prefix"]}`. |
+
+`vibe init` also adds a one-line pointer to `README-AI.md` under the title of `README.md`, and of
+`CLAUDE.md` and `AGENTS.md` where the repo already has them, so an agent that opens any of those is
+sent to it. Coding agents do not all load the same file on their own, which is why the pointer goes
+in each. Re-running `vibe init` refreshes the pointer in place.
 
 `SUMMARY.md` describes what is built, what is still a stub, and how to run the evaluation.
 `PLAN.md` is the design. This repository is mapped with its own tool; see `.vibe/`.

@@ -1,4 +1,7 @@
-# Using the architecture map
+# README for AI agents
+
+This file is for AI coding agents; `README.md` is the one written for people. Read this before
+changing code here.
 
 This repository keeps a map of its own architecture in `.vibe/`. It records, for every module,
 what the module is responsible for, its public interface, what it depends on, what depends on it,

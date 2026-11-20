@@ -28,7 +28,7 @@ def test_scripted_run_records_both_arms(tmp_path):
     # the trace accounts for every token charged, and the map arm started from the map
     trace = [json.loads(l) for l in (tmp_path / "out" / "with_map" / "trace.jsonl").read_text().splitlines()]
     assert sum(t["tokens"] for t in trace) == with_map["context_tokens"]
-    assert [t["target"] for t in trace[:2]] == [".vibe/AGENTS.md", ".vibe/MAP.md"]
+    assert [t["target"] for t in trace[:2]] == ["README-AI.md", ".vibe/MAP.md"]
     assert trace[-1]["action"] == "vibe_update" and "tinyshop.pricing" in trace[-1]["changes"]
 
 

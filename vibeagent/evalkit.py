@@ -133,10 +133,10 @@ class ScriptedAgent:
                 self.read(rel)
 
     def explore_with_map(self) -> None:
-        self.read(".vibe/AGENTS.md")
+        self.read(layer.AI_README)
         index = self.read(".vibe/MAP.md")
         path_of = dict(re.findall(r"^\| `([^`]+)` \| `([^`]+)` \|", index, re.M))
-        # As AGENTS.md instructs: pick modules from the index rows, then read their detail files.
+        # As README-AI.md instructs: pick modules from the index rows, then read their detail files.
         rows = [line for line in index.splitlines() if line.startswith("| `")]
         picked = [re.match(r"\| `([^`]+)`", r).group(1) for r in rows
                   if any(k.lower() in r.lower() for k in self.task["keywords"])]
@@ -184,7 +184,7 @@ def run_command_agent(cmd: str, repo: Path, task: dict, with_map: bool, trace: T
     """
     prompt = task["prompt"]
     if with_map:
-        prompt += "\n\nThis repository has an architecture map. Read .vibe/AGENTS.md first and follow it."
+        prompt += "\n\nThis repository has an architecture map. Read README-AI.md first and follow it."
     usage = trace.path.with_name("usage.json")
     env = {**os.environ, "VIBE_EVAL_ARM": "with_map" if with_map else "without_map", "VIBE_EVAL_USAGE": str(usage)}
     p = subprocess.run(cmd, shell=True, input=prompt, capture_output=True, text=True, encoding="utf-8",
@@ -207,7 +207,8 @@ def run_arm(task_dir: Path, task: dict, out: Path, arm: str, agent_cmd: str = ""
     map_tokens = 0
     if with_map:
         layer.build(repo, incremental=False)
-        map_tokens = sum(tokens(p.read_text(encoding="utf-8")) for p in (repo / ".vibe").rglob("*.md"))
+        map_tokens = sum(tokens(p.read_text(encoding="utf-8"))
+                         for p in [repo / layer.AI_README, *(repo / ".vibe").rglob("*.md")])
     trace = Trace(arm_dir / "trace.jsonl")
     if agent_cmd:
         run_command_agent(agent_cmd, repo, task, with_map, trace)
