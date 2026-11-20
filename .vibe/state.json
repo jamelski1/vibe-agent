@@ -1,5 +1,5 @@
 {
- "head": "c447c8d581fc9ce61a7fcefd6463af9f5daabbae",
+ "head": "bd97878100a0da0ea0fcc38bf5d3c64b7ecb78d3",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -913,9 +913,15 @@
    "name": "tests.fake_eval_agent",
    "path": "tests/fake_eval_agent.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "bd97878",
+      "what": "Rename agent instructions to README-AI.md and point readers at it",
+      "why": "The AI-facing instructions now live at the target repo's root as README-AI.md, beside the human README.md. vibe init adds a marked pointer block under the title of README.md, and of CLAUDE.md and AGENTS.md where they already exist, so an agent opening any of them is directed there. vibe check report"
+     },
      {
       "date": "2026-11-19",
       "hash": "1e09909",
@@ -1122,9 +1128,15 @@
    "name": "tests.test_vibe_eval",
    "path": "tests/test_vibe_eval.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "bd97878",
+      "what": "Rename agent instructions to README-AI.md and point readers at it",
+      "why": "The AI-facing instructions now live at the target repo's root as README-AI.md, beside the human README.md. vibe init adds a marked pointer block under the title of README.md, and of CLAUDE.md and AGENTS.md where they already exist, so an agent opening any of them is directed there. vibe check report"
+     },
      {
       "date": "2026-11-19",
       "hash": "1e09909",
@@ -1257,9 +1269,15 @@
    "name": "tests.test_vibe_map",
    "path": "tests/test_vibe_map.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "bd97878",
+      "what": "Rename agent instructions to README-AI.md and point readers at it",
+      "why": "The AI-facing instructions now live at the target repo's root as README-AI.md, beside the human README.md. vibe init adds a marked pointer block under the title of README.md, and of CLAUDE.md and AGENTS.md where they already exist, so an agent opening any of them is directed there. vibe check report"
+     },
      {
       "date": "2026-11-19",
       "hash": "1e09909",
@@ -1507,9 +1525,15 @@
    "name": "vibeagent.evalkit",
    "path": "vibeagent/evalkit.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "bd97878",
+      "what": "Rename agent instructions to README-AI.md and point readers at it",
+      "why": "The AI-facing instructions now live at the target repo's root as README-AI.md, beside the human README.md. vibe init adds a marked pointer block under the title of README.md, and of CLAUDE.md and AGENTS.md where they already exist, so an agent opening any of them is directed there. vibe check report"
+     },
      {
       "date": "2026-11-19",
       "hash": "1e09909",
@@ -1712,9 +1736,15 @@
    "name": "vibeagent.layer",
    "path": "vibeagent/layer.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-19",
+      "hash": "bd97878",
+      "what": "Rename agent instructions to README-AI.md and point readers at it",
+      "why": "The AI-facing instructions now live at the target repo's root as README-AI.md, beside the human README.md. vibe init adds a marked pointer block under the title of README.md, and of CLAUDE.md and AGENTS.md where they already exist, so an agent opening any of them is directed there. vibe check report"
+     },
      {
       "date": "2026-11-19",
       "hash": "1e09909",
