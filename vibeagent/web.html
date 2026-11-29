@@ -101,7 +101,7 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:
       <div><h2 id="repo-name"></h2><div class="mono muted" id="repo-path"></div></div>
       <div class="row">
         <button type="button" class="primary" id="init-btn">Generate map</button>
-        <button type="button" id="update-btn">Update map</button>
+        <button type="button" id="update-btn" title="Refresh the map from the current code: re-analyse changed files, read new commits, then re-check">Maintenance</button>
         <button type="button" id="check-btn">Re-check</button>
       </div>
     </div>
@@ -202,7 +202,7 @@ async function draw() {
     cards.push(card("Modules mapped", String(info.modules)), card("Functions indexed", String(info.functions)),
       card("Map vs code", info.drift.length ? pill("bad", info.drift.length + " disagreement" + (info.drift.length > 1 ? "s" : "")) : pill("ok", "in agreement")),
       card("Duplicates", info.duplicates ? pill("warn", String(info.duplicates)) : pill("ok", "none")));
-    if (info.drift.length) hint = "The map disagrees with the code. Update map refreshes it; see the Map vs code tab for details.";
+    if (info.drift.length) hint = "The map disagrees with the code. Maintenance refreshes it; see the Map vs code tab for details.";
   } else {
     cards.push(card("Map", pill("plain", info.outdated_map ? "older version" : "not generated")));
     hint = info.python_files
@@ -231,13 +231,15 @@ async function act(kind) {
       const lines = [];
       for (const [mod, msgs] of Object.entries(rep.changes)) for (const m of msgs) lines.push(mod + ": " + m.replaceAll("`", ""));
       for (const d of rep.new_duplicates) lines.push("New duplicate: " + d.replaceAll("`", ""));
-      log.replaceChildren(el("strong", null, kind === "init" ? "Map generated." : "Map updated."),
+      log.replaceChildren(el("strong", null, (kind === "init" ? "Map generated" : "Maintenance run") + " at " + new Date().toLocaleTimeString() + "."),
         " " + rep.modules + " module(s): " + rep.reanalysed.length + " analysed, " + rep.reused + " unchanged. " +
         (rep.written.length ? rep.written.length + " file(s) written." : "Nothing needed writing."),
         lines.length ? el("ul", null, ...lines.slice(0, 40).map((t) => el("li", null, t))) : null);
     }
     info = await api("/api/status", { repo });
     await draw();
+    if (kind !== "check" && info.has_map) $("log").append(el("div", { style: "margin-top:6px" },
+      info.drift.length ? info.drift.length + " disagreement(s) remain; see the Map vs code tab." : "The map now agrees with the code."));
   } catch (e) { show("repo-error", e.message); }
   buttons.forEach((b) => (b.disabled = false));
 }

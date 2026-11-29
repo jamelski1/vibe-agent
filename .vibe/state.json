@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "a917dad7a2ed601c57965386bc1d2dc56e813346",
+ "head": "7a3298708320c4a752471be0f06660a56c514935",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2404,14 +2404,14 @@
      "doc": "",
      "line": 43,
      "name": "test_page_and_access_rules",
-     "shape": "68b3f2adb0990816",
+     "shape": "ba8a28d8c8602b0a",
      "signature": "test_page_and_access_rules(server, tmp_path)",
-     "size": 161,
-     "sketch": "0210f99e03823d910441591c06e5f5d108acc0b908c283390bf73fa90cadfa2f1259b64c134e978d16f8cb1c1825c7d619d2adbd1a3fc45e1a6b50471abec0681bebf38b219f1ee623ad4b622584962527a5c53b2cc4ea632da45f892e292c582ea783412f8e636d31cd323d321b3a1632d27a6333a4709a39e745713c660284"
+     "size": 172,
+     "sketch": "0210f99e03823d910441591c06e5f5d108acc0b908c283390bf73fa90cadfa2f1259b64c134e978d16f8cb1c1825c7d619d2adbd1a3fc45e1a6b50471abec0681bebf38b219f1ee623ad4b622584962527a5c53b2cc4ea632cf10c9e2da45f892e292c582ea783412f8e636d31cd323d321b3a1632d27a6333a4709a39e74571"
     },
     {
      "doc": "",
-     "line": 60,
+     "line": 61,
      "name": "test_point_at_a_repo_generate_and_browse",
      "shape": "44aebb2a138459aa",
      "signature": "test_point_at_a_repo_generate_and_browse(server, tmp_path)",
@@ -2420,7 +2420,7 @@
     },
     {
      "doc": "",
-     "line": 92,
+     "line": 93,
      "name": "test_update_and_drift_through_the_api",
      "shape": "204e6d88a2d41019",
      "signature": "test_update_and_drift_through_the_api(server, tmp_path)",
@@ -2429,7 +2429,7 @@
     },
     {
      "doc": "",
-     "line": 107,
+     "line": 108,
      "name": "test_browse_marks_repositories",
      "shape": "472c0533e68cdb51",
      "signature": "test_browse_marks_repositories(server, tmp_path)",
@@ -2494,7 +2494,7 @@
     }
    ],
    "kind": "test",
-   "lines": 115,
+   "lines": 116,
    "name": "tests.test_vibe_web",
    "path": "tests/test_vibe_web.py",
    "provenance": {
@@ -2511,7 +2511,7 @@
    },
    "responsibility": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib.",
    "responsibility_source": "docstring",
-   "sha": "e45c19b62a84c755",
+   "sha": "f967e77a67732f44",
    "summary": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib."
   },
   "vibeagent": {
