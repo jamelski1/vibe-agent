@@ -40,7 +40,9 @@ The documentation section served at /docs by both `vibe web` and `vibe serve`.
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `79cb615` Add a documentation section at /docs — Fifteen pages of user documentation served by both the local page and the hosted site: quickstarts, the map format, keeping maps current, accounts, repositories, API keys, the REST API, the MCP server, a command reference, self-hosting and known limits. Pages are Markdown rendered by a small escapin
 
 ## Notes
 

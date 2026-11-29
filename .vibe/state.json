@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "17f126ecd308e9b06533d0dc546a79978050f463",
+ "head": "79cb615a9db5525aff73e6d7ed881f96712cb8ed",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2527,9 +2527,16 @@
    "name": "tests.test_vibe_docs",
    "path": "tests/test_vibe_docs.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "79cb615",
+      "what": "Add a documentation section at /docs",
+      "why": "Fifteen pages of user documentation served by both the local page and the hosted site: quickstarts, the map format, keeping maps current, accounts, repositories, API keys, the REST API, the MCP server, a command reference, self-hosting and known limits. Pages are Markdown rendered by a small escapin"
+     }
+    ]
    },
    "responsibility": "Offline tests for the documentation section: the Markdown renderer, every page, and both servers.",
    "responsibility_source": "docstring",
@@ -5562,9 +5569,16 @@
    "name": "vibeagent.docs",
    "path": "vibeagent/docs.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "79cb615",
+      "what": "Add a documentation section at /docs",
+      "why": "Fifteen pages of user documentation served by both the local page and the hosted site: quickstarts, the map format, keeping maps current, accounts, repositories, API keys, the REST API, the MCP server, a command reference, self-hosting and known limits. Pages are Markdown rendered by a small escapin"
+     }
+    ]
    },
    "responsibility": "The documentation section served at /docs by both `vibe web` and `vibe serve`.",
    "responsibility_source": "docstring",
@@ -6697,9 +6711,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 8,
+    "commits": 9,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "79cb615",
+      "what": "Add a documentation section at /docs",
+      "why": "Fifteen pages of user documentation served by both the local page and the hosted site: quickstarts, the map format, keeping maps current, accounts, repositories, API keys, the REST API, the MCP server, a command reference, self-hosting and known limits. Pages are Markdown rendered by a small escapin"
+     },
      {
       "date": "2026-11-29",
       "hash": "26df400",
@@ -6741,12 +6761,6 @@
       "hash": "96bbed1",
       "what": "Hosted: track a chosen branch and refresh it on a timer",
       "why": "A repository can be added with a branch, typed or pasted as GitHub's /tree/<branch> address, and once per branch. Tracked branches are checked for new commits every VIBE_HOSTED_REFRESH_MINUTES and re-mapped when they move. Older databases are upgraded in place."
-     },
-     {
-      "date": "2026-11-29",
-      "hash": "c308cf7",
-      "what": "Add vibe serve: hosted multi-user site with Google sign-in",
-      "why": "A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar"
      }
     ]
    },
@@ -8330,9 +8344,15 @@
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
-    "commits": 7,
+    "commits": 8,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "79cb615",
+      "what": "Add a documentation section at /docs",
+      "why": "Fifteen pages of user documentation served by both the local page and the hosted site: quickstarts, the map format, keeping maps current, accounts, repositories, API keys, the REST API, the MCP server, a command reference, self-hosting and known limits. Pages are Markdown rendered by a small escapin"
+     },
      {
       "date": "2026-11-29",
       "hash": "d6c7a29",
