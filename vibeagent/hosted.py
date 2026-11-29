@@ -352,7 +352,8 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
 
         def _send(self, status: int, body: bytes, ctype: str, headers: list[tuple[str, str]] = ()) -> None:
             self.send_response(status)
-            for k, v in [("Content-Type", ctype), ("Content-Length", str(len(body))), ("Cache-Control", "no-store"),
+            cache = [] if any(k == "Cache-Control" for k, _ in headers) else [("Cache-Control", "no-store")]
+            for k, v in [("Content-Type", ctype), ("Content-Length", str(len(body))), *cache,
                          ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"),
                          ("Referrer-Policy", "no-referrer"), *headers]:
                 self.send_header(k, v)
@@ -408,6 +409,8 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
             q = lambda key: qs.get(key, [""])[0]
             if url.path == "/healthz":
                 self._send(200, b"ok", "text/plain")
+            elif url.path == "/background.webp":
+                self._send(200, web.BACKGROUND.read_bytes(), "image/webp", [("Cache-Control", "public, max-age=86400")])
             elif url.path == "/":
                 user = self._user()
                 page = (web.PAGE.read_text(encoding="utf-8")

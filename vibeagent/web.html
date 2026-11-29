@@ -4,22 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vibe Agent</title>
+<script>
+  // Set the theme before anything is drawn: the saved choice, else the system setting.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("vibe.theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <style>
 :root {
   --bg: #f6f7f9; --panel: #ffffff; --ink: #1b2330; --muted: #5d6878; --line: #dde2e9;
   --accent: #1f5fa8; --accent-ink: #ffffff; --soft: #eef3fa;
   --ok: #1d7a46; --ok-bg: #e6f4ec; --warn: #9a5b00; --warn-bg: #fdf1dc; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --veil: rgba(244, 246, 249, .72);
   --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12161c; --panel: #1a2029; --ink: #e6eaf0; --muted: #98a3b3; --line: #2c3542;
-    --accent: #6aa9ee; --accent-ink: #0d1218; --soft: #212b38;
-    --ok: #6fcf97; --ok-bg: #173224; --warn: #f0b860; --warn-bg: #382a12; --bad: #f28b82; --bad-bg: #3a1c1a;
-  }
+:root[data-theme="dark"] {
+  --bg: #12161c; --panel: #1a2029; --ink: #e6eaf0; --muted: #98a3b3; --line: #2c3542;
+  --accent: #6aa9ee; --accent-ink: #0d1218; --soft: #212b38;
+  --ok: #6fcf97; --ok-bg: #173224; --warn: #f0b860; --warn-bg: #382a12; --bad: #f28b82; --bad-bg: #3a1c1a;
+  --veil: rgba(13, 17, 23, .76);
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+body { margin: 0; min-height: 100vh; color: var(--ink);
+  /* photo behind a veil of the page colour, so text keeps its contrast in both themes */
+  background: linear-gradient(var(--veil), var(--veil)), url("/background.webp") center / cover fixed no-repeat, var(--bg); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
 main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
 h1 { font-size: 20px; margin: 0; }
 h2 { font-size: 16px; margin: 0 0 8px; }
@@ -95,7 +106,10 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
 <main>
   <div class="row" style="justify-content:space-between">
     <h1>Vibe Agent</h1>
-    <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <div class="row">
+      <button type="button" id="theme-btn">Dark mode</button>
+      <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    </div>
   </div>
   <p class="sub" id="tagline">Point at a repository to build and inspect its architecture map. Runs only on this computer.</p>
 
@@ -206,7 +220,7 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
     <div data-pane="check" hidden><div id="check-body"></div></div>
   </section>
 
-  <p class="hint">vibe {{VERSION}} · Python modules only</p>
+  <p class="hint">vibe {{VERSION}} · Python modules only · Background photo by Mike Wilson on Unsplash</p>
 </main>
 
 <script>
@@ -574,6 +588,18 @@ $("init-btn").addEventListener("click", () => act("init"));
 $("update-btn").addEventListener("click", () => act("update"));
 $("check-btn").addEventListener("click", () => act("check"));
 $("auto").addEventListener("change", toggleAuto);
+function drawTheme() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  $("theme-btn").textContent = dark ? "Light mode" : "Dark mode";
+  $("theme-btn").setAttribute("aria-label", "Switch to " + (dark ? "light" : "dark") + " mode");
+}
+$("theme-btn").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("vibe.theme", next); } catch {}
+  drawTheme();
+});
+drawTheme();
 $("settings-btn").addEventListener("click", () => {
   const panel = $("settings-panel"); panel.hidden = !panel.hidden;
   $("settings-btn").setAttribute("aria-expanded", String(!panel.hidden));

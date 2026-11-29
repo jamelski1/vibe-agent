@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "96bbed105163b7cde84003e525d9ab819bf48ba2",
+ "head": "da06ad186ee29dcae4ea0f71e9a1eb4005f8d660",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -3294,23 +3294,23 @@
      "doc": "",
      "line": 26,
      "name": "call",
-     "shape": "e965b35713db2d85",
+     "shape": "15a4f26c149868e0",
      "signature": "call(srv, route, body=None, token=True, host=None, **params)",
-     "size": 134,
-     "sketch": "017940b8017a3b4201ade32802b15f68049a6ac4096b242d096c747c0bfd0a870d7b4a630d81db1b1151d07313395f161791bdce1c8842611e83b45e1e9028a622710349227a2a4225a1d1e829a758652bf514392cc0b2712cdb630930d49afd35c149c035ecf3f23776d63c37bc592a38cf0e893a94b39a3dd7b4e93e03d87d"
+     "size": 140,
+     "sketch": "017940b8017a3b4201ade32802b15f68049a6ac4096b242d096c747c0bfd0a870d7b4a630d81db1b11382dbe1151d07313395f161791bdce19cdc5721c8842611e83b45e1e9028a622710349227a2a4225a1d1e829a758652bf514392cc0b2712cdb630930d49afd35c149c035ecf3f23776d63c37bc592a38cf0e893a94b39a"
     },
     {
      "doc": "",
      "line": 43,
      "name": "test_page_and_access_rules",
-     "shape": "d258a3fe3443a342",
+     "shape": "9795a54ffac2754f",
      "signature": "test_page_and_access_rules(server, tmp_path)",
-     "size": 183,
-     "sketch": "0210f99e03823d910441591c06e5f5d108acc0b908c283390bf73fa90cadfa2f1259b64c134e978d16f8cb1c1825c7d619d2adbd1a3fc45e1a6b50471abec0681bebf38b219f1ee623ad4b622584962527a5c53b2cc4ea632cf10c9e2da45f892e292c582ea783412f8e636d31cd323d321b3a1632d27a6333a4709a39e74571"
+     "size": 235,
+     "sketch": "0210f99e03823d910441591c06e5f5d10781c87d08acc0b908c283390bf73fa90cadfa2f1259b64c12b5f507134e978d16f8cb1c1825c7d619d2adbd1a3fc45e1a6b50471abec0681bebf38b219f1ee623ad4b6224b7bcc92584962527a5c53b28a497a62cc4ea632cf10c9e2da45f892e292c582ea783412f8e636d31cd323d"
     },
     {
      "doc": "",
-     "line": 62,
+     "line": 65,
      "name": "test_point_at_a_repo_generate_and_browse",
      "shape": "8ceb9cb2d3b48a37",
      "signature": "test_point_at_a_repo_generate_and_browse(server, tmp_path)",
@@ -3319,7 +3319,7 @@
     },
     {
      "doc": "",
-     "line": 94,
+     "line": 97,
      "name": "test_update_and_drift_through_the_api",
      "shape": "204e6d88a2d41019",
      "signature": "test_update_and_drift_through_the_api(server, tmp_path)",
@@ -3328,7 +3328,7 @@
     },
     {
      "doc": "",
-     "line": 109,
+     "line": 112,
      "name": "test_browse_marks_repositories",
      "shape": "472c0533e68cdb51",
      "signature": "test_browse_marks_repositories(server, tmp_path)",
@@ -3393,7 +3393,7 @@
     }
    ],
    "kind": "test",
-   "lines": 117,
+   "lines": 120,
    "name": "tests.test_vibe_web",
    "path": "tests/test_vibe_web.py",
    "provenance": {
@@ -3428,7 +3428,7 @@
    },
    "responsibility": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib.",
    "responsibility_source": "docstring",
-   "sha": "88767746a15b1e3d",
+   "sha": "e41d88896dbbc125",
    "summary": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib."
   },
   "vibeagent": {
@@ -4883,6 +4883,7 @@
     ],
     "vibeagent.web": [
      "ApiError",
+     "BACKGROUND",
      "PAGE",
      "duplicates",
      "find",
@@ -5148,14 +5149,14 @@
      "doc": "",
      "line": 340,
      "name": "make_server",
-     "shape": "3ff9a428e6d9dff6",
+     "shape": "98151caed3a0b9f5",
      "signature": "make_server(cfg: Config, port: int | None=None) -> ThreadingHTTPServer",
-     "size": 1064,
-     "sketch": "00c1235400c3c35b00f91db60111a36401222ec10130f53501853c4301cbaaaa01ff8f920227725902927697036ee829038ad64303c977c503e831500422473e04569bf10475d5a704903b6804c3e3b704d23ee904e1e9ce04f2909e050cc7ad05263c4505380d3805a154fe05ec761e06f34da506fb19710784fe72081f14fc"
+     "size": 1103,
+     "sketch": "00c1235400c3c35b00f91db60111a36401222ec10130f53501853c430185a96701cbaaaa01ff8f9202277259024b47e6025b80d602927697036ee829038ad64303c977c503e831500422473e04569bf10475d5a704903b6804c3e3b704d23ee904e1e9ce04f2909e050cc7ad05263c4505380d3805a154fe05ec761e06f34da5"
     },
     {
      "doc": "",
-     "line": 508,
+     "line": 511,
      "name": "main",
      "shape": "b2f5b5dae7af700e",
      "signature": "main() -> int",
@@ -5355,7 +5356,7 @@
     }
    ],
    "kind": "source",
-   "lines": 523,
+   "lines": 526,
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
@@ -5378,7 +5379,7 @@
    },
    "responsibility": "Hosted Vibe Agent: a multi-user website with Google sign-in, for public GitHub repositories.",
    "responsibility_source": "docstring",
-   "sha": "5cb267e7c4833075",
+   "sha": "2c9abc4a5cf195e3",
    "summary": "Hosted Vibe Agent: a multi-user website with Google sign-in, for public GitHub repositories."
   },
   "vibeagent.layer": {
@@ -6116,7 +6117,7 @@
    "functions": [
     {
      "doc": "",
-     "line": 30,
+     "line": 31,
      "name": "ApiError.__init__",
      "shape": "f2c2d906ff17ae0b",
      "signature": "__init__(self, message: str, status: int=400)",
@@ -6125,7 +6126,7 @@
     },
     {
      "doc": "",
-     "line": 35,
+     "line": 36,
      "name": "_repo",
      "shape": "a68d34619b8a6f70",
      "signature": "_repo(path: str) -> Path",
@@ -6134,7 +6135,7 @@
     },
     {
      "doc": "",
-     "line": 44,
+     "line": 45,
      "name": "_state",
      "shape": "ffeb8be41a1beee4",
      "signature": "_state(repo: Path) -> dict",
@@ -6143,7 +6144,7 @@
     },
     {
      "doc": "What the page needs to describe a repository: is it mapped, and does the map still hold.",
-     "line": 53,
+     "line": 54,
      "name": "status",
      "shape": "57c3c64bf2d95951",
      "signature": "status(path: str) -> dict",
@@ -6152,7 +6153,7 @@
     },
     {
      "doc": "Generate (or update) the map and return the build report.",
-     "line": 77,
+     "line": 78,
      "name": "build",
      "shape": "cc6e139243fb14c2",
      "signature": "build(path: str, incremental: bool) -> dict",
@@ -6161,7 +6162,7 @@
     },
     {
      "doc": "Switch background auto-maintenance for a repository on or off.",
-     "line": 88,
+     "line": 89,
      "name": "set_watching",
      "shape": "78f6d011c4b826cc",
      "signature": "set_watching(path: str, on: bool) -> dict",
@@ -6170,7 +6171,7 @@
     },
     {
      "doc": "",
-     "line": 103,
+     "line": 104,
      "name": "stop_watchers",
      "shape": "f115ac10db130973",
      "signature": "stop_watchers() -> None",
@@ -6179,7 +6180,7 @@
     },
     {
      "doc": "Always-on maintenance settings: the background watcher, and the open repository's options.",
-     "line": 108,
+     "line": 109,
      "name": "settings",
      "shape": "65cfb597500fb601",
      "signature": "settings(path: str='') -> dict",
@@ -6188,7 +6189,7 @@
     },
     {
      "doc": "Apply any of: background (bool), interval, every_minutes, watch {repo, on}, hook {repo, on}.",
-     "line": 129,
+     "line": 130,
      "name": "change_settings",
      "shape": "4f0737dfa5ece672",
      "signature": "change_settings(body: dict) -> dict",
@@ -6197,7 +6198,7 @@
     },
     {
      "doc": "",
-     "line": 163,
+     "line": 164,
      "name": "modules",
      "shape": "134853a062540589",
      "signature": "modules(path: str) -> dict",
@@ -6206,7 +6207,7 @@
     },
     {
      "doc": "",
-     "line": 175,
+     "line": 176,
      "name": "module",
      "shape": "bd387e02315143cd",
      "signature": "module(path: str, name: str) -> dict",
@@ -6215,7 +6216,7 @@
     },
     {
      "doc": "",
-     "line": 197,
+     "line": 198,
      "name": "find",
      "shape": "e795f7c5e447fdb0",
      "signature": "find(path: str, query: str) -> dict",
@@ -6224,7 +6225,7 @@
     },
     {
      "doc": "",
-     "line": 204,
+     "line": 205,
      "name": "duplicates",
      "shape": "74b93ada3e7f032c",
      "signature": "duplicates(path: str) -> dict",
@@ -6233,7 +6234,7 @@
     },
     {
      "doc": "Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.",
-     "line": 217,
+     "line": 218,
      "name": "browse",
      "shape": "aed7d700619c2b5b",
      "signature": "browse(path: str) -> dict",
@@ -6242,16 +6243,16 @@
     },
     {
      "doc": "",
-     "line": 252,
+     "line": 253,
      "name": "make_server",
-     "shape": "ec1ed01567e1b44b",
+     "shape": "6a1972635e843e1a",
      "signature": "make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer",
-     "size": 406,
+     "size": 427,
      "sketch": "0036b80b0111a36401f8ef83023c21d402dd17ed05380d38055907c3071a63250761f63a088feb0a0910b7a2098ff90309cdd4240a2da3f40d1fb9060e8a1c9b109e93d8109f4d631197feb611e5305b1280515812a2eafc12cc130e142e558e14feb4f01571c00e15cb07dc16810a721791bdce196691311ae2a1861b283e68"
     },
     {
      "doc": "",
-     "line": 324,
+     "line": 328,
      "name": "main",
      "shape": "cf7fb210c658a120",
      "signature": "main(repo: str='', port: int=8765, open_browser: bool=True) -> int",
@@ -6265,6 +6266,12 @@
      "kind": "constant",
      "name": "PAGE",
      "signature": "PAGE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "BACKGROUND",
+     "signature": "BACKGROUND"
     },
     {
      "doc": "",
@@ -6377,7 +6384,7 @@
     }
    ],
    "kind": "source",
-   "lines": 342,
+   "lines": 346,
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
@@ -6418,7 +6425,7 @@
    },
    "responsibility": "Local web interface: point vibe at a repository, build its map, and browse the result.",
    "responsibility_source": "docstring",
-   "sha": "825f1da119f127e6",
+   "sha": "340f806efb4051ff",
    "summary": "Local web interface: point vibe at a repository, build its map, and browse the result."
   }
  },

@@ -125,7 +125,9 @@ Session cookies are marked Secure when `VIBE_HOSTED_URL` starts with `https://`.
 
 Python standard library only. Python modules only, for now.
 
-Licensed under the MIT License; see `LICENSE`.
+Licensed under the MIT License; see `LICENSE`. The web page's background photo
+(`vibeagent/background.webp`) is by Mike Wilson, from Unsplash
+(https://unsplash.com/photos/rM7B4DheQc0), and is used under the Unsplash licence, not MIT.
 
 ---
 

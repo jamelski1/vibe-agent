@@ -20,6 +20,7 @@ from urllib.parse import parse_qs, urlparse
 from . import __version__, automation, ci, functions, history, layer, scan, watch
 
 PAGE = Path(__file__).with_name("web.html")
+BACKGROUND = Path(__file__).with_name("background.webp")  # photo credit: see README
 LOOPBACK = {"127.0.0.1", "localhost", "[::1]"}
 _watchers: dict[str, tuple[watch.Watcher, threading.Event]] = {}  # repo path -> background watcher
 
@@ -295,6 +296,9 @@ def make_server(port: int = 0, token: str | None = None) -> ThreadingHTTPServer:
                     page = PAGE.read_text(encoding="utf-8").replace("{{TOKEN}}", token).replace("{{VERSION}}", __version__)
                     page = page.replace("{{MODE}}", "local").replace("{{USER}}", '""')
                     self._send(200, page.encode("utf-8"), "text/html; charset=utf-8")
+            elif url.path == "/background.webp":
+                if self._allowed(api=False):
+                    self._send(200, BACKGROUND.read_bytes(), "image/webp")
             elif url.path in GET:
                 if self._allowed(api=True):
                     qs = parse_qs(url.query)

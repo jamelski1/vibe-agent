@@ -263,7 +263,7 @@
 - `google_login_url(cfg: Config, state: str) -> str` (line 307)
 - `google_identity(cfg: Config, code: str) -> dict` (line 313) — Exchange an authorisation code for the signed-in person's Google identity.
 - `make_server(cfg: Config, port: int | None=None) -> ThreadingHTTPServer` (line 340)
-- `main() -> int` (line 508)
+- `main() -> int` (line 511)
 
 ## vibeagent.layer
 
@@ -318,19 +318,19 @@
 
 `vibeagent/web.py`
 
-- `ApiError.__init__(self, message: str, status: int=400)` (line 30)
-- `_repo(path: str) -> Path` (line 35)
-- `_state(repo: Path) -> dict` (line 44)
-- `status(path: str) -> dict` (line 53) — What the page needs to describe a repository: is it mapped, and does the map still hold.
-- `build(path: str, incremental: bool) -> dict` (line 77) — Generate (or update) the map and return the build report.
-- `set_watching(path: str, on: bool) -> dict` (line 88) — Switch background auto-maintenance for a repository on or off.
-- `stop_watchers() -> None` (line 103)
-- `settings(path: str='') -> dict` (line 108) — Always-on maintenance settings: the background watcher, and the open repository's options.
-- `change_settings(body: dict) -> dict` (line 129) — Apply any of: background (bool), interval, every_minutes, watch {repo, on}, hook {repo, on}.
-- `modules(path: str) -> dict` (line 163)
-- `module(path: str, name: str) -> dict` (line 175)
-- `find(path: str, query: str) -> dict` (line 197)
-- `duplicates(path: str) -> dict` (line 204)
-- `browse(path: str) -> dict` (line 217) — Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.
-- `make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer` (line 252)
-- `main(repo: str='', port: int=8765, open_browser: bool=True) -> int` (line 324)
+- `ApiError.__init__(self, message: str, status: int=400)` (line 31)
+- `_repo(path: str) -> Path` (line 36)
+- `_state(repo: Path) -> dict` (line 45)
+- `status(path: str) -> dict` (line 54) — What the page needs to describe a repository: is it mapped, and does the map still hold.
+- `build(path: str, incremental: bool) -> dict` (line 78) — Generate (or update) the map and return the build report.
+- `set_watching(path: str, on: bool) -> dict` (line 89) — Switch background auto-maintenance for a repository on or off.
+- `stop_watchers() -> None` (line 104)
+- `settings(path: str='') -> dict` (line 109) — Always-on maintenance settings: the background watcher, and the open repository's options.
+- `change_settings(body: dict) -> dict` (line 130) — Apply any of: background (bool), interval, every_minutes, watch {repo, on}, hook {repo, on}.
+- `modules(path: str) -> dict` (line 164)
+- `module(path: str, name: str) -> dict` (line 176)
+- `find(path: str, query: str) -> dict` (line 198)
+- `duplicates(path: str) -> dict` (line 205)
+- `browse(path: str) -> dict` (line 218) — Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.
+- `make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer` (line 253)
+- `main(repo: str='', port: int=8765, open_browser: bool=True) -> int` (line 328)

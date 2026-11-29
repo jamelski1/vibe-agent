@@ -37,7 +37,7 @@ def call(srv, route, body=None, token=True, host=None, **params):
             raw, status = r.read(), r.status
     except urllib.error.HTTPError as e:
         raw, status = e.read(), e.code
-    return status, (json.loads(raw) if route.startswith("/api") else raw.decode("utf-8"))
+    return status, (json.loads(raw) if route.startswith("/api") else raw.decode("latin-1" if route.endswith(".webp") else "utf-8"))
 
 
 def test_page_and_access_rules(server, tmp_path):
@@ -45,6 +45,9 @@ def test_page_and_access_rules(server, tmp_path):
     assert status == 200 and "<title>Vibe Agent</title>" in page
     assert 'id="update-btn"' in page and ">Maintenance</button>" in page
     assert 'id="mod-tree"' in page and 'id="view-list"' in page
+    assert 'id="theme-btn"' in page and ':root[data-theme="dark"]' in page and "prefers-color-scheme: dark" in page
+    status, image = call(server, "/background.webp", token=False)
+    assert status == 200 and image[:4] == "RIFF" and call(server, "/background.webp", token=False, host="evil.example")[0] == 403
     assert server.token in page and "{{TOKEN}}" not in page
 
     assert call(server, "/api/status", token=False, repo=str(tmp_path))[0] == 403        # no token
