@@ -51,6 +51,15 @@ def main(argv=None) -> int:
     p.add_argument("action", choices=["on", "off", "status", "add", "remove", "run"],
                    help="on/off: switch it; add/remove: change the watch list; run: what the login entry runs")
     p.add_argument("repo", nargs="?", default="")
+    p = sub.add_parser("ci", help="GitHub Actions workflow that refreshes the map on every push")
+    p.add_argument("action", choices=["install", "remove", "status"])
+    p.add_argument("repo", nargs="?", default=".")
+    p.add_argument("--mode", choices=["commit", "check"], default="commit",
+                   help="commit: refresh and commit the map; check: fail the run when the map is stale")
+    p.add_argument("--source", default=None, help="owner/name of the GitHub repo CI fetches vibe from")
+    p.add_argument("--ref", default="", help="branch or tag of that repo")
+    p.add_argument("--token-secret", default="VIBE_AGENT_TOKEN",
+                   help="name of the secret holding a token for a private source repo; \"\" for a public one")
     p = sub.add_parser("web", help="open the local web interface")
     p.add_argument("repo", nargs="?", default="", help="repository to open straight away")
     p.add_argument("--port", type=int, default=8765)
@@ -61,6 +70,9 @@ def main(argv=None) -> int:
     p.add_argument("--agent-cmd", default="", help="shell command to use as the agent instead of the scripted stand-in")
     a = ap.parse_args(argv)
 
+    if a.cmd == "ci":
+        from . import ci
+        return ci.main(a)
     if a.cmd in ("hook", "background"):
         from . import automation
         return automation.main(a)

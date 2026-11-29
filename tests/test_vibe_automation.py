@@ -126,7 +126,7 @@ def test_background_process_follows_the_settings_file(repo):
 
 def test_settings_api(sandbox, repo, tmp_path):
     st = web.settings(str(repo))
-    assert st["repo"] == {"path": str(repo.resolve()), "name": "repo", "has_map": True, "watched": False, "hook": "absent"}
+    assert st["repo"] == {"path": str(repo.resolve()), "name": "repo", "has_map": True, "watched": False, "hook": "absent", "ci": "absent"}
     assert st["background"]["enabled"] is False and st["background"]["repos"] == []
 
     st = web.change_settings({"repo": str(repo), "hook": {"repo": str(repo), "on": True},

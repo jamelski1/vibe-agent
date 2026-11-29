@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import __version__, automation, functions, history, layer, scan, watch
+from . import __version__, automation, ci, functions, history, layer, scan, watch
 
 PAGE = Path(__file__).with_name("web.html")
 LOOPBACK = {"127.0.0.1", "localhost", "[::1]"}
@@ -121,7 +121,8 @@ def settings(path: str = "") -> dict:
         state = layer.load_state(repo)
         out["repo"] = {"path": str(repo), "name": repo.name,
                        "has_map": state is not None and state.get("schema") == layer.SCHEMA,
-                       "watched": str(repo) in cfg["watch"], "hook": automation.hook_status(repo)}
+                       "watched": str(repo) in cfg["watch"], "hook": automation.hook_status(repo),
+                       "ci": ci.status(repo)}
     return out
 
 
@@ -140,13 +141,23 @@ def change_settings(body: dict) -> dict:
                 if body[key].get("on"):
                     _state(repo)  # both options need a map to maintain
                 apply(repo, bool(body[key].get("on")))
+        notes = []
+        if isinstance(body.get("ci"), dict):
+            repo = _repo(str(body["ci"].get("repo", "")))
+            if body["ci"].get("on"):
+                notes = ci.install(repo, mode=str(body["ci"].get("mode") or "commit"))["todo"]
+            else:
+                ci.remove(repo)
+                notes = [f"Commit and push the removal of {ci.WORKFLOW} to stop the runs on GitHub."]
         if "background" in body:
             automation.set_background(bool(body["background"]))
     except (RuntimeError, OSError) as e:
         raise ApiError(str(e)) from None
     except (TypeError, ValueError):
         raise ApiError("Intervals must be numbers.") from None
-    return settings(str(body.get("repo", "")))
+    out = settings(str(body.get("repo", "")))
+    out["ci_notes"] = notes
+    return out
 
 
 def modules(path: str) -> dict:

@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "081ce39785e4c301777daccc2a739d3d79f7e2b2",
+ "head": "f36f3005b0e9c886214b9f8a17113ee6ac2a6973",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1876,10 +1876,10 @@
      "doc": "",
      "line": 127,
      "name": "test_settings_api",
-     "shape": "558db0ce2ec9b47b",
+     "shape": "da32a4c2c2af8c67",
      "signature": "test_settings_api(sandbox, repo, tmp_path)",
-     "size": 305,
-     "sketch": "0160197c022a5df702eb304e07947dd1083e4d0708aade6508f5c5060923b0ce09eaf84e0ba563da0d663b840dcac605111e7303119d94b611d277eb12c0c72212f2dc7413cf097716da060a174a2ed518465177196ecf371d3e1b961e7f08c91f429b441fab552820e1e2b621c09eb0236b61cd2398ab60245de492251812e5"
+     "size": 307,
+     "sketch": "022a5df702eb304e07947dd108aade6508f5c5060923b0ce09eaf84e0ba563da0d663b840dcac605111e7303119d94b611d277eb12c0c72212f2dc7413cf097716da060a174a2ed518465177196ecf371d3e1b961e7f08c91f429b441fab552820e1e2b621c09eb0236b61cd2398ab60245de492251812e52567da32268fe327"
     },
     {
      "doc": "",
@@ -1983,8 +1983,157 @@
    },
    "responsibility": "Offline tests for always-on maintenance: git hook, background watcher, and their settings API.",
    "responsibility_source": "docstring",
-   "sha": "c7035ffc9e1d178c",
+   "sha": "22e2b6928751f9e1",
    "summary": "Offline tests for always-on maintenance: git hook, background watcher, and their settings API."
+  },
+  "tests.test_vibe_ci": {
+   "depends_on": {
+    "vibeagent.ci": [
+     "CHECK_SCRIPT",
+     "COMMIT_SCRIPT",
+     "MARK",
+     "TOOL_DIR",
+     "UPDATE_SCRIPT",
+     "WORKFLOW",
+     "install",
+     "is_tool_repo",
+     "origin_repo",
+     "remove",
+     "status",
+     "workflow"
+    ],
+    "vibeagent.evalkit": [
+     "_GIT_ID",
+     "build_workspace"
+    ],
+    "vibeagent.layer": [
+     "build",
+     "check"
+    ],
+    "vibeagent.web": [
+     "change_settings",
+     "settings"
+    ]
+   },
+   "external": [
+    "json",
+    "os",
+    "pathlib",
+    "pytest",
+    "shutil",
+    "subprocess",
+    "sys"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 22,
+     "name": "git",
+     "shape": "4e43e9ef306a5e56",
+     "signature": "git(repo, *args)",
+     "size": 22,
+     "sketch": "02f46ab10dbf2add103ead1e1a415c062591e2d328374b7b343b50eb41a545ee48e8cc1e49e3f0614efbf35b5984c49e67c4edd87934e5088b83caea8f7f37a3dccdbae9f3a02bc3"
+    },
+    {
+     "doc": "",
+     "line": 26,
+     "name": "test_workflow_text_for_each_mode_and_source",
+     "shape": "dd670e31fd634714",
+     "signature": "test_workflow_text_for_each_mode_and_source()",
+     "size": 221,
+     "sketch": "00db4fa901fe038902a15227061d40d9079fda8d08e6d09d0aa8e3410ab71b9f0bf73fa90c3f5dbe0e267b781249e93912bd1fcd132ee172154a14a3174ec83e17a11af41847d49f19d2adbd1b92932b1f18802b228336a227decf8d2cf10c9e2ffb2bbb3020b4d931b07b093293b65f32d27a63396340f03bfc97633d98c6fb"
+    },
+    {
+     "doc": "",
+     "line": 54,
+     "name": "test_install_remove_and_status",
+     "shape": "573998391eb53c7a",
+     "signature": "test_install_remove_and_status(tmp_path)",
+     "size": 177,
+     "sketch": "002458c900d8fdc70223c7cd022a5df7027d9b0d038ad643070415290771cbeb0923b0ce096e19520a7c0d160ab5d4eb0bf73fa90d5d0acf14a09011167f7edc175140d2189e66511999f9061a6b50471b306cd11ba791af1ff24d4a2118c35e22f950692567da322815ba76289281182b7ef60c2baa10df2cdd95632d64054d"
+    },
+    {
+     "doc": "",
+     "line": 77,
+     "name": "test_the_workflow_steps_refresh_commit_and_push",
+     "shape": "4afe178902b291f4",
+     "signature": "test_the_workflow_steps_refresh_commit_and_push(tmp_path)",
+     "size": 285,
+     "sketch": "00e0cbc8022a5df702a76f510419e4e304d3db7107fb9ad508070812088459060923b0ce09ccb8c40ac240b30c5627f40d0956c50d53b8430eb43ead0f13ff160fe6e055102e3bb9107336ab1316bf9c140a2c6a145a4d4e1699c027180495cf196ecf3719a53ec41a56e3ed1bebddca1ede205f200f51b82313c6e42356106f"
+    },
+    {
+     "doc": "",
+     "line": 117,
+     "name": "test_settings_switch_and_cli",
+     "shape": "389547452e700254",
+     "signature": "test_settings_switch_and_cli(tmp_path, monkeypatch)",
+     "size": 181,
+     "sketch": "014d90df021dbf50022a5df703665850038ad6430743e710078737c3079743a208acc0b90923b0ce09eaf84e0d53b8430ee0bde810f670bd12d95c0913357715140a2c6a184b0cd01b92932b1d32f2d71e7f08c91ea335141f1231321f2d4bc5206ab91c214398e621c09eb0227f0b5e236b61cd23805ecb2567da32268fe327"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK_DIR",
+     "signature": "TASK_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK",
+     "signature": "TASK"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "git",
+     "signature": "git(repo, *args)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_workflow_text_for_each_mode_and_source",
+     "signature": "test_workflow_text_for_each_mode_and_source()"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_install_remove_and_status",
+     "signature": "test_install_remove_and_status(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_the_workflow_steps_refresh_commit_and_push",
+     "signature": "test_the_workflow_steps_refresh_commit_and_push(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_settings_switch_and_cli",
+     "signature": "test_settings_switch_and_cli(tmp_path, monkeypatch)"
+    }
+   ],
+   "kind": "test",
+   "lines": 130,
+   "name": "tests.test_vibe_ci",
+   "path": "tests/test_vibe_ci.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for the GitHub Actions workflow generator.",
+   "responsibility_source": "docstring",
+   "sha": "18892137e4f79da7",
+   "summary": "Offline tests for the GitHub Actions workflow generator."
   },
   "tests.test_vibe_eval": {
    "depends_on": {
@@ -2590,8 +2739,7 @@
     ],
     "vibeagent.layer": [
      "build",
-     "check",
-     "load_state"
+     "check"
     ],
     "vibeagent.watch": [
      "Watcher"
@@ -2645,14 +2793,14 @@
      "doc": "",
      "line": 53,
      "name": "test_a_new_commit_counts_as_a_change",
-     "shape": "55c20d450a664bad",
+     "shape": "758d744033cef274",
      "signature": "test_a_new_commit_counts_as_a_change(repo)",
-     "size": 97,
-     "sketch": "05783c64063012570711fb0b0abfdd1f0dbf2add0ea773a113826cd91a415c061e709c0e1f23ea7c23aed7062516681b2591e2d32945c4b22b0ed69b331712f4343b50eb397e2b013c36979e3f7568de40f08ef441a545ee44d82be9474d94204b2362984e5914724f43464052d207ef553061f2568df4bb5841f6e35adf5549"
+     "size": 106,
+     "sketch": "05783c6406301257064a58730dbf2add174a2ed51a415c061e0bea8d1f23ea7c20a8eb8d236b61cd23aed7062591e2d326f925aa2945c4b22f482745331712f4343b50eb3585019435cc78fd3c36979e3c59f58b3f7568de40f08ef441a545ee474d94204a3316f04b2362984c3127504c923eac4cd9a43e4d0535504f434640"
     },
     {
      "doc": "",
-     "line": 64,
+     "line": 65,
      "name": "test_scheduled_runs_and_failures_do_not_stop_the_watcher",
      "shape": "983d183bbc872026",
      "signature": "test_scheduled_runs_and_failures_do_not_stop_the_watcher(repo, tmp_path)",
@@ -2661,7 +2809,7 @@
     },
     {
      "doc": "",
-     "line": 80,
+     "line": 81,
      "name": "test_auto_maintenance_through_the_web_api",
      "shape": "14b7f5fb40f3abe3",
      "signature": "test_auto_maintenance_through_the_web_api(repo, tmp_path)",
@@ -2726,7 +2874,7 @@
     }
    ],
    "kind": "test",
-   "lines": 98,
+   "lines": 99,
    "name": "tests.test_vibe_watch",
    "path": "tests/test_vibe_watch.py",
    "provenance": {
@@ -2743,7 +2891,7 @@
    },
    "responsibility": "Offline tests for automatic maintenance. Time is passed in, so nothing here sleeps for real.",
    "responsibility_source": "docstring",
-   "sha": "074ffcf2d8b78c88",
+   "sha": "f615bf4de405aaff",
    "summary": "Offline tests for automatic maintenance. Time is passed in, so nothing here sleeps for real."
   },
   "tests.test_vibe_web": {
@@ -3328,9 +3476,201 @@
    "sha": "80c61265b7bbb4ae",
    "summary": "Always-on maintenance: a background watcher that starts at login, and a git hook per repository."
   },
+  "vibeagent.ci": {
+   "depends_on": {
+    "vibeagent.layer": [
+     "AI_README",
+     "VIBE"
+    ],
+    "vibeagent.scan": [
+     "git"
+    ]
+   },
+   "external": [
+    "__future__",
+    "pathlib",
+    "re"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 42,
+     "name": "_indent",
+     "shape": "066304d4608405ac",
+     "signature": "_indent(script: str, by: int) -> str",
+     "size": 20,
+     "sketch": "1a021df54fa21f4c60f1d2c172a41de573821b5997511d6f9b25e7439b9be3aa9f1540039f59e72ca61e0a7ccec03853dca1f3d3dccdbae9dd87790df6513266"
+    },
+    {
+     "doc": "`owner/name` of a checkout's GitHub origin, or '' if it has none.",
+     "line": 46,
+     "name": "origin_repo",
+     "shape": "636deccebd284af7",
+     "signature": "origin_repo(repo: Path) -> str",
+     "size": 31,
+     "sketch": "1ecfacad228336a2235835bb28c6b6d32c88cb7d33abf1b0424862d75f07c34a6487bddb680c03946a967ec67081d47e70936fbe70cc7a5a813bd531857fcbdd9ce1afcf9f7d6b82a1200e69b03bab91b7aef6bac798ed98d2778f1ddc313b13e1e01a84e8b1be3af955b6d1"
+    },
+    {
+     "doc": "True when the target already contains the vibe tool, so CI needs no second checkout.",
+     "line": 53,
+     "name": "is_tool_repo",
+     "shape": "d635b84823636e42",
+     "signature": "is_tool_repo(repo: Path) -> bool",
+     "size": 14,
+     "sketch": "1d6812a02313c6e45681a72764a7b7e691d07b1e91dcd9b695a07c2dbe20434ed18c3302d2a373d6"
+    },
+    {
+     "doc": "The workflow file's text. `source` empty means the tool is in the target repository.",
+     "line": 58,
+     "name": "workflow",
+     "shape": "8bd386ca673267b6",
+     "signature": "workflow(mode: str='commit', source: str='', ref: str='', token_secret: str='') -> str",
+     "size": 200,
+     "sketch": "00310fd8006852bd00c3c35b024b47e6025318ef029e01c009aca9a10c460eef1457ed4615467e43180dc9871a8cf5951bdc87321d22b29c1d7e58101db6341d1dd86b1721354886222e47692381d1f723bb391124b1ed6b25d6cc92264bd74a2650474126858cd627f0e91b29880a7d299feea430216dc5319b198b31ba2c35"
+    },
+    {
+     "doc": "'absent', 'commit', 'check', or 'foreign' (a file of that name vibe did not write).",
+     "line": 108,
+     "name": "status",
+     "shape": "d18d860b15e2a21b",
+     "signature": "status(repo: Path) -> str",
+     "size": 36,
+     "sketch": "05085b4e077f581507b08c6f12f32f4314ebb32b1b5bc38b1bc4cb081d5547a82bca2a772e789bc1341579633691803337d40678499ca8224b98f3c54f5b728354f69e0756fb4057575f206967827c7d6ab666d38d98b15b91d07b1e990289c4a5fa6332a7e50417ac02c791acd235fec2538dbdd521eafbf3eb5207f96a0254"
+    },
+    {
+     "doc": "Write the workflow into `repo`. Returns what was written and what the user still has to do.",
+     "line": 119,
+     "name": "install",
+     "shape": "efd2791a35881599",
+     "signature": "install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='VIBE_AGENT_TOKEN') -> dict",
+     "size": 176,
+     "sketch": "031c345f06a5a4450a5e87540aa2a2ad0d81db1b0ec0362a1411d5041457ed46178977af17bfb6e818a7ea1b192d4008196ecf37199dd2e61a1f8a931b2e6a7c1da156471dd86b171e02ad8c1fa2d3ec216a8d1821ce4b8822130237228336a222becf352380644c2381d1f723bb39112423f22228c6b6d32baed1092c88cb7d"
+    },
+    {
+     "doc": "",
+     "line": 149,
+     "name": "remove",
+     "shape": "63820f8cab209870",
+     "signature": "remove(repo: Path) -> str",
+     "size": 42,
+     "sketch": "1797fda31b2e6a7c27a74be728890ccc2ec267d23caf765c3d4ff3d23fc390f03fe36edf3ffa2c9945170dee47dc97814fe28b8657f8cf7c5c4dabb965e17a41723ac95b728fee837a83ad1a7f85fef980c0a4b395454379977756bc9a10bd8b9df39e7faef84b08b1b218c8b618c46fb75199cfc49d4508c798ed98cfc34d39"
+    },
+    {
+     "doc": "",
+     "line": 159,
+     "name": "main",
+     "shape": "5ff55ce6bef868a8",
+     "signature": "main(args) -> int",
+     "size": 121,
+     "sketch": "00b7d678024b47e604bff36d08c8235b098541330b85fe3c107065081b2e6a7c1b81abfd1bbdab721dd86b172593fcda26a7e5f92791eca8288c8e8928f96c142ea8900f33c5c9ea381321ad3845e3cc3861da2039f9194e3a228cd24a9c021d528ae4565b0757c75cad49a15de0885f61a6242163b258e967fb5b9368ed465e"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "WORKFLOW",
+     "signature": "WORKFLOW"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "MARK",
+     "signature": "MARK"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TOOL_DIR",
+     "signature": "TOOL_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PYTHON_VERSION",
+     "signature": "PYTHON_VERSION"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "UPDATE_SCRIPT",
+     "signature": "UPDATE_SCRIPT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CHECK_SCRIPT",
+     "signature": "CHECK_SCRIPT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "COMMIT_SCRIPT",
+     "signature": "COMMIT_SCRIPT"
+    },
+    {
+     "doc": "`owner/name` of a checkout's GitHub origin, or '' if it has none.",
+     "kind": "function",
+     "name": "origin_repo",
+     "signature": "origin_repo(repo: Path) -> str"
+    },
+    {
+     "doc": "True when the target already contains the vibe tool, so CI needs no second checkout.",
+     "kind": "function",
+     "name": "is_tool_repo",
+     "signature": "is_tool_repo(repo: Path) -> bool"
+    },
+    {
+     "doc": "The workflow file's text. `source` empty means the tool is in the target repository.",
+     "kind": "function",
+     "name": "workflow",
+     "signature": "workflow(mode: str='commit', source: str='', ref: str='', token_secret: str='') -> str"
+    },
+    {
+     "doc": "'absent', 'commit', 'check', or 'foreign' (a file of that name vibe did not write).",
+     "kind": "function",
+     "name": "status",
+     "signature": "status(repo: Path) -> str"
+    },
+    {
+     "doc": "Write the workflow into `repo`. Returns what was written and what the user still has to do.",
+     "kind": "function",
+     "name": "install",
+     "signature": "install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='VIBE_AGENT_TOKEN') -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "remove",
+     "signature": "remove(repo: Path) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(args) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 175,
+   "name": "vibeagent.ci",
+   "path": "vibeagent/ci.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Server-side maintenance: a GitHub Actions workflow that keeps a repository's map current.",
+   "responsibility_source": "docstring",
+   "sha": "6730a5799873dc4f",
+   "summary": "Server-side maintenance: a GitHub Actions workflow that keeps a repository's map current."
+  },
   "vibeagent.cli": {
    "depends_on": {
     "vibeagent.automation": [
+     "main"
+    ],
+    "vibeagent.ci": [
      "main"
     ],
     "vibeagent.evalkit": [
@@ -3374,10 +3714,10 @@
      "doc": "",
      "line": 31,
      "name": "main",
-     "shape": "b70967d0f80cfcde",
+     "shape": "505ed2b229e3a63f",
      "signature": "main(argv=None) -> int",
-     "size": 545,
-     "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee520746315607836ddc07a4eec108c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e41018ac3f10322cba109fa4c011ebbc53"
+     "size": 625,
+     "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee520746315607836ddc07a4eec108c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e1e21ce0e2dfd480efd21330fd4d0e41018ac3f10322cba109fa4c0"
     }
    ],
    "interface": [
@@ -3389,7 +3729,7 @@
     }
    ],
    "kind": "source",
-   "lines": 108,
+   "lines": 120,
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
@@ -3430,7 +3770,7 @@
    },
    "responsibility": "vibe \u2014 generate, maintain and evaluate a repository's architecture map.",
    "responsibility_source": "docstring",
-   "sha": "70d1a6755ac2e131",
+   "sha": "24c14fdbbe3d3dfd",
    "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
   },
   "vibeagent.evalkit": {
@@ -4281,14 +4621,14 @@
      "doc": "",
      "line": 273,
      "name": "_write",
-     "shape": "2c0e406d866a68c2",
+     "shape": "344788effa452c61",
      "signature": "_write(repo: Path, state: dict, notes: dict[str, str]) -> list[str]",
-     "size": 173,
-     "sketch": "0257598704109bc2045c81c104f37b0c06f08cf107dc59b808e347190937d95609a136f50cbafc300f7d24a11048b01d107336ab10dd890f123ce7ea12a6e2431457ed46161baeae16e07db0173920851bebf38b1dd86b1720c77ff424a4f9fe258e935e2a5a318c2a8a50a92c8d4bf02d9bc8153233116b37bc592a3ce536e8"
+     "size": 206,
+     "sketch": "00263b720257598704109bc2045c81c104f37b0c06f08cf107dc59b808e347190937d95609a136f50cbafc300cf5e8ed0ee2ceb00f7d24a1107336ab10dd890f123ce7ea12a6e2431457ed46161baeae16e07db0173920851bebf38b1dd86b1720c77ff424a4f9fe258e935e27b602232a5a318c2a8a50a92c8d4bf02d9bc815"
     },
     {
      "doc": "Generate (incremental=False) or update (incremental=True) the map. Returns a report.",
-     "line": 294,
+     "line": 299,
      "name": "build",
      "shape": "9a2a8526ab396cad",
      "signature": "build(repo: Path, incremental: bool) -> dict",
@@ -4297,7 +4637,7 @@
     },
     {
      "doc": "Put the README-AI pointer into the files agents and people open first. Returns files changed.",
-     "line": 336,
+     "line": 341,
      "name": "ensure_pointers",
      "shape": "1867becb5bb68055",
      "signature": "ensure_pointers(repo: Path) -> list[str]",
@@ -4306,7 +4646,7 @@
     },
     {
      "doc": "Compare the stored map with the code. Writes nothing.",
-     "line": 358,
+     "line": 363,
      "name": "check",
      "shape": "e430e1828c229365",
      "signature": "check(repo: Path) -> dict",
@@ -4413,7 +4753,7 @@
     }
    ],
    "kind": "source",
-   "lines": 424,
+   "lines": 429,
    "name": "vibeagent.layer",
    "path": "vibeagent/layer.py",
    "provenance": {
@@ -4442,7 +4782,7 @@
    },
    "responsibility": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code.",
    "responsibility_source": "docstring",
-   "sha": "06ef9ada50a44b9f",
+   "sha": "3739f5ab981dbf12",
    "summary": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code."
   },
   "vibeagent.scan": {
@@ -4802,6 +5142,12 @@
      "startup_supported",
      "status"
     ],
+    "vibeagent.ci": [
+     "WORKFLOW",
+     "install",
+     "remove",
+     "status"
+    ],
     "vibeagent.functions": [
      "find",
      "qualified"
@@ -4909,23 +5255,23 @@
      "doc": "Always-on maintenance settings: the background watcher, and the open repository's options.",
      "line": 108,
      "name": "settings",
-     "shape": "eb615d9bdfb07de0",
+     "shape": "65cfb597500fb601",
      "signature": "settings(path: str='') -> dict",
-     "size": 140,
-     "sketch": "00263b72013d56840475ec13059c9ebe0ba563da0bc505750c83d1680ce169b60ce1ad9a0ed7c68911e744581699cdfb18b1804d196ecf371d3ef1081d8c4f8724340fa4261a9b0426976c5f26eac167273a04f427fee9ab296688f929c078612e4ea1702fae213f30216dc53279187d3339e1d2343b50eb3762ebb237bc592a"
+     "size": 145,
+     "sketch": "00263b72013d56840475ec13059c9ebe0ba563da0bc505750c83d1680ce169b60ce1ad9a0ed7c68911e7445814257d2c1699cdfb18b1804d18d93c4e196ecf371d3ef1081d8c4f8724340fa4261a9b0426976c5f26eac167273a04f427fee9ab296688f929c078612e4ea1702fae213f30216dc53279187d3339e1d2343b50eb"
     },
     {
      "doc": "Apply any of: background (bool), interval, every_minutes, watch {repo, on}, hook {repo, on}.",
-     "line": 128,
+     "line": 129,
      "name": "change_settings",
-     "shape": "34174d845f642ed4",
+     "shape": "4f0737dfa5ece672",
      "signature": "change_settings(body: dict) -> dict",
-     "size": 144,
-     "sketch": "01d8202d01da66710349dc50036bdd8e044df76104903b68064409c00648ecf2083bb9500b0e7f1a0b7d3ba80ba806f40cb32d390ea2cb6711a8654b149bc0c21743a7ec18a5cb0a18ad9905190745bf1c7d5cdc22f2a3d52518bfdf251ac8362604f7e826858cd6289ccba728bd8e6229f51d952bc600202cf10c9e2d64f3ec"
+     "size": 217,
+     "sketch": "015d638e01d8202d01da66710209587302e64f690349dc50036bdd8e044df76104903b68064409c00648ecf2083bb950092ec7850af9e2a60b0e7f1a0b7d3ba80ba806f40bde187c0c2467760cb32d390ea2cb670fe54eaa11a8654b14803794149bc0c2164d107218a5cb0a18ad9905190745bf1a96d2a31c7d5cdc1dfcedef"
     },
     {
      "doc": "",
-     "line": 152,
+     "line": 163,
      "name": "modules",
      "shape": "134853a062540589",
      "signature": "modules(path: str) -> dict",
@@ -4934,7 +5280,7 @@
     },
     {
      "doc": "",
-     "line": 164,
+     "line": 175,
      "name": "module",
      "shape": "bd387e02315143cd",
      "signature": "module(path: str, name: str) -> dict",
@@ -4943,7 +5289,7 @@
     },
     {
      "doc": "",
-     "line": 186,
+     "line": 197,
      "name": "find",
      "shape": "e795f7c5e447fdb0",
      "signature": "find(path: str, query: str) -> dict",
@@ -4952,7 +5298,7 @@
     },
     {
      "doc": "",
-     "line": 193,
+     "line": 204,
      "name": "duplicates",
      "shape": "74b93ada3e7f032c",
      "signature": "duplicates(path: str) -> dict",
@@ -4961,7 +5307,7 @@
     },
     {
      "doc": "Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.",
-     "line": 206,
+     "line": 217,
      "name": "browse",
      "shape": "aed7d700619c2b5b",
      "signature": "browse(path: str) -> dict",
@@ -4970,7 +5316,7 @@
     },
     {
      "doc": "",
-     "line": 241,
+     "line": 252,
      "name": "make_server",
      "shape": "f256eba47d68cfbe",
      "signature": "make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer",
@@ -4979,7 +5325,7 @@
     },
     {
      "doc": "",
-     "line": 312,
+     "line": 323,
      "name": "main",
      "shape": "cf7fb210c658a120",
      "signature": "main(repo: str='', port: int=8765, open_browser: bool=True) -> int",
@@ -5105,7 +5451,7 @@
     }
    ],
    "kind": "source",
-   "lines": 330,
+   "lines": 341,
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
@@ -5134,7 +5480,7 @@
    },
    "responsibility": "Local web interface: point vibe at a repository, build its map, and browse the result.",
    "responsibility_source": "docstring",
-   "sha": "752c9e77f575b459",
+   "sha": "18b85b5bfaf3c4b6",
    "summary": "Local web interface: point vibe at a repository, build its map, and browse the result."
   }
  },

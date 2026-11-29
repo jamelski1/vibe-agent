@@ -459,6 +459,12 @@ function drawSettings(st) {
       : "Installs a git pre-commit hook here. Each commit refreshes the map and includes it, so the committed map is never stale. It never blocks a commit." + needMap;
     parts.push(option(r.hook === "installed", r.hook === "no-git" || r.hook === "foreign" || (!r.has_map && r.hook !== "installed"),
       "Refresh the map on every commit", hookWhy, (on) => changeSettings({ hook: { repo: r.path, on } })));
+    const ciWhy = r.ci === "foreign" ? "Not available: .github/workflows/vibe-map.yml exists and was not written by Vibe Agent."
+      : "Writes a GitHub Actions workflow into this repository. After you commit and push that file, GitHub refreshes the map on every push and commits it back to the branch.";
+    parts.push(option(r.ci === "commit" || r.ci === "check", r.ci === "foreign", "Refresh the map on GitHub on every push", ciWhy,
+      (on) => changeSettings({ ci: { repo: r.path, on } })));
+    if (st.ci_notes && st.ci_notes.length) parts.push(el("div", { class: "log" }, el("strong", null, "Next steps for GitHub"),
+      el("ul", null, ...st.ci_notes.map((t) => el("li", null, t)))));
     parts.push(option(r.watched, !r.has_map && !r.watched, "Watch this repository in the background",
       "Adds it to the background watch list below. Takes effect when background maintenance is on." + needMap,
       (on) => changeSettings({ watch: { repo: r.path, on } })));

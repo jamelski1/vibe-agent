@@ -287,7 +287,12 @@ def _write(repo: Path, state: dict, notes: dict[str, str]) -> list[str]:
         written.append("FUNCTIONS.md")
     if _write_if_changed(out / "DUPLICATES.md", functions.render_duplicates(modules, state["duplicates"])):
         written.append("DUPLICATES.md")
-    _write_if_changed(out / "state.json", json.dumps(state, indent=1, sort_keys=True) + "\n")
+    # `head` alone moving (commits that touched no mapped file) is not worth a new state file:
+    # it would give every later run something to commit while the map itself is unchanged.
+    old = load_state(repo)
+    same = old is not None and {**old, "head": None} == {**json.loads(json.dumps(state)), "head": None}
+    if not same:
+        _write_if_changed(out / "state.json", json.dumps(state, indent=1, sort_keys=True) + "\n")
     return written
 
 

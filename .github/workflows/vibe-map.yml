@@ -1,0 +1,39 @@
+# vibe-agent: generated workflow
+# Written by `vibe ci install` (mode: commit). Remove with `vibe ci remove`.
+name: Vibe map
+on:
+  push:
+    paths-ignore:
+      - '.vibe/**'
+      - 'README-AI.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vibe-map-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history, for each module's change history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Refresh the map
+        run: |
+          if [ -f .vibe/state.json ]; then python -m vibeagent update .; else python -m vibeagent init .; fi
+          python -m vibeagent check .
+      - name: Commit the map if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .vibe README-AI.md
+          if git diff --cached --quiet; then
+            echo "The map is already current; nothing to commit."
+          else
+            git commit -m "Update architecture map [skip ci]"
+            git push
+          fi

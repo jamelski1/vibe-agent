@@ -41,6 +41,9 @@ vibe background on                 # watch that list in the background, starting
 vibe background off
 ```
 
+`vibe ci install path/to/repo` adds a GitHub Actions workflow that does the refresh on GitHub on
+every push and commits the result (`--mode check` only fails the run when the map is stale).
+
 The same switches are in the web page under **Settings**. The hook never blocks a commit and
 leaves an existing pre-commit hook alone. Background maintenance adds one entry to your account's
 start-up programs and keeps its settings and log in `~/.vibe-agent`; turning it off removes the

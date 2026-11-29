@@ -33,9 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 32 tests offline: the 2 existing Meta-Harness tests and 30 new ones
+`python -m pytest -q` runs 36 tests offline: the 2 existing Meta-Harness tests and 34 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -132,6 +132,14 @@ Two further options, both switched from the web page's **Settings** panel or the
 
 Settings also holds the check interval, the optional timer, and the watch list.
 
+## Maintenance on GitHub
+
+`vibe ci install <repo>` writes `.github/workflows/vibe-map.yml` into a repository. Once that file
+is pushed, GitHub Actions refreshes the map on every push and commits it back to the branch
+(`--mode commit`, the default), or only fails the run when the map is stale (`--mode check`).
+The workflow ignores pushes that touch only the map, so its own commits do not retrigger it. The
+web page's Settings panel has the same switch. This repository has the workflow installed.
+
 ## What is still a stub
 
 - **The agent in the evaluation is scripted, not a model.** No run with a real coding agent has
@@ -154,6 +162,10 @@ Settings also holds the check interval, the optional timer, and the watch list.
 - **The commit hook maps the working tree, not the staged files.** With a partial commit, the map
   can describe changes that were not committed. It also embeds the path of the Python and of this
   checkout that installed it, so moving either means reinstalling the hook.
-- **No CI check.** Nothing runs `vibe check` on a server.
+- **CI in other repositories needs access to this one.** The workflow fetches the vibe tool from
+  this GitHub repository, which is private, so a target repository needs a token secret that can
+  read it. That path is generated and tested as text only; it has not been run on GitHub.
+- **CI commits follow your pushes.** In commit mode the workflow adds a commit when the map
+  changed, so the next local push needs a pull first.
 - **Watching is by polling.** Changes are picked up a few seconds late, and every poll lists and
   stats the repo's Python files, which is untested on very large repositories.

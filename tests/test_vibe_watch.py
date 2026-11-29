@@ -57,8 +57,9 @@ def test_a_new_commit_counts_as_a_change(repo):
     assert w.tick(now=1.0) is None                       # non-Python, uncommitted: not the map's business
     subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, capture_output=True)
     subprocess.run(["git", "-C", str(repo), *evalkit._GIT_ID, "commit", "-q", "-m", "Add notes"], check=True, capture_output=True)
-    assert w.tick(now=2.0)["reason"] == "change detected"
-    assert layer.load_state(repo)["head"] == w.snapshot()[0]
+    run = w.tick(now=2.0)
+    assert run["reason"] == "change detected" and run["written"] == 0   # the commit touched no mapped file
+    assert layer.check(repo) == {"drift": [], "notes": []}
 
 
 def test_scheduled_runs_and_failures_do_not_stop_the_watcher(repo, tmp_path):
