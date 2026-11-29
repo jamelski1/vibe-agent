@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "ea86e4126510c13e7c525f4c56d803f204ace657",
+ "head": "e9a521881164d5cf25ce340a929806450eb70369",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -3698,9 +3698,16 @@
    "name": "tests.test_vibe_storage",
    "path": "tests/test_vibe_storage.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "e9a5218",
+      "what": "Hosted: Postgres storage backend and maps that survive restarts",
+      "why": "The hosted store moves to vibeagent/storage.py: one Store over a SQLite backend (default, standard library only) or a Postgres backend chosen by DATABASE_URL (psycopg v3, installed only by the hosted extra and the Docker image). Finished maps are stored in the database, so after a restart on an empt"
+     }
+    ]
    },
    "responsibility": "Tests for the hosted site's storage layer and for surviving a restart.",
    "responsibility_source": "docstring",
@@ -4474,9 +4481,15 @@
    "name": "vibeagent.api",
    "path": "vibeagent/api.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "e9a5218",
+      "what": "Hosted: Postgres storage backend and maps that survive restarts",
+      "why": "The hosted store moves to vibeagent/storage.py: one Store over a SQLite backend (default, standard library only) or a Postgres backend chosen by DATABASE_URL (psycopg v3, installed only by the hosted extra and the Docker image). Finished maps are stored in the database, so after a restart on an empt"
+     },
      {
       "date": "2026-11-29",
       "hash": "5fc3026",
@@ -6301,9 +6314,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 6,
+    "commits": 7,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "e9a5218",
+      "what": "Hosted: Postgres storage backend and maps that survive restarts",
+      "why": "The hosted store moves to vibeagent/storage.py: one Store over a SQLite backend (default, standard library only) or a Postgres backend chosen by DATABASE_URL (psycopg v3, installed only by the hosted extra and the Docker image). Finished maps are stored in the database, so after a restart on an empt"
+     },
      {
       "date": "2026-11-29",
       "hash": "5fc3026",
@@ -7382,9 +7401,16 @@
    "name": "vibeagent.storage",
    "path": "vibeagent/storage.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "e9a5218",
+      "what": "Hosted: Postgres storage backend and maps that survive restarts",
+      "why": "The hosted store moves to vibeagent/storage.py: one Store over a SQLite backend (default, standard library only) or a Postgres backend chosen by DATABASE_URL (psycopg v3, installed only by the hosted extra and the Docker image). Finished maps are stored in the database, so after a restart on an empt"
+     }
+    ]
    },
    "responsibility": "Persistence for the hosted site: one `Store`, two interchangeable database backends.",
    "responsibility_source": "docstring",

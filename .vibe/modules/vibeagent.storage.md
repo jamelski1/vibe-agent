@@ -65,7 +65,9 @@ Persistence for the hosted site: one `Store`, two interchangeable database backe
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `e9a5218` Hosted: Postgres storage backend and maps that survive restarts — The hosted store moves to vibeagent/storage.py: one Store over a SQLite backend (default, standard library only) or a Postgres backend chosen by DATABASE_URL (psycopg v3, installed only by the hosted extra and the Docker image). Finished maps are stored in the database, so after a restart on an empt
 
 ## Notes
 
