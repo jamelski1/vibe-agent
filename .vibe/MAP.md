@@ -32,7 +32,7 @@
 | `vibeagent.evalkit` | `vibeagent/evalkit.py` | Evaluation scaffold: run one modification task twice, with and without the architecture map. | `vibeagent.layer`, `vibeagent.scan` |
 | `vibeagent.functions` | `vibeagent/functions.py` | Repo-wide function index and structural duplicate detection, from the same AST the map uses. | - |
 | `vibeagent.history` | `vibeagent/history.py` | Provenance from git: for each file, what changed, when, and why. | `vibeagent.scan` |
-| `vibeagent.hosted` | `vibeagent/hosted.py` | Hosted Vibe Agent: a multi-user website with Google sign-in, for public GitHub repositories. | `vibeagent`, `vibeagent.evalkit`, `vibeagent.layer`, `vibeagent.watch`, `vibeagent.web` |
+| `vibeagent.hosted` | `vibeagent/hosted.py` | Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for public GitHub repositories. | `vibeagent`, `vibeagent.evalkit`, `vibeagent.layer`, `vibeagent.watch`, `vibeagent.web` |
 | `vibeagent.layer` | `vibeagent/layer.py` | The `.vibe/` architecture map: build it, update it incrementally, check it against the code. | `vibeagent`, `vibeagent.functions`, `vibeagent.history`, `vibeagent.scan` |
 | `vibeagent.scan` | `vibeagent/scan.py` | Find a repository's Python modules and extract architecture facts from each with `ast`. | `vibeagent.functions` |
 | `vibeagent.watch` | `vibeagent/watch.py` | Automatic maintenance: watch a repository and refresh its map when the code changes. | `vibeagent.history`, `vibeagent.layer`, `vibeagent.scan` |

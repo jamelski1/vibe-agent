@@ -33,9 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 42 tests offline: the 2 existing Meta-Harness tests and 40 new ones
+`python -m pytest -q` runs 45 tests offline: the 2 existing Meta-Harness tests and 43 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 6 for the hosted site, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 9 for the hosted site, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -142,18 +142,25 @@ web page's Settings panel has the same switch. This repository has the workflow 
 
 ## Hosted version
 
-`vibe serve` (`vibeagent/hosted.py`) is a multi-user website: sign in with Google, add public
-GitHub repositories by address, browse their maps. Users and repositories are kept in SQLite,
+`vibe serve` (`vibeagent/hosted.py`) is a multi-user website: sign in with GitHub or Google, add
+public GitHub repositories (from dropdowns of your own repositories and branches when signed in
+with GitHub, or by address), browse their maps. An account panel shows the profile, preferences
+and a delete-account control. Users and repositories are kept in SQLite,
 clones on disk, sessions in signed cookies; every data call also needs a per-session page token.
 It reuses the local page in a hosted mode and adds no dependency. Configuration and the Google
 set-up steps are in `README.md`; a `Dockerfile` is included.
 
 State of it:
 
-- **Never run against real Google or on a real host.** Tests use a local stand-in for Google's
-  token and userinfo endpoints and local git repositories in place of GitHub. The endpoint
-  addresses and field names follow Google's documentation but are unverified in practice.
-- **The Dockerfile has not been built.**
+- **Sign-in is tested against stand-ins.** Tests use local stand-ins for Google's and GitHub's
+  OAuth and API endpoints, and local git repositories in place of GitHub. The site is deployed on
+  Render and its public endpoints respond correctly, but a complete real sign-in with either
+  provider has not been confirmed, and GitHub sign-in has never touched the real GitHub.
+- **GitHub access is identity only.** The site asks for `read:user user:email`: no private
+  repositories, no writing. The GitHub token is held in memory, so after a restart the dropdowns
+  fall back to GitHub's public listing, which is rate-limited. Lists show the first 100 entries.
+- **Accounts are per provider.** The same person signing in with GitHub and with Google gets two
+  accounts; they are not linked.
 - **Public repositories only, read-only.** Google sign-in gives no GitHub access, so private
   repositories and committing a map back are out of scope until a GitHub connection is added.
 - **Refresh is by timer, not by push.** Each tracked branch is checked for new commits every

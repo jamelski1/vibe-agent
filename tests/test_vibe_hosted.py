@@ -48,6 +48,56 @@ class FakeGoogle(BaseHTTPRequestHandler):
         self._json(200, PEOPLE[code]) if code in PEOPLE else self._json(401, {})
 
 
+GH_PEOPLE = {"gh-ada": {"id": 501, "login": "ada-dev", "name": "Ada Dev",
+                        "emails": [{"email": "old@example.com", "primary": False, "verified": True},
+                                   {"email": "ada@example.com", "primary": True, "verified": True}]},
+             "gh-noemail": {"id": 502, "login": "ghost", "name": None,
+                            "emails": [{"email": "x@example.com", "primary": True, "verified": False}]}}
+GH_REPOS = [{"full_name": "ada-dev/shop", "default_branch": "main", "private": False},
+            {"full_name": "ada-dev/secret", "default_branch": "main", "private": True},
+            {"full_name": "ada-dev/tools", "default_branch": "trunk", "private": False}]
+
+
+class FakeGitHub(BaseHTTPRequestHandler):
+    """NOT GitHub: answers the OAuth token call and the few REST calls the site makes."""
+    seen = []
+
+    def log_message(self, *a):
+        pass
+
+    def _json(self, status, obj):
+        body = json.dumps(obj).encode()
+        self.send_response(status)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        form = urllib.parse.parse_qs(self.rfile.read(int(self.headers["Content-Length"])).decode())
+        FakeGitHub.seen.append(form)
+        code = form["code"][0]
+        ok = code in GH_PEOPLE and form["client_secret"] == ["gh-secret"]
+        self._json(200, {"access_token": "ght-" + code} if ok else {"error": "bad_verification_code"})
+
+    def do_GET(self):
+        FakeGitHub.seen.append(self.path)
+        code = self.headers.get("Authorization", "").removeprefix("Bearer ght-")
+        person = GH_PEOPLE.get(code)
+        path = self.path.split("?")[0]
+        if path == "/user" and person:
+            self._json(200, {k: person[k] for k in ("id", "login", "name")})
+        elif path == "/user/emails" and person:
+            self._json(200, person["emails"])
+        elif path == "/user/repos" and person:
+            self._json(200, GH_REPOS)
+        elif path == "/users/ada-dev/repos":
+            self._json(200, [r for r in GH_REPOS if not r["private"]])
+        elif path == "/repos/ada-dev/shop/branches":
+            self._json(200, [{"name": "feature/x"}, {"name": "main"}])
+        else:
+            self._json(404, {"message": "Not Found"})
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k):
         return None
@@ -76,10 +126,11 @@ class Browser:
         text = r.read().decode("utf-8")
         return r.status, r.headers, (json.loads(text) if path.startswith("/api") and text else text)
 
-    def sign_in(self, code):
-        _, headers, _ = self.go("/login")
+    def sign_in(self, code, provider="google"):
+        _, headers, _ = self.go("/login/" + provider)
         state = urllib.parse.parse_qs(urllib.parse.urlparse(headers["Location"]).query)["state"][0]
-        status, headers, text = self.go("/auth/callback", code=code, state=state)
+        callback = "/auth/github/callback" if provider == "github" else "/auth/callback"
+        status, headers, text = self.go(callback, code=code, state=state)
         if status == 302:
             page = self.go("/")[2]
             self.token = page.split('const TOKEN = "')[1].split('"')[0]
@@ -91,7 +142,14 @@ def site(tmp_path):
     google = ThreadingHTTPServer(("127.0.0.1", 0), FakeGoogle)
     threading.Thread(target=google.serve_forever, daemon=True).start()
     g = f"http://127.0.0.1:{google.server_address[1]}"
+    github = ThreadingHTTPServer(("127.0.0.1", 0), FakeGitHub)
+    threading.Thread(target=github.serve_forever, daemon=True).start()
+    gh = f"http://127.0.0.1:{github.server_address[1]}"
+    FakeGitHub.seen.clear()
     cfg = hosted.Config({"GOOGLE_CLIENT_ID": "test-client", "GOOGLE_CLIENT_SECRET": "test-secret",
+                         "GITHUB_CLIENT_ID": "gh-client", "GITHUB_CLIENT_SECRET": "gh-secret",
+                         "VIBE_GITHUB_AUTH_URL": gh + "/authorize", "VIBE_GITHUB_TOKEN_URL": gh + "/token",
+                         "VIBE_GITHUB_API_URL": gh,
                          "VIBE_HOSTED_URL": "http://vibe.test", "VIBE_HOSTED_SECRET": SECRET,
                          "VIBE_HOSTED_DATA": str(tmp_path / "data"), "VIBE_HOSTED_ALLOW_LOCAL_REPOS": "1",
                          "VIBE_GOOGLE_AUTH_URL": g + "/auth", "VIBE_GOOGLE_TOKEN_URL": g + "/token",
@@ -100,7 +158,7 @@ def site(tmp_path):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     FakeGoogle.seen.clear()
     yield f"http://127.0.0.1:{srv.server_address[1]}", cfg
-    for s in (srv, google):
+    for s in (srv, google, github):
         s.shutdown()
         s.server_close()
 
@@ -227,7 +285,12 @@ def test_failed_fetch_allowlist_and_configuration(site, tmp_path):
     assert status == 403 and "not been given access" in text
     assert Browser(base).sign_in("code-bob")[0] == 302
 
-    assert hosted.Config({}).problems()[0] == "GOOGLE_CLIENT_ID is not set"
+    assert hosted.Config({}).problems()[0] == "VIBE_HOSTED_URL is not set"
+    assert "no sign-in provider is configured" in hosted.Config({}).problems()[-1]
+    assert "GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set together" in hosted.Config({"GITHUB_CLIENT_ID": "x"}).problems()
+    only_github = hosted.Config({"GITHUB_CLIENT_ID": "a", "GITHUB_CLIENT_SECRET": "b", "VIBE_HOSTED_URL": "https://x",
+                                 "VIBE_HOSTED_SECRET": SECRET})
+    assert only_github.problems() == [] and only_github.providers() == ["github"]
     assert "at least 32 characters" in hosted.Config({"VIBE_HOSTED_SECRET": "short"}).problems()[-1]
     assert cfg.problems() == []
     with pytest.raises(web.ApiError):
@@ -298,3 +361,80 @@ def test_database_from_before_branches_is_upgraded(tmp_path):
     assert store.repos(1) == [{"id": 1, "url": "https://github.com/a/b", "name": "a/b", "branch": "", "head": "",
                                "status": "ready", "error": "", "updated": 1.0}]
     assert store.add_repo(1, "https://github.com/a/b", "a/b", "dev") == 2      # same repo, new branch, now allowed
+
+
+def test_sign_in_with_github_and_pick_repositories(site, tmp_path):
+    base, cfg = site
+    b = Browser(base)
+    page = b.go("/")[2]
+    assert 'const PROVIDERS = ["google", "github"];' in page
+    assert 'id="signin-github"' in page and "Sign in with GitHub" in page and 'id="signin-google"' in page
+
+    status, headers, _ = b.go("/login/github")
+    sent = urllib.parse.parse_qs(urllib.parse.urlparse(headers["Location"]).query)
+    assert status == 302 and headers["Location"].startswith(cfg.gh_auth_url + "?")
+    assert sent["client_id"] == ["gh-client"] and sent["redirect_uri"] == ["http://vibe.test/auth/github/callback"]
+    assert sent["scope"] == ["read:user user:email"]                     # identity only: no repo scope
+    assert b.go("/auth/github/callback", code="gh-ada", state="forged")[0] == 400
+    assert b.go("/auth/callback", code="gh-ada", state=sent["state"][0])[0] == 502   # a GitHub code is no use at Google's door
+
+    assert b.sign_in("gh-ada", "github")[0] == 302
+    assert 'const USER = "ada@example.com";' in b.go("/")[2]              # the primary verified address
+    me = b.go("/api/me")[2]
+    assert (me["name"], me["email"], me["provider"], me["login"]) == ("Ada Dev", "ada@example.com", "github", "ada-dev")
+    assert me["repos"] == 0 and me["max_repos"] == hosted.MAX_REPOS_PER_USER
+
+    repos = b.go("/api/github/repos")[2]["repos"]
+    assert repos == [{"full_name": "ada-dev/shop", "default_branch": "main"},
+                     {"full_name": "ada-dev/tools", "default_branch": "trunk"}]   # the private one is never offered
+    assert b.go("/api/github/branches", repo="ada-dev/shop")[2] == {"branches": ["feature/x", "main"]}
+    assert b.go("/api/github/branches", repo="../../user")[0] == 400
+    assert b.go("/api/github/branches", repo="ada-dev/missing")[0] == 502
+
+    # a Google account is a separate account, with no GitHub picker
+    g = Browser(base)
+    g.sign_in("code-ada")
+    assert g.go("/api/me")[2]["provider"] == "google"
+    status, _, out = g.go("/api/github/repos")
+    assert status == 409 and "Sign in with GitHub" in out["error"]
+
+    status, text = Browser(base).sign_in("gh-noemail", "github")
+    assert status == 403 and "verified primary email" in text
+    assert Browser(base).sign_in("gh-nobody", "github")[0] == 502
+    cfg.allowed = {"someone-else@example.com"}
+    assert Browser(base).sign_in("gh-ada", "github")[0] == 403
+
+
+def test_delete_account_removes_everything(site, tmp_path):
+    base, cfg = site
+    origin = evalkit.build_workspace(TASK_DIR, TASK, tmp_path / "shop")
+    b = Browser(base)
+    b.sign_in("gh-ada", "github")
+    b.go("/api/repos", body={"url": str(origin)})
+    rid = wait_ready(b)[0]["id"]
+    clone = cfg.data / "repos" / str(rid)
+    assert clone.is_dir() and b.go("/api/me")[2]["repos"] == 1
+
+    assert b.go("/api/account/delete", body={}, token=False)[0] == 403    # needs the page token like any change
+    assert b.go("/api/account/delete", body={})[0] == 200
+    assert "vibe_session" not in b.cookies and not clone.exists()
+    store = hosted.Store(cfg.data)
+    assert store.repos(1) == [] and store.user(1) is None
+
+    assert b.sign_in("gh-ada", "github")[0] == 302                        # signing in again starts a fresh, empty account
+    assert b.go("/api/repos")[2] == {"repos": []}
+
+
+def test_only_configured_providers_are_offered(tmp_path):
+    cfg = hosted.Config({"GOOGLE_CLIENT_ID": "a", "GOOGLE_CLIENT_SECRET": "b", "VIBE_HOSTED_URL": "http://vibe.test",
+                         "VIBE_HOSTED_SECRET": SECRET, "VIBE_HOSTED_DATA": str(tmp_path / "d"), "VIBE_HOSTED_REFRESH_MINUTES": "0"})
+    srv = hosted.make_server(cfg, port=0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        b = Browser(f"http://127.0.0.1:{srv.server_address[1]}")
+        assert 'const PROVIDERS = ["google"];' in b.go("/")[2]
+        assert b.go("/login/github")[0] == 404 and b.go("/login/google")[0] == 302 and b.go("/login")[0] == 302
+        assert b.go("/auth/github/callback", code="x", state="y")[0] == 400
+    finally:
+        srv.shutdown()
+        srv.server_close()

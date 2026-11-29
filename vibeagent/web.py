@@ -294,7 +294,7 @@ def make_server(port: int = 0, token: str | None = None) -> ThreadingHTTPServer:
             if url.path == "/":
                 if self._allowed(api=False):
                     page = PAGE.read_text(encoding="utf-8").replace("{{TOKEN}}", token).replace("{{VERSION}}", __version__)
-                    page = page.replace("{{MODE}}", "local").replace("{{USER}}", '""')
+                    page = page.replace("{{MODE}}", "local").replace("{{USER}}", '""').replace("{{PROVIDERS}}", "[]")
                     self._send(200, page.encode("utf-8"), "text/html; charset=utf-8")
             elif url.path == "/background.webp":
                 if self._allowed(api=False):

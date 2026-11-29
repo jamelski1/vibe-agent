@@ -1,4 +1,4 @@
-"""Hosted Vibe Agent: a multi-user website with Google sign-in, for public GitHub repositories.
+"""Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for public GitHub repositories.
 
 `vibe serve` runs it. A signed-in developer adds a public GitHub repository by URL; the server
 clones it, builds its architecture map, and shows it in the same viewer as `vibe web`. It is
@@ -6,6 +6,9 @@ read-only towards GitHub: nothing is pushed anywhere. Repository code is parsed,
 
 Configuration comes from the environment:
     GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET   OAuth client from the Google Cloud console
+    GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET   OAuth App from GitHub's developer settings
+                          (at least one of the two providers must be configured; the GitHub
+                          app's callback is <site>/auth/github/callback)
     VIBE_HOSTED_URL       public address of the site, e.g. https://vibe.example.com
                           (its /auth/callback must be an authorised redirect URI of the client)
     VIBE_HOSTED_SECRET    long random string; signs session cookies
@@ -18,6 +21,9 @@ Configuration comes from the environment:
 Sign-in is the OAuth authorisation-code flow. The server exchanges the code with Google directly
 and reads the user's verified email from Google's userinfo endpoint over TLS, so no token
 signature has to be checked here and nothing beyond the standard library is needed.
+GitHub sign-in works the same way and asks only for the person's identity and email
+(`read:user user:email`): no access to private repositories and no write access. The GitHub token
+is kept in memory only, to list that person's public repositories and branches for the pickers.
 It expects to sit behind a proxy that terminates HTTPS, as hosting platforms provide.
 """
 from __future__ import annotations
@@ -57,6 +63,8 @@ class Config:
         env = os.environ if env is None else env
         self.client_id = env.get("GOOGLE_CLIENT_ID", "")
         self.client_secret = env.get("GOOGLE_CLIENT_SECRET", "")
+        self.gh_client_id = env.get("GITHUB_CLIENT_ID", "")
+        self.gh_client_secret = env.get("GITHUB_CLIENT_SECRET", "")
         self.base_url = env.get("VIBE_HOSTED_URL", "").rstrip("/")
         self.secret = env.get("VIBE_HOSTED_SECRET", "")
         self.data = Path(env.get("VIBE_HOSTED_DATA", "hosted-data")).resolve()
@@ -70,12 +78,26 @@ class Config:
         self.auth_url = env.get("VIBE_GOOGLE_AUTH_URL", "https://accounts.google.com/o/oauth2/v2/auth")
         self.token_url = env.get("VIBE_GOOGLE_TOKEN_URL", "https://oauth2.googleapis.com/token")
         self.userinfo_url = env.get("VIBE_GOOGLE_USERINFO_URL", "https://openidconnect.googleapis.com/v1/userinfo")
+        self.gh_auth_url = env.get("VIBE_GITHUB_AUTH_URL", "https://github.com/login/oauth/authorize")
+        self.gh_token_url = env.get("VIBE_GITHUB_TOKEN_URL", "https://github.com/login/oauth/access_token")
+        self.gh_api_url = env.get("VIBE_GITHUB_API_URL", "https://api.github.com").rstrip("/")
         self.allow_local_repos = env.get("VIBE_HOSTED_ALLOW_LOCAL_REPOS") == "1"  # tests only
+
+    def providers(self) -> list[str]:
+        """Sign-in providers that are fully configured."""
+        return [name for name, a, b in (("google", self.client_id, self.client_secret),
+                                        ("github", self.gh_client_id, self.gh_client_secret)) if a and b]
 
     def problems(self) -> list[str]:
         out = [f"{name} is not set" for name, value in (
-            ("GOOGLE_CLIENT_ID", self.client_id), ("GOOGLE_CLIENT_SECRET", self.client_secret),
             ("VIBE_HOSTED_URL", self.base_url), ("VIBE_HOSTED_SECRET", self.secret)) if not value]
+        for a, b, av, bv in (("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", self.client_id, self.client_secret),
+                             ("GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", self.gh_client_id, self.gh_client_secret)):
+            if bool(av) != bool(bv):
+                out.append(f"{a} and {b} must be set together")
+        if not self.providers():
+            out.append("no sign-in provider is configured: set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, "
+                       "or GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET")
         if self.secret and len(self.secret) < 32:
             out.append("VIBE_HOSTED_SECRET must be at least 32 characters")
         return out
@@ -125,6 +147,10 @@ class Store:
                 " url TEXT NOT NULL, name TEXT NOT NULL, status TEXT NOT NULL, error TEXT NOT NULL DEFAULT '',"
                 " updated REAL NOT NULL, branch TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '',"
                 " UNIQUE(user_id, url, branch));")
+            have = {r["name"] for r in db.execute("PRAGMA table_info(users)")}
+            for col in ("provider TEXT NOT NULL DEFAULT 'google'", "login TEXT NOT NULL DEFAULT ''"):
+                if col.split()[0] not in have:  # database from before GitHub sign-in existed
+                    db.execute(f"ALTER TABLE users ADD COLUMN {col}")
             if "branch" not in {r["name"] for r in db.execute("PRAGMA table_info(repos)")}:
                 # database from before branches existed: rebuild the table with the new columns and key
                 db.executescript(
@@ -141,17 +167,28 @@ class Store:
         db.row_factory = sqlite3.Row
         return db
 
-    def upsert_user(self, sub: str, email: str, name: str) -> int:
+    def upsert_user(self, sub: str, email: str, name: str, provider: str = "google", login: str = "") -> int:
+        """Create or refresh an account. `sub` is the provider's stable id for the person (the column is
+        named for Google, the first provider; GitHub accounts are stored as "github:<id>")."""
         with self._db() as db:
-            db.execute("INSERT INTO users (google_sub, email, name, created) VALUES (?, ?, ?, ?) "
-                       "ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name",
-                       (sub, email, name, time.time()))
+            db.execute("INSERT INTO users (google_sub, email, name, created, provider, login) VALUES (?, ?, ?, ?, ?, ?) "
+                       "ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name, "
+                       "login = excluded.login", (sub, email, name, time.time(), provider, login))
             return db.execute("SELECT id FROM users WHERE google_sub = ?", (sub,)).fetchone()["id"]
 
     def user(self, user_id: int) -> dict | None:
         with self._db() as db:
-            row = db.execute("SELECT id, email, name FROM users WHERE id = ?", (user_id,)).fetchone()
+            row = db.execute("SELECT id, email, name, provider, login, created FROM users WHERE id = ?",
+                             (user_id,)).fetchone()
         return dict(row) if row else None
+
+    def delete_user(self, user_id: int) -> list[int]:
+        """Remove an account and its repository records. Returns the repository ids, so clones can go too."""
+        with self._db() as db:
+            ids = [r["id"] for r in db.execute("SELECT id FROM repos WHERE user_id = ?", (user_id,))]
+            db.execute("DELETE FROM repos WHERE user_id = ?", (user_id,))
+            db.execute("DELETE FROM users WHERE id = ?", (user_id,))
+        return ids
 
     def repos(self, user_id: int) -> list[dict]:
         with self._db() as db:
@@ -330,6 +367,70 @@ def google_identity(cfg: Config, code: str) -> dict:
     return {"sub": str(info["sub"]), "email": info["email"], "name": info.get("name") or info["email"]}
 
 
+# ----------------------------------------------------------------- GitHub sign-in
+
+GITHUB_SCOPE = "read:user user:email"   # identity only: no private repositories, no write access
+FULL_NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
+
+
+def github_login_url(cfg: Config, state: str) -> str:
+    return cfg.gh_auth_url + "?" + urllib.parse.urlencode({
+        "client_id": cfg.gh_client_id, "redirect_uri": cfg.base_url + "/auth/github/callback",
+        "scope": GITHUB_SCOPE, "state": state})
+
+
+def _github_get(cfg: Config, path: str, token: str = ""):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "vibe-agent"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    with urllib.request.urlopen(urllib.request.Request(cfg.gh_api_url + path, headers=headers), timeout=20) as r:
+        return json.loads(r.read())
+
+
+def github_identity(cfg: Config, code: str) -> dict:
+    """Exchange an authorisation code for the signed-in person's GitHub identity and access token."""
+    form = urllib.parse.urlencode({"client_id": cfg.gh_client_id, "client_secret": cfg.gh_client_secret, "code": code,
+                                   "redirect_uri": cfg.base_url + "/auth/github/callback"}).encode()
+    try:
+        req = urllib.request.Request(cfg.gh_token_url, data=form, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            token = json.loads(r.read())["access_token"]   # GitHub reports a bad code as 200 with no token
+        user = _github_get(cfg, "/user", token)
+        emails = _github_get(cfg, "/user/emails", token)
+        email = next((e["email"] for e in emails if e.get("primary") and e.get("verified")), "")
+        uid, login = user["id"], user["login"]
+    except (urllib.error.URLError, ValueError, KeyError, TypeError, TimeoutError):
+        raise web.ApiError("GitHub sign-in did not complete. Please try again.", 502) from None
+    if not email:
+        raise web.ApiError("GitHub did not confirm a verified primary email address for this account.", 403)
+    if cfg.allowed and email.lower() not in cfg.allowed:
+        raise web.ApiError("This account has not been given access to this site.", 403)
+    return {"sub": f"github:{uid}", "email": email, "name": user.get("name") or login, "login": login, "token": token}
+
+
+def github_repos(cfg: Config, login: str, token: str = "") -> list[dict]:
+    """The person's public repositories, most recently pushed first (the first 100)."""
+    path = ("/user/repos?per_page=100&sort=pushed&visibility=public" if token
+            else f"/users/{urllib.parse.quote(login)}/repos?per_page=100&sort=pushed")
+    try:
+        rows = _github_get(cfg, path, token)
+        return [{"full_name": r["full_name"], "default_branch": r.get("default_branch") or ""}
+                for r in rows if not r.get("private") and FULL_NAME.fullmatch(r.get("full_name", ""))]
+    except (urllib.error.URLError, ValueError, KeyError, TypeError, TimeoutError):
+        raise web.ApiError("Could not read your repositories from GitHub. Paste an address instead.", 502) from None
+
+
+def github_branches(cfg: Config, full_name: str, token: str = "") -> list[str]:
+    """Branch names of one public repository (the first 100)."""
+    if not FULL_NAME.fullmatch(full_name or ""):
+        raise web.ApiError("That is not a repository name.")
+    try:
+        rows = _github_get(cfg, f"/repos/{full_name}/branches?per_page=100", token)
+        return [r["name"] for r in rows if BRANCH.fullmatch(r.get("name", ""))]
+    except (urllib.error.URLError, ValueError, KeyError, TypeError, TimeoutError):
+        raise web.ApiError("Could not read that repository's branches from GitHub.", 502) from None
+
+
 # ------------------------------------------------------------------------ server
 
 VIEWS = {"/api/status": lambda p, q: web.status(p), "/api/modules": lambda p, q: web.modules(p),
@@ -340,6 +441,7 @@ VIEWS = {"/api/status": lambda p, q: web.status(p), "/api/modules": lambda p, q:
 def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
     store = Store(cfg.data)
     secure = cfg.base_url.startswith("https://")
+    gh_tokens: dict[int, str] = {}   # user id -> GitHub token; memory only, gone on restart
 
     def cookie(name: str, value: str, max_age: int) -> str:
         return (f"{name}={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={max_age}" + ("; Secure" if secure else ""))
@@ -416,25 +518,52 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                 page = (web.PAGE.read_text(encoding="utf-8")
                         .replace("{{TOKEN}}", csrf_token(cfg.secret, user["id"]) if user else "")
                         .replace("{{VERSION}}", __version__).replace("{{MODE}}", "hosted")
-                        .replace("{{USER}}", json.dumps(user["email"] if user else "").replace("<", "\\u003c")))
+                        .replace("{{USER}}", json.dumps(user["email"] if user else "").replace("<", "\\u003c"))
+                        .replace("{{PROVIDERS}}", json.dumps(cfg.providers())))
                 self._send(200, page.encode("utf-8"), "text/html; charset=utf-8")
-            elif url.path == "/login":
+            elif url.path in ("/login", "/login/google", "/login/github"):
+                provider = "github" if url.path.endswith("github") else "google"
+                if provider not in cfg.providers():
+                    self._send(404, b"That sign-in method is not set up on this site.", "text/plain")
+                    return
                 state = secrets.token_urlsafe(24)
-                self._redirect(google_login_url(cfg, state), [("Set-Cookie", cookie("vibe_oauth", state, 600))])
-            elif url.path == "/auth/callback":
+                to = github_login_url(cfg, state) if provider == "github" else google_login_url(cfg, state)
+                self._redirect(to, [("Set-Cookie", cookie("vibe_oauth", state, 600))])
+            elif url.path in ("/auth/callback", "/auth/github/callback"):
+                provider = "github" if "github" in url.path else "google"
                 expected = self._cookies().get("vibe_oauth", "")
-                if not expected or not hmac.compare_digest(q("state"), expected) or not q("code"):
+                if provider not in cfg.providers() or not expected or not hmac.compare_digest(q("state"), expected) \
+                        or not q("code"):
                     self._send(400, b"Sign-in could not be verified. Go back and try again.", "text/plain")
                     return
                 try:
-                    who = google_identity(cfg, q("code"))
+                    who = github_identity(cfg, q("code")) if provider == "github" else google_identity(cfg, q("code"))
                 except web.ApiError as e:
                     self._send(e.status, str(e).encode("utf-8"), "text/plain; charset=utf-8",
                                [("Set-Cookie", cookie("vibe_oauth", "", 0))])
                     return
-                uid = store.upsert_user(who["sub"], who["email"], who["name"])
+                uid = store.upsert_user(who["sub"], who["email"], who["name"], provider, who.get("login", ""))
+                if who.get("token"):
+                    gh_tokens[uid] = who["token"]
                 self._redirect("/", [("Set-Cookie", cookie("vibe_session", make_session(cfg.secret, uid), SESSION_DAYS * 86400)),
                                      ("Set-Cookie", cookie("vibe_oauth", "", 0))])
+            elif url.path == "/api/me":
+                user = self._api_user()
+                if user:
+                    self._json(200, {"name": user["name"], "email": user["email"], "provider": user["provider"],
+                                     "login": user["login"], "created": user["created"],
+                                     "repos": len(store.repos(user["id"])), "max_repos": MAX_REPOS_PER_USER})
+            elif url.path in ("/api/github/repos", "/api/github/branches"):
+                user = self._api_user()
+                if user:
+                    def pick():
+                        if user["provider"] != "github":
+                            raise web.ApiError("Sign in with GitHub to pick from your repositories.", 409)
+                        token = gh_tokens.get(user["id"], "")
+                        if url.path.endswith("repos"):
+                            return {"repos": github_repos(cfg, user["login"], token)}
+                        return {"branches": github_branches(cfg, q("repo"), token)}
+                    self._run(pick)
             elif url.path == "/api/repos":
                 user = self._api_user()
                 if user:
@@ -454,7 +583,7 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
 
         def do_POST(self) -> None:
             path = urllib.parse.urlparse(self.path).path
-            if path not in ("/logout", "/api/repos", "/api/repos/refresh", "/api/repos/remove"):
+            if path not in ("/logout", "/api/repos", "/api/repos/refresh", "/api/repos/remove", "/api/account/delete"):
                 self._json(404, {"error": "Not found."})
                 return
             user = self._api_user()
@@ -470,7 +599,11 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
             except ValueError:
                 self._json(400, {"error": "Request body must be a small JSON object."})
                 return
-            if path == "/logout":
+            if path in ("/logout", "/api/account/delete"):
+                gh_tokens.pop(user["id"], None)
+                if path == "/api/account/delete":   # the account, its repository list and every clone
+                    for rid in store.delete_user(user["id"]):
+                        _rmtree(store.clone_dir(rid))
                 self._send(200, b"{}", "application/json", [("Set-Cookie", cookie("vibe_session", "", 0))])
                 return
 

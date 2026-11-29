@@ -78,9 +78,11 @@ in each. Re-running `vibe init` refreshes the pointer in place.
 
 ## Hosted version
 
-`vibe serve` runs Vibe Agent as a website for several people. A developer signs in with Google,
-adds a public GitHub repository by its address, and browses its map in the same viewer as
-`vibe web`. The server clones the repository, reads its Python files without running them, and
+`vibe serve` runs Vibe Agent as a website for several people. A developer signs in with GitHub or
+Google, adds a public GitHub repository, and browses its map in the same viewer as `vibe web`.
+Someone signed in with GitHub picks the repository and branch from dropdowns of their own public
+repositories; anyone can paste an address instead. An account panel shows who is signed in, holds
+display preferences, and can delete the account with everything the site holds for it. The server clones the repository, reads its Python files without running them, and
 never writes to GitHub. Each person sees only the repositories they added.
 
 To track a particular branch, fill in the Branch box or paste GitHub's branch address
@@ -88,10 +90,14 @@ To track a particular branch, fill in the Branch box or paste GitHub's branch ad
 repository can be added once per branch. Tracked branches are checked for new commits on a timer
 and re-mapped when they move, and the owner can press Refresh at any time.
 
-Sign-in only identifies the person. It gives no access to GitHub, which is why this version is
-limited to public repositories and cannot commit a map back; use `vibe ci install` for that.
+Sign-in only identifies the person. GitHub sign-in asks for identity and email only
+(`read:user user:email`), so this version is limited to public repositories and cannot commit a
+map back; use `vibe ci install` for that. A GitHub account and a Google account with the same
+email are separate accounts.
 
-To run it you need a Google OAuth client:
+Configure at least one sign-in provider. For GitHub, create an OAuth App under Settings >
+Developer settings > OAuth Apps, with `<your site address>/auth/github/callback` as its
+authorization callback URL. For Google you need an OAuth client:
 
 1. In the Google Cloud console, create a project and configure the OAuth consent screen.
 2. Under Credentials, create an OAuth client ID of type *Web application*.
@@ -102,7 +108,8 @@ Then set these and start it:
 
 | Variable | Meaning |
 |---|---|
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | From the OAuth client. Keep the secret out of the repository. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | From the Google OAuth client. Keep the secret out of the repository. |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | From the GitHub OAuth App. Same care with the secret. |
 | `VIBE_HOSTED_URL` | The site's public address, e.g. `https://vibe.example.com`. |
 | `VIBE_HOSTED_SECRET` | A random string of at least 32 characters; signs session cookies. |
 | `VIBE_HOSTED_DATA` | Folder for the database and clones (default `./hosted-data`). Must persist. |
