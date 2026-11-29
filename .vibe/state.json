@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "7a3298708320c4a752471be0f06660a56c514935",
+ "head": "180c50531d3726c75557ebebf4add12552d12609",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2498,9 +2498,15 @@
    "name": "tests.test_vibe_web",
    "path": "tests/test_vibe_web.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "180c505",
+      "what": "Web: label the manual refresh as Maintenance and report its outcome",
+      "why": ""
+     },
      {
       "date": "2026-11-29",
       "hash": "59e4b22",

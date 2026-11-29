@@ -37,8 +37,9 @@ _No test module imports this module._
 
 ## Change history
 
-1 commit(s) since 2026-11-29. Most recent first:
+2 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `180c505` Web: label the manual refresh as Maintenance and report its outcome
 - 2026-11-29 `59e4b22` Add vibe web: local web interface for pointing vibe at a repository — One page served on 127.0.0.1 to choose a repository (typed or browsed), generate or update its map, and inspect modules, function search, duplicates and map-versus-code drift. Standard library only. The server binds to loopback, checks the Host header and requires a per-run token, because it writes 
 
 ## Notes
