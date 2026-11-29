@@ -1,0 +1,24 @@
+# Render blueprint for the hosted site (`vibe serve`). In Render: New > Blueprint, pick this repo.
+# Values marked `sync: false` are asked for in the dashboard and never stored in this file.
+services:
+  - type: web
+    name: vibe-agent
+    runtime: docker
+    branch: metadata-layer
+    plan: starter            # a persistent disk needs a paid plan; see README
+    healthCheckPath: /healthz
+    envVars:
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: VIBE_HOSTED_URL          # the service's public address, e.g. https://vibe-agent.onrender.com
+        sync: false
+      - key: VIBE_HOSTED_ALLOWED_EMAILS
+        sync: false
+      - key: VIBE_HOSTED_SECRET
+        generateValue: true
+    disk:
+      name: vibe-data
+      mountPath: /data
+      sizeGB: 1

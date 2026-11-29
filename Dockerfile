@@ -7,8 +7,8 @@ COPY pyproject.toml README.md LICENSE ./
 COPY vibeagent ./vibeagent
 COPY metaharness ./metaharness
 RUN pip install --no-cache-dir .
-RUN useradd --create-home vibe && mkdir /data && chown vibe /data
-USER vibe
-ENV VIBE_HOSTED_DATA=/data PORT=8080
+RUN useradd --create-home vibe && mkdir /data
+ENV VIBE_HOSTED_DATA=/data
 EXPOSE 8080
-CMD ["vibe", "serve"]
+# A mounted disk arrives owned by root, so hand /data to the unprivileged user at start, then drop to it.
+CMD ["sh", "-c", "chown -R vibe /data && exec su vibe -s /bin/sh -c 'exec python -m vibeagent serve'"]
