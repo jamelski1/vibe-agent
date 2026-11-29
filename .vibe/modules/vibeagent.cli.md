@@ -31,7 +31,7 @@ vibe — generate, maintain and evaluate a repository's architecture map.
 
 ## Tested by
 
-_No test module imports this module._
+- `tests.test_vibe_docs` — uses `__file__`
 
 ## Change history
 

@@ -175,6 +175,14 @@ Tools: `list_repositories`, `get_architecture_map`, `get_module`, `find_function
 `list_duplicates`, `add_repository`, `refresh_repository`, `remove_repository`. Read tools return
 the same Markdown that `vibe` writes into a repository's `.vibe/` folder.
 
+## Documentation
+
+Both `vibe web` and the hosted site serve the user documentation at `/docs`: quickstarts, the map
+format, keeping maps current, accounts, the REST API, the MCP server, a command reference,
+self-hosting and known limits. The pages are Markdown files in `vibeagent/docs_pages/`; add a page
+by writing the file and listing it in `NAV` in `vibeagent/docs.py`. Each page is also served as
+Markdown at `/docs/<page>.md`, and `/llms.txt` lists them for AI agents.
+
 `SUMMARY.md` describes what is built, what is still a stub, and how to run the evaluation.
 `PLAN.md` is the design. This repository is mapped with its own tool; see `.vibe/`.
 

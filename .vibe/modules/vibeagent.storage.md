@@ -62,6 +62,7 @@ Persistence for the hosted site: one `Store`, two interchangeable database backe
 
 ## Tested by
 
+- `tests.test_vibe_docs` — uses `MAX_KEYS`, `MAX_REPOS_PER_USER`
 - `tests.test_vibe_storage` — uses `MAX_REPOS_PER_USER`, `StorageError`, `Store`
 
 ## Change history

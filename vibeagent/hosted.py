@@ -59,7 +59,7 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import __version__, api, evalkit, layer, storage, watch, web
+from . import __version__, api, docs, evalkit, layer, storage, watch, web
 
 GITHUB_URL = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:/tree/(.+?))?/?")
 BRANCH = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]{0,199}")
@@ -514,6 +514,9 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
             q = lambda key: qs.get(key, [""])[0]
             if url.path == "/healthz":
                 self._send(200, b"ok", "text/plain")
+            elif docs.respond(url.path, cfg.base_url) is not None:   # public: the documentation needs no sign-in
+                status, ctype, body = docs.respond(url.path, cfg.base_url)
+                self._send(status, body.encode("utf-8"), ctype, [("Cache-Control", "public, max-age=300")])
             elif url.path == "/background.webp":
                 self._send(200, web.BACKGROUND.read_bytes(), "image/webp", [("Cache-Control", "public, max-age=86400")])
             elif url.path == "/":

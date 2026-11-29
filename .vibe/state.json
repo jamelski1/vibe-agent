@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "26df400a305f12024aa6db1ed068263f9d32fe8b",
+ "head": "17f126ecd308e9b06533d0dc546a79978050f463",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2380,6 +2380,161 @@
    "responsibility_source": "docstring",
    "sha": "ecfef3f4e36428af",
    "summary": "Offline tests for the GitHub Actions workflow generator."
+  },
+  "tests.test_vibe_docs": {
+   "depends_on": {
+    "vibeagent.api": [
+     "RATE_LIMIT",
+     "TOOLS"
+    ],
+    "vibeagent.cli": [
+     "__file__"
+    ],
+    "vibeagent.docs": [
+     "COMMON_TASKS",
+     "DIR",
+     "NAV",
+     "PAGES",
+     "llms_txt",
+     "markdown",
+     "page",
+     "render_markdown"
+    ],
+    "vibeagent.hosted": [
+     "Config",
+     "MAX_CLONE_BYTES",
+     "__file__",
+     "make_server"
+    ],
+    "vibeagent.storage": [
+     "MAX_KEYS",
+     "MAX_REPOS_PER_USER"
+    ],
+    "vibeagent.web": [
+     "make_server"
+    ]
+   },
+   "external": [
+    "pathlib",
+    "pytest",
+    "re",
+    "test_vibe_hosted",
+    "threading",
+    "urllib"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 16,
+     "name": "get",
+     "shape": "96cb4f8ce2e68716",
+     "signature": "get(base, path, host=None)",
+     "size": 55,
+     "sketch": "000ef78e04013e7a08367dff0c35be200faca0841c884261251db1e030d49afd3776d63c44f202aa46543558479809974a41b0aa4d1f7ce0556081815fdf385166b326ad70d7c1377a4178817de762c67fbe315589aaa68689e11b7a8a7c128a8eccae788fe043ed945731059f1bc95aa808454badfb79a5afb32b6cbb047a2a"
+    },
+    {
+     "doc": "",
+     "line": 25,
+     "name": "test_renderer_handles_the_markdown_the_pages_use",
+     "shape": "14655a68c2c53683",
+     "signature": "test_renderer_handles_the_markdown_the_pages_use()",
+     "size": 159,
+     "sketch": "079fda8d08f20d080a38bb8e0bf73fa90c8a2f7f0e1b95f01a55406e24189e2927b0ab8527d8935a27d8bb5e28a426292a69a59f2b7f3fc82cf10c9e3146747c39ae642b407cc54745238d9048615bcc49b580ee4a3e77b14c78c418537d7101538807eb5518223556e1e9b85830e5515b9e937f5d3d653564f251f368378299"
+    },
+    {
+     "doc": "",
+     "line": 51,
+     "name": "test_every_page_exists_renders_and_links_only_to_real_pages",
+     "shape": "978ac3193650a553",
+     "signature": "test_every_page_exists_renders_and_links_only_to_real_pages()",
+     "size": 396,
+     "sketch": "00bdf64f01da66710337855a04afe17a0578ef7b05b8eb4406a5782d079fda8d08b9222308f1bad70b82ede20bf73fa90c0808440fe6e0551000939d13ced28d1457ed4614dcde301638f673180dc9871a35c8e31b2ffe401b3f22391bfb45201c2f65fe1dd86b171ddde23a1f39e5912096163020f496fd21201e652181e8a4"
+    },
+    {
+     "doc": "Spot checks that would catch the docs drifting from the code.",
+     "line": 87,
+     "name": "test_what_the_pages_say_matches_the_product",
+     "shape": "35a0127610559560",
+     "signature": "test_what_the_pages_say_matches_the_product()",
+     "size": 188,
+     "sketch": "00b7d6780337855a03965dda0396d1f606a5782d0d58bc370e0f8e2c0ee0e4290ef380041457ed4614dcde30183c16171bfb45201dd86b1722c06a2a24844319287f0ee32949094e2cb9e97a2dfd002f2fd2746a30216dc5329aef9f33930e9e37a171f8386ae26838eda4b339ae5df63dcdbb203e5179f93f66fcb5407cc547"
+    },
+    {
+     "doc": "",
+     "line": 110,
+     "name": "test_docs_are_served_by_the_local_page",
+     "shape": "1d8dc47947f9d23f",
+     "signature": "test_docs_are_served_by_the_local_page(tmp_path)",
+     "size": 176,
+     "sketch": "0131ccfe0210f99e0807081208c2833908d041a908e89ed00a7daca30af662520bf73fa90d0b4f440d55c0780d663b840ed7e4d10fe6e055119bd93b1333048e173678c2198076b119ea77761a08748f1b5f6a951da15647219f1ee623ad4b62240052ba24f9b92a272615fe2756bc132985c97a2c37f32f2cc4ea632edfb0dc"
+    },
+    {
+     "doc": "",
+     "line": 133,
+     "name": "test_docs_are_public_on_the_hosted_site",
+     "shape": "057549c104a38ffd",
+     "signature": "test_docs_are_public_on_the_hosted_site(tmp_path)",
+     "size": 145,
+     "sketch": "080708120875466a08acc0b908e89ed00a7daca30af662520d0b4f440d55c0780f1660df0fe6e055119bd93b16b3458319d2adbd19ea777619f622201a08748f1ccfd7ae1da156471df5543a1f26e4221f929ea1219f1ee622537e20228336a224f9b92a272615fe2a560a6f2c37f32f30216dc532d27a6333a4709a34bf8885"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SITE",
+     "signature": "SITE"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "get",
+     "signature": "get(base, path, host=None)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_renderer_handles_the_markdown_the_pages_use",
+     "signature": "test_renderer_handles_the_markdown_the_pages_use()"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_every_page_exists_renders_and_links_only_to_real_pages",
+     "signature": "test_every_page_exists_renders_and_links_only_to_real_pages()"
+    },
+    {
+     "doc": "Spot checks that would catch the docs drifting from the code.",
+     "kind": "function",
+     "name": "test_what_the_pages_say_matches_the_product",
+     "signature": "test_what_the_pages_say_matches_the_product()"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_docs_are_served_by_the_local_page",
+     "signature": "test_docs_are_served_by_the_local_page(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_docs_are_public_on_the_hosted_site",
+     "signature": "test_docs_are_public_on_the_hosted_site(tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 149,
+   "name": "tests.test_vibe_docs",
+   "path": "tests/test_vibe_docs.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for the documentation section: the Markdown renderer, every page, and both servers.",
+   "responsibility_source": "docstring",
+   "sha": "ee1410f9034e7102",
+   "summary": "Offline tests for the documentation section: the Markdown renderer, every page, and both servers."
   },
   "tests.test_vibe_eval": {
    "depends_on": {
@@ -5233,6 +5388,189 @@
    "sha": "7422e0e234771034",
    "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
   },
+  "vibeagent.docs": {
+   "depends_on": {
+    "vibeagent": [
+     "__version__"
+    ]
+   },
+   "external": [
+    "__future__",
+    "html",
+    "pathlib",
+    "re"
+   ],
+   "functions": [
+    {
+     "doc": "Escape, then apply the three inline forms. Code spans are set aside so nothing inside them changes.",
+     "line": 67,
+     "name": "_inline",
+     "shape": "8951bcccd2ea308d",
+     "signature": "_inline(text: str) -> str",
+     "size": 84,
+     "sketch": "035535c103d98d2f0596dd7608e6d09d09b3d91b0a75bb6617a60ce21bfdc61021b037a52254d2a7228336a223c4e9202be16b2230dee10e333d9678338bd744350cd64135ac031b36afb4e538917c1639d661d33a51e1563ab1f1663c68c34d4b19382f5349c26b54133bfe584b768260afd4d061cbc57264e045b767a4e210"
+    },
+    {
+     "doc": "",
+     "line": 81,
+     "name": "_slug",
+     "shape": "cb5c9715849c00d3",
+     "signature": "_slug(text: str) -> str",
+     "size": 17,
+     "sketch": "2cc2fe257702e5867d76f1988e0cbbba9e8e11a4a23a6a4fa624e60aaa4d9e40c2ae3403ce41c4eee0656430e54e8becef6ad642"
+    },
+    {
+     "doc": "HTML for a page, and its second-level headings as (id, text) for the \"on this page\" list.",
+     "line": 85,
+     "name": "render_markdown",
+     "shape": "b0c6b34ddea81123",
+     "signature": "render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]",
+     "size": 662,
+     "sketch": "00f4a6c70179734001a52538024bb6c5025c43c2028676b502d2e88902d941850305ec52038f8374043f0ef50476eac104f19e7b0539283a0572588a072ff42907aad4fd07b6565e0846f83708754a2c088ab99c08c7f94208cb6891092b00c109427b4209aa26b509b3d91b0a8c69980b19f7360d4c22e80d5a36750e77c1c5"
+    },
+    {
+     "doc": "A page's Markdown with the site address filled in, or None if there is no such page.",
+     "line": 159,
+     "name": "source",
+     "shape": "58c07741ec2e8af5",
+     "signature": "source(slug: str, site: str) -> str | None",
+     "size": 30,
+     "sketch": "00865ead0259282f0ec97d78122a152a259256af36b57ab3390864df3a6d720e3e2396ad42493ae25e7361d66f9f86d176094ba478efb7367eaabe3a84ee3ca185d25fbf9454b9b09daa397fa1e71413ac422c27ca97971cd7370f16e159f5baf8de7265ff7c4fe1"
+    },
+    {
+     "doc": "",
+     "line": 166,
+     "name": "_landing",
+     "shape": "58a9bfa11f1cbcf0",
+     "signature": "_landing(site: str) -> str",
+     "size": 91,
+     "sketch": "0af28b290d1778bf0e0cd6291a0682441c7431611dd86b1722d08caf237bd45527f0e91b2b0f7cde2b7f3fc82be98a152d00837e2ea53e4d30216dc5424862d74fde3abe50ab1c5753895f2559d1fe5a5a86f0095b3dd3c068259e5971b83ef2751035af75663fe27c4a27787d74afb77db06e567ecfcae2808a9f8387b57b6f"
+    },
+    {
+     "doc": "",
+     "line": 185,
+     "name": "markdown",
+     "shape": "6b0da204b333513f",
+     "signature": "markdown(slug: str, site: str) -> str | None",
+     "size": 16,
+     "sketch": "0e5a6c976f7f6e847dbd7c19817b2b1b8435f130955883f5c8ee7f09e55a16e4ebbf09f0f29f0031fd96dd85ff6ff819"
+    },
+    {
+     "doc": "",
+     "line": 189,
+     "name": "llms_txt",
+     "shape": "06747974fbabb96b",
+     "signature": "llms_txt(site: str) -> str",
+     "size": 57,
+     "sketch": "024b47e60cda4e680e0cd6291a0682441dd86b1723762102237bd4552b7f3fc82be98a152d00837e2ea53e4d30216dc5431e1fbe43a2779c473740d24a442d994dee8e9f4fde3abe531308e559d1fe5a5b3dd3c05bbdb7bc71b83ef2722bb2697c7351ea7d5cec5f7db06e567ecfcae289ae1ae68a8da0c1a07cd382af5fbb92"
+    },
+    {
+     "doc": "The full HTML page for a slug ('' is the landing page), or None.",
+     "line": 198,
+     "name": "page",
+     "shape": "bcb713b75f02e2b9",
+     "signature": "page(slug: str, site: str) -> str | None",
+     "size": 309,
+     "sketch": "0092b21b00b45e03024b47e602e9f8dc04b7b2c005b0127b092b00c109b3d91b0a5e40da0ba806f40baba3010d6e50010f2a6e001102e5a81211a9d41237792513f103b11457ed4615467e431849d930191d4fbd1b02e0c11c90f0da1d6770591dd86b171e6ad6381eae321a1ed786ec2094542a2182aa68222d17df2277cdd7"
+    },
+    {
+     "doc": "Answer a GET for a documentation address: (status, content type, body), or None if it is not ours.",
+     "line": 226,
+     "name": "respond",
+     "shape": "2cea72bdc7156fdd",
+     "signature": "respond(path: str, site: str) -> tuple[int, str, str] | None",
+     "size": 106,
+     "sketch": "019bc02204af23a6080f2ce60a8d1c640d2dfc0e11eeb29114911a30166b3a1f186c27981be59a7d1cbd711f1f2a24e420688dc920ea6703228336a22448a22e24f6219e25225aaf2d48252d2e391548341ec43235fcd75939273b7e3b9ff53c40541d7d42ebd6f7439a29f443bf7349463d6b2c486820fd493da92a4c015112"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "DIR",
+     "signature": "DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TEMPLATE",
+     "signature": "TEMPLATE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "NAV",
+     "signature": "NAV"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PAGES",
+     "signature": "PAGES"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "BY_SLUG",
+     "signature": "BY_SLUG"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "COMMON_TASKS",
+     "signature": "COMMON_TASKS"
+    },
+    {
+     "doc": "HTML for a page, and its second-level headings as (id, text) for the \"on this page\" list.",
+     "kind": "function",
+     "name": "render_markdown",
+     "signature": "render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]"
+    },
+    {
+     "doc": "A page's Markdown with the site address filled in, or None if there is no such page.",
+     "kind": "function",
+     "name": "source",
+     "signature": "source(slug: str, site: str) -> str | None"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "markdown",
+     "signature": "markdown(slug: str, site: str) -> str | None"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "llms_txt",
+     "signature": "llms_txt(site: str) -> str"
+    },
+    {
+     "doc": "The full HTML page for a slug ('' is the landing page), or None.",
+     "kind": "function",
+     "name": "page",
+     "signature": "page(slug: str, site: str) -> str | None"
+    },
+    {
+     "doc": "Answer a GET for a documentation address: (status, content type, body), or None if it is not ours.",
+     "kind": "function",
+     "name": "respond",
+     "signature": "respond(path: str, site: str) -> tuple[int, str, str] | None"
+    }
+   ],
+   "kind": "source",
+   "lines": 240,
+   "name": "vibeagent.docs",
+   "path": "vibeagent/docs.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "The documentation section served at /docs by both `vibe web` and `vibe serve`.",
+   "responsibility_source": "docstring",
+   "sha": "f948c2918df7b554",
+   "summary": "The documentation section served at /docs by both `vibe web` and `vibe serve`."
+  },
   "vibeagent.evalkit": {
    "depends_on": {
     "vibeagent.layer": [
@@ -5937,6 +6275,9 @@
      "new_key",
      "rest"
     ],
+    "vibeagent.docs": [
+     "respond"
+    ],
     "vibeagent.evalkit": [
      "_force_remove"
     ],
@@ -6167,14 +6508,14 @@
      "doc": "",
      "line": 369,
      "name": "make_server",
-     "shape": "fc67a20d1eadcaa4",
+     "shape": "1ff2d0c66cb473af",
      "signature": "make_server(cfg: Config, port: int | None=None) -> ThreadingHTTPServer",
-     "size": 2158,
-     "sketch": "0007685900975ff400983ecd00c1235400c3c35b00f91db60111a36401222ec10130f5350154d78a01853c430185a96701ff8f9202277259023c21d4024b47e6025b80d6026df6ee0328679503671933036ee82903727875038ad64303af1ac503b9096803c977c503e831500422473e04569bf10473e0ea0475d5a704903b68"
+     "size": 2195,
+     "sketch": "0007685900975ff400983ecd00c1235400c3c35b00f91db60111a36401222ec10130f5350154d78a01853c430185a96701e2209801ff8f9202277259023c21d4024b47e6025b80d6026df6ee0328679503671933036ee82903727875038ad64303af1ac503b9096803c977c503e831500422473e04569bf10473e0ea0475d5a7"
     },
     {
      "doc": "",
-     "line": 700,
+     "line": 703,
      "name": "main",
      "shape": "2ac881f9788e8550",
      "signature": "main() -> int",
@@ -6352,7 +6693,7 @@
     }
    ],
    "kind": "source",
-   "lines": 719,
+   "lines": 722,
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
@@ -6411,7 +6752,7 @@
    },
    "responsibility": "Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for public GitHub repositories.",
    "responsibility_source": "docstring",
-   "sha": "fe53bf4aa79fdbcc",
+   "sha": "cbe091b97ccac016",
    "summary": "Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for public GitHub repositories."
   },
   "vibeagent.layer": {
@@ -7673,6 +8014,9 @@
      "remove",
      "status"
     ],
+    "vibeagent.docs": [
+     "respond"
+    ],
     "vibeagent.functions": [
      "find",
      "qualified"
@@ -7843,14 +8187,14 @@
      "doc": "",
      "line": 253,
      "name": "make_server",
-     "shape": "5cdebcc253d1bdbd",
+     "shape": "455619fe692a92fb",
      "signature": "make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer",
-     "size": 431,
-     "sketch": "0036b80b0111a36401f8ef83023c21d402dd17ed05380d38055907c3071a63250761f63a088feb0a0910b7a2098ff90309cdd4240a2da3f40d1fb9060e8a1c9b109e93d8109f4d631197feb611e5305b1280515812a2eafc12cc130e142e558e14feb4f01571c00e15cb07dc16810a721791bdce196691311ae2a1861b283e68"
+     "size": 468,
+     "sketch": "0036b80b0111a36401e2209801f8ef83023c21d402dd17ed05380d38055907c3071a6325088feb0a0910b7a2098ff90309cdd4240d1fb9060e8a1c9b10149790109e93d8109f4d631197feb611e5305b1280515812a2eafc12cc130e142e558e14feb4f015cb07dc160594bb16810a721791bdce196691311ae2a1861b283e68"
     },
     {
      "doc": "",
-     "line": 328,
+     "line": 332,
      "name": "main",
      "shape": "cf7fb210c658a120",
      "signature": "main(repo: str='', port: int=8765, open_browser: bool=True) -> int",
@@ -7982,7 +8326,7 @@
     }
    ],
    "kind": "source",
-   "lines": 346,
+   "lines": 350,
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
@@ -8035,7 +8379,7 @@
    },
    "responsibility": "Local web interface: point vibe at a repository, build its map, and browse the result.",
    "responsibility_source": "docstring",
-   "sha": "1a0795360deb38d2",
+   "sha": "a87f255bc971adac",
    "summary": "Local web interface: point vibe at a repository, build its map, and browse the result."
   }
  },

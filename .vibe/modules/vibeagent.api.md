@@ -53,6 +53,7 @@ Programmatic access to the hosted site: API keys, the versioned REST API, and an
 ## Tested by
 
 - `tests.test_vibe_api` — uses `MAX_KEYS`, `RATE_LIMIT`, `RateLimiter`, `hash_key`
+- `tests.test_vibe_docs` — uses `RATE_LIMIT`, `TOOLS`
 - `tests.test_vibe_storage`
 
 ## Change history

@@ -33,10 +33,10 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 64 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
-Meta-Harness tests and 62 new ones
+`python -m pytest -q` runs 69 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
+Meta-Harness tests and 67 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 13 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 13 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 5 for the documentation, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -234,6 +234,20 @@ Left for Phase 2:
 - **Maps are stored as plain text**, uncompressed, up to 30 MB each.
 - **Rate limits and sync bookkeeping are in memory**, so they reset on restart and are per process.
 - **Clones are not kept**, by design: the first refresh after a restart is a full clone.
+
+## Documentation section
+
+`/docs` on both the local page and the hosted site: fifteen pages in five groups, with a sidebar
+and page filter, an "on this page" list, previous and next links, copy buttons on code, and the
+same light and dark themes as the app. Pages are Markdown in `vibeagent/docs_pages/`, rendered by a
+small renderer in `vibeagent/docs.py` that escapes everything it does not recognise. Each page is
+also available as Markdown, and `/llms.txt` indexes them. On the hosted site the documentation is
+public; no sign-in is needed.
+
+Tests check that every listed page exists and renders, that internal links resolve, and that the
+pages agree with the code on tool names, endpoints, limits, environment variables and commands.
+The prose itself is only as accurate as its author: behaviour described in words is not tested.
+The layout was checked in desktop screenshots in both themes and at one narrow width.
 
 ## What is still a stub
 
