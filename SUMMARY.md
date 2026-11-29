@@ -33,9 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 36 tests offline: the 2 existing Meta-Harness tests and 34 new ones
+`python -m pytest -q` runs 40 tests offline: the 2 existing Meta-Harness tests and 38 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 4 for the hosted site, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -139,6 +139,29 @@ is pushed, GitHub Actions refreshes the map on every push and commits it back to
 (`--mode commit`, the default), or only fails the run when the map is stale (`--mode check`).
 The workflow ignores pushes that touch only the map, so its own commits do not retrigger it. The
 web page's Settings panel has the same switch. This repository has the workflow installed.
+
+## Hosted version
+
+`vibe serve` (`vibeagent/hosted.py`) is a multi-user website: sign in with Google, add public
+GitHub repositories by address, browse their maps. Users and repositories are kept in SQLite,
+clones on disk, sessions in signed cookies; every data call also needs a per-session page token.
+It reuses the local page in a hosted mode and adds no dependency. Configuration and the Google
+set-up steps are in `README.md`; a `Dockerfile` is included.
+
+State of it:
+
+- **Never run against real Google or on a real host.** Tests use a local stand-in for Google's
+  token and userinfo endpoints and local git repositories in place of GitHub. The endpoint
+  addresses and field names follow Google's documentation but are unverified in practice.
+- **The Dockerfile has not been built.**
+- **Public repositories only, read-only.** Google sign-in gives no GitHub access, so private
+  repositories and committing a map back are out of scope until a GitHub connection is added.
+- **Refresh is manual.** A repository is re-fetched when its owner presses Refresh; there are no
+  webhooks.
+- **No abuse controls beyond basics.** Ten repositories per user, a 300 MB clone limit and a
+  three-minute fetch limit, but no rate limiting, and parsing a hostile repository can still use
+  a lot of CPU. An email allow-list is available and worth using at first.
+- **One server, one disk.** SQLite and local clones mean it does not scale across machines.
 
 ## What is still a stub
 

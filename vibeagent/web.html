@@ -74,6 +74,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 ul.plain li { padding: 5px 0; border-bottom: 1px solid var(--line); }
 ul.plain li:last-child { border-bottom: none; }
 .sig { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+a.btn { display: inline-block; padding: 9px 14px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
 a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:hover { text-decoration: underline; }
 .log { font-size: 14px; margin-top: 12px; padding: 10px 12px; background: var(--soft); border-radius: 7px; }
 .log ul { margin: 6px 0 0; padding-left: 18px; }
@@ -96,9 +97,30 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
     <h1>Vibe Agent</h1>
     <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
-  <p class="sub">Point at a repository to build and inspect its architecture map. Runs only on this computer.</p>
+  <p class="sub" id="tagline">Point at a repository to build and inspect its architecture map. Runs only on this computer.</p>
 
-  <section class="panel" aria-label="Choose a repository">
+  <section class="panel" id="signin-panel" hidden aria-label="Sign in">
+    <h2>Sign in</h2>
+    <p>Sign in to add public GitHub repositories and browse their architecture maps.</p>
+    <p><a class="btn" href="/login">Sign in with Google</a></p>
+    <p class="hint">Sign-in only identifies you. It gives this site no access to your Google data or to GitHub.</p>
+  </section>
+
+  <section class="panel" id="hosted-panel" hidden aria-label="Your repositories">
+    <div class="row" style="justify-content:space-between">
+      <h2>Your repositories</h2>
+      <div class="row"><span class="muted" id="who"></span><button type="button" id="signout-btn">Sign out</button></div>
+    </div>
+    <form class="row" id="add-form" style="margin-top:8px">
+      <input type="text" class="path" id="add-url" placeholder="https://github.com/owner/name" aria-label="GitHub repository address" autocomplete="off" spellcheck="false">
+      <button type="submit" class="primary">Add repository</button>
+    </form>
+    <p class="hint">Public GitHub repositories only. The site clones the repository and reads its Python files; it never runs them and never writes to GitHub.</p>
+    <ul class="plain" id="repo-list"></ul>
+    <div class="error" id="hosted-error" hidden role="alert"></div>
+  </section>
+
+  <section class="panel" id="local-panel" aria-label="Choose a repository">
     <form class="row" id="open-form">
       <input type="text" class="path" id="repo" placeholder="Path to a repository, e.g. D:\projects\my-app" aria-label="Repository path" autocomplete="off" spellcheck="false">
       <button type="button" id="browse-btn">Browse…</button>
@@ -128,6 +150,7 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
       <div><h2 id="repo-name"></h2><div class="mono muted" id="repo-path"></div></div>
       <div class="row">
         <button type="button" class="primary" id="init-btn">Generate map</button>
+        <button type="button" id="refresh-btn" hidden>Refresh from GitHub</button>
         <button type="button" id="update-btn" title="Refresh the map from the current code: re-analyse changed files, read new commits, then re-check">Maintenance</button>
         <button type="button" id="check-btn">Re-check</button>
       </div>
@@ -187,6 +210,8 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
 
 <script>
 const TOKEN = "{{TOKEN}}";
+const MODE = "{{MODE}}";   // "local" (vibe web) or "hosted" (vibe serve)
+const USER = {{USER}};      // signed-in email in hosted mode
 const $ = (id) => document.getElementById(id);
 let repo = "", info = null, allModules = [];
 
@@ -223,7 +248,8 @@ async function openRepo(path) {
     info = await api("/api/status", { repo: path });
   } catch (e) { show("open-error", e.message); return; }
   if (info.repo !== repo) { selected = ""; closedFolders.clear(); $("mod-detail").replaceChildren(el("p", { class: "muted" }, "Select a module to see its interface, dependencies and history.")); }
-  repo = info.repo; $("repo").value = repo; remember(repo);
+  repo = info.repo;
+  if (MODE === "local") { $("repo").value = repo; remember(repo); }
   history.replaceState(null, "", "#" + encodeURIComponent(repo));
   $("browser").hidden = true;
   await draw();
@@ -257,7 +283,9 @@ async function draw() {
   $("update-btn").className = info.has_map && info.drift.length ? "primary" : "";
   $("update-btn").hidden = !info.has_map;
   $("map-panel").hidden = !info.has_map;
-  $("auto-row").hidden = !info.has_map; $("auto").checked = Boolean(info.watching);
+  $("auto-row").hidden = !info.has_map || MODE === "hosted"; $("auto").checked = Boolean(info.watching);
+  if (MODE === "hosted") { $("init-btn").hidden = true; $("update-btn").hidden = true; $("refresh-btn").hidden = false;
+    $("repo-path").textContent = "github.com/" + info.name; $("repo-hint").textContent = info.drift && info.drift.length ? "The stored map is behind the code. Refresh from GitHub rebuilds it." : ""; }
   drawAuto();
   if (info.has_map) { await loadModules(); drawCheck(); await loadDuplicates(); }
 }
@@ -490,6 +518,40 @@ function drawSettings(st) {
   parts.push(el("p", { class: "hint" }, "Background runs are logged to " + b.log + ". The Auto-maintenance checkbox on a repository is separate: it works only while this page's server is running."));
   $("settings-body").replaceChildren(...parts);
 }
+// ---- hosted mode: sign-in, and a per-user list of GitHub repositories
+let repoPoll = null;
+function drawRepos(list) {
+  const busy = list.some((r) => r.status === "queued" || r.status === "working");
+  $("repo-list").replaceChildren(...list.map((r) => el("li", null, el("div", { class: "row" },
+    el("span", { class: "mono" }, r.name),
+    r.status === "ready" ? pill("ok", "ready") : r.status === "failed" ? pill("bad", "failed") : pill("plain", "fetching…"),
+    r.status === "ready" ? el("button", { type: "button", class: "primary", onclick: () => openRepo(String(r.id)) }, "Open") : null,
+    r.status === "ready" || r.status === "failed" ? el("button", { type: "button", onclick: () => repoAction("/api/repos/refresh", { id: r.id }) }, "Refresh") : null,
+    el("button", { type: "button", onclick: () => repoAction("/api/repos/remove", { id: r.id }) }, "Remove")),
+    r.error ? el("div", { class: "muted" }, r.error) : null)));
+  if (!list.length) $("repo-list").replaceChildren(el("li", { class: "muted" }, "No repositories yet. Add one above."));
+  if (busy && !repoPoll) repoPoll = setInterval(loadRepos, 2500);
+  if (!busy && repoPoll) { clearInterval(repoPoll); repoPoll = null; if (repo) openRepo(repo); }
+}
+async function loadRepos() { try { drawRepos((await api("/api/repos")).repos); } catch (e) { show("hosted-error", e.message); } }
+async function repoAction(path, body) {
+  show("hosted-error", "");
+  try {
+    const list = (await api(path, null, body)).repos;
+    if (path.endsWith("/remove") && String(body.id) === repo) { repo = ""; $("repo-panel").hidden = true; $("map-panel").hidden = true; }
+    drawRepos(list);
+  } catch (e) { show("hosted-error", e.message); }
+}
+function startHosted() {
+  $("local-panel").hidden = true; $("settings-btn").hidden = true;
+  $("tagline").textContent = "Architecture maps for your public GitHub repositories.";
+  if (!USER) { $("signin-panel").hidden = false; return; }
+  $("hosted-panel").hidden = false; $("who").textContent = USER;
+  $("add-form").addEventListener("submit", async (e) => { e.preventDefault(); await repoAction("/api/repos", { url: $("add-url").value }); if ($("hosted-error").hidden) $("add-url").value = ""; });
+  $("signout-btn").addEventListener("click", async () => { try { await api("/logout", null, {}); } catch {} location.href = "/"; });
+  $("refresh-btn").addEventListener("click", () => repoAction("/api/repos/refresh", { id: Number(repo) }));
+  loadRepos();
+}
 async function browseTo(path) {
   show("open-error", "");
   let b;
@@ -533,8 +595,8 @@ for (const tab of document.querySelectorAll("[role=tab]")) tab.addEventListener(
   for (const t of document.querySelectorAll("[role=tab]")) t.setAttribute("aria-selected", t === tab ? "true" : "false");
   for (const p of document.querySelectorAll("[data-pane]")) p.hidden = p.dataset.pane !== tab.dataset.tab;
 });
-drawRecent();
-if (location.hash.length > 1) openRepo(decodeURIComponent(location.hash.slice(1)));
+if (MODE === "hosted") startHosted();
+else { drawRecent(); if (location.hash.length > 1) openRepo(decodeURIComponent(location.hash.slice(1))); }
 </script>
 </body>
 </html>

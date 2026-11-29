@@ -60,6 +60,7 @@ def main(argv=None) -> int:
     p.add_argument("--ref", default="", help="branch or tag of that repo")
     p.add_argument("--token-secret", default="",
                    help="only for a private source repo: name of the secret holding a token that can read it")
+    sub.add_parser("serve", help="run the hosted, multi-user site with Google sign-in (configured by environment)")
     p = sub.add_parser("web", help="open the local web interface")
     p.add_argument("repo", nargs="?", default="", help="repository to open straight away")
     p.add_argument("--port", type=int, default=8765)
@@ -70,6 +71,9 @@ def main(argv=None) -> int:
     p.add_argument("--agent-cmd", default="", help="shell command to use as the agent instead of the scripted stand-in")
     a = ap.parse_args(argv)
 
+    if a.cmd == "serve":
+        from . import hosted
+        return hosted.main()
     if a.cmd == "ci":
         from . import ci
         return ci.main(a)

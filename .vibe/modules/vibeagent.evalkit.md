@@ -40,6 +40,7 @@ Evaluation scaffold: run one modification task twice, with and without the archi
 
 - `scripts.make_demo_repo` — uses `build_workspace`
 - `vibeagent.cli` — uses `main`
+- `vibeagent.hosted` — uses `_force_remove`
 
 ## Tested by
 
@@ -47,6 +48,7 @@ Evaluation scaffold: run one modification task twice, with and without the archi
 - `tests.test_vibe_ci` — uses `_GIT_ID`, `build_workspace`
 - `tests.test_vibe_eval` — uses `evaluate`
 - `tests.test_vibe_functions` — uses `_run`, `build_workspace`
+- `tests.test_vibe_hosted` — uses `_GIT_ID`, `build_workspace`
 - `tests.test_vibe_map` — uses `_GIT_ID`, `build_workspace`
 - `tests.test_vibe_watch` — uses `_GIT_ID`, `build_workspace`
 - `tests.test_vibe_web` — uses `build_workspace`

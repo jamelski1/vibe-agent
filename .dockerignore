@@ -1,0 +1,11 @@
+.git
+.vibe
+runs
+hosted-data
+data
+evals
+tests
+__pycache__
+*.pdf
+photo-albums-app
+seng691-hw5

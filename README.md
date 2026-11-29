@@ -76,6 +76,41 @@ token, generated at start-up and embedded in the page, on every call.
 sent to it. Coding agents do not all load the same file on their own, which is why the pointer goes
 in each. Re-running `vibe init` refreshes the pointer in place.
 
+## Hosted version
+
+`vibe serve` runs Vibe Agent as a website for several people. A developer signs in with Google,
+adds a public GitHub repository by its address, and browses its map in the same viewer as
+`vibe web`. The server clones the repository, reads its Python files without running them, and
+never writes to GitHub. Each person sees only the repositories they added.
+
+Sign-in only identifies the person. It gives no access to GitHub, which is why this version is
+limited to public repositories and cannot commit a map back; use `vibe ci install` for that.
+
+To run it you need a Google OAuth client:
+
+1. In the Google Cloud console, create a project and configure the OAuth consent screen.
+2. Under Credentials, create an OAuth client ID of type *Web application*.
+3. Add `<your site address>/auth/callback` as an authorised redirect URI
+   (`http://localhost:8080/auth/callback` works for trying it on your own machine).
+
+Then set these and start it:
+
+| Variable | Meaning |
+|---|---|
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | From the OAuth client. Keep the secret out of the repository. |
+| `VIBE_HOSTED_URL` | The site's public address, e.g. `https://vibe.example.com`. |
+| `VIBE_HOSTED_SECRET` | A random string of at least 32 characters; signs session cookies. |
+| `VIBE_HOSTED_DATA` | Folder for the database and clones (default `./hosted-data`). Must persist. |
+| `VIBE_HOSTED_ALLOWED_EMAILS` | Optional comma-separated list; if set, only these accounts may sign in. |
+| `PORT` | Port to listen on (default 8080). |
+
+```bash
+python -m vibeagent serve        # or: docker build -t vibe . && docker run -p 8080:8080 --env-file .env -v vibe-data:/data vibe
+```
+
+It serves plain HTTP and expects the host to put HTTPS in front of it, as hosting platforms do.
+Session cookies are marked Secure when `VIBE_HOSTED_URL` starts with `https://`.
+
 `SUMMARY.md` describes what is built, what is still a stub, and how to run the evaluation.
 `PLAN.md` is the design. This repository is mapped with its own tool; see `.vibe/`.
 
