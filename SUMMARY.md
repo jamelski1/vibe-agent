@@ -95,8 +95,8 @@ guesses, checked only against this repository and the fixture.
 
 `python -m vibeagent web` serves one page on `127.0.0.1:8765`. From it a developer picks a
 repository by typing or browsing to its folder, generates the map, refreshes it on demand with the Maintenance button, and reads it:
-modules with interface, dependencies, users, tests and history; function search; duplicates; and
-the map-versus-code report. It is a front end to the same code the commands use and adds no
+a folder tree of modules with interface, dependencies, users, tests and history; function search;
+duplicates; and the map-versus-code report. It is a front end to the same code the commands use and adds no
 dependency. It answers only on the local machine (loopback address, host-name check, per-run
 token), because it writes into whatever folder it is pointed at.
 

@@ -44,6 +44,7 @@ def test_page_and_access_rules(server, tmp_path):
     status, page = call(server, "/", token=False)
     assert status == 200 and "<title>Vibe Agent</title>" in page
     assert 'id="update-btn"' in page and ">Maintenance</button>" in page
+    assert 'id="mod-tree"' in page and 'id="view-list"' in page
     assert server.token in page and "{{TOKEN}}" not in page
 
     assert call(server, "/api/status", token=False, repo=str(tmp_path))[0] == 403        # no token

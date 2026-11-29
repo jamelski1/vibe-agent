@@ -26,7 +26,7 @@ Without installing, use `python -m vibeagent` in place of `vibe`.
 ## Web interface
 
 `vibe web` starts a local page at `http://127.0.0.1:8765/` and opens it. Type or browse to a
-repository, generate its map, refresh it with the Maintenance button, and inspect the result: modules with their interface,
+repository, generate its map, refresh it with the Maintenance button, and inspect the result: a folder tree of modules, each with its interface,
 dependencies, users, tests and change history; a search over every function; structural
 duplicates; and where the map disagrees with the code. `vibe web path/to/repo` opens that
 repository directly; `--port` changes the port.

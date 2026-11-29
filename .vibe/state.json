@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "180c50531d3726c75557ebebf4add12552d12609",
+ "head": "6f8f2373adeab583332e56818925ad56fd57586d",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2404,14 +2404,14 @@
      "doc": "",
      "line": 43,
      "name": "test_page_and_access_rules",
-     "shape": "ba8a28d8c8602b0a",
+     "shape": "d258a3fe3443a342",
      "signature": "test_page_and_access_rules(server, tmp_path)",
-     "size": 172,
+     "size": 183,
      "sketch": "0210f99e03823d910441591c06e5f5d108acc0b908c283390bf73fa90cadfa2f1259b64c134e978d16f8cb1c1825c7d619d2adbd1a3fc45e1a6b50471abec0681bebf38b219f1ee623ad4b622584962527a5c53b2cc4ea632cf10c9e2da45f892e292c582ea783412f8e636d31cd323d321b3a1632d27a6333a4709a39e74571"
     },
     {
      "doc": "",
-     "line": 61,
+     "line": 62,
      "name": "test_point_at_a_repo_generate_and_browse",
      "shape": "44aebb2a138459aa",
      "signature": "test_point_at_a_repo_generate_and_browse(server, tmp_path)",
@@ -2420,7 +2420,7 @@
     },
     {
      "doc": "",
-     "line": 93,
+     "line": 94,
      "name": "test_update_and_drift_through_the_api",
      "shape": "204e6d88a2d41019",
      "signature": "test_update_and_drift_through_the_api(server, tmp_path)",
@@ -2429,7 +2429,7 @@
     },
     {
      "doc": "",
-     "line": 108,
+     "line": 109,
      "name": "test_browse_marks_repositories",
      "shape": "472c0533e68cdb51",
      "signature": "test_browse_marks_repositories(server, tmp_path)",
@@ -2494,7 +2494,7 @@
     }
    ],
    "kind": "test",
-   "lines": 116,
+   "lines": 117,
    "name": "tests.test_vibe_web",
    "path": "tests/test_vibe_web.py",
    "provenance": {
@@ -2517,7 +2517,7 @@
    },
    "responsibility": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib.",
    "responsibility_source": "docstring",
-   "sha": "f967e77a67732f44",
+   "sha": "07f4ceb203713943",
    "summary": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib."
   },
   "vibeagent": {

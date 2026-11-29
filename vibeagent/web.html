@@ -56,6 +56,18 @@ th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; t
   padding: 6px 8px; border-bottom: 1px solid var(--line); }
 td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr.pick { cursor: pointer; } tr.pick:hover, tr.pick[aria-selected=true] { background: var(--soft); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { border: none; border-radius: 0; padding: 8px 12px; color: var(--muted); }
+.seg button[aria-pressed=true] { background: var(--soft); color: var(--ink); font-weight: 600; }
+.tree details { margin-left: 14px; } .tree > details { margin-left: 0; }
+.tree summary { cursor: pointer; padding: 5px 6px; border-radius: 6px; font-family: var(--mono); font-size: 13.5px; }
+.tree summary:hover { background: var(--soft); }
+.tree .count { color: var(--muted); font-family: system-ui, sans-serif; font-size: 12.5px; margin-left: 6px; }
+.tree .leaf { margin-left: 14px; padding: 5px 6px 5px 20px; border-radius: 6px; cursor: pointer; }
+.tree > .leaf { margin-left: 0; }
+.tree .leaf:hover, .tree .leaf[aria-selected=true] { background: var(--soft); }
+.tree .leaf .file { font-family: var(--mono); font-size: 13.5px; }
+.tree .leaf .what { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 code, .mono { font-family: var(--mono); font-size: 13px; }
 .muted { color: var(--muted); }
 ul.plain { list-style: none; margin: 0; padding: 0; }
@@ -124,8 +136,14 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:
         <div>
           <div class="row" style="margin-bottom:10px">
             <input type="text" id="mod-filter" placeholder="Filter modules by name or responsibility" aria-label="Filter modules">
+            <span class="seg" role="group" aria-label="Module view">
+              <button type="button" id="view-tree" aria-pressed="true">Tree</button>
+              <button type="button" id="view-list" aria-pressed="false">List</button>
+            </span>
           </div>
-          <div class="scroll"><table><thead><tr><th>Module</th><th>Responsibility</th></tr></thead><tbody id="mod-rows"></tbody></table></div>
+          <div class="tree" id="mod-tree"></div>
+          <div class="scroll" id="mod-list" hidden><table><thead><tr><th>Module</th><th>Responsibility</th></tr></thead><tbody id="mod-rows"></tbody></table></div>
+          <p class="hint" id="tree-hint">Folders appear here only if they contain Python modules; other files are not mapped.</p>
         </div>
         <div id="mod-detail"><p class="muted">Select a module to see its interface, dependencies and history.</p></div>
       </div>
@@ -184,6 +202,7 @@ async function openRepo(path) {
   try {
     info = await api("/api/status", { repo: path });
   } catch (e) { show("open-error", e.message); return; }
+  if (info.repo !== repo) { selected = ""; closedFolders.clear(); $("mod-detail").replaceChildren(el("p", { class: "muted" }, "Select a module to see its interface, dependencies and history.")); }
   repo = info.repo; $("repo").value = repo; remember(repo);
   history.replaceState(null, "", "#" + encodeURIComponent(repo));
   $("browser").hidden = true;
@@ -248,15 +267,63 @@ async function loadModules() {
   allModules = (await api("/api/modules", { repo })).modules;
   drawModules();
 }
+let modView = "tree", selected = "";
+try { if (localStorage.getItem("vibe.modview") === "list") modView = "list"; } catch {}
+const closedFolders = new Set();   // folders the user collapsed, kept while the page is open
+
+function pick(name) { return { tabindex: "0", "data-name": name, "aria-selected": name === selected ? "true" : "false",
+  onclick: () => showModule(name), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showModule(name); } } }; }
+
+function folderTree(rows) {
+  const root = { dirs: new Map(), files: [] };
+  for (const m of rows) {
+    const parts = m.path.split("/");
+    let node = root;
+    for (const dir of parts.slice(0, -1)) {
+      if (!node.dirs.has(dir)) node.dirs.set(dir, { dirs: new Map(), files: [] });
+      node = node.dirs.get(dir);
+    }
+    node.files.push({ file: parts[parts.length - 1], m });
+  }
+  return root;
+}
+function countModules(node) { let n = node.files.length; for (const d of node.dirs.values()) n += countModules(d); return n; }
+function drawFolder(node, prefix, forceOpen) {
+  const out = [];
+  for (const [name, child] of [...node.dirs.entries()].sort((x, y) => x[0].localeCompare(y[0]))) {
+    const path = prefix + name + "/";
+    const n = countModules(child);
+    const d = el("details", null,
+      el("summary", null, name + "/", el("span", { class: "count" }, n + (n === 1 ? " module" : " modules"))),
+      ...drawFolder(child, path, forceOpen));
+    d.open = forceOpen || !closedFolders.has(path);
+    d.addEventListener("toggle", () => { if (!forceOpen) d.open ? closedFolders.delete(path) : closedFolders.add(path); });
+    out.push(d);
+  }
+  for (const { file, m } of node.files.sort((x, y) => x.file.localeCompare(y.file))) {
+    out.push(el("div", Object.assign({ class: "leaf", title: m.name }, pick(m.name)),
+      el("div", null, el("span", { class: "file" }, file), m.kind === "test" ? el("span", null, " ", pill("plain", "test")) : null),
+      el("div", { class: "what" }, m.responsibility || "Not documented")));
+  }
+  return out;
+}
 function drawModules() {
   const q = $("mod-filter").value.trim().toLowerCase();
-  const rows = allModules.filter((m) => !q || m.name.toLowerCase().includes(q) || m.responsibility.toLowerCase().includes(q));
-  $("mod-rows").replaceChildren(...rows.map((m) => el("tr", { class: "pick", tabindex: "0", "data-name": m.name,
-      onclick: () => showModule(m.name), onkeydown: (e) => { if (e.key === "Enter") showModule(m.name); } },
+  const rows = allModules.filter((m) => !q || m.name.toLowerCase().includes(q) || m.path.toLowerCase().includes(q) || m.responsibility.toLowerCase().includes(q));
+  const tree = modView === "tree";
+  $("mod-tree").hidden = !tree; $("tree-hint").hidden = !tree; $("mod-list").hidden = tree;
+  $("view-tree").setAttribute("aria-pressed", String(tree)); $("view-list").setAttribute("aria-pressed", String(!tree));
+  if (tree) {
+    // while filtering, every folder that still has a match is shown open
+    $("mod-tree").replaceChildren(...(rows.length ? drawFolder(folderTree(rows), "", Boolean(q)) : [el("p", { class: "muted" }, "No module matches.")]));
+    return;
+  }
+  $("mod-rows").replaceChildren(...rows.map((m) => el("tr", Object.assign({ class: "pick" }, pick(m.name)),
     el("td", null, el("div", { class: "mono" }, m.name), m.kind === "test" ? pill("plain", "test") : null),
     el("td", null, m.responsibility || el("span", { class: "muted" }, "Not documented")))));
   if (!rows.length) $("mod-rows").append(el("tr", null, el("td", { colspan: "2", class: "muted" }, "No module matches.")));
 }
+function setView(v) { modView = v; try { localStorage.setItem("vibe.modview", v); } catch {} drawModules(); }
 function modLink(name) { return el("a", { class: "link mono", onclick: () => showModule(name) }, name); }
 function refList(items, empty) {
   if (!items.length) return el("p", { class: "muted" }, empty);
@@ -264,7 +331,8 @@ function refList(items, empty) {
     d.names.length ? el("span", { class: "muted" }, " uses " + d.names.join(", ")) : null)));
 }
 async function showModule(name) {
-  for (const tr of $("mod-rows").children) tr.setAttribute("aria-selected", tr.dataset.name === name ? "true" : "false");
+  selected = name;
+  for (const n of document.querySelectorAll("#mod-tree [data-name], #mod-rows [data-name]")) n.setAttribute("aria-selected", n.dataset.name === name ? "true" : "false");
   let m;
   try { m = await api("/api/module", { repo, name }); } catch (e) { $("mod-detail").replaceChildren(el("div", { class: "error" }, e.message)); return; }
   const h = m.history;
@@ -338,6 +406,8 @@ $("init-btn").addEventListener("click", () => act("init"));
 $("update-btn").addEventListener("click", () => act("update"));
 $("check-btn").addEventListener("click", () => act("check"));
 $("mod-filter").addEventListener("input", drawModules);
+$("view-tree").addEventListener("click", () => setView("tree"));
+$("view-list").addEventListener("click", () => setView("list"));
 $("find-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const out = $("find-results");
