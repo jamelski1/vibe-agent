@@ -257,6 +257,15 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; font-weig
     <h3>Preferences</h3>
     <label class="opt"><input type="checkbox" id="pref-dark"><span><strong>Dark mode</strong><div class="why">Saved in this browser.</div></span></label>
     <label class="opt"><input type="checkbox" id="pref-list"><span><strong>Show modules as a flat list</strong><div class="why">Instead of the folder tree. Saved in this browser.</div></span></label>
+    <h3>API access</h3>
+    <p class="muted" style="margin:0 0 8px">For programs and AI agents. A key acts as you: it can read your maps and add, refresh and remove your repositories. Treat it like a password.</p>
+    <ul class="plain" id="key-list"></ul>
+    <form class="row" id="key-form" style="margin-top:8px">
+      <input type="text" id="key-name" placeholder="Name for a new key, e.g. my laptop agent" aria-label="Key name" maxlength="60">
+      <button type="submit" class="primary">Create API key</button>
+    </form>
+    <div class="log" id="key-new" hidden></div>
+    <div class="hint" id="api-urls"></div>
     <h3>Your data</h3>
     <div class="danger-zone">
       <div class="row" style="justify-content:space-between">
@@ -764,6 +773,24 @@ async function loadPicker() {
     await repoAction("/api/repos", { url: "https://github.com/" + repoSel.value, branch: branchSel.value });
   });
 }
+function drawKeys(data) {
+  fill($("key-list"), ...data.keys.map((k) => el("li", null, el("div", { class: "row" },
+    el("strong", null, k.name), el("span", { class: "mono muted" }, k.prefix + "…"),
+    el("span", { class: "muted" }, "created " + new Date(k.created * 1000).toLocaleDateString() +
+      (k.last_used ? ", last used " + new Date(k.last_used * 1000).toLocaleString() : ", never used")),
+    confirmButton("Revoke", async () => { try { $("key-new").hidden = true; drawKeys(await api("/api/keys/revoke", null, { id: k.id })); } catch (e) { show("account-error", e.message); } })))));
+  if (!data.keys.length) fill($("key-list"), el("li", { class: "muted" }, "No API keys yet."));
+  $("api-urls").textContent = "REST API: " + location.origin + "/api/v1  ·  MCP server: " + location.origin + "/mcp  ·  Send the key as: Authorization: Bearer <key>";
+}
+async function createKey(e) {
+  e.preventDefault(); show("account-error", "");
+  let data;
+  try { data = await api("/api/keys", null, { name: $("key-name").value }); } catch (err) { show("account-error", err.message); return; }
+  $("key-name").value = ""; drawKeys(data);
+  const box = $("key-new"); box.hidden = false;
+  fill(box, el("strong", null, "Copy this key now. It will not be shown again."),
+    el("div", { class: "mono", style: "margin-top:6px; overflow-wrap:anywhere; user-select:all" }, data.key));
+}
 function drawAccount() {
   const initial = (me.name || me.email || "?").trim().charAt(0).toUpperCase();
   $("account-avatar").textContent = initial; $("acct-avatar").textContent = initial;
@@ -790,10 +817,11 @@ async function startHosted() {
   $("account-btn").addEventListener("click", async () => {
     const panel = $("account-panel"); panel.hidden = !panel.hidden;
     $("account-btn").setAttribute("aria-expanded", String(!panel.hidden));
-    if (!panel.hidden) { try { me = await api("/api/me"); drawAccount(); } catch (e) { show("account-error", e.message); } }
+    if (!panel.hidden) { try { me = await api("/api/me"); drawAccount(); drawKeys(await api("/api/keys")); } catch (e) { show("account-error", e.message); } }
   });
   $("pref-dark").addEventListener("change", () => { if (($("pref-dark").checked ? "dark" : "light") !== document.documentElement.getAttribute("data-theme")) $("theme-btn").click(); });
   $("pref-list").addEventListener("change", () => setView($("pref-list").checked ? "list" : "tree"));
+  $("key-form").addEventListener("submit", createKey);
   $("delete-slot").append(confirmButton("Delete account", async () => {
     try { await api("/api/account/delete", null, {}); location.href = "/"; } catch (e) { show("account-error", e.message); }
   }));

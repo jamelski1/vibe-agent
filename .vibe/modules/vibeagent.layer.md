@@ -38,6 +38,7 @@ The `.vibe/` architecture map: build it, update it incrementally, check it again
 
 ## Used by
 
+- `vibeagent.api` — uses `VIBE`, `_read`
 - `vibeagent.automation` — uses `AI_README`, `VIBE`
 - `vibeagent.ci` — uses `AI_README`, `VIBE`
 - `vibeagent.cli` — uses `SCHEMA`, `VIBE`, `build`, `check`, `load_state`

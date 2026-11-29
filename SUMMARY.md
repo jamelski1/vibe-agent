@@ -33,9 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 47 tests offline: the 2 existing Meta-Harness tests and 45 new ones
+`python -m pytest -q` runs 53 tests offline: the 2 existing Meta-Harness tests and 51 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 11 for the hosted site, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 11 for the hosted site, 6 for its API and MCP endpoint, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -172,6 +172,29 @@ State of it:
   three-minute fetch limit, but no rate limiting, and parsing a hostile repository can still use
   a lot of CPU. An email allow-list is available and worth using at first.
 - **One server, one disk.** SQLite and local clones mean it does not scale across machines.
+
+## API and MCP server
+
+`vibeagent/api.py` adds programmatic access to the hosted site, authenticated with personal API
+keys (created in the account panel, shown once, stored as a hash, revocable, rate-limited):
+
+- **REST API under `/api/v1`:** list, add, refresh and remove repositories; repository status;
+  modules; one module; function search; duplicates.
+- **MCP endpoint at `/mcp`:** eight tools covering the same ground, for AI agents. It is stateless,
+  answers with plain JSON, and serves both clients that open with `initialize` and clients of the
+  2026-07-28 revision that send their version with every request.
+
+State of it:
+
+- **No real MCP client has connected to it.** The endpoint is written from the published
+  specification, read second-hand for this work, and tested with hand-built JSON-RPC messages.
+  The first connection from a real client is the real test.
+- **Lenient on one 2026-07-28 rule.** That revision says requests missing certain headers must be
+  refused; this server accepts them and refuses only headers that contradict the body.
+- **API keys, not the MCP OAuth flow.** A client must be able to send a custom `Authorization`
+  header. Clients that only support MCP's own OAuth sign-in cannot connect.
+- **A key has the owner's full powers.** There are no read-only keys or per-repository scopes.
+- **On Render's free plan keys vanish on restart**, with the rest of the data.
 
 ## What is still a stub
 

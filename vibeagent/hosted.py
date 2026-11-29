@@ -28,6 +28,9 @@ GitHub sign-in works the same way and asks only for the person's identity and em
 (`read:user user:email`): no access to private repositories and no write access. The GitHub token
 is kept in memory only, to list that person's public repositories and branches for the pickers.
 It expects to sit behind a proxy that terminates HTTPS, as hosting platforms provide.
+
+Programs and AI agents use the site through `/api/v1` and `/mcp`, authenticated with a personal API
+key created in the account panel; see `api.py`.
 """
 from __future__ import annotations
 
@@ -50,7 +53,7 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import __version__, evalkit, layer, watch, web
+from . import __version__, api, evalkit, layer, watch, web
 
 GITHUB_URL = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:/tree/(.+?))?/?")
 BRANCH = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]{0,199}")
@@ -152,6 +155,9 @@ class Store:
                 " url TEXT NOT NULL, name TEXT NOT NULL, status TEXT NOT NULL, error TEXT NOT NULL DEFAULT '',"
                 " updated REAL NOT NULL, branch TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '',"
                 " UNIQUE(user_id, url, branch));")
+            db.execute("CREATE TABLE IF NOT EXISTS api_keys (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL,"
+                       " name TEXT NOT NULL, prefix TEXT NOT NULL, hash TEXT UNIQUE NOT NULL, created REAL NOT NULL,"
+                       " last_used REAL NOT NULL DEFAULT 0)")
             have = {r["name"] for r in db.execute("PRAGMA table_info(users)")}
             for col in ("provider TEXT NOT NULL DEFAULT 'google'", "login TEXT NOT NULL DEFAULT ''"):
                 if col.split()[0] not in have:  # database from before GitHub sign-in existed
@@ -192,8 +198,41 @@ class Store:
         with self._db() as db:
             ids = [r["id"] for r in db.execute("SELECT id FROM repos WHERE user_id = ?", (user_id,))]
             db.execute("DELETE FROM repos WHERE user_id = ?", (user_id,))
+            db.execute("DELETE FROM api_keys WHERE user_id = ?", (user_id,))
             db.execute("DELETE FROM users WHERE id = ?", (user_id,))
         return ids
+
+    def keys(self, user_id: int) -> list[dict]:
+        """A user's API keys, without anything that could be used to authenticate."""
+        with self._db() as db:
+            return [dict(r) for r in db.execute("SELECT id, name, prefix, created, last_used FROM api_keys "
+                                                "WHERE user_id = ? ORDER BY id", (user_id,))]
+
+    def create_key(self, user_id: int, name: str, prefix: str, digest: str) -> int:
+        with self._db() as db:
+            if db.execute("SELECT COUNT(*) FROM api_keys WHERE user_id = ?", (user_id,)).fetchone()[0] >= api.MAX_KEYS:
+                raise web.ApiError(f"You can have up to {api.MAX_KEYS} API keys. Revoke one first.")
+            return db.execute("INSERT INTO api_keys (user_id, name, prefix, hash, created) VALUES (?, ?, ?, ?, ?)",
+                              (user_id, name, prefix, digest, time.time())).lastrowid
+
+    def revoke_key(self, user_id: int, key_id) -> None:
+        try:
+            kid = int(key_id)
+        except (TypeError, ValueError):
+            raise web.ApiError("No such API key.", 404) from None
+        with self._db() as db:
+            if not db.execute("DELETE FROM api_keys WHERE id = ? AND user_id = ?", (kid, user_id)).rowcount:
+                raise web.ApiError("No such API key.", 404)
+
+    def key_owner(self, digest: str) -> tuple[int, dict] | None:
+        """(key id, user) for the hash of a presented key, recording that it was used."""
+        with self._db() as db:
+            row = db.execute("SELECT id, user_id FROM api_keys WHERE hash = ?", (digest,)).fetchone()
+            if row is None:
+                return None
+            db.execute("UPDATE api_keys SET last_used = ? WHERE id = ?", (time.time(), row["id"]))
+        user = self.user(row["user_id"])
+        return (row["id"], user) if user else None
 
     def repos(self, user_id: int) -> list[dict]:
         with self._db() as db:
@@ -450,6 +489,10 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
     store = Store(cfg.data)
     secure = cfg.base_url.startswith("https://")
     gh_tokens: dict[int, str] = {}   # user id -> GitHub token; memory only, gone on restart
+    limiter = api.RateLimiter()
+    site = api.Site(store, lambda url, branch: parse_repo(cfg, url, branch),
+                    lambda rid, url, branch: threading.Thread(target=sync_repo, args=(store, rid, url, branch), daemon=True).start(),
+                    lambda rid: _rmtree(store.clone_dir(rid)), MAX_REPOS_PER_USER)
 
     def cookie(name: str, value: str, max_age: int) -> str:
         return (f"{name}={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={max_age}" + ("; Secure" if secure else ""))
@@ -496,6 +539,76 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
             else:
                 return user
             return None
+
+        def _key_user(self) -> dict | None:
+            """The owner of the API key on this request. Sends the refusal itself when there is none."""
+            key = api.bearer(self.headers.get("Authorization", ""))
+            found = store.key_owner(api.hash_key(key)) if key else None
+            if found is None:
+                self._send(401, json.dumps({"error": "Send a valid API key as 'Authorization: Bearer vibe_...'. "
+                                                     "Create one in the account panel of the site."}).encode(),
+                           "application/json; charset=utf-8", [("WWW-Authenticate", 'Bearer realm="vibe-agent"')])
+                return None
+            if not limiter.allow(found[0]):
+                self._send(429, json.dumps({"error": f"Rate limit reached ({api.RATE_LIMIT} requests a minute per key)."}).encode(),
+                           "application/json; charset=utf-8", [("Retry-After", "60")])
+                return None
+            return found[1]
+
+        def _body(self):
+            """The request's JSON body, or None after answering 400. An empty body is {}."""
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                if length > MAX_BODY:
+                    raise ValueError
+                return json.loads(self.rfile.read(length) or b"{}")
+            except ValueError:
+                self._json(400, {"error": "Request body must be JSON, and small."})
+                return None
+
+        def _v1(self, method: str) -> None:
+            url = urllib.parse.urlparse(self.path)
+            user = self._key_user()
+            if not user:
+                return
+            body = self._body() if method == "POST" else {}
+            if body is None:
+                return
+            qs = urllib.parse.parse_qs(url.query)
+            try:
+                status, out = api.rest(site, user, method, urllib.parse.unquote(url.path),
+                                       lambda key: qs.get(key, [""])[0], body if isinstance(body, dict) else {})
+                self._json(status, out)
+            except web.ApiError as e:
+                self._json(e.status, {"error": str(e)})
+            except Exception as e:
+                self._json(500, {"error": f"{type(e).__name__}: something went wrong on the server."})
+
+        def _mcp(self) -> None:
+            origin = self.headers.get("Origin")
+            if origin and origin.rstrip("/") != cfg.base_url:   # browsers on other sites may not drive this endpoint
+                self._json(403, {"error": "Requests from this origin are not allowed."})
+                return
+            user = self._key_user()
+            if not user:
+                return
+            message = self._body()
+            if message is None:
+                return
+            status, out = api.mcp(site, user, message, self.headers)
+            if out is None:
+                self._send(status, b"", "application/json")
+            else:
+                self._json(status, out)
+
+        def do_DELETE(self) -> None:
+            path = urllib.parse.urlparse(self.path).path
+            if path.startswith("/api/v1/"):
+                self._v1("DELETE")
+            elif path == "/mcp":
+                self._send(405, b"", "text/plain", [("Allow", "POST")])
+            else:
+                self._json(404, {"error": "Not found."})
 
         def _clone(self, user: dict, repo_id) -> tuple[dict, Path]:
             row = store.repo(user["id"], repo_id)
@@ -586,26 +699,49 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                             out.update(repo=str(row["id"]), name=row["name"], head=row["head"], watching=False, runs=[])
                         return out
                     self._run(view)
+            elif url.path == "/api/keys":
+                user = self._api_user()
+                if user:
+                    self._json(200, {"keys": store.keys(user["id"]), "max_keys": api.MAX_KEYS})
+            elif url.path.startswith("/api/v1/"):
+                self._v1("GET")
+            elif url.path == "/mcp":   # this server offers no event stream
+                self._send(405, b"", "text/plain", [("Allow", "POST")])
             else:
                 self._json(404, {"error": "Not found."})
 
         def do_POST(self) -> None:
             path = urllib.parse.urlparse(self.path).path
-            if path not in ("/logout", "/api/repos", "/api/repos/refresh", "/api/repos/remove", "/api/account/delete"):
+            if path.startswith("/api/v1/"):
+                self._v1("POST")
+                return
+            if path == "/mcp":
+                self._mcp()
+                return
+            if path not in ("/logout", "/api/repos", "/api/repos/refresh", "/api/repos/remove", "/api/account/delete",
+                            "/api/keys", "/api/keys/revoke"):
                 self._json(404, {"error": "Not found."})
                 return
             user = self._api_user()
             if not user:
                 return
-            try:
-                length = int(self.headers.get("Content-Length") or 0)
-                if length > MAX_BODY:
-                    raise ValueError
-                body = json.loads(self.rfile.read(length) or b"{}")
-                if not isinstance(body, dict):
-                    raise ValueError
-            except ValueError:
-                self._json(400, {"error": "Request body must be a small JSON object."})
+            body = self._body()
+            if body is None:
+                return
+            if not isinstance(body, dict):
+                self._json(400, {"error": "Request body must be a JSON object."})
+                return
+            if path in ("/api/keys", "/api/keys/revoke"):
+                def keys():
+                    out = {}
+                    if path == "/api/keys":
+                        key, prefix, digest = api.new_key()
+                        store.create_key(user["id"], (str(body.get("name") or "").strip() or "API key")[:60], prefix, digest)
+                        out["key"] = key   # the only time the key itself is ever sent
+                    else:
+                        store.revoke_key(user["id"], body.get("id"))
+                    return {**out, "keys": store.keys(user["id"]), "max_keys": api.MAX_KEYS}
+                self._run(keys)
                 return
             if path in ("/logout", "/api/account/delete"):
                 gh_tokens.pop(user["id"], None)

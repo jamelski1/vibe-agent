@@ -128,6 +128,37 @@ The free plan has no persistent disk, so accounts and repository lists are lost 
 service restarts; a paid plan with a disk mounted at `/data` keeps them.
 Session cookies are marked Secure when `VIBE_HOSTED_URL` starts with `https://`.
 
+### API and MCP server
+
+Programs and AI agents use the hosted site with a personal API key. Create one in the account
+panel (click your name, then "Create API key"); it is shown once. A key acts as its owner: it can
+read that person's maps and add, refresh and remove their repositories. Up to 5 keys per account,
+120 requests a minute per key.
+
+REST, under `/api/v1`:
+
+```bash
+KEY=vibe_...   SITE=https://your-site.example
+curl -H "Authorization: Bearer $KEY" $SITE/api/v1/repos
+curl -H "Authorization: Bearer $KEY" -d '{"url":"https://github.com/owner/name","branch":"main"}' $SITE/api/v1/repos
+curl -H "Authorization: Bearer $KEY" $SITE/api/v1/repos/1/modules
+curl -H "Authorization: Bearer $KEY" "$SITE/api/v1/repos/1/functions?q=discount+percentage"
+curl -H "Authorization: Bearer $KEY" -X POST $SITE/api/v1/repos/1/refresh
+curl -H "Authorization: Bearer $KEY" -X DELETE $SITE/api/v1/repos/1
+```
+
+The full list of endpoints is at the top of `vibeagent/api.py`.
+
+MCP, at `/mcp` (Streamable HTTP, tools only). With Claude Code:
+
+```bash
+claude mcp add --transport http vibe-agent $SITE/mcp --header "Authorization: Bearer $KEY"
+```
+
+Tools: `list_repositories`, `get_architecture_map`, `get_module`, `find_function`,
+`list_duplicates`, `add_repository`, `refresh_repository`, `remove_repository`. Read tools return
+the same Markdown that `vibe` writes into a repository's `.vibe/` folder.
+
 `SUMMARY.md` describes what is built, what is still a stub, and how to run the evaluation.
 `PLAN.md` is the design. This repository is mapped with its own tool; see `.vibe/`.
 

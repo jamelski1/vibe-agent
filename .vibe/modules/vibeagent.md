@@ -19,6 +19,7 @@ _Nothing._
 
 ## Used by
 
+- `vibeagent.api` — uses `__version__`
 - `vibeagent.hosted` — uses `__version__`
 - `vibeagent.layer` — uses `__version__`
 - `vibeagent.web` — uses `__version__`

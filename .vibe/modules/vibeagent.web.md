@@ -46,6 +46,7 @@ Local web interface: point vibe at a repository, build its map, and browse the r
 
 ## Used by
 
+- `vibeagent.api` — uses `ApiError`, `duplicates`, `find`, `module`, `modules`, `status`
 - `vibeagent.cli` — uses `main`
 - `vibeagent.hosted` — uses `ApiError`, `BACKGROUND`, `PAGE`, `duplicates`, `find`, `module`, `modules`, `status`
 
