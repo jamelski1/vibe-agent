@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "a9ea21a2630c216f5c2216b90f19c8510b0dc855",
+ "head": "d6c7a2954ed82b375000a44b252c2eb96b89a09e",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2939,9 +2939,15 @@
    "name": "tests.test_vibe_hosted",
    "path": "tests/test_vibe_hosted.py",
    "provenance": {
-    "commits": 2,
+    "commits": 3,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "d6c7a29",
+      "what": "Hosted: GitHub sign-in with repo and branch pickers, account panel",
+      "why": "Sign in with GitHub (identity and email only) or Google; the buttons carry each provider's mark. A GitHub user picks a repository and branch from dropdowns of their public repositories. An account panel shows the profile, preferences and a delete-account control that removes the account, its reposit"
+     },
      {
       "date": "2026-11-29",
       "hash": "96bbed1",
@@ -5592,9 +5598,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 3,
+    "commits": 4,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "d6c7a29",
+      "what": "Hosted: GitHub sign-in with repo and branch pickers, account panel",
+      "why": "Sign in with GitHub (identity and email only) or Google; the buttons carry each provider's mark. A GitHub user picks a repository and branch from dropdowns of their public repositories. An account panel shows the profile, preferences and a delete-account control that removes the account, its reposit"
+     },
      {
       "date": "2026-11-29",
       "hash": "64aae74",
@@ -6626,9 +6638,15 @@
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
-    "commits": 6,
+    "commits": 7,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "d6c7a29",
+      "what": "Hosted: GitHub sign-in with repo and branch pickers, account panel",
+      "why": "Sign in with GitHub (identity and email only) or Google; the buttons carry each provider's mark. A GitHub user picks a repository and branch from dropdowns of their public repositories. An account panel shows the profile, preferences and a delete-account control that removes the account, its reposit"
+     },
      {
       "date": "2026-11-29",
       "hash": "64aae74",

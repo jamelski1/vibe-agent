@@ -72,8 +72,9 @@ Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for publi
 
 ## Change history
 
-3 commit(s) since 2026-11-29. Most recent first:
+4 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `d6c7a29` Hosted: GitHub sign-in with repo and branch pickers, account panel — Sign in with GitHub (identity and email only) or Google; the buttons carry each provider's mark. A GitHub user picks a repository and branch from dropdowns of their public repositories. An account panel shows the profile, preferences and a delete-account control that removes the account, its reposit
 - 2026-11-29 `64aae74` Web: dark/light mode button and a photo background — The theme is now an attribute set before first paint (saved choice, else the system setting) with a button to switch it. The page sits on a stock photo behind a veil of the page colour so text keeps its contrast in both themes. The photo is bundled, not fetched from a third party, and credited in th
 - 2026-11-29 `96bbed1` Hosted: track a chosen branch and refresh it on a timer — A repository can be added with a branch, typed or pasted as GitHub's /tree/<branch> address, and once per branch. Tracked branches are checked for new commits every VIBE_HOSTED_REFRESH_MINUTES and re-mapped when they move. Older databases are upgraded in place.
 - 2026-11-29 `c308cf7` Add vibe serve: hosted multi-user site with Google sign-in — A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar
