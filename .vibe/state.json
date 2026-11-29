@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "1986b7be692e0bee5b6f3a27ae7cf1e27edbb05e",
+ "head": "b65b363c580daee6b82aa17a095ecc78a7946086",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2264,6 +2264,148 @@
    "sha": "e568e0e720918d33",
    "summary": "Offline tests for the architecture map: generate, update incrementally, detect drift."
   },
+  "tests.test_vibe_web": {
+   "depends_on": {
+    "vibeagent.evalkit": [
+     "build_workspace"
+    ],
+    "vibeagent.web": [
+     "make_server"
+    ]
+   },
+   "external": [
+    "json",
+    "pathlib",
+    "pytest",
+    "threading",
+    "urllib"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 18,
+     "name": "server",
+     "shape": "c0e39e5ff757498f",
+     "signature": "server()",
+     "size": 29,
+     "sketch": "0d55c07819ea777620d6dcb224f9b92a272615fe2a5a6fa6344d878049315eeb51c378835eb5e7d661960d8367db0be58982084e973b20c09b1dedb99cc934fd9ff802efa41f43d4a69fce3cb10498bab2bc6dc6be738b69c403d1f8d8f0e002eeb2f36a"
+    },
+    {
+     "doc": "",
+     "line": 26,
+     "name": "call",
+     "shape": "e965b35713db2d85",
+     "signature": "call(srv, route, body=None, token=True, host=None, **params)",
+     "size": 134,
+     "sketch": "017940b8017a3b4201ade32802b15f68049a6ac4096b242d096c747c0bfd0a870d7b4a630d81db1b1151d07313395f161791bdce1c8842611e83b45e1e9028a622710349227a2a4225a1d1e829a758652bf514392cc0b2712cdb630930d49afd35c149c035ecf3f23776d63c37bc592a38cf0e893a94b39a3dd7b4e93e03d87d"
+    },
+    {
+     "doc": "",
+     "line": 43,
+     "name": "test_page_and_access_rules",
+     "shape": "68b3f2adb0990816",
+     "signature": "test_page_and_access_rules(server, tmp_path)",
+     "size": 161,
+     "sketch": "0210f99e03823d910441591c06e5f5d108acc0b908c283390bf73fa90cadfa2f1259b64c134e978d16f8cb1c1825c7d619d2adbd1a3fc45e1a6b50471abec0681bebf38b219f1ee623ad4b622584962527a5c53b2cc4ea632da45f892e292c582ea783412f8e636d31cd323d321b3a1632d27a6333a4709a39e745713c660284"
+    },
+    {
+     "doc": "",
+     "line": 60,
+     "name": "test_point_at_a_repo_generate_and_browse",
+     "shape": "44aebb2a138459aa",
+     "signature": "test_point_at_a_repo_generate_and_browse(server, tmp_path)",
+     "size": 344,
+     "sketch": "0092b21b022a5df703823d9104377396051ba8620923b0ce098b300d0fe6e05511261df7134e978d1591e9f21729d273174a2ed51825c7d618370b3c18465337196ecf371cc40ded1e0bea8d1e728df32158ee74219f1ee622cd82df2313c6e4236b61cd2567da322712642327d8bb5e28493e3d28a497a629829c662a5a318c"
+    },
+    {
+     "doc": "",
+     "line": 92,
+     "name": "test_update_and_drift_through_the_api",
+     "shape": "204e6d88a2d41019",
+     "signature": "test_update_and_drift_through_the_api(server, tmp_path)",
+     "size": 121,
+     "sketch": "0092b21b014ae6ca022a5df703823d910923b0ce0c5627f40d53b84311d884cd140a2c6a174a2ed51825c7d61d6f36b81ede205f2313c6e4236b61cd23dcb38d2567da3226a686d02969a02f2a5a318c2baa10df2ea7834131cb2dd2343188ef369fa9e43856197339a06b673bb5cb634204a1004466960b473895734a3316f0"
+    },
+    {
+     "doc": "",
+     "line": 107,
+     "name": "test_browse_marks_repositories",
+     "shape": "472c0533e68cdb51",
+     "signature": "test_browse_marks_repositories(server, tmp_path)",
+     "size": 109,
+     "sketch": "0092b21b01195030022a5df70923b0ce0ce169b60d53b8430d731873140a2c6a15f02aba174a2ed518370b3c1961ff341bac66d01c9764b01dd16a1c2146c3652567da322836fc9328e07df6297a21192baa10df2bcd6b523074bbb435d6ef123856197339c4b0764012f45b4466960b4af3bb9a4af6a0c24c78c4184d016ab4"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK_DIR",
+     "signature": "TASK_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK",
+     "signature": "TASK"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "server",
+     "signature": "server()"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "call",
+     "signature": "call(srv, route, body=None, token=True, host=None, **params)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_page_and_access_rules",
+     "signature": "test_page_and_access_rules(server, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_point_at_a_repo_generate_and_browse",
+     "signature": "test_point_at_a_repo_generate_and_browse(server, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_update_and_drift_through_the_api",
+     "signature": "test_update_and_drift_through_the_api(server, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_browse_marks_repositories",
+     "signature": "test_browse_marks_repositories(server, tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 115,
+   "name": "tests.test_vibe_web",
+   "path": "tests/test_vibe_web.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib.",
+   "responsibility_source": "docstring",
+   "sha": "e45c19b62a84c755",
+   "summary": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib."
+  },
   "vibeagent": {
    "depends_on": {},
    "external": [],
@@ -2337,6 +2479,9 @@
      "build",
      "check",
      "load_state"
+    ],
+    "vibeagent.web": [
+     "main"
     ]
    },
    "external": [
@@ -2359,10 +2504,10 @@
      "doc": "",
      "line": 31,
      "name": "main",
-     "shape": "d6226699e4a0c765",
+     "shape": "33017827d9e78b38",
      "signature": "main(argv=None) -> int",
-     "size": 355,
-     "sketch": "00224b190026ff7c0076717d00b7d67801da6671030402a7038ad643043595f805f1ad6707836ddc08c8235b08f8626e0969f08f09b3a75a0a7e002a0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e410322cba11ebbc531217fdac1699cdfb17ec00da1b2e6a7c1b81abfd1b99fabb1bf326ea1c1e0ced1dd86b171e746086"
+     "size": 412,
+     "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee5207836ddc08c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e410322cba11ebbc531217fdac1699cdfb17ec00da18589ccb"
     }
    ],
    "interface": [
@@ -2374,7 +2519,7 @@
     }
    ],
    "kind": "source",
-   "lines": 83,
+   "lines": 90,
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
@@ -2397,7 +2542,7 @@
    },
    "responsibility": "vibe \u2014 generate, maintain and evaluate a repository's architecture map.",
    "responsibility_source": "docstring",
-   "sha": "d2d1a58c32d590a5",
+   "sha": "e67d80fc233902f2",
    "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
   },
   "vibeagent.evalkit": {
@@ -3586,6 +3731,263 @@
    "responsibility_source": "docstring",
    "sha": "536cddb999d95343",
    "summary": "Find a repository's Python modules and extract architecture facts from each with `ast`."
+  },
+  "vibeagent.web": {
+   "depends_on": {
+    "vibeagent": [
+     "__version__"
+    ],
+    "vibeagent.functions": [
+     "find",
+     "qualified"
+    ],
+    "vibeagent.history": [
+     "head"
+    ],
+    "vibeagent.layer": [
+     "NOTES_PLACEHOLDER",
+     "NO_DOC",
+     "SCHEMA",
+     "VIBE",
+     "_exclude",
+     "_read",
+     "_sections",
+     "build",
+     "check",
+     "cross_refs",
+     "load_state"
+    ],
+    "vibeagent.scan": [
+     "SKIP_DIRS",
+     "list_sources"
+    ]
+   },
+   "external": [
+    "__future__",
+    "http",
+    "json",
+    "pathlib",
+    "secrets",
+    "threading",
+    "urllib",
+    "webbrowser"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 30,
+     "name": "ApiError.__init__",
+     "shape": "f2c2d906ff17ae0b",
+     "signature": "__init__(self, message: str, status: int=400)",
+     "size": 15,
+     "sketch": "3805a45648c6e4bd5b4f9cd282ee75cd9e48503fa95c10ebbc956e1ad04ca0b1d173834fd9cc5864dcc4f6ea"
+    },
+    {
+     "doc": "",
+     "line": 35,
+     "name": "_repo",
+     "shape": "a68d34619b8a6f70",
+     "signature": "_repo(path: str) -> Path",
+     "size": 46,
+     "sketch": "00bbe8441217fdac2167f0c331068c4a348a97ae3da2c86a3eb298b03f7d3e1e3fb2a44a400e0c0940c0805a4530460d4fbe210b5068421a5b4789cf64427da76f70ef6b71c5464f906c84c297ceb1f49892271a98aa829ba4fc4ecda729c00fa919c951aa2a995aad607b8eb6ffe17bb81cb373b90b4e9dc16c908dc24c4332"
+    },
+    {
+     "doc": "",
+     "line": 44,
+     "name": "_state",
+     "shape": "ffeb8be41a1beee4",
+     "signature": "_state(repo: Path) -> dict",
+     "size": 30,
+     "sketch": "0dbdbdb210322cba1699cdfb2dde34153b9f69a1404559724785031e524c9a5e67f190dc732219197e4e84458d1c8748966c6774979221ff9b3cd171a4e21c86b2dfbdaeb7bf235dba7a1403c4808158c798ed98ca6c4f70d9b91a62e26f6a4ce7f86056fe4967fd"
+    },
+    {
+     "doc": "What the page needs to describe a repository: is it mapped, and does the map still hold.",
+     "line": 53,
+     "name": "status",
+     "shape": "798ebd879aea7989",
+     "signature": "status(path: str) -> dict",
+     "size": 184,
+     "sketch": "00263b72004f906200d3329804d018bd04ed3eae0bc505750c83d1680d03a3ea0dbdbdb20e41c7a40e6cb72d10030c6a1699cdfb16c068c7188cb235196ecf371ab233031adb33cc1be7e1c71ecb121121e85c0b23f5041628a9ebf22b2e14612dde34152f245d312fae213f2fdc348430216dc53360fc76337546b533991cae"
+    },
+    {
+     "doc": "Generate (or update) the map and return the build report.",
+     "line": 74,
+     "name": "build",
+     "shape": "dcf9ffb38d04a638",
+     "signature": "build(path: str, incremental: bool) -> dict",
+     "size": 32,
+     "sketch": "0092b21b041187dc0e499fd221d0e19c289ccba734072da744bfb10b4c16077d50a2d7d352012dc359933f7259c0cba560d4bc617488876987a36a8b88933ed093ff84069aa8816ca209a095aea848fabb456128ca33ac61cae5b93be688e3a6e8e0c89aeb64f031ed80c607f2953b9b"
+    },
+    {
+     "doc": "",
+     "line": 85,
+     "name": "modules",
+     "shape": "134853a062540589",
+     "signature": "modules(path: str) -> dict",
+     "size": 90,
+     "sketch": "0be75c2c0ce169b60d04bcd90d7312e514bd5a00174a2ed517a5e7411d743bd41fed36d4259256af284466aa284e2aad30216dc5305cd01232668bf137b919f13863b88f3990c5ce3aa53164437db1ee43b7d0f543ea0b92499d78e249cdd4a652aac90d54bd0e1e586c34c7589f558e59c0cba55e8068565f1c5aab5fc2b076"
+    },
+    {
+     "doc": "",
+     "line": 97,
+     "name": "module",
+     "shape": "bd387e02315143cd",
+     "signature": "module(path: str, name: str) -> dict",
+     "size": 222,
+     "sketch": "0092b21b0229d49b02c376c804903b6804a0caeb04ec22870969f08f0b6b46090cb12a5d0ce169b60d7312e50dcdbc5b0ef19f2b0f5c6cc2108ed61e10f670bd1101bb67110595341207cca313f103b1174a2ed5192d400819965d6519e2ddf41b4f66371dd86b171ef561201f0559c1259256af284466aa296688f92fb62798"
+    },
+    {
+     "doc": "",
+     "line": 119,
+     "name": "find",
+     "shape": "e795f7c5e447fdb0",
+     "signature": "find(path: str, query: str) -> dict",
+     "size": 56,
+     "sketch": "0092b21b018238d004ec22870ce169b6136d0e1a296688f92c93d29c30216dc5333f85b433cf6fbc37523da23863b88f4c7751e255795da75e7a1d426436c98b68c01efa6d52e7c0704aa000707298507aeefbc97dc060577f9eafe9803fc488891dbd228fd4bec89043d12c90fb138491bbd537948292739807b562b680e4f7"
+    },
+    {
+     "doc": "",
+     "line": 126,
+     "name": "duplicates",
+     "shape": "74b93ada3e7f032c",
+     "signature": "duplicates(path: str) -> dict",
+     "size": 116,
+     "sketch": "01d8202d0a5a47050ba563da0cf201350e41c7a40ed4ad25108ed61e132ce41f1499476e15733c51174a2ed51a9fd4531b34bda71f9bd7dd202fb63620f2da3b259256af2828f6612be98a152f0f09f52fc0459c32a2d7d03339e1d233e3e2a2359882c4379020c637bc592a3ab36bbb3d16bdaa3dc73b723fceda0440ab3f46"
+    },
+    {
+     "doc": "Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.",
+     "line": 139,
+     "name": "browse",
+     "shape": "aed7d700619c2b5b",
+     "signature": "browse(path: str) -> dict",
+     "size": 136,
+     "sketch": "074bb17d0a3c4cbb0a612cfe0b79487a0ce3d3320d0cd1250e7f878d1166abf711a27e871335771513d18b2b18c7b313196ecf371ac7f35a1bebf38b1d48f98a1dd86b171ee436da20ce041c240377e22582b966261d7e5226ae57ba27fd82512bb278502e886dcd31194932327ba688343b50eb3d8f2b933ecf3d223eee8b77"
+    },
+    {
+     "doc": "",
+     "line": 171,
+     "name": "make_server",
+     "shape": "f256eba47d68cfbe",
+     "signature": "make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer",
+     "size": 395,
+     "sketch": "0036b80b0111a36401f8ef83023c21d402dd17ed05380d38055907c3071a63250761f63a088feb0a0910b7a2098ff90309cdd4240a2da3f40d1fb9060e8a1c9b109e93d8109f4d631197feb611e5305b1280515812a2eafc12cc130e142e558e14f50d1414feb4f01571c00e15cb07dc16810a721791bdce196691311ae2a186"
+    },
+    {
+     "doc": "",
+     "line": 242,
+     "name": "main",
+     "shape": "4877665fdf85b068",
+     "signature": "main(repo: str='', port: int=8765, open_browser: bool=True) -> int",
+     "size": 89,
+     "sketch": "026e01f708d638af0d1fb90611c61cd61acf8f881dd86b171ec5fbfd27c4ea3e28f96c142997d36b2b27e6f02ecaacb5324dc5f033ab601a3b38246e3c46028a3ef870b140694e9240d0fdf343b20ba6470f917847bbb9de4aefb3d84c329f784de567d84f60b28052307bb5527ee4885ddaabc66097af8f6795e6e368a1fa86"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PAGE",
+     "signature": "PAGE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "LOOPBACK",
+     "signature": "LOOPBACK"
+    },
+    {
+     "doc": "A problem to show the user, with the HTTP status to send.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, message: str, status: int=400)"
+      }
+     ],
+     "name": "ApiError",
+     "signature": "class ApiError(Exception)"
+    },
+    {
+     "doc": "What the page needs to describe a repository: is it mapped, and does the map still hold.",
+     "kind": "function",
+     "name": "status",
+     "signature": "status(path: str) -> dict"
+    },
+    {
+     "doc": "Generate (or update) the map and return the build report.",
+     "kind": "function",
+     "name": "build",
+     "signature": "build(path: str, incremental: bool) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "modules",
+     "signature": "modules(path: str) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "module",
+     "signature": "module(path: str, name: str) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "find",
+     "signature": "find(path: str, query: str) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "duplicates",
+     "signature": "duplicates(path: str) -> dict"
+    },
+    {
+     "doc": "Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.",
+     "kind": "function",
+     "name": "browse",
+     "signature": "browse(path: str) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "GET",
+     "signature": "GET"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "POST",
+     "signature": "POST"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "make_server",
+     "signature": "make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(repo: str='', port: int=8765, open_browser: bool=True) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 259,
+   "name": "vibeagent.web",
+   "path": "vibeagent/web.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Local web interface: point vibe at a repository, build its map, and browse the result.",
+   "responsibility_source": "docstring",
+   "sha": "009aaadd6bac852c",
+   "summary": "Local web interface: point vibe at a repository, build its map, and browse the result."
   }
  },
  "schema": 2,

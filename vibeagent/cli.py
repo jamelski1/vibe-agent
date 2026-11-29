@@ -39,12 +39,19 @@ def main(argv=None) -> int:
     p = sub.add_parser("find", help="search the function index for existing code")
     p.add_argument("repo")
     p.add_argument("words", nargs="+", help="words describing what the function does")
+    p = sub.add_parser("web", help="open the local web interface")
+    p.add_argument("repo", nargs="?", default="", help="repository to open straight away")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--no-open", action="store_true", help="do not open a browser window")
     p = sub.add_parser("eval", help="run a task with and without the map and compare")
     p.add_argument("task_dir", help="directory holding task.json and the fixture repo/")
     p.add_argument("--out", default="", help="where to keep workspaces and results (default: a temp dir)")
     p.add_argument("--agent-cmd", default="", help="shell command to use as the agent instead of the scripted stand-in")
     a = ap.parse_args(argv)
 
+    if a.cmd == "web":
+        from . import web
+        return web.main(a.repo, a.port, not a.no_open)
     if a.cmd == "eval":
         from . import evalkit
         return evalkit.main(Path(a.task_dir), a.out, a.agent_cmd)

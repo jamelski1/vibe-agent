@@ -21,7 +21,7 @@ packages = ["metaharness", "metaharness.domains", "vibeagent"]
 
 [tool.setuptools.package-data]
 metaharness = ["SKILL.md", "seeds/*/*.py", "domains/*.md"]
-vibeagent = ["README-AI.md"]
+vibeagent = ["README-AI.md", "web.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

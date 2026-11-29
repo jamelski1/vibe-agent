@@ -20,6 +20,7 @@ _Nothing._
 ## Used by
 
 - `vibeagent.layer` — uses `__version__`
+- `vibeagent.web` — uses `__version__`
 
 ## Tested by
 

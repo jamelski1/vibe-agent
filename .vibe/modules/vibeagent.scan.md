@@ -30,6 +30,7 @@ Find a repository's Python modules and extract architecture facts from each with
 - `vibeagent.evalkit` — uses `git`
 - `vibeagent.history` — uses `git`
 - `vibeagent.layer` — uses `analyse`, `content_hash`, `list_sources`, `module_name`
+- `vibeagent.web` — uses `SKIP_DIRS`, `list_sources`
 
 ## Tested by
 

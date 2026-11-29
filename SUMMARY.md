@@ -12,6 +12,7 @@ coding agents to consult before they act. The plan this followed is in `PLAN.md`
 | Agent-facing instructions | `vibeagent/README-AI.md`, copied to `README-AI.md` at the target's root, with a pointer added to its `README.md` (and `CLAUDE.md` / `AGENTS.md` if present) | Written |
 | Evaluation scaffold | `vibeagent/evalkit.py`, `evals/tinyshop/`; `vibe eval` | Working with a scripted agent |
 | Function index, search and duplicate detection | `vibeagent/functions.py`; `.vibe/FUNCTIONS.md`, `.vibe/DUPLICATES.md`; `vibe find` | Working |
+| Local web interface | `vibeagent/web.py`, `web.html`; `vibe web` | Working |
 | This repo mapped with its own tool | `.vibe/`, `CLAUDE.md` | Done |
 
 The map is plain Markdown under `.vibe/`: `MAP.md` (index), `modules/<name>.md` (one per module:
@@ -32,8 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 17 tests offline: the 2 existing Meta-Harness tests and 15 new ones
-(7 for the map, 5 for the function index and duplicates, 3 for the evaluation scaffold). No API keys, no model calls, no new dependencies.
+`python -m pytest -q` runs 21 tests offline: the 2 existing Meta-Harness tests and 19 new ones
+(7 for the map, 5 for the function index and duplicates, 4 for the web interface, 3 for the
+evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
 
@@ -88,6 +90,18 @@ not detected, and search only sees names and docstrings, so an undocumented func
 name stays hard to find. Similar-pair detection compares every pair of functions, which is fine for
 thousands of functions and untested beyond that. The two thresholds (25 nodes, 80%) are first
 guesses, checked only against this repository and the fixture.
+
+## Web interface
+
+`python -m vibeagent web` serves one page on `127.0.0.1:8765`. From it a developer picks a
+repository by typing or browsing to its folder, generates or updates the map, and reads it:
+modules with interface, dependencies, users, tests and history; function search; duplicates; and
+the map-versus-code report. It is a front end to the same code the commands use and adds no
+dependency. It answers only on the local machine (loopback address, host-name check, per-run
+token), because it writes into whatever folder it is pointed at.
+
+Not in it yet: editing a module's Responsibility or Notes from the page, running the evaluation,
+and watching a repository for changes (the page re-checks when asked).
 
 ## What is still a stub
 

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Agent</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1b2330; --muted: #5d6878; --line: #dde2e9;
+  --accent: #1f5fa8; --accent-ink: #ffffff; --soft: #eef3fa;
+  --ok: #1d7a46; --ok-bg: #e6f4ec; --warn: #9a5b00; --warn-bg: #fdf1dc; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161c; --panel: #1a2029; --ink: #e6eaf0; --muted: #98a3b3; --line: #2c3542;
+    --accent: #6aa9ee; --accent-ink: #0d1218; --soft: #212b38;
+    --ok: #6fcf97; --ok-bg: #173224; --warn: #f0b860; --warn-bg: #382a12; --bad: #f28b82; --bad-bg: #3a1c1a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+h3 { font-size: 13px; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.sub { color: var(--muted); margin: 2px 0 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=text] { flex: 1 1 320px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+input.path { font-family: var(--mono); font-size: 14px; }
+button { padding: 9px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: inherit; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, a:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.error { background: var(--bad-bg); color: var(--bad); border-radius: 7px; padding: 9px 12px; margin-top: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.card .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.card .v { font-size: 18px; font-weight: 600; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); } .pill.plain { background: var(--soft); color: var(--muted); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+.tabs button { border: none; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); padding: 8px 12px; }
+.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+  padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.pick { cursor: pointer; } tr.pick:hover, tr.pick[aria-selected=true] { background: var(--soft); }
+code, .mono { font-family: var(--mono); font-size: 13px; }
+.muted { color: var(--muted); }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+ul.plain li:last-child { border-bottom: none; }
+.sig { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:hover { text-decoration: underline; }
+.log { font-size: 14px; margin-top: 12px; padding: 10px 12px; background: var(--soft); border-radius: 7px; }
+.log ul { margin: 6px 0 0; padding-left: 18px; }
+.browser { max-height: 300px; overflow-y: auto; border: 1px solid var(--line); border-radius: 7px; margin-top: 10px; }
+.browser div.entry { padding: 7px 10px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.browser div.entry:hover { background: var(--soft); }
+.recent { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.recent button { padding: 3px 10px; font-size: 13px; font-family: var(--mono); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vibe Agent</h1>
+  <p class="sub">Point at a repository to build and inspect its architecture map. Runs only on this computer.</p>
+
+  <section class="panel" aria-label="Choose a repository">
+    <form class="row" id="open-form">
+      <input type="text" class="path" id="repo" placeholder="Path to a repository, e.g. D:\projects\my-app" aria-label="Repository path" autocomplete="off" spellcheck="false">
+      <button type="button" id="browse-btn">Browse…</button>
+      <button type="submit" class="primary">Open</button>
+    </form>
+    <div class="recent" id="recent"></div>
+    <div id="browser" hidden>
+      <div class="row" style="margin-top:12px">
+        <span class="mono muted" id="browse-path"></span>
+        <button type="button" id="browse-use" class="primary">Use this folder</button>
+        <button type="button" id="browse-close">Close</button>
+      </div>
+      <div class="browser" id="browse-list"></div>
+    </div>
+    <div class="error" id="open-error" hidden role="alert"></div>
+  </section>
+
+  <section class="panel" id="repo-panel" hidden aria-live="polite">
+    <div class="row" style="justify-content:space-between">
+      <div><h2 id="repo-name"></h2><div class="mono muted" id="repo-path"></div></div>
+      <div class="row">
+        <button type="button" class="primary" id="init-btn">Generate map</button>
+        <button type="button" id="update-btn">Update map</button>
+        <button type="button" id="check-btn">Re-check</button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="hint" id="repo-hint"></div>
+    <div class="log" id="log" hidden></div>
+    <div class="error" id="repo-error" hidden role="alert"></div>
+  </section>
+
+  <section class="panel" id="map-panel" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="modules" aria-selected="true">Modules</button>
+      <button role="tab" data-tab="functions" aria-selected="false">Find a function</button>
+      <button role="tab" data-tab="duplicates" aria-selected="false">Duplicates</button>
+      <button role="tab" data-tab="check" aria-selected="false">Map vs code</button>
+    </div>
+
+    <div data-pane="modules">
+      <div class="split">
+        <div>
+          <div class="row" style="margin-bottom:10px">
+            <input type="text" id="mod-filter" placeholder="Filter modules by name or responsibility" aria-label="Filter modules">
+          </div>
+          <div class="scroll"><table><thead><tr><th>Module</th><th>Responsibility</th></tr></thead><tbody id="mod-rows"></tbody></table></div>
+        </div>
+        <div id="mod-detail"><p class="muted">Select a module to see its interface, dependencies and history.</p></div>
+      </div>
+    </div>
+
+    <div data-pane="functions" hidden>
+      <form class="row" id="find-form">
+        <input type="text" id="find-q" placeholder="Describe what the function does, e.g. discount percentage" aria-label="Search functions">
+        <button type="submit" class="primary">Search</button>
+      </form>
+      <p class="hint">Matches words in function names, descriptions and module names. It finds nothing for a function with a vague name and no docstring.</p>
+      <ul class="plain" id="find-results"></ul>
+    </div>
+
+    <div data-pane="duplicates" hidden><div id="dup-body"></div></div>
+    <div data-pane="check" hidden><div id="check-body"></div></div>
+  </section>
+
+  <p class="hint">vibe {{VERSION}} · Python modules only</p>
+</main>
+
+<script>
+const TOKEN = "{{TOKEN}}";
+const $ = (id) => document.getElementById(id);
+let repo = "", info = null, allModules = [];
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const kid of kids) if (kid != null) n.append(kid);
+  return n;
+}
+async function api(path, params, body) {
+  const url = path + (params ? "?" + new URLSearchParams(params) : "");
+  const res = await fetch(url, { method: body ? "POST" : "GET",
+    headers: Object.assign({ "X-Vibe-Token": TOKEN }, body ? { "Content-Type": "application/json" } : {}),
+    body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => ({ error: "The server sent an unreadable reply." }));
+  if (!res.ok) throw new Error(data.error || "Request failed.");
+  return data;
+}
+function show(id, text) { const n = $(id); n.hidden = !text; n.textContent = text || ""; }
+function recent() { try { return JSON.parse(localStorage.getItem("vibe.recent") || "[]"); } catch { return []; } }
+function remember(path) {
+  try { localStorage.setItem("vibe.recent", JSON.stringify([path, ...recent().filter((p) => p !== path)].slice(0, 6))); } catch {}
+  drawRecent();
+}
+function drawRecent() {
+  $("recent").replaceChildren(...recent().map((p) => el("button", { type: "button", title: "Open " + p, onclick: () => openRepo(p) }, p)));
+}
+
+async function openRepo(path) {
+  show("open-error", ""); show("repo-error", ""); $("log").hidden = true;
+  try {
+    info = await api("/api/status", { repo: path });
+  } catch (e) { show("open-error", e.message); return; }
+  repo = info.repo; $("repo").value = repo; remember(repo);
+  history.replaceState(null, "", "#" + encodeURIComponent(repo));
+  $("browser").hidden = true;
+  await draw();
+}
+function card(k, v) { return el("div", { class: "card" }, el("div", { class: "k" }, k), el("div", { class: "v" }, v)); }
+function pill(kind, text) { return el("span", { class: "pill " + kind }, text); }
+
+async function draw() {
+  $("repo-panel").hidden = false;
+  $("repo-name").textContent = info.name; $("repo-path").textContent = info.repo;
+  const cards = [card("Git history", info.git ? pill("ok", "available") : pill("warn", "none")),
+                 card("Python files", String(info.python_files))];
+  let hint = "";
+  if (info.has_map) {
+    cards.push(card("Modules mapped", String(info.modules)), card("Functions indexed", String(info.functions)),
+      card("Map vs code", info.drift.length ? pill("bad", info.drift.length + " disagreement" + (info.drift.length > 1 ? "s" : "")) : pill("ok", "in agreement")),
+      card("Duplicates", info.duplicates ? pill("warn", String(info.duplicates)) : pill("ok", "none")));
+    if (info.drift.length) hint = "The map disagrees with the code. Update map refreshes it; see the Map vs code tab for details.";
+  } else {
+    cards.push(card("Map", pill("plain", info.outdated_map ? "older version" : "not generated")));
+    hint = info.python_files
+      ? "Generate map writes a .vibe folder and README-AI.md into this repository, and adds a one-line pointer to README-AI.md in its README.md (and CLAUDE.md / AGENTS.md if present). Nothing else is changed."
+      : "No Python files were found here, so a map would be empty. Only Python is supported for now.";
+    if (!info.git) hint += " This folder is not a git repository with commits, so change history will be empty.";
+  }
+  $("cards").replaceChildren(...cards);
+  $("repo-hint").textContent = hint;
+  $("init-btn").textContent = info.has_map ? "Regenerate map" : "Generate map";
+  $("init-btn").className = info.has_map ? "" : "primary";
+  $("update-btn").className = info.has_map && info.drift.length ? "primary" : "";
+  $("update-btn").hidden = !info.has_map;
+  $("map-panel").hidden = !info.has_map;
+  if (info.has_map) { await loadModules(); drawCheck(); await loadDuplicates(); }
+}
+
+async function act(kind) {
+  show("repo-error", "");
+  const buttons = ["init-btn", "update-btn", "check-btn"].map($);
+  buttons.forEach((b) => (b.disabled = true));
+  try {
+    if (kind !== "check") {
+      const rep = await api("/api/" + kind, null, { repo });
+      const log = $("log"); log.hidden = false;
+      const lines = [];
+      for (const [mod, msgs] of Object.entries(rep.changes)) for (const m of msgs) lines.push(mod + ": " + m.replaceAll("`", ""));
+      for (const d of rep.new_duplicates) lines.push("New duplicate: " + d.replaceAll("`", ""));
+      log.replaceChildren(el("strong", null, kind === "init" ? "Map generated." : "Map updated."),
+        " " + rep.modules + " module(s): " + rep.reanalysed.length + " analysed, " + rep.reused + " unchanged. " +
+        (rep.written.length ? rep.written.length + " file(s) written." : "Nothing needed writing."),
+        lines.length ? el("ul", null, ...lines.slice(0, 40).map((t) => el("li", null, t))) : null);
+    }
+    info = await api("/api/status", { repo });
+    await draw();
+  } catch (e) { show("repo-error", e.message); }
+  buttons.forEach((b) => (b.disabled = false));
+}
+
+async function loadModules() {
+  allModules = (await api("/api/modules", { repo })).modules;
+  drawModules();
+}
+function drawModules() {
+  const q = $("mod-filter").value.trim().toLowerCase();
+  const rows = allModules.filter((m) => !q || m.name.toLowerCase().includes(q) || m.responsibility.toLowerCase().includes(q));
+  $("mod-rows").replaceChildren(...rows.map((m) => el("tr", { class: "pick", tabindex: "0", "data-name": m.name,
+      onclick: () => showModule(m.name), onkeydown: (e) => { if (e.key === "Enter") showModule(m.name); } },
+    el("td", null, el("div", { class: "mono" }, m.name), m.kind === "test" ? pill("plain", "test") : null),
+    el("td", null, m.responsibility || el("span", { class: "muted" }, "Not documented")))));
+  if (!rows.length) $("mod-rows").append(el("tr", null, el("td", { colspan: "2", class: "muted" }, "No module matches.")));
+}
+function modLink(name) { return el("a", { class: "link mono", onclick: () => showModule(name) }, name); }
+function refList(items, empty) {
+  if (!items.length) return el("p", { class: "muted" }, empty);
+  return el("ul", { class: "plain" }, ...items.map((d) => el("li", null, modLink(d.module),
+    d.names.length ? el("span", { class: "muted" }, " uses " + d.names.join(", ")) : null)));
+}
+async function showModule(name) {
+  for (const tr of $("mod-rows").children) tr.setAttribute("aria-selected", tr.dataset.name === name ? "true" : "false");
+  let m;
+  try { m = await api("/api/module", { repo, name }); } catch (e) { $("mod-detail").replaceChildren(el("div", { class: "error" }, e.message)); return; }
+  const h = m.history;
+  const pub = new Set(m.interface.flatMap((i) => [i.name, ...(i.methods || []).map((x) => i.name + "." + x.name)]));
+  const internal = m.functions.filter((f) => !pub.has(f.name));
+  $("mod-detail").replaceChildren(
+    el("h2", { class: "mono" }, m.name),
+    el("div", { class: "muted mono" }, m.path + " · " + m.kind + " · " + m.lines + " lines"),
+    m.parse_error ? el("div", { class: "error" }, "Could not be parsed: " + m.parse_error) : null,
+    el("h3", null, "Responsibility"),
+    el("p", null, m.responsibility || el("span", { class: "muted" }, "Not documented. Add a module docstring, or write one in the module's map file.")),
+    el("h3", null, "Public interface"),
+    m.interface.length ? el("ul", { class: "plain" }, ...m.interface.map((i) => el("li", null,
+      el("div", { class: "sig" }, i.signature), i.doc ? el("div", { class: "muted" }, i.doc) : null,
+      ...(i.methods || []).map((x) => el("div", { style: "margin-left:16px" }, el("span", { class: "sig" }, x.signature), x.doc ? el("span", { class: "muted" }, " " + x.doc) : null)))))
+      : el("p", { class: "muted" }, "No public names."),
+    internal.length ? el("h3", null, "Internal functions") : null,
+    internal.length ? el("ul", { class: "plain" }, ...internal.map((f) => el("li", null, el("span", { class: "sig" }, f.signature), el("span", { class: "muted" }, " line " + f.line + (f.doc ? " · " + f.doc : ""))))) : null,
+    el("h3", null, "Depends on"), refList(m.depends_on, "No other module in this repository."),
+    m.external.length ? el("p", { class: "muted" }, "External: " + m.external.join(", ")) : null,
+    el("h3", null, "Used by"), refList(m.used_by, "No other module in this repository."),
+    el("h3", null, "Tested by"), refList(m.tested_by, "No test module imports it."),
+    el("h3", null, "Change history"),
+    h.commits ? el("ul", { class: "plain" }, ...h.recent.map((c) => el("li", null, el("span", { class: "mono muted" }, c.date + " " + c.hash + " "), c.what, c.why ? el("div", { class: "muted" }, c.why) : null)))
+      : el("p", { class: "muted" }, "No committed history."),
+    h.commits > h.recent.length ? el("p", { class: "muted" }, h.commits + " commits in total since " + h.first + ".") : null,
+    el("h3", null, "Notes"), el("p", { style: "white-space:pre-wrap" }, m.notes || el("span", { class: "muted" }, "None yet.")));
+}
+
+function place(w) { return el("span", null, modLink(w.module), el("span", { class: "mono" }, "." + w.function), el("span", { class: "muted mono" }, "  " + w.path + ":" + w.line)); }
+async function loadDuplicates() {
+  const d = await api("/api/duplicates", { repo });
+  const body = $("dup-body");
+  if (!d.identical.length && !d.similar.length) { body.replaceChildren(el("p", null, "No structural duplicates found."),
+    el("p", { class: "hint" }, "This looks for copied and lightly edited functions. It does not detect two different implementations of the same behaviour.")); return; }
+  body.replaceChildren(
+    el("h3", null, "Identical structure"),
+    d.identical.length ? el("ul", { class: "plain" }, ...d.identical.map((g) => el("li", null, ...g.map((w, i) => el("div", null, i ? el("span", { class: "muted" }, "same as ") : null, place(w))))))
+      : el("p", { class: "muted" }, "None."),
+    el("h3", null, "Similar"),
+    d.similar.length ? el("ul", { class: "plain" }, ...d.similar.map((p) => el("li", null, pill("warn", Math.round(p.score * 100) + "%"), " ", place(p.a), el("span", { class: "muted" }, " and "), place(p.b))))
+      : el("p", { class: "muted" }, "None."));
+}
+function drawCheck() {
+  const list = (items, kind) => el("ul", { class: "plain" }, ...items.map((d) => el("li", null, pill(kind, d.module), " " + d.message.replaceAll("`", ""))));
+  $("check-body").replaceChildren(
+    info.drift.length ? el("p", null, "The map says something the code contradicts in " + info.drift.length + " place(s).") : el("p", null, "The map agrees with the code."),
+    info.drift.length ? list(info.drift, "bad") : null,
+    info.notes.length ? el("h3", null, "Would be refreshed by an update") : null,
+    info.notes.length ? list(info.notes, "plain") : null);
+}
+
+async function browseTo(path) {
+  show("open-error", "");
+  let b;
+  try { b = await api("/api/browse", { path }); } catch (e) { show("open-error", e.message); return; }
+  $("browser").hidden = false; $("browse-path").textContent = b.path;
+  $("browse-use").onclick = () => openRepo(b.path);
+  const rows = [];
+  if (b.parent) rows.push(el("div", { class: "entry", tabindex: "0", onclick: () => browseTo(b.parent) }, "↑ Up one level"));
+  for (const d of b.dirs) rows.push(el("div", { class: "entry", tabindex: "0", onclick: () => browseTo(d.path) },
+    el("span", null, d.name), d.git ? pill("plain", "git") : null, d.mapped ? pill("ok", "mapped") : null));
+  if (!b.dirs.length) rows.push(el("div", { class: "entry muted" }, "No sub-folders."));
+  $("browse-list").replaceChildren(...rows);
+}
+
+$("open-form").addEventListener("submit", (e) => { e.preventDefault(); openRepo($("repo").value); });
+$("browse-btn").addEventListener("click", () => browseTo($("repo").value.trim()).catch(() => browseTo("")));
+$("browse-close").addEventListener("click", () => ($("browser").hidden = true));
+$("init-btn").addEventListener("click", () => act("init"));
+$("update-btn").addEventListener("click", () => act("update"));
+$("check-btn").addEventListener("click", () => act("check"));
+$("mod-filter").addEventListener("input", drawModules);
+$("find-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const out = $("find-results");
+  try {
+    const hits = (await api("/api/find", { repo, q: $("find-q").value })).hits;
+    out.replaceChildren(...hits.map((h) => el("li", null, el("div", { class: "sig" }, h.module + "." + h.signature),
+      el("div", { class: "muted" }, el("span", { class: "mono" }, h.path + ":" + h.line), h.doc ? " · " + h.doc : ""))));
+    if (!hits.length) out.replaceChildren(el("li", { class: "muted" }, "No function name, description or module matches those words."));
+  } catch (err) { out.replaceChildren(el("li", { class: "error" }, err.message)); }
+});
+for (const tab of document.querySelectorAll("[role=tab]")) tab.addEventListener("click", () => {
+  for (const t of document.querySelectorAll("[role=tab]")) t.setAttribute("aria-selected", t === tab ? "true" : "false");
+  for (const p of document.querySelectorAll("[data-pane]")) p.hidden = p.dataset.pane !== tab.dataset.tab;
+});
+drawRecent();
+if (location.hash.length > 1) openRepo(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body>
+</html>

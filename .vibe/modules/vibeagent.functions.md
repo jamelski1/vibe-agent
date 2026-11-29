@@ -36,6 +36,7 @@ Repo-wide function index and structural duplicate detection, from the same AST t
 - `vibeagent.cli` — uses `find`, `qualified`
 - `vibeagent.layer` — uses `duplicates`, `new_duplicates`, `render_duplicates`, `render_functions`
 - `vibeagent.scan` — uses `collect`, `first_line`, `signature`
+- `vibeagent.web` — uses `find`, `qualified`
 
 ## Tested by
 

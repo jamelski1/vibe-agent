@@ -17,10 +17,23 @@ vibe init  path/to/repo     # scan the repo and write the map to path/to/repo/.v
 vibe update path/to/repo    # after code changes: refresh only what changed
 vibe check path/to/repo     # report where map and code disagree (exit 1 on drift)
 vibe find  path/to/repo discount percent   # is there already a function for this?
+vibe web                   # the same things in a browser, on this computer only
 vibe eval  evals/tinyshop   # run one task with and without the map and compare
 ```
 
 Without installing, use `python -m vibeagent` in place of `vibe`.
+
+## Web interface
+
+`vibe web` starts a local page at `http://127.0.0.1:8765/` and opens it. Type or browse to a
+repository, generate or update its map, and inspect the result: modules with their interface,
+dependencies, users, tests and change history; a search over every function; structural
+duplicates; and where the map disagrees with the code. `vibe web path/to/repo` opens that
+repository directly; `--port` changes the port.
+
+The server can write into any folder you name, so it answers only on this computer: it binds to
+the loopback address, refuses requests addressed to any other host name, and requires a random
+token, generated at start-up and embedded in the page, on every call.
 
 | File in the target repo | Purpose |
 |---|---|
