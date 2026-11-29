@@ -7,6 +7,7 @@ name = "metaharness"
 version = "0.1.0"
 description = "Operational Meta-Harness: agentic outer-loop search over LLM harness code (after arXiv:2603.28052)"
 requires-python = ">=3.10"
+license = { text = "MIT" }
 dependencies = []
 
 [project.optional-dependencies]

@@ -81,6 +81,8 @@ in each. Re-running `vibe init` refreshes the pointer in place.
 
 Python standard library only. Python modules only, for now.
 
+Licensed under the MIT License; see `LICENSE`.
+
 ---
 
 # metaharness (earlier work, kept)
