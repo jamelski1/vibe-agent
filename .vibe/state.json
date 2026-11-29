@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "c57bdfeeefa4b03b27f92b6f5efd0602ebb480b8",
+ "head": "abc33520d649ee2fa1a9c6be088206cb0b7e5a97",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2969,9 +2969,15 @@
    "name": "tests.test_vibe_hosted",
    "path": "tests/test_vibe_hosted.py",
    "provenance": {
-    "commits": 3,
+    "commits": 4,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "abc3352",
+      "what": "Hosted: allow-list GitHub sign-in by login",
+      "why": "VIBE_HOSTED_ALLOWED_GITHUB_LOGINS, when set, alone decides who may sign in with GitHub; when empty, GitHub sign-in falls back to the allowed-emails rule using the account's verified primary email. Google sign-in is unchanged. Adds the variable to render.yaml and tests for config parsing, the allow-l"
+     },
      {
       "date": "2026-11-29",
       "hash": "d6c7a29",
@@ -5628,9 +5634,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 4,
+    "commits": 5,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "abc3352",
+      "what": "Hosted: allow-list GitHub sign-in by login",
+      "why": "VIBE_HOSTED_ALLOWED_GITHUB_LOGINS, when set, alone decides who may sign in with GitHub; when empty, GitHub sign-in falls back to the allowed-emails rule using the account's verified primary email. Google sign-in is unchanged. Adds the variable to render.yaml and tests for config parsing, the allow-l"
+     },
      {
       "date": "2026-11-29",
       "hash": "d6c7a29",
