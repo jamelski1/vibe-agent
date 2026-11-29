@@ -43,7 +43,9 @@ Repo-wide function index and structural duplicate detection, from the same AST t
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `1986b7b` Add function index, search and structural duplicate detection — Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP
 
 ## Notes
 

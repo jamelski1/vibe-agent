@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "64f395291246136a91b46e0315323277788f5aa8",
+ "head": "1986b7be692e0bee5b6f3a27ae7cf1e27edbb05e",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1997,9 +1997,16 @@
    "name": "tests.test_vibe_functions",
    "path": "tests/test_vibe_functions.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "1986b7b",
+      "what": "Add function index, search and structural duplicate detection",
+      "why": "Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP"
+     }
+    ]
    },
    "responsibility": "Offline tests for the function index, the search over it, and structural duplicate detection.",
    "responsibility_source": "docstring",
@@ -2371,9 +2378,15 @@
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "1986b7b",
+      "what": "Add function index, search and structural duplicate detection",
+      "why": "Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP"
+     },
      {
       "date": "2026-11-19",
       "hash": "1e09909",
@@ -2958,9 +2971,16 @@
    "name": "vibeagent.functions",
    "path": "vibeagent/functions.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "1986b7b",
+      "what": "Add function index, search and structural duplicate detection",
+      "why": "Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP"
+     }
+    ]
    },
    "responsibility": "Repo-wide function index and structural duplicate detection, from the same AST the map uses.",
    "responsibility_source": "docstring",
@@ -3364,9 +3384,15 @@
    "name": "vibeagent.layer",
    "path": "vibeagent/layer.py",
    "provenance": {
-    "commits": 2,
+    "commits": 3,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "1986b7b",
+      "what": "Add function index, search and structural duplicate detection",
+      "why": "Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP"
+     },
      {
       "date": "2026-11-19",
       "hash": "bd97878",
@@ -3539,9 +3565,15 @@
    "name": "vibeagent.scan",
    "path": "vibeagent/scan.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "1986b7b",
+      "what": "Add function index, search and structural duplicate detection",
+      "why": "Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP"
+     },
      {
       "date": "2026-11-19",
       "hash": "1e09909",
