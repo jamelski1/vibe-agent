@@ -168,7 +168,8 @@ def test_add_a_repository_and_browse_its_map(site, tmp_path):
                 "https://github.com/a/b/../../etc", "file:///etc/passwd", "--upload-pack=x"):
         status, _, out = ada.go("/api/repos", body={"url": bad})
         assert status == 400 and "public GitHub repository" in out["error"], bad
-    assert hosted.repo_name(cfg, "https://github.com/jamelski1/vibe-agent.git") == "jamelski1/vibe-agent"
+    assert hosted.parse_repo(cfg, "https://github.com/jamelski1/vibe-agent.git") == \
+        ("https://github.com/jamelski1/vibe-agent", "", "jamelski1/vibe-agent")
 
     status, _, out = ada.go("/api/repos", body={"url": str(origin)})
     assert status == 200 and out["repos"][0]["status"] in ("queued", "working", "ready")
@@ -230,4 +231,70 @@ def test_failed_fetch_allowlist_and_configuration(site, tmp_path):
     assert "at least 32 characters" in hosted.Config({"VIBE_HOSTED_SECRET": "short"}).problems()[-1]
     assert cfg.problems() == []
     with pytest.raises(web.ApiError):
-        hosted.repo_name(hosted.Config({}), str(empty))         # local paths are refused outside tests
+        hosted.parse_repo(hosted.Config({}), str(empty))        # local paths are refused outside tests
+
+
+def test_track_a_specific_branch_and_refresh_on_new_commits(site, tmp_path):
+    import subprocess
+    base, cfg = site
+    git = lambda *a: subprocess.run(["git", "-C", str(origin), *evalkit._GIT_ID, *a], check=True, capture_output=True, text=True)
+    origin = evalkit.build_workspace(TASK_DIR, TASK, tmp_path / "shop")
+    git("checkout", "-q", "-b", "feature/coupons")
+    (origin / "tinyshop" / "coupons.py").write_text('"""Coupon codes."""\n\n\ndef redeem(code):\n    return 10\n', encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "Add coupons")
+    git("checkout", "-q", "main")
+
+    # GitHub's own branch address is understood; an explicit branch wins; bad names are refused
+    P = lambda url, branch="": hosted.parse_repo(cfg, url, branch)
+    assert P("https://github.com/acme/shop/tree/feature/coupons") == ("https://github.com/acme/shop", "feature/coupons", "acme/shop")
+    assert P("https://github.com/acme/shop/tree/dev/", "release-1.2")[1] == "release-1.2"
+    for bad in ("--upload-pack=x", "a..b", "x y", "a//b", "ends/", "name.lock", "-n"):
+        with pytest.raises(web.ApiError, match="valid branch"):
+            P("https://github.com/acme/shop", bad)
+
+    b = Browser(base)
+    b.sign_in("code-ada")
+    b.go("/api/repos", body={"url": str(origin)})                                  # default branch
+    b.go("/api/repos", body={"url": str(origin), "branch": "feature/coupons"})     # same repo, another branch
+    assert b.go("/api/repos", body={"url": str(origin), "branch": "feature/coupons"})[2]["error"] \
+        == "You have already added that repository and branch."
+    main_row, feat_row = sorted(wait_ready(b), key=lambda r: r["branch"])
+    assert main_row["head"].startswith("main @ ") and feat_row["head"].startswith("feature/coupons @ ")
+    names = lambda rid: {m["name"] for m in b.go("/api/modules", repo=rid)[2]["modules"]}
+    assert "tinyshop.coupons" in names(feat_row["id"]) and "tinyshop.coupons" not in names(main_row["id"])
+    assert b.go("/api/status", repo=feat_row["id"])[2]["head"] == feat_row["head"]
+
+    b.go("/api/repos", body={"url": str(origin), "branch": "no-such-branch"})
+    failed = [r for r in wait_ready(b) if r["status"] == "failed"]
+    assert len(failed) == 1 and "branch 'no-such-branch' exists" in failed[0]["error"]
+
+    # the refresh timer's work: nothing new means nothing happens; a new commit on one branch refreshes only it
+    store = hosted.Store(cfg.data)
+    assert hosted.refresh_changed(store) == []
+    git("checkout", "-q", "feature/coupons")
+    (origin / "tinyshop" / "coupons.py").write_text('"""Coupon codes."""\n\n\ndef redeem(code, amount):\n    return amount\n', encoding="utf-8")
+    git("commit", "-q", "-am", "Redeem against an amount")
+    git("checkout", "-q", "main")
+    assert hosted.refresh_changed(store) == [feat_row["id"]]
+    sigs = [i["signature"] for i in b.go("/api/module", repo=feat_row["id"], name="tinyshop.coupons")[2]["interface"]]
+    assert sigs == ["redeem(code, amount)"] and hosted.refresh_changed(store) == []
+    assert hosted.Config({"VIBE_HOSTED_REFRESH_MINUTES": "0"}).refresh_minutes == 0
+    assert hosted.Config({"VIBE_HOSTED_REFRESH_MINUTES": "x"}).refresh_minutes == 30
+
+
+def test_database_from_before_branches_is_upgraded(tmp_path):
+    import sqlite3
+    data = tmp_path / "data"
+    data.mkdir()
+    db = sqlite3.connect(data / "vibe.sqlite3")
+    db.executescript("CREATE TABLE repos (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, url TEXT NOT NULL,"
+                     " name TEXT NOT NULL, status TEXT NOT NULL, error TEXT NOT NULL DEFAULT '', updated REAL NOT NULL,"
+                     " UNIQUE(user_id, url));"
+                     "INSERT INTO repos (user_id, url, name, status, updated) VALUES (1, 'https://github.com/a/b', 'a/b', 'ready', 1);")
+    db.commit()
+    db.close()
+    store = hosted.Store(data)
+    assert store.repos(1) == [{"id": 1, "url": "https://github.com/a/b", "name": "a/b", "branch": "", "head": "",
+                               "status": "ready", "error": "", "updated": 1.0}]
+    assert store.add_repo(1, "https://github.com/a/b", "a/b", "dev") == 2      # same repo, new branch, now allowed

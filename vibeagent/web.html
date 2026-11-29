@@ -113,9 +113,10 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
     </div>
     <form class="row" id="add-form" style="margin-top:8px">
       <input type="text" class="path" id="add-url" placeholder="https://github.com/owner/name" aria-label="GitHub repository address" autocomplete="off" spellcheck="false">
+      <input type="text" class="path" id="add-branch" placeholder="Branch (optional)" aria-label="Branch" autocomplete="off" spellcheck="false" style="flex:0 1 200px">
       <button type="submit" class="primary">Add repository</button>
     </form>
-    <p class="hint">Public GitHub repositories only. The site clones the repository and reads its Python files; it never runs them and never writes to GitHub.</p>
+    <p class="hint">Public GitHub repositories only. Leave Branch empty for the default branch, or paste a branch address such as https://github.com/owner/name/tree/my-branch. The site reads the repository's Python files; it never runs them and never writes to GitHub. Tracked branches are checked for new commits periodically while the site is awake.</p>
     <ul class="plain" id="repo-list"></ul>
     <div class="error" id="hosted-error" hidden role="alert"></div>
   </section>
@@ -285,7 +286,7 @@ async function draw() {
   $("map-panel").hidden = !info.has_map;
   $("auto-row").hidden = !info.has_map || MODE === "hosted"; $("auto").checked = Boolean(info.watching);
   if (MODE === "hosted") { $("init-btn").hidden = true; $("update-btn").hidden = true; $("refresh-btn").hidden = false;
-    $("repo-path").textContent = "github.com/" + info.name; $("repo-hint").textContent = info.drift && info.drift.length ? "The stored map is behind the code. Refresh from GitHub rebuilds it." : ""; }
+    $("repo-path").textContent = "github.com/" + info.name + (info.head ? "  ·  " + info.head : ""); $("repo-hint").textContent = info.drift && info.drift.length ? "The stored map is behind the code. Refresh from GitHub rebuilds it." : ""; }
   drawAuto();
   if (info.has_map) { await loadModules(); drawCheck(); await loadDuplicates(); }
 }
@@ -523,7 +524,7 @@ let repoPoll = null;
 function drawRepos(list) {
   const busy = list.some((r) => r.status === "queued" || r.status === "working");
   $("repo-list").replaceChildren(...list.map((r) => el("li", null, el("div", { class: "row" },
-    el("span", { class: "mono" }, r.name),
+    el("span", { class: "mono" }, r.name), r.head ? el("span", { class: "muted mono" }, r.head) : r.branch ? el("span", { class: "muted mono" }, r.branch) : null,
     r.status === "ready" ? pill("ok", "ready") : r.status === "failed" ? pill("bad", "failed") : pill("plain", "fetching…"),
     r.status === "ready" ? el("button", { type: "button", class: "primary", onclick: () => openRepo(String(r.id)) }, "Open") : null,
     r.status === "ready" || r.status === "failed" ? el("button", { type: "button", onclick: () => repoAction("/api/repos/refresh", { id: r.id }) }, "Refresh") : null,
@@ -547,7 +548,7 @@ function startHosted() {
   $("tagline").textContent = "Architecture maps for your public GitHub repositories.";
   if (!USER) { $("signin-panel").hidden = false; return; }
   $("hosted-panel").hidden = false; $("who").textContent = USER;
-  $("add-form").addEventListener("submit", async (e) => { e.preventDefault(); await repoAction("/api/repos", { url: $("add-url").value }); if ($("hosted-error").hidden) $("add-url").value = ""; });
+  $("add-form").addEventListener("submit", async (e) => { e.preventDefault(); await repoAction("/api/repos", { url: $("add-url").value, branch: $("add-branch").value }); if ($("hosted-error").hidden) { $("add-url").value = ""; $("add-branch").value = ""; } });
   $("signout-btn").addEventListener("click", async () => { try { await api("/logout", null, {}); } catch {} location.href = "/"; });
   $("refresh-btn").addEventListener("click", () => repoAction("/api/repos/refresh", { id: Number(repo) }));
   loadRepos();

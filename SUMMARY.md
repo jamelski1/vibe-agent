@@ -33,9 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 40 tests offline: the 2 existing Meta-Harness tests and 38 new ones
+`python -m pytest -q` runs 42 tests offline: the 2 existing Meta-Harness tests and 40 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 4 for the hosted site, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 6 for the hosted site, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -156,8 +156,11 @@ State of it:
 - **The Dockerfile has not been built.**
 - **Public repositories only, read-only.** Google sign-in gives no GitHub access, so private
   repositories and committing a map back are out of scope until a GitHub connection is added.
-- **Refresh is manual.** A repository is re-fetched when its owner presses Refresh; there are no
-  webhooks.
+- **Refresh is by timer, not by push.** Each tracked branch is checked for new commits every
+  `VIBE_HOSTED_REFRESH_MINUTES` (default 30) and re-mapped if it moved; there are no webhooks. On a
+  host that sleeps when idle, such as Render's free plan, the timer does not run while asleep.
+- **A pasted branch address is read literally.** Everything after `/tree/` is taken as the branch
+  name, so an address that also points into a folder needs the Branch box instead.
 - **No abuse controls beyond basics.** Ten repositories per user, a 300 MB clone limit and a
   three-minute fetch limit, but no rate limiting, and parsing a hostile repository can still use
   a lot of CPU. An email allow-list is available and worth using at first.

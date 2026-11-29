@@ -11,6 +11,8 @@ Configuration comes from the environment:
     VIBE_HOSTED_SECRET    long random string; signs session cookies
     VIBE_HOSTED_DATA      folder for the database and the clones (default ./hosted-data)
     VIBE_HOSTED_ALLOWED_EMAILS   optional comma-separated list; if set, only these may sign in
+    VIBE_HOSTED_REFRESH_MINUTES  how often to look for new commits on tracked branches
+                                 (default 30; 0 turns automatic refresh off)
     PORT                  port to listen on (default 8080)
 
 Sign-in is the OAuth authorisation-code flow. The server exchanges the code with Google directly
@@ -41,7 +43,8 @@ from pathlib import Path
 
 from . import __version__, evalkit, layer, watch, web
 
-GITHUB_URL = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?")
+GITHUB_URL = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:/tree/(.+?))?/?")
+BRANCH = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]{0,199}")
 SESSION_DAYS = 14
 MAX_REPOS_PER_USER = 10
 MAX_CLONE_BYTES = 300 * 1024 * 1024
@@ -59,6 +62,10 @@ class Config:
         self.data = Path(env.get("VIBE_HOSTED_DATA", "hosted-data")).resolve()
         self.allowed = {e.strip().lower() for e in env.get("VIBE_HOSTED_ALLOWED_EMAILS", "").split(",") if e.strip()}
         self.port = int(env.get("PORT", "8080"))
+        try:
+            self.refresh_minutes = max(0.0, float(env.get("VIBE_HOSTED_REFRESH_MINUTES", "30")))
+        except ValueError:
+            self.refresh_minutes = 30.0
         # Google's endpoints; overridable so tests can stand in for Google
         self.auth_url = env.get("VIBE_GOOGLE_AUTH_URL", "https://accounts.google.com/o/oauth2/v2/auth")
         self.token_url = env.get("VIBE_GOOGLE_TOKEN_URL", "https://oauth2.googleapis.com/token")
@@ -116,7 +123,18 @@ class Store:
                 " email TEXT NOT NULL, name TEXT NOT NULL, created REAL NOT NULL);"
                 "CREATE TABLE IF NOT EXISTS repos (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL,"
                 " url TEXT NOT NULL, name TEXT NOT NULL, status TEXT NOT NULL, error TEXT NOT NULL DEFAULT '',"
-                " updated REAL NOT NULL, UNIQUE(user_id, url));")
+                " updated REAL NOT NULL, branch TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '',"
+                " UNIQUE(user_id, url, branch));")
+            if "branch" not in {r["name"] for r in db.execute("PRAGMA table_info(repos)")}:
+                # database from before branches existed: rebuild the table with the new columns and key
+                db.executescript(
+                    "ALTER TABLE repos RENAME TO repos_old;"
+                    "CREATE TABLE repos (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, url TEXT NOT NULL,"
+                    " name TEXT NOT NULL, status TEXT NOT NULL, error TEXT NOT NULL DEFAULT '', updated REAL NOT NULL,"
+                    " branch TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '', UNIQUE(user_id, url, branch));"
+                    "INSERT INTO repos (id, user_id, url, name, status, error, updated)"
+                    " SELECT id, user_id, url, name, status, error, updated FROM repos_old;"
+                    "DROP TABLE repos_old;")
 
     def _db(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.data / "vibe.sqlite3", timeout=30)
@@ -137,8 +155,8 @@ class Store:
 
     def repos(self, user_id: int) -> list[dict]:
         with self._db() as db:
-            rows = db.execute("SELECT id, url, name, status, error, updated FROM repos WHERE user_id = ? "
-                              "ORDER BY name", (user_id,)).fetchall()
+            rows = db.execute("SELECT id, url, name, branch, head, status, error, updated FROM repos "
+                              "WHERE user_id = ? ORDER BY name, branch", (user_id,)).fetchall()
         return [dict(r) for r in rows]
 
     def repo(self, user_id: int, repo_id) -> dict | None:
@@ -148,19 +166,28 @@ class Store:
         except (TypeError, ValueError):
             return None
         with self._db() as db:
-            row = db.execute("SELECT id, url, name, status, error FROM repos WHERE id = ? AND user_id = ?",
+            row = db.execute("SELECT id, url, name, branch, head, status, error FROM repos WHERE id = ? AND user_id = ?",
                              (rid, user_id)).fetchone()
         return dict(row) if row else None
 
-    def add_repo(self, user_id: int, url: str, name: str) -> int:
+    def ready(self) -> list[dict]:
+        """Every repository that currently has a map, across all users (for the refresh timer)."""
+        with self._db() as db:
+            return [dict(r) for r in db.execute("SELECT id, url, branch FROM repos WHERE status = 'ready'")]
+
+    def set_head(self, repo_id: int, head: str) -> None:
+        with self._db() as db:
+            db.execute("UPDATE repos SET head = ? WHERE id = ?", (head, repo_id))
+
+    def add_repo(self, user_id: int, url: str, name: str, branch: str = "") -> int:
         with self._db() as db:
             if db.execute("SELECT COUNT(*) FROM repos WHERE user_id = ?", (user_id,)).fetchone()[0] >= MAX_REPOS_PER_USER:
                 raise web.ApiError(f"You can add up to {MAX_REPOS_PER_USER} repositories. Remove one first.")
             try:
-                cur = db.execute("INSERT INTO repos (user_id, url, name, status, updated) VALUES (?, ?, ?, 'queued', ?)",
-                                 (user_id, url, name, time.time()))
+                cur = db.execute("INSERT INTO repos (user_id, url, name, branch, status, updated) "
+                                 "VALUES (?, ?, ?, ?, 'queued', ?)", (user_id, url, name, branch, time.time()))
             except sqlite3.IntegrityError:
-                raise web.ApiError("You have already added that repository.") from None
+                raise web.ApiError("You have already added that repository" + (" and branch." if branch else ".")) from None
             return cur.lastrowid
 
     def set_status(self, repo_id: int, status: str, error: str = "") -> None:
@@ -178,15 +205,25 @@ class Store:
 
 # ------------------------------------------------------------------ repositories
 
-def repo_name(cfg: Config, url: str) -> str:
-    """Validate a repository address and return its display name. Only public GitHub is accepted."""
-    url = (url or "").strip()
+def parse_repo(cfg: Config, url: str, branch: str = "") -> tuple[str, str, str]:
+    """Validate what the user typed. Returns (clone address, branch, display name).
+
+    Accepts https://github.com/owner/name and GitHub's own branch address
+    https://github.com/owner/name/tree/branch. An explicit `branch` wins over one in the address.
+    An empty branch means the repository's default branch. Only public GitHub is accepted.
+    """
+    url, branch = (url or "").strip(), (branch or "").strip()
     m = GITHUB_URL.fullmatch(url)
     if m:
-        return f"{m.group(1)}/{m.group(2)}"
-    if cfg.allow_local_repos and url and Path(url).is_absolute() and Path(url).is_dir():
-        return Path(url).name
-    raise web.ApiError("Enter a public GitHub repository address, like https://github.com/owner/name.")
+        clone, name, branch = f"https://github.com/{m.group(1)}/{m.group(2)}", f"{m.group(1)}/{m.group(2)}", branch or m.group(3) or ""
+    elif cfg.allow_local_repos and url and Path(url).is_absolute() and Path(url).is_dir():
+        clone, name = url, Path(url).name
+    else:
+        raise web.ApiError("Enter a public GitHub repository address, like https://github.com/owner/name.")
+    if branch and (not BRANCH.fullmatch(branch) or ".." in branch or "//" in branch
+                   or branch.endswith(("/", ".", ".lock"))):
+        raise web.ApiError("That is not a valid branch name.")
+    return clone, branch, name
 
 
 def _git(args: list[str], cwd: Path | None = None) -> tuple[bool, str]:
@@ -196,7 +233,7 @@ def _git(args: list[str], cwd: Path | None = None) -> tuple[bool, str]:
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=CLONE_TIMEOUT)
     except subprocess.TimeoutExpired:
         return False, f"git took longer than {CLONE_TIMEOUT} seconds"
-    return p.returncode == 0, (p.stderr or p.stdout).strip()[-300:]
+    return p.returncode == 0, ((p.stdout if p.returncode == 0 else p.stderr or p.stdout).strip()[-300:])
 
 
 def _rmtree(path: Path) -> None:
@@ -209,29 +246,60 @@ def _size(path: Path) -> int:
     return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
 
 
-def sync_repo(store: Store, repo_id: int, url: str) -> None:
-    """Clone (or re-fetch) one repository and build its map. Runs in a background thread."""
+_syncing: set[int] = set()
+_syncing_lock = threading.Lock()
+
+
+def sync_repo(store: Store, repo_id: int, url: str, branch: str = "") -> None:
+    """Clone (or re-fetch) one repository branch and build its map. Runs in a background thread."""
+    with _syncing_lock:
+        if repo_id in _syncing:
+            return  # a fetch of this repository is already under way
+        _syncing.add(repo_id)
     dest = store.clone_dir(repo_id)
     store.set_status(repo_id, "working")
     try:
         if (dest / ".git").exists():
-            ok, msg = _git(["fetch", "--quiet", "--no-tags", "origin"], dest)
+            ok, msg = _git(["fetch", "--quiet", "--no-tags", "origin", *([branch] if branch else [])], dest)
             ok = ok and _git(["reset", "--quiet", "--hard", "FETCH_HEAD"], dest)[0]
         else:
             _rmtree(dest)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            ok, msg = _git(["clone", "--quiet", "--no-tags", "--single-branch", "--", url, str(dest)])
+            ok, msg = _git(["clone", "--quiet", "--no-tags", "--single-branch",
+                            *(["--branch", branch] if branch else []), "--", url, str(dest)])
         if not ok:
-            raise RuntimeError("Could not fetch the repository. Check the address, and that it is public. " + msg)
+            hint = f" Check that the branch '{branch}' exists." if branch else ""
+            raise RuntimeError("Could not fetch the repository. Check the address, and that it is public." + hint + " " + msg)
         if _size(dest) > MAX_CLONE_BYTES:
             _rmtree(dest)
             raise RuntimeError(f"The repository is larger than {MAX_CLONE_BYTES // (1024 * 1024)} MB.")
         state = layer.load_state(dest)
         with watch.LOCK:
             layer.build(dest, incremental=state is not None and state.get("schema") == layer.SCHEMA)
+        on = branch or _git(["rev-parse", "--abbrev-ref", "HEAD"], dest)[1] or "default branch"
+        store.set_head(repo_id, f"{on} @ {_git(['rev-parse', '--short', 'HEAD'], dest)[1]}")
         store.set_status(repo_id, "ready")
     except Exception as e:  # recorded for the user; one bad repository must not take the server down
         store.set_status(repo_id, "failed", str(e) if isinstance(e, RuntimeError) else f"{type(e).__name__}: {e}")
+    finally:
+        with _syncing_lock:
+            _syncing.discard(repo_id)
+
+
+def refresh_changed(store: Store) -> list[int]:
+    """Re-fetch every ready repository whose tracked branch has new commits. Returns the ids refreshed.
+
+    One cheap `git ls-remote` per repository decides whether anything needs doing.
+    """
+    refreshed = []
+    for row in store.ready():
+        dest = store.clone_dir(row["id"])
+        ok, remote = _git(["ls-remote", "origin", row["branch"] or "HEAD"], dest)
+        local = _git(["rev-parse", "HEAD"], dest)[1]
+        if ok and remote and local and remote.split()[0] != local:
+            sync_repo(store, row["id"], row["url"], row["branch"])
+            refreshed.append(row["id"])
+    return refreshed
 
 
 # ----------------------------------------------------------------- Google sign-in
@@ -375,7 +443,7 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                         row, path = self._clone(user, q("repo"))
                         out = VIEWS[url.path](str(path), q)
                         if url.path == "/api/status":  # never tell the browser where clones live on the server
-                            out.update(repo=str(row["id"]), name=row["name"], watching=False, runs=[])
+                            out.update(repo=str(row["id"]), name=row["name"], head=row["head"], watching=False, runs=[])
                         return out
                     self._run(view)
             else:
@@ -405,13 +473,13 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
 
             def act():
                 if path == "/api/repos":
-                    url = str(body.get("url", "")).strip()
-                    rid = store.add_repo(user["id"], url, repo_name(cfg, url))
+                    url, branch, name = parse_repo(cfg, str(body.get("url", "")), str(body.get("branch", "")))
+                    rid = store.add_repo(user["id"], url, name, branch)
                 else:
                     row = store.repo(user["id"], body.get("id"))
                     if row is None:
                         raise web.ApiError("No such repository.", 404)
-                    rid, url = row["id"], row["url"]
+                    rid, url, branch = row["id"], row["url"], row["branch"]
                     if path == "/api/repos/remove":
                         store.remove_repo(rid)
                         _rmtree(store.clone_dir(rid))
@@ -419,12 +487,21 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                     if row["status"] in ("queued", "working"):
                         raise web.ApiError("This repository is already being fetched.", 409)
                     store.set_status(rid, "queued")
-                threading.Thread(target=sync_repo, args=(store, rid, url), daemon=True).start()
+                threading.Thread(target=sync_repo, args=(store, rid, url, branch), daemon=True).start()
                 return {"repos": store.repos(user["id"])}
             self._run(act)
 
     server = ThreadingHTTPServer(("0.0.0.0", cfg.port if port is None else port), Handler)
     server.store = store
+    server.stop_refresh = threading.Event()
+    if cfg.refresh_minutes:
+        def timer() -> None:
+            while not server.stop_refresh.wait(cfg.refresh_minutes * 60):
+                try:
+                    refresh_changed(store)
+                except Exception:
+                    pass  # try again on the next round
+        threading.Thread(target=timer, daemon=True).start()
     return server
 
 
@@ -441,5 +518,6 @@ def main() -> int:
     except KeyboardInterrupt:
         pass
     finally:
+        server.stop_refresh.set()
         server.server_close()
     return 0

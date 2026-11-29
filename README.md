@@ -83,6 +83,11 @@ adds a public GitHub repository by its address, and browses its map in the same 
 `vibe web`. The server clones the repository, reads its Python files without running them, and
 never writes to GitHub. Each person sees only the repositories they added.
 
+To track a particular branch, fill in the Branch box or paste GitHub's branch address
+(`https://github.com/owner/name/tree/branch`); leave it empty for the default branch. The same
+repository can be added once per branch. Tracked branches are checked for new commits on a timer
+and re-mapped when they move, and the owner can press Refresh at any time.
+
 Sign-in only identifies the person. It gives no access to GitHub, which is why this version is
 limited to public repositories and cannot commit a map back; use `vibe ci install` for that.
 
@@ -102,6 +107,7 @@ Then set these and start it:
 | `VIBE_HOSTED_SECRET` | A random string of at least 32 characters; signs session cookies. |
 | `VIBE_HOSTED_DATA` | Folder for the database and clones (default `./hosted-data`). Must persist. |
 | `VIBE_HOSTED_ALLOWED_EMAILS` | Optional comma-separated list; if set, only these accounts may sign in. |
+| `VIBE_HOSTED_REFRESH_MINUTES` | How often to look for new commits on tracked branches (default 30; 0 = never). |
 | `PORT` | Port to listen on (default 8080). |
 
 ```bash
