@@ -114,6 +114,7 @@ Then set these and start it:
 | `VIBE_HOSTED_SECRET` | A random string of at least 32 characters; signs session cookies. |
 | `VIBE_HOSTED_DATA` | Folder for the database and clones (default `./hosted-data`). Must persist. |
 | `VIBE_HOSTED_ALLOWED_EMAILS` | Optional comma-separated list; if set, only these accounts may sign in. |
+| `VIBE_HOSTED_ALLOWED_GITHUB_LOGINS` | Optional comma-separated GitHub logins. If set, only these may sign in with GitHub; if empty, GitHub sign-in uses the allowed-emails rule with the account's verified email. |
 | `VIBE_HOSTED_REFRESH_MINUTES` | How often to look for new commits on tracked branches (default 30; 0 = never). |
 | `PORT` | Port to listen on (default 8080). |
 

@@ -236,41 +236,41 @@
 
 `vibeagent/hosted.py`
 
-- `Config.__init__(self, env=None)` (line 62)
-- `Config.providers(self) -> list[str]` (line 86) — Sign-in providers that are fully configured.
-- `Config.problems(self) -> list[str]` (line 91)
-- `_sign(secret: str, payload: str) -> str` (line 108)
-- `make_session(secret: str, user_id: int, now: float | None=None) -> str` (line 112)
-- `read_session(secret: str, cookie: str, now: float | None=None) -> int | None` (line 118) — The user id in a session cookie, or None if it is forged, damaged or expired.
-- `csrf_token(secret: str, user_id: int) -> str` (line 130)
-- `Store.__init__(self, data: Path)` (line 139)
-- `Store._db(self) -> sqlite3.Connection` (line 165)
-- `Store.upsert_user(self, sub: str, email: str, name: str, provider: str='google', login: str='') -> int` (line 170) — Create or refresh an account. `sub` is the provider's stable id for the person (the column is named for Google, the first provider; GitHub accounts are stored as "github:<id>").
-- `Store.user(self, user_id: int) -> dict | None` (line 179)
-- `Store.delete_user(self, user_id: int) -> list[int]` (line 185) — Remove an account and its repository records. Returns the repository ids, so clones can go too.
-- `Store.repos(self, user_id: int) -> list[dict]` (line 193)
-- `Store.repo(self, user_id: int, repo_id) -> dict | None` (line 199) — One repository, only if it belongs to this user.
-- `Store.ready(self) -> list[dict]` (line 210) — Every repository that currently has a map, across all users (for the refresh timer).
-- `Store.set_head(self, repo_id: int, head: str) -> None` (line 215)
-- `Store.add_repo(self, user_id: int, url: str, name: str, branch: str='') -> int` (line 219)
-- `Store.set_status(self, repo_id: int, status: str, error: str='') -> None` (line 230)
-- `Store.remove_repo(self, repo_id: int) -> None` (line 235)
-- `Store.clone_dir(self, repo_id: int) -> Path` (line 239)
-- `parse_repo(cfg: Config, url: str, branch: str='') -> tuple[str, str, str]` (line 245) — Validate what the user typed. Returns (clone address, branch, display name).
-- `_git(args: list[str], cwd: Path | None=None) -> tuple[bool, str]` (line 266)
-- `_rmtree(path: Path) -> None` (line 276) — Delete a clone, including the read-only files git creates on Windows.
-- `_size(path: Path) -> int` (line 282)
-- `sync_repo(store: Store, repo_id: int, url: str, branch: str='') -> None` (line 290) — Clone (or re-fetch) one repository branch and build its map. Runs in a background thread.
-- `refresh_changed(store: Store) -> list[int]` (line 326) — Re-fetch every ready repository whose tracked branch has new commits. Returns the ids refreshed.
-- `google_login_url(cfg: Config, state: str) -> str` (line 344)
-- `google_identity(cfg: Config, code: str) -> dict` (line 350) — Exchange an authorisation code for the signed-in person's Google identity.
-- `github_login_url(cfg: Config, state: str) -> str` (line 376)
-- `_github_get(cfg: Config, path: str, token: str='')` (line 382)
-- `github_identity(cfg: Config, code: str) -> dict` (line 390) — Exchange an authorisation code for the signed-in person's GitHub identity and access token.
-- `github_repos(cfg: Config, login: str, token: str='') -> list[dict]` (line 411) — The person's public repositories, most recently pushed first (the first 100).
-- `github_branches(cfg: Config, full_name: str, token: str='') -> list[str]` (line 423) — Branch names of one public repository (the first 100).
-- `make_server(cfg: Config, port: int | None=None) -> ThreadingHTTPServer` (line 441)
-- `main() -> int` (line 644)
+- `Config.__init__(self, env=None)` (line 65)
+- `Config.providers(self) -> list[str]` (line 91) — Sign-in providers that are fully configured.
+- `Config.problems(self) -> list[str]` (line 96)
+- `_sign(secret: str, payload: str) -> str` (line 113)
+- `make_session(secret: str, user_id: int, now: float | None=None) -> str` (line 117)
+- `read_session(secret: str, cookie: str, now: float | None=None) -> int | None` (line 123) — The user id in a session cookie, or None if it is forged, damaged or expired.
+- `csrf_token(secret: str, user_id: int) -> str` (line 135)
+- `Store.__init__(self, data: Path)` (line 144)
+- `Store._db(self) -> sqlite3.Connection` (line 170)
+- `Store.upsert_user(self, sub: str, email: str, name: str, provider: str='google', login: str='') -> int` (line 175) — Create or refresh an account. `sub` is the provider's stable id for the person (the column is named for Google, the first provider; GitHub accounts are stored as "github:<id>").
+- `Store.user(self, user_id: int) -> dict | None` (line 184)
+- `Store.delete_user(self, user_id: int) -> list[int]` (line 190) — Remove an account and its repository records. Returns the repository ids, so clones can go too.
+- `Store.repos(self, user_id: int) -> list[dict]` (line 198)
+- `Store.repo(self, user_id: int, repo_id) -> dict | None` (line 204) — One repository, only if it belongs to this user.
+- `Store.ready(self) -> list[dict]` (line 215) — Every repository that currently has a map, across all users (for the refresh timer).
+- `Store.set_head(self, repo_id: int, head: str) -> None` (line 220)
+- `Store.add_repo(self, user_id: int, url: str, name: str, branch: str='') -> int` (line 224)
+- `Store.set_status(self, repo_id: int, status: str, error: str='') -> None` (line 235)
+- `Store.remove_repo(self, repo_id: int) -> None` (line 240)
+- `Store.clone_dir(self, repo_id: int) -> Path` (line 244)
+- `parse_repo(cfg: Config, url: str, branch: str='') -> tuple[str, str, str]` (line 250) — Validate what the user typed. Returns (clone address, branch, display name).
+- `_git(args: list[str], cwd: Path | None=None) -> tuple[bool, str]` (line 271)
+- `_rmtree(path: Path) -> None` (line 281) — Delete a clone, including the read-only files git creates on Windows.
+- `_size(path: Path) -> int` (line 287)
+- `sync_repo(store: Store, repo_id: int, url: str, branch: str='') -> None` (line 295) — Clone (or re-fetch) one repository branch and build its map. Runs in a background thread.
+- `refresh_changed(store: Store) -> list[int]` (line 331) — Re-fetch every ready repository whose tracked branch has new commits. Returns the ids refreshed.
+- `google_login_url(cfg: Config, state: str) -> str` (line 349)
+- `google_identity(cfg: Config, code: str) -> dict` (line 355) — Exchange an authorisation code for the signed-in person's Google identity.
+- `github_login_url(cfg: Config, state: str) -> str` (line 381)
+- `_github_get(cfg: Config, path: str, token: str='')` (line 387)
+- `github_identity(cfg: Config, code: str) -> dict` (line 395) — Exchange an authorisation code for the signed-in person's GitHub identity and access token.
+- `github_repos(cfg: Config, login: str, token: str='') -> list[dict]` (line 419) — The person's public repositories, most recently pushed first (the first 100).
+- `github_branches(cfg: Config, full_name: str, token: str='') -> list[str]` (line 431) — Branch names of one public repository (the first 100).
+- `make_server(cfg: Config, port: int | None=None) -> ThreadingHTTPServer` (line 449)
+- `main() -> int` (line 652)
 
 ## vibeagent.layer
 

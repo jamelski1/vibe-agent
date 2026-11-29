@@ -438,3 +438,56 @@ def test_only_configured_providers_are_offered(tmp_path):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_github_login_allowlist(site):
+    base, cfg = site
+    parse = lambda value: hosted.Config({"VIBE_HOSTED_ALLOWED_GITHUB_LOGINS": value}).allowed_logins
+    assert parse("") == set() and parse(" Jamelski1 , ada-dev,, ") == {"jamelski1", "ada-dev"}
+    assert cfg.allowed_logins == set()
+
+    # with a login list, the list alone decides: the email list is not consulted for GitHub
+    cfg.allowed_logins, cfg.allowed = {"someone-else"}, {"ada@example.com"}
+    status, text = Browser(base).sign_in("gh-ada", "github")
+    assert status == 403 and "not been given access" in text
+    cfg.allowed_logins, cfg.allowed = {"ada-dev"}, {"nobody@example.com"}
+    assert Browser(base).sign_in("gh-ada", "github")[0] == 302
+    cfg.allowed_logins = {"ADA-DEV".lower()}                              # logins compare without regard to case
+    assert Browser(base).sign_in("gh-ada", "github")[0] == 302
+
+    # the login list says nothing about Google, which keeps its own email rule
+    assert Browser(base).sign_in("code-ada")[0] == 403
+    cfg.allowed = {"ada@example.com"}
+    assert Browser(base).sign_in("code-ada")[0] == 302
+
+    # no login list: GitHub falls back to the email rule, using the verified primary address
+    cfg.allowed_logins, cfg.allowed = set(), {"ada@example.com"}
+    assert Browser(base).sign_in("gh-ada", "github")[0] == 302
+    cfg.allowed = {"old@example.com"}                                     # verified but not primary: not the account's address
+    assert Browser(base).sign_in("gh-ada", "github")[0] == 403
+    cfg.allowed = set()                                                   # neither list: open, as with Google
+    assert Browser(base).sign_in("gh-ada", "github")[0] == 302
+
+    # an allow-listed login still needs a verified primary email to get an account
+    cfg.allowed_logins = {"ghost"}
+    assert Browser(base).sign_in("gh-noemail", "github")[0] == 403
+
+
+def test_github_and_google_accounts_stay_separate(site, tmp_path):
+    base, cfg = site
+    local = tmp_path / "local-repo"
+    local.mkdir()
+    gh, go = Browser(base), Browser(base)
+    gh.sign_in("gh-ada", "github")
+    go.sign_in("code-ada")                                                # same email address, other provider
+    assert gh.go("/api/me")[2]["email"] == go.go("/api/me")[2]["email"] == "ada@example.com"
+    import sqlite3
+    db = sqlite3.connect(cfg.data / "vibe.sqlite3")
+    rows = db.execute("SELECT google_sub, provider, login FROM users ORDER BY id").fetchall()
+    db.close()
+    assert rows == [("github:501", "github", "ada-dev"), ("1001", "google", "")]
+    gh.go("/api/repos", body={"url": str(local)})          # a local folder: no test reaches the network
+    assert len(gh.go("/api/repos")[2]["repos"]) == 1 and go.go("/api/repos")[2] == {"repos": []}
+    again = Browser(base)                                                 # signing in again reuses the same account
+    again.sign_in("gh-ada", "github")
+    assert len(again.go("/api/repos")[2]["repos"]) == 1

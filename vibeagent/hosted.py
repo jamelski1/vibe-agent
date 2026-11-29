@@ -14,6 +14,9 @@ Configuration comes from the environment:
     VIBE_HOSTED_SECRET    long random string; signs session cookies
     VIBE_HOSTED_DATA      folder for the database and the clones (default ./hosted-data)
     VIBE_HOSTED_ALLOWED_EMAILS   optional comma-separated list; if set, only these may sign in
+    VIBE_HOSTED_ALLOWED_GITHUB_LOGINS   optional comma-separated GitHub logins. If set, it alone
+                          decides who may sign in with GitHub; if empty, GitHub sign-in falls
+                          back to the allowed-emails rule, using the account's verified email
     VIBE_HOSTED_REFRESH_MINUTES  how often to look for new commits on tracked branches
                                  (default 30; 0 turns automatic refresh off)
     PORT                  port to listen on (default 8080)
@@ -69,6 +72,8 @@ class Config:
         self.secret = env.get("VIBE_HOSTED_SECRET", "")
         self.data = Path(env.get("VIBE_HOSTED_DATA", "hosted-data")).resolve()
         self.allowed = {e.strip().lower() for e in env.get("VIBE_HOSTED_ALLOWED_EMAILS", "").split(",") if e.strip()}
+        self.allowed_logins = {x.strip().lower() for x in env.get("VIBE_HOSTED_ALLOWED_GITHUB_LOGINS", "").split(",")
+                               if x.strip()}
         self.port = int(env.get("PORT", "8080"))
         try:
             self.refresh_minutes = max(0.0, float(env.get("VIBE_HOSTED_REFRESH_MINUTES", "30")))
@@ -403,7 +408,10 @@ def github_identity(cfg: Config, code: str) -> dict:
         raise web.ApiError("GitHub sign-in did not complete. Please try again.", 502) from None
     if not email:
         raise web.ApiError("GitHub did not confirm a verified primary email address for this account.", 403)
-    if cfg.allowed and email.lower() not in cfg.allowed:
+    # Who may use the site: the login list when there is one, otherwise the same email rule as Google.
+    allowed = (str(login).lower() in cfg.allowed_logins if cfg.allowed_logins
+               else not cfg.allowed or email.lower() in cfg.allowed)
+    if not allowed:
         raise web.ApiError("This account has not been given access to this site.", 403)
     return {"sub": f"github:{uid}", "email": email, "name": user.get("name") or login, "login": login, "token": token}
 
