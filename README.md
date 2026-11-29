@@ -16,6 +16,7 @@ pip install -e .
 vibe init  path/to/repo     # scan the repo and write the map to path/to/repo/.vibe/
 vibe update path/to/repo    # after code changes: refresh only what changed
 vibe check path/to/repo     # report where map and code disagree (exit 1 on drift)
+vibe find  path/to/repo discount percent   # is there already a function for this?
 vibe eval  evals/tinyshop   # run one task with and without the map and compare
 ```
 
@@ -25,6 +26,8 @@ Without installing, use `python -m vibeagent` in place of `vibe`.
 |---|---|
 | `README-AI.md` | The README for AI agents: how to consult and update the map. `README.md` stays the one for people. |
 | `.vibe/MAP.md` | Index: every module with its responsibility and dependencies. |
+| `.vibe/FUNCTIONS.md` | Every function and method, private ones included, with signature, location and description. |
+| `.vibe/DUPLICATES.md` | Functions that are structural copies or near copies of each other. |
 | `.vibe/modules/<module>.md` | One file per module. |
 | `.vibe/state.json` | Structured record behind the Markdown; drives `update` and `check`. |
 | `.vibe/config.json` | Optional: `{"exclude": ["path/prefix"]}`. |

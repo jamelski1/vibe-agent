@@ -1,5 +1,9 @@
 {
- "head": "bd97878100a0da0ea0fcc38bf5d3c64b7ecb78d3",
+ "duplicates": {
+  "identical": [],
+  "similar": []
+ },
+ "head": "64f395291246136a91b46e0315323277788f5aa8",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -7,6 +11,7 @@
     "sys",
     "tinyshop"
    ],
+   "functions": [],
    "interface": [],
    "kind": "source",
    "lines": 28,
@@ -32,6 +37,7 @@
   "metaharness": {
    "depends_on": {},
    "external": [],
+   "functions": [],
    "interface": [],
    "kind": "package",
    "lines": 1,
@@ -74,6 +80,26 @@
     "pathlib",
     "sys"
    ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 12,
+     "name": "_table",
+     "shape": "f6d77fa87b2aa191",
+     "signature": "_table(run: Run) -> str",
+     "size": 121,
+     "sketch": "00565d1b041a5a3504d018bd07f5cd0f08c8235b0dd50ab210c27a481457ed46171cd4d31bb208642048447622d51a7f23285b9823762102257a97ba2631f1a928a9ebf23233116b32ce284536f76c2c3cbd2d0146c5cfb64a442d994d59b8954e32aa96523332455367fc3356aaff8157601fcf57b0dc5e5af38b5d5c33810d"
+    },
+    {
+     "doc": "",
+     "line": 23,
+     "name": "main",
+     "shape": "9573b0b84b63af28",
+     "signature": "main(argv=None) -> int",
+     "size": 526,
+     "sketch": "00149147002018f700224b190076717d00bbe844038ad64303d43713043595f80559d05d06201eec06bdf49e07a4eec107c6d7a008c8235b099c4f7409a35b3a09dad76d0a992ddb0af8d1cf0c12c1180c4053830d0c71ff0d3cd3e60e60aa6b0ef8b152100e212a119482bd11ebbc5312cb5cd11403cbef149454341536345f"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -107,6 +133,17 @@
    "depends_on": {},
    "external": [
     "importlib"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 19,
+     "name": "load",
+     "shape": "00b8688d7ccd2db9",
+     "signature": "load(name: str)",
+     "size": 27,
+     "sketch": "06ab51a3086ab6a3107d44b61dd86b1727c4ea3e35f08f3059e6ab5364931b26655cc0a171b83ef276094ba47b7c8abc846436ad88c195839011e12d997f8a75a528c853bdebc8f5d4671949d5043e8ce6301cddf2955f3ff55c5233"
+    }
    ],
    "interface": [
     {
@@ -148,6 +185,80 @@
    "external": [
     "__future__",
     "collections"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 15,
+     "name": "_norm",
+     "shape": "99aa96368a2541f3",
+     "signature": "_norm(s: str) -> str",
+     "size": 50,
+     "sketch": "04f696d4075dc70508ce0adc175776602e80c85c30216dc532250320344f5df4358a1fd536b01fd33b6953a23e2396ad4102145d415b1073424862d74406a7b048dfa7d152d207ef5e0261a1627f53536a9c516f6f7f6e847868515c7ca45e9b83b72dee8435f130918cfcf592cf7b529b3dc93fa1d7b709a209a82da845c4de"
+    },
+    {
+     "doc": "",
+     "line": 32,
+     "name": "_Mock.__init__",
+     "shape": "b34e53e2aaf6fed0",
+     "signature": "__init__(self, support, evalrows)",
+     "size": 13,
+     "sketch": "20c77ff44100f90c4150520058109d7c5a24330e7df7f7db8f2926d6db0340a2e6e7f7ea"
+    },
+    {
+     "doc": "",
+     "line": 35,
+     "name": "_Mock.complete",
+     "shape": "5979b032f0bc6158",
+     "signature": "complete(self, prompt, system, max_tokens)",
+     "size": 151,
+     "sketch": "00263b7200909e8000d453d80130f2ac0432e48704903b6807c508850af961210b19469f0f26273d11abe12d14500ee1157cbe42181557041a21072c1a23ad341c1462da1d22903f1ede205f2057128921ad320221d0926521ee0ca22370b90d251ac8362adb2a9231b8de6633259e9e35fcd75936f76c2c37c0c1713bdbb318"
+    },
+    {
+     "doc": "",
+     "line": 49,
+     "name": "mock_backend",
+     "shape": "bd75d1e7582ab370",
+     "signature": "mock_backend(support, evalrows)",
+     "size": 8,
+     "sketch": "3c705db164d4a27fdccdbae9fd273daf"
+    },
+    {
+     "doc": "",
+     "line": 53,
+     "name": "build",
+     "shape": "d04623b7f9c5b169",
+     "signature": "build(Harness, llm, support)",
+     "size": 32,
+     "sketch": "04903b680d5cfb31108ed61e17a5e741197ccdc3241172cf2fb627983753ae573c41eb204c7751e25a24330e6d52e7c070729850803fc48884f28fc088a3d3268fa1ab979043d12c937e26dabb3451d7c6c8610de0377ee0e1f6da95e8fd8985e9814ccdeaa5d770f09cce34f7997161"
+    },
+    {
+     "doc": "",
+     "line": 59,
+     "name": "answer",
+     "shape": "0e56e96aac715cdb",
+     "signature": "answer(harness, row)",
+     "size": 10,
+     "sketch": "32213d52332ade5c3454167179df7abfdccdbae9ec604760"
+    },
+    {
+     "doc": "",
+     "line": 63,
+     "name": "grade",
+     "shape": "f2411d0bf1555b92",
+     "signature": "grade(pred, row, support)",
+     "size": 44,
+     "sketch": "044df761093af0870ce169b61006ca431021910214d3f451162b1b561837d43c197ccdc32518bfdf296688f92d47aeb22fae213f337546b533c8f59e3c41eb2043a2dc904d6a06f65a24330e6bdbf1e26ee5db1d730c7ffe856fcc0a8c61460b8cafd5f29043d12c91bbd537937e26da93d26f4c9807b56299a321f6a6865831"
+    },
+    {
+     "doc": "",
+     "line": 71,
+     "name": "summarize",
+     "shape": "f78584a15d086716",
+     "signature": "summarize(results)",
+     "size": 67,
+     "sketch": "0303252a03f9fb0a05bbba86087e54ce0a3675530ca9fe670e3233ea11cf4b9014f94b75181c963922e366af30802101362d573639363f0a3aa531643feaa6ab42fd08a845eda189469cf57a4d6a06f64f9ac4e456b5545e5787202b5e4350af6e630fa0723cfc31773301de7763abe28615dab686f1cfb5870d754887f74b7d"
+    }
    ],
    "interface": [
     {
@@ -221,6 +332,89 @@
     "collections",
     "hashlib",
     "re"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 15,
+     "name": "_labels",
+     "shape": "cd23a2dbb15960a2",
+     "signature": "_labels(support)",
+     "size": 12,
+     "sketch": "4c7751e2655a03c96d52e7c081dfd6e390da84249f352e55a4969c6df9d8530e"
+    },
+    {
+     "doc": "",
+     "line": 26,
+     "name": "_Mock.__init__",
+     "shape": "5790386bca9d45b0",
+     "signature": "__init__(self, labels)",
+     "size": 7,
+     "sketch": "87c9e87bbda7dfdee7d3ab58"
+    },
+    {
+     "doc": "",
+     "line": 30,
+     "name": "_Mock._words",
+     "shape": "b7142b697ece3772",
+     "signature": "_words(s)",
+     "size": 20,
+     "sketch": "086e87780db8c5c20ef380040f7a3e00148978d31b5e6aa244b221bb5d4d78e55ed39a1096db150b9dd3dd09e3dfdf94e64de09be721f9c6eb4572c9ee30051a"
+    },
+    {
+     "doc": "",
+     "line": 33,
+     "name": "_Mock.complete",
+     "shape": "d7b110436866251b",
+     "signature": "complete(self, prompt, system, max_tokens)",
+     "size": 139,
+     "sketch": "0163b65f0432e487055c4fa60675925107c508850b8783ce0c2cf1240ed0a04f13f7a36f157cbe4218986cb71898d05518eb5a581a5bc52a1af410fe1ede205f205712892241849423269903255db0e5270a757d2ba84dee2ba8a6392d7d005d2df7ba5f337382d83452ed9837bc592a3abaaf053f978b75417f44674272652c"
+    },
+    {
+     "doc": "",
+     "line": 49,
+     "name": "mock_backend",
+     "shape": "554aa5e491ce6655",
+     "signature": "mock_backend(support, evalrows)",
+     "size": 9,
+     "sketch": "0858018d3c705db15532e2c57ebd86fedccdbae9"
+    },
+    {
+     "doc": "",
+     "line": 53,
+     "name": "build",
+     "shape": "6af86a6bfd44dac0",
+     "signature": "build(Harness, llm, support)",
+     "size": 27,
+     "sketch": "0a7e002a0ce169b61f45d7c82625e72033b759813b13dca65a24330e621b0dec70c14237787834a6856fcc0a868a61dd8859d1f98c341cb091bbd537937e26da93864431c1ac59b4c7bce3b0c9bff182e60a85e3eb64f031f491e462"
+    },
+    {
+     "doc": "",
+     "line": 60,
+     "name": "answer",
+     "shape": "93d8b76b1d5230d5",
+     "signature": "answer(harness, row)",
+     "size": 10,
+     "sketch": "45ee389485c107eba43c4067aad6006bdccdbae9fb56c3ed"
+    },
+    {
+     "doc": "",
+     "line": 64,
+     "name": "grade",
+     "shape": "925bc3bf414f949b",
+     "signature": "grade(pred, row, support)",
+     "size": 32,
+     "sketch": "0ce169b6296688f930216dc5396f5ce94fd9e2bc67c7bbad6ca814d86ca881f86dfb2a287cca6184891dbd228c61460b8f98a5a091bbd53793d26f4c9807b562b6de2ab8beeb604fc4acd984d76b7b09e0377ee0e126f2b3e25558dff4a25b9bf58a56b1f7014ad8f7997161ff682aab"
+    },
+    {
+     "doc": "",
+     "line": 69,
+     "name": "summarize",
+     "shape": "0b1f252a4fcd4545",
+     "signature": "summarize(results)",
+     "size": 107,
+     "sketch": "00b7d67800bbe84402eddf940303252a03f9fb0a083f05ff087e54ce0ba563da0ca9fe670fd925a311159f1d130fb5611b81abfd1c1dabfd1cff0b4d221ad603308021013393f6e837bc592a39363f0a39f9194e3a2febeb3aa531643da9f68c3feaa6ab436625b445eda1894c7751e24c78c4184f2a915d511f54a55181e8c5"
+    }
    ],
    "interface": [
     {
@@ -304,6 +498,152 @@
     "sys",
     "tempfile",
     "time"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 32,
+     "name": "_read_json",
+     "shape": "3165d6fd0330c4b4",
+     "signature": "_read_json(p: Path, default=None)",
+     "size": 20,
+     "sketch": "0221aa2b232afe8b4b1dea1950a3f47957deb5b77a91fe6782b8dccc93599c369ac857b69d97b880b5e88741b7be2efdb8471c7fc5fd158dc91c8b27dc281445"
+    },
+    {
+     "doc": "",
+     "line": 39,
+     "name": "_write_json",
+     "shape": "5fcb6fade460745c",
+     "signature": "_write_json(p: Path, obj) -> None",
+     "size": 15,
+     "sketch": "071ba5cb17f442a2184b0cd03785188765aec86ba007aae6bda019f2d631d1e2e8107f2af268829fff17eb81"
+    },
+    {
+     "doc": "",
+     "line": 44,
+     "name": "Run.__init__",
+     "shape": "67fe08c874c0d593",
+     "signature": "__init__(self, path)",
+     "size": 48,
+     "sketch": "066c3e7e1ac46e9e1b2e6a7c2188306b290770a83512a02043f57cd046d202814774f40b5743bb1958c524b472a4dca67d58055f8b6db8e08e4ee22f8ea823698f13690b911abcba938610359b115ed09bc989e29d9dbb029df39e7fa92c423eb39a320db566d25bbc0d86c3c378f911c573f017c8d03565cea8f07fda4258bb"
+    },
+    {
+     "doc": "",
+     "line": 52,
+     "name": "Run.config",
+     "shape": "43b368c055d89362",
+     "signature": "config(self) -> dict",
+     "size": 15,
+     "sketch": "08b1e0ea0a87b85512a2d4fa27fc71be48c4761155477951aa1e034cc18e7404c8d03565ca658a5ddfb5d30b"
+    },
+    {
+     "doc": "",
+     "line": 56,
+     "name": "Run.state",
+     "shape": "2c24c178dd10fe3b",
+     "signature": "state(self) -> dict",
+     "size": 15,
+     "sketch": "08b1e0ea195fb8b048c47611554779517baa258a8e0cbbbaaa4d9e40c8d03565ca658a5ddf682156dfb5d30b"
+    },
+    {
+     "doc": "",
+     "line": 59,
+     "name": "Run.set_state",
+     "shape": "aafd1c058520b26c",
+     "signature": "set_state(self, **kw) -> None",
+     "size": 15,
+     "sketch": "08b1e0ea184b0cd04043679160ba2c6c79b971267b5e34ed7ea540f48a0f15d1aeafbc8cc8d03565cf27a557"
+    },
+    {
+     "doc": "",
+     "line": 62,
+     "name": "Run.candidates",
+     "shape": "58bc7f5530237603",
+     "signature": "candidates(self) -> list[dict]",
+     "size": 54,
+     "sketch": "099f942815aa565615fdf44d19f53a74248f2334352f9d02356175b635ecf3f23679b96939de66ef423ed4cc43c134fc445bafe946c540df477426a548d535494cdfdec34dd44e0d4fde3abe51badd9755477951575faabd642686e068d0b37a6e953caf6ee5db1d6ef151b56f93266073d2b734764965f680d901e8817495a2"
+    },
+    {
+     "doc": "Pareto frontier: maximize accuracy, minimize context tokens per prediction.",
+     "line": 72,
+     "name": "Run.frontier",
+     "shape": "5e4d370579701ae7",
+     "signature": "frontier(self) -> list[dict]",
+     "size": 102,
+     "sketch": "044c07f306b84cfd0ad26e1b0d5a059f11b025b311c6213f1430fc8c174a2ed5180a78a11b92932b1bfd35842258bf6d248f233424aed37926e293782a1addf92e8b088d300974d6360f3140399952f340edbfc8425f9ffa445bafe946b12d7b494083b54c78c4184daf8a3a512a05ed52a72ba0542cf3f555d3ece158665e09"
+    },
+    {
+     "doc": "",
+     "line": 85,
+     "name": "Run.write_index",
+     "shape": "339e019a27374795",
+     "signature": "write_index(self) -> None",
+     "size": 122,
+     "sketch": "00565d1b04903b68055280850a73d9220ce169b60dd50ab2108ed61e10c27a4811c71e6e143f7458171cd4d3216263e528a9ebf22fb627983233116b360f314036f76c2c418112d543ea0b9246c5cfb6493494fb49ba46484af6a0c24e4052445098225650c3da2052b1dc86530d84ac53895f2556aaff81582ebf1d5b218f45"
+    },
+    {
+     "doc": "",
+     "line": 103,
+     "name": "_worker",
+     "shape": "58e5f8a60eda5bf2",
+     "signature": "_worker(harness: Path, out: Path, cfg: dict, split: str, timeout: int, **over) -> tuple[bool, str]",
+     "size": 157,
+     "sketch": "0362c0030397064e055d015d0775b63a07fa41460ce169b60d81db1b11060dfb11159f1d14e169f9158f771e15dfec59171c829b196ecf37197ccdc31a77f3a21b4f66371d55cce01dd86b171f73bfc320171670227fac8423bb3911251ac83625ca829f26e4a9a6295622362e0265ac2f38c3052fae213f2fd91b0d2ff60baa"
+    },
+    {
+     "doc": "Interface validation: static shape check, then a tiny smoke run on the mock backend.",
+     "line": 121,
+     "name": "validate",
+     "shape": "0f023a4a095cf230",
+     "signature": "validate(harness: Path, cfg: dict) -> tuple[bool, str]",
+     "size": 181,
+     "sketch": "055d015d0bfbb97f0c746f930d0f2b5411e3c1cd12333d6014106777157cbe4215e80f32165b418016b920ee1b5bc38b1b8e1ac71c541ce71cb53ee51f878be2222d17df236371ce24a17b4824a2b3b224e579892503ffe725ebb44f2653201f27d195522961f41d2a34d9f12c295bc62cbf79542cf10c9e2e86adec343d122b"
+    },
+    {
+     "doc": "Validate + evaluate a harness on the search split and file it in D.",
+     "line": 146,
+     "name": "add_candidate",
+     "shape": "5d3f811be61ab6d1",
+     "signature": "add_candidate(run: Run, harness_src: Path, name: str, iteration: int, notes: str='') -> dict",
+     "size": 221,
+     "sketch": "00bbe844044629c409a4bdab0ca719380ce169b60d81db1b0e7f878d103b80af1267f782129824f514f5cf5e15fdf44d17cd04c61829c6c018c7b31319f53a741b7351171ec8b7d62162f57a22e8ee5923369a682381d1f7248479c324b02c6c257a97ba258d9295259256af27d19552288d9cf728a6d9df294ffcbe2f905494"
+    },
+    {
+     "doc": "Ask the proposer agent to write k new harnesses into staging/iter_NNN/.",
+     "line": 176,
+     "name": "propose",
+     "shape": "eb9bae98d8de59f7",
+     "signature": "propose(run: Run, iteration: int, k: int) -> Path",
+     "size": 205,
+     "sketch": "00b7d6780381195d08c0e6240b0dcdf80df94740112e580613d6b44b1457ed46145c7df5182dcddb18865d4319d246f51beeea811dd86b171f73bfc3204a94ae20b1f60420b8b8002159d11522656a78227fac8425378a80288ab25d2b27e6f02cb0e5122eba0a512fae213f2fd91b0d2fe98ded37bc592a37ebaf5738d6333d"
+    },
+    {
+     "doc": "One iteration of Algorithm 1: propose k harnesses, validate, evaluate, store.",
+     "line": 208,
+     "name": "step",
+     "shape": "f52f19b44301dec4",
+     "signature": "step(run: Run, k: int, say=print) -> list[dict]",
+     "size": 177,
+     "sketch": "00b7d678010749a201a8331b04052cea045c81c105f0f77f0764be2a08c8235b0985c66b098771f60a1c8c130fa144ab112e5806132d5bbc1457ed46147679a415467e4315d5b696161baeae17cd04c61ba56c091bb208641bebf38b1dd86b171e485c921ed21e1c2101f733248f2334263b7f7728a9ebf22c6cc0632d0598fc"
+    },
+    {
+     "doc": "",
+     "line": 228,
+     "name": "init_run",
+     "shape": "48ec591f10ba1aad",
+     "signature": "init_run(path, data: str, seeds: list[Path], overrides: dict, say=print) -> Run",
+     "size": 201,
+     "sketch": "00865ead00b7d6780133e57301ab9eaa02a5a6a702d4e79304052cea048ab8fa05704ea208b1e0ea08c8235b0a733f680c83d1680d81db1b0f80fee50f810d720fa144ab1291f13615467e4317d7e330181412a21829c6c018aef22719b5b3d01b2e6a7c1ba56c091bb208641e8891b12101f7332143960c232d712124d5e72a"
+    },
+    {
+     "doc": "Score the Pareto frontier on the test split. Results live outside the run dir so the proposer never sees them.",
+     "line": 252,
+     "name": "heldout_eval",
+     "shape": "7be7448717d10e67",
+     "signature": "heldout_eval(run: Run, say=print) -> list[dict]",
+     "size": 113,
+     "sketch": "00b25fe600b7d67800bbe8440ce169b60d53b8430e7f878d0f83ebe910069ab61267f782140a2c6a18865d431bebf38b1beeea8120e243482727be1927d195522c6cc0632ce1affc331712f4348a97ae356175b63679b9693713567f37bc592a380b04e439de66ef3a490c103d79c4c846c5cfb6474d94204aefb3d84f6635f1"
+    }
    ],
    "interface": [
     {
@@ -436,6 +776,62 @@
     "threading",
     "time"
    ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 18,
+     "name": "AnthropicBackend.__init__",
+     "shape": "ab4fc3a6f5f04eb2",
+     "signature": "__init__(self, model: str, effort: str | None)",
+     "size": 23,
+     "sketch": "03db2a810e6fdcf516657839212e3c5d3aa82f3d4e9b8e9f596d87f275b9148793ea3bf795e5d0b89aa5f6f9a02e7683a3cea481afaeacc0aff9ce1db54854b2e70f5e24f10d974dfd80d6b1"
+    },
+    {
+     "doc": "",
+     "line": 24,
+     "name": "AnthropicBackend.complete",
+     "shape": "d4b1f5e8098b90ab",
+     "signature": "complete(self, prompt: str, system: str | None, max_tokens: int)",
+     "size": 105,
+     "sketch": "009f60b103f11024075d3b3c07c4520708de14490920967c095107d2096d15890d6b6a1b0d934c0c11b7693f1781c8351b1f06eb1b7d3dd320ff623e2128a35b261a9b042673b642274b7f002b813a202ee129962fe0496d33c299ba356da74a35ecf3f237d73413414d37ec423ed4cc45d3c8564bb7a6284cd33a925179e247"
+    },
+    {
+     "doc": "",
+     "line": 49,
+     "name": "TracedLLM.__init__",
+     "shape": "b311fdea062aaaaa",
+     "signature": "__init__(self, backend, trace_dir: Path)",
+     "size": 29,
+     "sketch": "02de24d108d638af1506d62d38e49a6248c37bc349f498dc5a24330e617d9910674b269a70772ce282b3ed4e97d606a4aa2923fdae3afb1bb81e46f1b9aab97cc0cf31b4c393b2a5c6b50dded1450e10e160291ae62131ace91475d9fcdf48c6ff7c2275"
+    },
+    {
+     "doc": "",
+     "line": 56,
+     "name": "TracedLLM.task",
+     "shape": "0a18680cce1c7fa0",
+     "signature": "task(self, task_id: str)",
+     "size": 28,
+     "sketch": "0092b21b014a644c07687ff514077789259256af2fae213f337546b534a2411a423b25a5686033156ab31cff72009ae67bd896c78bd66bad8cf283d49807b562c1b2003ac725e136d239f122e71d8b26eb3fdb2aec541da9ef850c43f539d5d9"
+    },
+    {
+     "doc": "Append any JSON record to the current task's trace (harnesses may use this too).",
+     "line": 64,
+     "name": "TracedLLM.log",
+     "shape": "047386c16d87ec80",
+     "signature": "log(self, record: dict) -> None",
+     "size": 48,
+     "sketch": "0092b21b0735b54008844841165d1ef91e3a5ef11f0fc22c233d587327aeaa904875ba384b4eaf065094982a533afb3e5894cf7c5bd662625e7361d664924a46651480ac71c97a1d7762ee3678dc3e137965ac8a80fb1f458241b28285f92b648fddfb6b8fe31d57a10e8b13a5224f9da60d54ebad7871eeb7464a27be5d5abc"
+    },
+    {
+     "doc": "",
+     "line": 71,
+     "name": "TracedLLM.complete",
+     "shape": "1e9e814a2555712e",
+     "signature": "complete(self, prompt: str, system: str | None=None, max_tokens: int=2048) -> str",
+     "size": 130,
+     "sketch": "04fea1e3098884760cc7679c0ce169b61444910715231efd190d90891b2794d71da156471e3a5ef11eea9bd62059f73822fc2024240052ba2439bdb724a9b647259256af25f93df1281379a52d47aeb22fae213f3012b62034fd6d1537a62c783862e6534563ec22464e3691490888b449c8ab624c8d05c54d261e2f4efa2b2d"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -510,6 +906,26 @@
    "external": [
     "re"
    ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 6,
+     "name": "Harness.__init__",
+     "shape": "510a2a67b5424ed1",
+     "signature": "__init__(self, llm, corpus)",
+     "size": 8,
+     "sketch": "219582fa5a24330ea5b28de5f8571acd"
+    },
+    {
+     "doc": "",
+     "line": 9,
+     "name": "Harness.solve",
+     "shape": "02075bdc26634fba",
+     "signature": "solve(self, problem)",
+     "size": 31,
+     "sketch": "0092b21b1023a3be1457ed463a0a3d47423ab700454feb9647865bc149f71b3550b4f1415d4d78e562732542641b17476cb7d8337d23f1587f48fcaf80a3964d862e4f3887c81d3a9af6eb7d9fd8effaa10d2512d57168d8dbb96570eb64f031f860b1baf98bea67fd709bef"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -555,6 +971,35 @@
    "depends_on": {},
    "external": [
     "re"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 7,
+     "name": "words",
+     "shape": "8086681e87413146",
+     "signature": "words(s)",
+     "size": 12,
+     "sketch": "0ef3800444b221bb5ed39a107501cf1dadf17192b27165bbda2a6b74fa3931cc"
+    },
+    {
+     "doc": "",
+     "line": 12,
+     "name": "Harness.__init__",
+     "shape": "e9c3d0aec3047994",
+     "signature": "__init__(self, llm, corpus)",
+     "size": 22,
+     "sketch": "219582fa2318659a59444ef55a24330e5e417197867f6ffe98b596e6a0e19f13a34ac244a5b28de5bf385754c42136ffc44e2cf0e0a13640e627846eef2a0a5bf78d3855f8571acd"
+    },
+    {
+     "doc": "",
+     "line": 16,
+     "name": "Harness.solve",
+     "shape": "7308eab804233787",
+     "signature": "solve(self, problem)",
+     "size": 89,
+     "sketch": "0092b21b00b7d67801172aab0eedfae41023a3be1457ed46180dc9871a437f7e1dd86b171de1cd612498562224e8741e29c41ecd2be98a1530d1ad2c337082293534fa4237307fe139f9194e3a0a3d4741a4a536423ab700454feb9645ef915447865bc1492fc48b49f71b3550b4f141530d84ac5d2f52315d4d78e562732542"
+    }
    ],
    "interface": [
     {
@@ -612,6 +1057,35 @@
   "metaharness.seeds.textclf.few_shot": {
    "depends_on": {},
    "external": [],
+   "functions": [
+    {
+     "doc": "",
+     "line": 7,
+     "name": "Harness.__init__",
+     "shape": "afdc4393a735c34c",
+     "signature": "__init__(self, llm, labels)",
+     "size": 16,
+     "sketch": "219582fa3e00e3965a24330e680e31b56b6e089787c9e87b8e323bfea5b28de5c42136ffd98180dbe7d3ab58f8571acd"
+    },
+    {
+     "doc": "",
+     "line": 12,
+     "name": "Harness.update",
+     "shape": "8e551fcc68b8a1cb",
+     "signature": "update(self, text, label)",
+     "size": 12,
+     "sketch": "1f7da5a54437aa755ae794ca67ee1505b2d6478ebc0c3e72f296f8a8f4bb1262"
+    },
+    {
+     "doc": "",
+     "line": 15,
+     "name": "Harness.predict",
+     "shape": "35ec1071eed3d29f",
+     "signature": "predict(self, text)",
+     "size": 74,
+     "sketch": "0092b21b00d29383040147f9084f0d880ba806f40f5c0b5f1023a3be111d388f14eba8f2180dc9871a0682441c6ce8ca1d32a8af1dd86b171dde755121334379249856222ce1f0cb2ea53e4d3eb00b3345334a5e4836ba89490e95e550ab41fc530d84ac5494737267548a6f6b6a60a06ff9a43071b83ef276e2aef07d23f158"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -667,6 +1141,35 @@
   "metaharness.seeds.textclf.zero_shot": {
    "depends_on": {},
    "external": [],
+   "functions": [
+    {
+     "doc": "",
+     "line": 5,
+     "name": "Harness.__init__",
+     "shape": "c232c4bef42bfbe9",
+     "signature": "__init__(self, llm, labels)",
+     "size": 12,
+     "sketch": "219582fa3e00e3965a24330e87c9e87ba5b28de5c42136ffe7d3ab58f8571acd"
+    },
+    {
+     "doc": "",
+     "line": 9,
+     "name": "Harness.update",
+     "shape": "e4acaa045c2a0aed",
+     "signature": "update(self, text, label)",
+     "size": 5,
+     "sketch": "3767f9a2"
+    },
+    {
+     "doc": "",
+     "line": 12,
+     "name": "Harness.predict",
+     "shape": "5dd0068f6e0cc3ca",
+     "signature": "predict(self, text)",
+     "size": 50,
+     "sketch": "0092b21b084f0d880ba806f40f5c0b5f1023a3be111d388f1c6ce8ca1d32a8af1dd86b171ede205f213343792ce1f0cb39ae5df63eb00b3345334a5e4836ba89490e95e567548a6f6b6a60a076e2aef08349a359849693898ad9c7be958958db965b302796cb582b9af6eb7d9c5f1a38a616b36bb434935dbfe234f8c35944c7"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -733,6 +1236,35 @@
     "sys",
     "traceback"
    ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 20,
+     "name": "load_rows",
+     "shape": "97aa72c917aa776e",
+     "signature": "load_rows(path: str) -> list[dict]",
+     "size": 22,
+     "sketch": "2e5c2dee35f17f3a4702f3f15f21178b61cb6fbf7b5765a6910db974a079231aa131312ab696fea5c7bd8315dae3e988dc3a8adbe813c0b7e8253105ed52b5a0f434067eff24f5e9"
+    },
+    {
+     "doc": "",
+     "line": 25,
+     "name": "load_harness",
+     "shape": "7304db2d020af46f",
+     "signature": "load_harness(path: str)",
+     "size": 26,
+     "sketch": "0f4ebd8a29f36b382bb87dbc3f8aa3db49979b204ab8602d5931988f7e85a89c822e48428fd33d01990dff23ae516cd7b003f4ccb5851d93c1a3fe4bc769ab75c798ed98d08fc958d5220f7ae5bc43a2f0c3d326fe12246b"
+    },
+    {
+     "doc": "",
+     "line": 32,
+     "name": "main",
+     "shape": "697516d70a80d5e4",
+     "signature": "main(argv=None) -> int",
+     "size": 545,
+     "sketch": "002de63602e2763b0455996b04b9326b05968d0506204f6206cf7d0c075056b608d1aca1090292fc0a7e002a0a992ddb0cc4bcde0ce169b60ce32ece0d8f92830dd57ccc0f0c3c2f1024f232104bd1b211381a9d1179abce1206556e122e915f1302a91b1370eb641477ee6c14837fe2148796b7155ace98165d1ef916774e98"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -780,6 +1312,17 @@
     "json",
     "pathlib",
     "random"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 45,
+     "name": "main",
+     "shape": "956cb6694d5f14d5",
+     "signature": "main()",
+     "size": 212,
+     "sketch": "01da667106921f3008c8235b08e70d250932acaf0a7e002a0c5c58f70eacfa2c0ec0362a1024f232105dc08c10a74b7314837fe2150f49ab155ace9816194140169673fd175851821a223d141a56aebe1cd4da921f0fc22c1fbfd44021f5cc7922becf3522f6a6dc235cac3b23d1cf50248f233426b705c52897ea2528eeceed"
+    }
    ],
    "interface": [
     {
@@ -847,6 +1390,17 @@
     "pathlib",
     "random"
    ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 37,
+     "name": "main",
+     "shape": "ea6e75a5dc42dd47",
+     "signature": "main()",
+     "size": 370,
+     "sketch": "013020460179734001da667102734d17031b7fc90347e04a0377876c06ec90df081aeb1e08cb5f8d0932acaf0d702d030d81db1b0eab69f60ec0362a0fd0437f0fe8d653105dc08c10a74b73119feb7712cf41ba132c80bf1338e05114500ee1155ace9816d0888b1877803818ca3a7d195a3c65199dd2e61a1c1e901a223d14"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -907,6 +1461,7 @@
     "os",
     "sys"
    ],
+   "functions": [],
    "interface": [],
    "kind": "test",
    "lines": 8,
@@ -942,6 +1497,7 @@
     "pathlib",
     "sys"
    ],
+   "functions": [],
    "interface": [
     {
      "doc": "",
@@ -975,6 +1531,35 @@
    "depends_on": {},
    "external": [
     "re"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 5,
+     "name": "names",
+     "shape": "88d0050aa3f5020d",
+     "signature": "names(s)",
+     "size": 8,
+     "sketch": "423ab70071255653e2b869dbfbd983db"
+    },
+    {
+     "doc": "",
+     "line": 10,
+     "name": "Harness.__init__",
+     "shape": "c31e5e55cf9fe98c",
+     "signature": "__init__(self, llm, corpus)",
+     "size": 35,
+     "sketch": "0626258d0bde51d711ab83c017c561d0180557af1d48bd4720c77ff425009226300ab38031c3f2555010cfb75a24330e65d3a8d36cf655c76da54bbd6fa2fa6574a3addc7f690da48e70a47397cc8f2da55b1495a849b503a988791cb30f38e7b93ab8bacbf0077ecd1061a7ced0059fda9954c0e572c131ed73448a"
+    },
+    {
+     "doc": "",
+     "line": 16,
+     "name": "Harness.solve",
+     "shape": "d2b73f958a0e53e7",
+     "signature": "solve(self, problem)",
+     "size": 76,
+     "sketch": "0092b21b00b7d6780376c45c07845a150ad26e1b1023a3be16e96efb180dc9871828c09b1ddde23a1e1ef4981fbc95172498562226e29378355b6c5636b3cfa139f9194e3a0a3d47423ab700454feb9645ef915447865bc1492fc48b49f71b354c7751e250b4f141530d84ac5d4d78e5629700f3641b1747643375556c7d34c7"
+    }
    ],
    "interface": [
     {
@@ -1030,6 +1615,35 @@
     "pathlib",
     "subprocess",
     "sys"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 10,
+     "name": "mh",
+     "shape": "9c2740add61837ff",
+     "signature": "mh(*args)",
+     "size": 38,
+     "sketch": "014d90df02a76f51078737c31f73bfc31fd22afe2e2afd023abab3bd4219ce9b4ca1b3864d466c2056e419d762133cb56bee26536f05c5307913616a79c0ddfe7d835e1f8c5aa3de8d1ddbe093252eca95ffb916979a332f98554774a715653ec714fe14c798ed98cb8a9a71cbec007cd0804243d9cacd4ddb6ec0c0dc092552"
+    },
+    {
+     "doc": "",
+     "line": 17,
+     "name": "test_search_loop",
+     "shape": "278aff52b60a5707",
+     "signature": "test_search_loop(tmp_path)",
+     "size": 291,
+     "sketch": "021e6c5b038ad6430578ef7b06921f3006f8077c079fda8d08dab0fd0ac706130b82ede20bf73fa9107336ab11d13f0211ffe3bb12f7d7ec13ced28d140b13b51660dddd166dec37174a2ed51969e3e61a6b50471b2d8b951b92932b1c13c1f51da413441e7f08c91e8cda5f21be7e1e2313c6e4236b61cd249d3a84258e935e"
+    },
+    {
+     "doc": "",
+     "line": 50,
+     "name": "test_rag_domain",
+     "shape": "2002cb9c109f3835",
+     "signature": "test_rag_domain(tmp_path)",
+     "size": 168,
+     "sketch": "014d90df015f7b8c0210f99e02268d870285115702a76f5102c1f249064d25ed06692a98078737c307a8a5f408dab0fd0d53b8430e70bdc70fe6e055107336ab1195b309140a2c6a1699c027174a2ed5196ecf371e8cda5f1f73bfc320a3180d20f6658d21be7e1e23370065236b61cd23ad4b62249d3a842a5a318c2b5df79f"
+    }
    ],
    "interface": [
     {
@@ -1091,6 +1705,35 @@
     "subprocess",
     "sys"
    ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 14,
+     "name": "test_scripted_run_records_both_arms",
+     "shape": "efbe4b27e6cb1764",
+     "signature": "test_scripted_run_records_both_arms(tmp_path)",
+     "size": 225,
+     "sketch": "00c071ec014d90df016beac302a76f51078737c3079fda8d0800466b08acc0b908dab0fd08f851680cbe7be70cc4bcde0ce169b60fb038160fe6e0551193cd2b132414c018370b3c196ecf371a3fc45e1c13c1f51df015e51e7f08c91e8cda5f1f73bfc31fd22afe2313c6e4236b61cd273b29e32786972628493e3d292b5de6"
+    },
+    {
+     "doc": "An agent that never locates the code cannot edit it, and the task is recorded as failed.",
+     "line": 35,
+     "name": "test_success_depends_on_what_the_agent_found",
+     "shape": "e51159d4f4b5aeea",
+     "signature": "test_success_depends_on_what_the_agent_found(tmp_path)",
+     "size": 88,
+     "sketch": "019ed07c028ac68a0ce169b60d53b8430fe6e055107336ab11a49bd212e03f59140a2c6a19d54cf81da41344204fb794236b61cd293180d12b5df79f2ba460a72eb1299c331712f4349414103839412e39edbf7a39fe41243beebde83eee8b77470df5dc474d942049ba46484a3316f04af6a0c24f104aa94fe2754d5039e9fa"
+    },
+    {
+     "doc": "",
+     "line": 47,
+     "name": "test_external_agent_command",
+     "shape": "3f36dea562c4d586",
+     "signature": "test_external_agent_command(tmp_path)",
+     "size": 62,
+     "sketch": "068034fc0b4edf9f0cbe7be70ce169b60fc3a53e140b13b518bd0fc81d28ce8b1f89ce22228336a226b0623333944cda436625b4449111594946981249fda9664a99a6a14af6a0c24c78c41850bcc09350d5bdc757158d195b3bcaba5ddaabc66aec30696daa2f1a6f341a6778466b627d9df05f7f24a4e9839a0ec9863a0a97"
+    }
+   ],
    "interface": [
     {
      "doc": "",
@@ -1150,6 +1793,219 @@
    "sha": "000bbc4904d5ce8d",
    "summary": "Offline tests for the with-map / without-map evaluation scaffold."
   },
+  "tests.test_vibe_functions": {
+   "depends_on": {
+    "vibeagent.evalkit": [
+     "build_workspace"
+    ],
+    "vibeagent.functions": [
+     "MIN_SIZE",
+     "NEAR",
+     "_sketch",
+     "collect",
+     "similarity"
+    ],
+    "vibeagent.layer": [
+     "_sections",
+     "build",
+     "check",
+     "load_state"
+    ]
+   },
+   "external": [
+    "ast",
+    "json",
+    "pathlib",
+    "pytest",
+    "subprocess",
+    "sys"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 50,
+     "name": "fp",
+     "shape": "fe325fb825f9298b",
+     "signature": "fp(src)",
+     "size": 22,
+     "sketch": "0af820aa22c85cbe234a58b3390317bf3da3d1f83f29818245a17e3a6e2d28ee8e4076f19e16508ba28145adaa101f1cbdb0b932c7bbf776ccd66145d1d6c65fd9433bfffd49ec5a"
+    },
+    {
+     "doc": "",
+     "line": 55,
+     "name": "test_fingerprints_ignore_names_but_not_behaviour",
+     "shape": "d06c741de22fab65",
+     "signature": "test_fingerprints_ignore_names_but_not_behaviour()",
+     "size": 81,
+     "sketch": "07d0d27308afab9e091e65f30976ad6e0c2cf124174a2ed5197c09d21a9c929221729ee622789bb9244327782fba8d6d38b70b9a3eaba90d4750828559c985095ce916cc61badced67837bae73fd8837757e3dab79a6abe7810ad4a88372689184c9990a84f9aa5485b6dc85861b0f5a863a0a978a4ef35c93263da199a3a7e8"
+    },
+    {
+     "doc": "",
+     "line": 66,
+     "name": "repo",
+     "shape": "08214a8a316ba337",
+     "signature": "repo(tmp_path)",
+     "size": 22,
+     "sketch": "022a5df7061c4fce0923b0ce0d53b843140a2c6a1d32f2d72567da322baa10df2d9259a831021cde356ef411468820b54d016ab4c798ed98d70c228ce3fca4d0e5959f6ce688e3a6"
+    },
+    {
+     "doc": "",
+     "line": 72,
+     "name": "vibe",
+     "shape": "b667b2ebad221362",
+     "signature": "vibe(*args)",
+     "size": 22,
+     "sketch": "014d90df078737c34219ce9b49e3f0614ca1b38662133cb56bee26537d835e1f8b83caea8c5aa3de93252eca98554774a715653ecbec007cd0804243d33547b3d9cacd4def6d84cb"
+    },
+    {
+     "doc": "",
+     "line": 76,
+     "name": "test_function_index_lists_everything_and_is_searchable",
+     "shape": "9355f29ce6c25960",
+     "signature": "test_function_index_lists_everything_and_is_searchable(repo)",
+     "size": 75,
+     "sketch": "01a896ac0963b6dd09b412540bf73fa9132414c0149bc73c191e761019b827f21b5f6a951f18802b2313c6e4282111ef29480f0b297d6a5b2a5a318c2cf10c9e2f08f4263716577f3c665dae3e8d631e407cc54744a1c8e2466417d64a3e77b1537d71015b82efdb64f251f36a32fb976ab666d36f0909d8752d2c7a7897abda"
+    },
+    {
+     "doc": "",
+     "line": 88,
+     "name": "test_private_functions_are_tracked",
+     "shape": "df196a8d03a341d4",
+     "signature": "test_private_functions_are_tracked(repo)",
+     "size": 88,
+     "sketch": "01a896ac05fed88006f8077c090f08b80edc4c840f95b91d104ab352132414c017338c0b1b4ef3571ede205f215d1e0821be7e1e2313c6e427736c7a2a5a318c2c0800ce2d9259a82e057c66318d37fe356ef411369fa9e439a06b6739edbf7a3f1e24c7411b8daf466417d6468820b549882d6b51dc03e7543465a2545de571"
+    },
+    {
+     "doc": "",
+     "line": 99,
+     "name": "test_update_reports_a_new_duplicate",
+     "shape": "5bcab852f3f4884c",
+     "signature": "test_update_reports_a_new_duplicate(repo)",
+     "size": 166,
+     "sketch": "00da173701a896ac0210f99e0711fb0b079fda8d07b8c72409b412540a8a36000bf73fa9132414c013826cd913ced28d188cb2351b50a08d1d32f2d720a3180d20b32fdf2313c6e42344f25d23ad4b622636213727736c7a2969a02f2a5a318c2b2e14612cc4ea632d9259a82de0b2352f48274534baaa9f34d3a1e1356ef411"
+    },
+    {
+     "doc": "",
+     "line": 122,
+     "name": "test_map_from_an_older_version_asks_for_init",
+     "shape": "4faa9567afc8b78a",
+     "signature": "test_map_from_an_older_version_asks_for_init(repo)",
+     "size": 78,
+     "sketch": "019ed07c01a896ac04d8f4c5071ba5cb091e4638174a2ed51ede205f2313c6e4236b61cd26f925aa27736c7a28b727a4293180d12a5a318c2ba460a72d9259a82e292c582f48274531c070013585019435b8a949369fa9e43785188739a06b6739edbf7a3ae699043c6c7da73d1459d53d4256a74850a5744a3316f04c2bcef8"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK_DIR",
+     "signature": "TASK_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK",
+     "signature": "TASK"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ORIGINAL",
+     "signature": "ORIGINAL"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RENAMED",
+     "signature": "RENAMED"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EDITED",
+     "signature": "EDITED"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "OTHER_CALL",
+     "signature": "OTHER_CALL"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "UNRELATED",
+     "signature": "UNRELATED"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "fp",
+     "signature": "fp(src)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_fingerprints_ignore_names_but_not_behaviour",
+     "signature": "test_fingerprints_ignore_names_but_not_behaviour()"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "repo",
+     "signature": "repo(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "vibe",
+     "signature": "vibe(*args)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_function_index_lists_everything_and_is_searchable",
+     "signature": "test_function_index_lists_everything_and_is_searchable(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_private_functions_are_tracked",
+     "signature": "test_private_functions_are_tracked(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_update_reports_a_new_duplicate",
+     "signature": "test_update_reports_a_new_duplicate(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_map_from_an_older_version_asks_for_init",
+     "signature": "test_map_from_an_older_version_asks_for_init(repo)"
+    }
+   ],
+   "kind": "test",
+   "lines": 129,
+   "name": "tests.test_vibe_functions",
+   "path": "tests/test_vibe_functions.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for the function index, the search over it, and structural duplicate detection.",
+   "responsibility_source": "docstring",
+   "sha": "1d2861fe5ccfa1c7",
+   "summary": "Offline tests for the function index, the search over it, and structural duplicate detection."
+  },
   "tests.test_vibe_map": {
    "depends_on": {
     "vibeagent.evalkit": [
@@ -1171,6 +2027,116 @@
     "shutil",
     "subprocess",
     "sys"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 17,
+     "name": "vibe",
+     "shape": "b667b2ebad221362",
+     "signature": "vibe(*args)",
+     "size": 22,
+     "sketch": "014d90df078737c34219ce9b49e3f0614ca1b38662133cb56bee26537d835e1f8b83caea8c5aa3de93252eca98554774a715653ecbec007cd0804243d33547b3d9cacd4def6d84cb"
+    },
+    {
+     "doc": "",
+     "line": 22,
+     "name": "commit",
+     "shape": "2a16ba929d80cc3d",
+     "signature": "commit(repo, message, body='')",
+     "size": 55,
+     "sketch": "02c6f5a205783c640dbf2add0ef4563f11a469ac186c2dcd1a415c06224ffd2d251fdbf92591e2d328f47848343b50eb35cc78fd41a545ee508eaf9352d207ef568df4bb5dbdde6b60cdf06d66c45d4167c4edd86b674d3571bd025d7833205b7934e5087a36cb3c90760e569443e64da3956a83a5cc47f5afb4a7feb8dc41e7"
+    },
+    {
+     "doc": "",
+     "line": 28,
+     "name": "edit",
+     "shape": "74cf51d56fd052be",
+     "signature": "edit(repo, rel, old, new)",
+     "size": 36,
+     "sketch": "03ed6933091e4638107336ab16e3d1b51ffd77df26a686d03716577f470df5dc48f58d4a4b1551754c9dfa8f5553782658b854f468d1a06f77af7c5a8c24b396937e26da96cb582ba8ab8953b0829ed2b0ed1d32bb06d6e4bd45c017c25d767fc3a30330c91c8b27c9c8a7cfccb79509e8107f2ae839ffa1f0cad853ff17eb81"
+    },
+    {
+     "doc": "",
+     "line": 36,
+     "name": "repo",
+     "shape": "08214a8a316ba337",
+     "signature": "repo(tmp_path)",
+     "size": 22,
+     "sketch": "022a5df7061c4fce0923b0ce0d53b843140a2c6a1d32f2d72567da322baa10df2d9259a831021cde356ef411468820b54d016ab4c798ed98d70c228ce3fca4d0e5959f6ce688e3a6"
+    },
+    {
+     "doc": "",
+     "line": 42,
+     "name": "module_md",
+     "shape": "fb23ddc635766b1d",
+     "signature": "module_md(repo, name)",
+     "size": 21,
+     "sketch": "00865ead08dab0fd2313c6e428900eca2a5a318c398f049e4a666e394c211fd25e7361d675a08cfa84ee3ca1950dfc3bb6114177b65f9405bf62b95adccdbae9fca79c84"
+    },
+    {
+     "doc": "",
+     "line": 46,
+     "name": "test_init_writes_map_from_structure_imports_and_git",
+     "shape": "04b366c853b1030b",
+     "signature": "test_init_writes_map_from_structure_imports_and_git(repo)",
+     "size": 192,
+     "sketch": "01a896ac0512ed4709b412540bf73fa90fe6e055132414c01699c0271a3fc45e230db2a52313c6e42592b26325e40f5225fcf7b129829c662a5a318c2c94e9c32d2a20992e13eac32ea783412f482745318d37fe33a226983716577f37f87f7544f1cd2a466417d649b70b654a3e77b14e68125e51543f2a51968bdb55128bef"
+    },
+    {
+     "doc": "",
+     "line": 73,
+     "name": "test_check_reports_disagreement_and_update_is_incremental",
+     "shape": "721fc7e138797191",
+     "signature": "test_check_reports_disagreement_and_update_is_incremental(repo)",
+     "size": 175,
+     "sketch": "00090f16079fda8d07ec6d89080708120988b02e0f95b91d1160d6e2125a9868174a2ed5196c42c01ff2d17020b32fdf220c1b1c222c9caf228336a2228a1d852313c6e4236b61cd239f4aa127736c7a297d6a5b2a5a318c2bb47df52d2a20992d9259a82e057c662e292c5833944cda349a7f683c59f58b3d1459d53e9f4ca4"
+    },
+    {
+     "doc": "",
+     "line": 96,
+     "name": "test_added_and_removed_modules",
+     "shape": "4565770a180a4520",
+     "signature": "test_added_and_removed_modules(repo)",
+     "size": 125,
+     "sketch": "02a36e6703823d9106692a9806f8077c079fda8d0bf73fa90f95b91d132414c01a3fc45e2313c6e425fcf7b127736c7a2a5a318c2c94e9c32d9259a82e057c6631c070013c36979e3ccb14cf42ddbe70466417d647c56dad4a3e77b14e68125e4ee073bb5077040250982256517ac9f652093f5a522432405482c21a5d86a248"
+    },
+    {
+     "doc": "",
+     "line": 114,
+     "name": "test_authored_sections_survive_and_generated_edits_are_flagged",
+     "shape": "7fe7ed5e608d31db",
+     "signature": "test_authored_sections_survive_and_generated_edits_are_flagged(repo)",
+     "size": 146,
+     "sketch": "03ed693306f8077c07836ddc079fda8d0bf73fa90edc4c840f95b91d0fe6e055132414c015eca27017338c0b1c8a32281ede205f21be7e1e2313c6e423369a6823c9673c25fcf7b126a686d027736c7a28a6916128b727a42a5a318c2c0800ce2cf10c9e2d9259a82e057c6631c0700133c85b7b343188ef34c48ad8356ef411"
+    },
+    {
+     "doc": "",
+     "line": 136,
+     "name": "test_new_commits_extend_history_without_counting_as_drift",
+     "shape": "52e92caccf8a5592",
+     "signature": "test_new_commits_extend_history_without_counting_as_drift(repo)",
+     "size": 100,
+     "sketch": "00090f160bf73fa90ee47917125a986816fa3706174a2ed5228336a2236b61cd26f925aa27736c7a2c94e9c32d2a20992d9259a82e292c582ea783412f482745356ef411358501943740c376385619733a8f5c093aedfda23c665dae3ce4a1f93d1459d5468820b5492f89394a3316f04a3e77b14d053550544e2b9258ba49f7"
+    },
+    {
+     "doc": "",
+     "line": 153,
+     "name": "test_line_endings_and_plain_directories",
+     "shape": "7e938597ac005035",
+     "signature": "test_line_endings_and_plain_directories(repo, tmp_path)",
+     "size": 102,
+     "sketch": "0092b21b06f8077c0807081208acc0b90d53b84311a49bd212e03f59140a2c6a174a2ed517e1185019d54cf81bebddca1ceddba01ede205f204fb7942313c6e4236b61cd25fcf7b126f925aa27736c7a2a5a318c2d9259a82e292c582e4e99012f48274530fd81253494141035850194369fa9e43839412e39a06b673d1459d5"
+    },
+    {
+     "doc": "",
+     "line": 166,
+     "name": "test_init_points_readers_at_readme_ai",
+     "shape": "15b1c95b2709b378",
+     "signature": "test_init_points_readers_at_readme_ai(tmp_path)",
+     "size": 208,
+     "sketch": "0223c7cd022a5df70742ab3c07b5b02608111d930923b0ce0d53b84312b1301813357715140a2c6a1472833e14e151ac180265a1188cb235188cd4191a3fc45e1ba791af1bebf38b1d32f2d71dd386d01f23ea7c2567da3226f925aa27736c7a28b727a4297da3462b2e14612baa10df2bb2f29c2d9259a82e292c582e87af0c"
+    }
    ],
    "interface": [
     {
@@ -1294,6 +2260,7 @@
   "vibeagent": {
    "depends_on": {},
    "external": [],
+   "functions": [],
    "interface": [],
    "kind": "package",
    "lines": 3,
@@ -1325,6 +2292,7 @@
    "external": [
     "sys"
    ],
+   "functions": [],
    "interface": [],
    "kind": "source",
    "lines": 5,
@@ -1352,9 +2320,16 @@
     "vibeagent.evalkit": [
      "main"
     ],
+    "vibeagent.functions": [
+     "find",
+     "qualified"
+    ],
     "vibeagent.layer": [
+     "SCHEMA",
+     "VIBE",
      "build",
-     "check"
+     "check",
+     "load_state"
     ]
    },
    "external": [
@@ -1362,6 +2337,26 @@
     "argparse",
     "pathlib",
     "sys"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 11,
+     "name": "_report_build",
+     "shape": "b2b5e2bc1746e7b3",
+     "signature": "_report_build(rep: dict, verb: str) -> None",
+     "size": 134,
+     "sketch": "00224b1900b7d678016beac3024b47e604eb9667098541330ef19f2b17eaf034184b0cd01b81abfd1dd86b171ed21e1c2027393328493ca228f96c142dbd9ba82f245d31360f31403905530039b473ef39f9194e3f13b371436625b4448c58594a66bcf94b0d1a7a4c45a67e60488882622828a564bc173e677331cd69cfc2f3"
+    },
+    {
+     "doc": "",
+     "line": 31,
+     "name": "main",
+     "shape": "d6226699e4a0c765",
+     "signature": "main(argv=None) -> int",
+     "size": 355,
+     "sketch": "00224b190026ff7c0076717d00b7d67801da6671030402a7038ad643043595f805f1ad6707836ddc08c8235b08f8626e0969f08f09b3a75a0a7e002a0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e410322cba11ebbc531217fdac1699cdfb17ec00da1b2e6a7c1b81abfd1b99fabb1bf326ea1c1e0ced1dd86b171e746086"
+    }
    ],
    "interface": [
     {
@@ -1372,7 +2367,7 @@
     }
    ],
    "kind": "source",
-   "lines": 66,
+   "lines": 83,
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
@@ -1389,7 +2384,7 @@
    },
    "responsibility": "vibe \u2014 generate, maintain and evaluate a repository's architecture map.",
    "responsibility_source": "docstring",
-   "sha": "92007c6901dae76f",
+   "sha": "d2d1a58c32d590a5",
    "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
   },
   "vibeagent.evalkit": {
@@ -1414,6 +2409,161 @@
     "subprocess",
     "sys",
     "tempfile"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 32,
+     "name": "tokens",
+     "shape": "fa00549ed6b8c9f0",
+     "signature": "tokens(text: str) -> int",
+     "size": 9,
+     "sketch": "1e675e06789c68f085734a489f274b7ffee7b8a9"
+    },
+    {
+     "doc": "Copy the fixture into `dest` and commit it with the history described by the task.",
+     "line": 38,
+     "name": "build_workspace",
+     "shape": "3ad70ba02e58e8a8",
+     "signature": "build_workspace(task_dir: Path, task: dict, dest: Path) -> Path",
+     "size": 137,
+     "sketch": "02d5536c043f818204903b6805783c6405eb83f907aeaa74094f6c6e0b88e6b90c83d1680e7f878d0ef4563f0f34e784111de91b12e03f5912e250491805060a186c2dcd1a415c061cd07dca1f373da3222ba67f224ffd2d23b82c432591e2d325b3db3a25ca829f27cfa92e2a5b48992b57c7822d92523c2eeb62282fae213f"
+    },
+    {
+     "doc": "",
+     "line": 55,
+     "name": "_force_remove",
+     "shape": "0516dacc1161553e",
+     "signature": "_force_remove(func, path, _exc)",
+     "size": 14,
+     "sketch": "15cbeba31f7da5a53fb81e1e635fab16847e0554907c6a2b94045ffdc80a5194f30e6e03f4bb1262"
+    },
+    {
+     "doc": "",
+     "line": 60,
+     "name": "_run",
+     "shape": "214fdbb90e6b8492",
+     "signature": "_run(cmd: list[str], cwd: Path, timeout: int=300) -> tuple[bool, str]",
+     "size": 78,
+     "sketch": "019a9220023822f2034cfedb0397064e03e12b5c055d015d081fac3a110df35611be006b1c5dd6381c67643e1dd86b171f73bfc3202f78d7233f849a28c1e2d42f38c3052fd91b0d2ff60baa337546b538d6333d3a7f76283a87df843ec22f9e45531c3a48e8cc1e4b2e75d24e65df94525bd791569ae4cc59e546095c65181b"
+    },
+    {
+     "doc": "",
+     "line": 76,
+     "name": "Trace.__init__",
+     "shape": "0b3339ed41294a8a",
+     "signature": "__init__(self, path: Path)",
+     "size": 22,
+     "sketch": "04decb1308a2517a0c1d3b3e1c57c91a5003f2a17f3e681781c47e8682d4f6f38676e4eb8693d7d48ac51aa48fe198a592eb4bded2209331dad8baeadb425a71f784fcc9fe3abf74"
+    },
+    {
+     "doc": "",
+     "line": 80,
+     "name": "Trace.log",
+     "shape": "28a31ea9092cab1f",
+     "signature": "log(self, action: str, target: str, text: str='', **extra) -> None",
+     "size": 45,
+     "sketch": "0231936e03f16b330d81db1b10a74b731a8672f41f0fc22c2381d1f7261a9b042c341e8033b8c70046c08c754702f3f15558a36d565894845894cf7c5bd662627707babc78dc3e137cdb984e80fb1f45a1de18aaafa80b86b394c103b395e6e7ba784709c4a3a73ec8a34480cac82989cb0e9f67ccb79509d3500671d9cead6e"
+    },
+    {
+     "doc": "",
+     "line": 96,
+     "name": "ScriptedAgent.__init__",
+     "shape": "ef281aec86ac74e4",
+     "signature": "__init__(self, repo: Path, task: dict, trace: Trace)",
+     "size": 21,
+     "sketch": "009494d9070bc2511de01a7e20c77ff463c34a5c6a91b09e6cf439c2733dde097da396a39b4eaa71ac4bc007c9c8a7cfccb79509ce18de02e927dc68efef02cefac6753c"
+    },
+    {
+     "doc": "",
+     "line": 100,
+     "name": "ScriptedAgent.read",
+     "shape": "a9f00d2bff9633bc",
+     "signature": "read(self, rel: str) -> str",
+     "size": 45,
+     "sketch": "0092b21b035b30bb0bed90ae17bd43671faff9dd28261f6829c9ec003716577f3fcd809b4416ca7b5030b4ab5c56c5085c7ae4e5610f140968de4eb26ab666d3793cf8c882a5c9d682fddc258c67955e965193709b3e17469d55cff29e37e3ebab81feb4b794013fbc0c3e72c2d528b8c58770b2c8c5e600ca3767b3d98a590b"
+    },
+    {
+     "doc": "",
+     "line": 108,
+     "name": "ScriptedAgent.grep",
+     "shape": "d7aab521ce012784",
+     "signature": "grep(self, words: list[str], files: list[str], whole_word: bool=False) -> list[str]",
+     "size": 116,
+     "sketch": "004738530054bf0308e5f95309b3d91b113b6c42149bc73c14f5cf5e15467e43174d27fa17bd436718a24f951b4e6c281b843a021d27add21ec63fad1faff9dd2207ca6022dbe2c5248f233428261f6834c1624237bc592a387cfc913899dae73e75b0614cd961a1502c2a4852fc4835580ddd075854c52058b83a745989330d"
+    },
+    {
+     "doc": "",
+     "line": 120,
+     "name": "ScriptedAgent.source_files",
+     "shape": "0196652128449288",
+     "signature": "source_files(self) -> list[str]",
+     "size": 43,
+     "sketch": "00310fd8068bf46909aca9a10ad26e1b0cdf419f21ad320226e29378282559c328261f682aed9ef82d2ea63b2e16d1b23ccb14cf3d8d33ae42ebd6f749f7dc7f520e17d0563260ed6582d4df67c7ab6c6f2ab7887274ea4282084a5492d8fe76a02e9cbda7a36d0fa818156faa674bc2abfef4a6afe45930b4ea5c00c2ac939f"
+    },
+    {
+     "doc": "",
+     "line": 127,
+     "name": "ScriptedAgent.explore_without_map",
+     "shape": "e8f643c1242495b8",
+     "signature": "explore_without_map(self) -> None",
+     "size": 45,
+     "sketch": "035b30bb09ee52d21bbf1d043583b2d53814b43d39e0f67d3b5387303d31662f494f68844a4e2c64556713745b185fb460661d31617cdada69c060ef6ef151b57295580a753f87fc7f690da482a5c9d68b67b2aa91a8570099266a7cba8e172ec798ed98ca3767b3ca3fc1a4f455b4a3f4fc5016f9dfd54afaa5aa41fc7fd057"
+    },
+    {
+     "doc": "",
+     "line": 135,
+     "name": "ScriptedAgent.explore_with_map",
+     "shape": "25e004a6cc972931",
+     "signature": "explore_with_map(self) -> None",
+     "size": 194,
+     "sketch": "0092a7cc04903b6804e9c5be0564488c059c43fc06a95f8b0849070708f788f90ad26e1b0b07f6840ba806f40c66d0ab0cf77ce40e20f00c0ef380041123e97812aab6c812ff4f3213168355133e73d3147c0af118078f2a1859318819fe68571dd86b171e5277e420510e9b21cd59ee26e2937827189c6c27e81e5d287ea9e2"
+    },
+    {
+     "doc": "",
+     "line": 159,
+     "name": "ScriptedAgent.run",
+     "shape": "fe7e8faa1712a720",
+     "signature": "run(self, with_map: bool) -> None",
+     "size": 128,
+     "sketch": "00988757035b30bb0c5627f40ce169b60dda6e920dea80f40e003c1a0f177cdd1642a45816883ec41b57886a1b914bef1c91970f1cc813f41ef7bb17203ca0bf2057ecb5213d802d220af6d322becf3527afb84e28261f682e3d09252fe0496d30e5d49d31cb2dd24022f63e43a2dc90474a82c148f58d4a497549ed52888aea"
+    },
+    {
+     "doc": "Use an external agent: prompt on stdin, run in the workspace.",
+     "line": 179,
+     "name": "run_command_agent",
+     "shape": "fa925ac1930c6e26",
+     "signature": "run_command_agent(cmd: str, repo: Path, task: dict, with_map: bool, trace: Trace) -> None",
+     "size": 111,
+     "sketch": "02b0c9ee092295d5097f89970d81db1b0e5e15ce0e70700b10f9a2a611be006b12254b2f12cbedf3130d627f186bfeae1f73bfc31fd22afe204a94ae25ca829f28a9ebf22fae213f2fd91b0d3382cf0b338870c9343b50eb37ebaf5738d6333d3ad168453e9b58544477e2e045531c3a460dd1cb473895734776168c48e8cc1e"
+    },
+    {
+     "doc": "",
+     "line": 201,
+     "name": "run_arm",
+     "shape": "a02e9c275edd5f13",
+     "signature": "run_arm(task_dir: Path, task: dict, out: Path, arm: str, agent_cmd: str='') -> dict",
+     "size": 202,
+     "sketch": "0758ed960d81db1b0e0146650e450c5c0e7f878d0ecbbcd00f4daf74116f803d151038c21741920c1829c6c018865d4318ce33421a6a132f1a962ea31bfd8c6d1ec8c93b206334de20c77ff4219cea35228336a22381d1f7259256af2828a61d28a6d9df2a5006322bb47df52d9259a82fa4533f2fae213f2ff43d6430216dc5"
+    },
+    {
+     "doc": "",
+     "line": 229,
+     "name": "evaluate",
+     "shape": "9032d80ebb5852a3",
+     "signature": "evaluate(task_dir: Path, out: Path, agent_cmd: str='') -> dict",
+     "size": 74,
+     "sketch": "0d81db1b17f442a218865d4319f53a741b2e6a7c1da4134423c958f8293180d12b5df79f2fae213f331712f433e85fc83ee627783eee8b7746243915474d942047dc97814e482ed7503d13f6509822565d9c079065aec86b707cfd457660c6477707babc77f657917f0c0f3782b3ed4e87b7823593599c3694a8898b953e55ec"
+    },
+    {
+     "doc": "",
+     "line": 239,
+     "name": "main",
+     "shape": "74eb74ddbaf4b4cc",
+     "signature": "main(task_dir: Path, out: str='', agent_cmd: str='') -> int",
+     "size": 160,
+     "sketch": "00224b19008790c300b7d67801fc798c0217ebe604d018bd05bde470063873f608c8235b11f38634194ef1461962a4161b2e6a7c1b2e83f41beeea8123285b9823ac2a2224b9c2ed254ac7da28493ca228a1f66128f96c14305c79b8318537cc32b8ad0034dd81ba3887dff7390553003912076439f9194e3ab128633c519fb0"
+    }
    ],
    "interface": [
     {
@@ -1547,6 +2697,276 @@
    "sha": "5950fa112bb14dfe",
    "summary": "Evaluation scaffold: run one modification task twice, with and without the architecture map."
   },
+  "vibeagent.functions": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "ast",
+    "hashlib",
+    "re",
+    "zlib"
+   ],
+   "functions": [
+    {
+     "doc": "First paragraph of a docstring as one line.",
+     "line": 25,
+     "name": "first_line",
+     "shape": "136272f443d998cc",
+     "signature": "first_line(doc: str | None) -> str",
+     "size": 30,
+     "sketch": "025c43c20ab392a90c91815514efdb7421de476c383039e541fa201e449b4e754d8fec916a0698726c5efd236d2200e474ce4f9d75ca10e57da05a23827572b793ec0f07af1ea156c16be9b6c4b447abcec03853cf97dc3dd3a4a9c9e54cdd87f031043bf69cf0f9"
+    },
+    {
+     "doc": "`name(args) -> returns` for a function node.",
+     "line": 32,
+     "name": "signature",
+     "shape": "af5d91e69f5a910e",
+     "signature": "signature(fn) -> str",
+     "size": 45,
+     "sketch": "02eaf324084740ea0e41259e0f7fe8f52ea5f57c31d5f2b73276c64733f3472c3c09d1f3457ae8e7513016c95389331362ce3f7a6850b3516ccf22e86f9e7e9173b3cf8f7a1375187c189c317fe3c6567ff39cef85b0ae78891b5f1d93ebd9659b4cc851aaaf1029ac17244fb01fa4edb54b8ff0bfae0de0c68ba036c7b924c4"
+    },
+    {
+     "doc": "",
+     "line": 40,
+     "name": "_locals",
+     "shape": "6f48fc32ccd1198f",
+     "signature": "_locals(fn) -> set[str]",
+     "size": 50,
+     "sketch": "1bc044f520fda3272be19dee2c275da432d1dd1d379a95ff3cb435203cbf53bb4320c41a47d58164490315db4f0290e4534983b355ad61c456783cc36b3be29d71ae0e907b8bf3ee7e84630a7edfc8a880467e61817403318e16f3729ff195f7a3d33727a626c451af1e38efb37517edb6e6a2a7b95acc7bbcd2d602cce8643a"
+    },
+    {
+     "doc": "The function as a flat sequence of node labels in source order.",
+     "line": 48,
+     "name": "_tokens",
+     "shape": "07e6df9fd08debb0",
+     "signature": "_tokens(fn, exact: bool) -> list[str]",
+     "size": 206,
+     "sketch": "028a05b10430e168044ffe5405a384f50935a7aa09b3d91b0a3f0cc00aed10360ba562490be73f220d0575d20d6648ae11813d2f11abe13815467e4316d1df37176d7f7d196cf428199dd2e61da156471e47225c1f238ad81f33ca2d21e9289c22f89e80248f2334254ac7da267320e626f5b989288d71bf292587f52930c858"
+    },
+    {
+     "doc": "",
+     "line": 87,
+     "name": "fingerprint",
+     "shape": "16a0113ebb89b413",
+     "signature": "fingerprint(fn) -> dict",
+     "size": 89,
+     "sketch": "006231f201f8d93e03fcb1d506699d330988f5f10ba563da0de13397129f6c8213e82205154301a31cff0b4d2b123a562c6e34ab2ef4429d307b189c315ff92231f68dfd3323bdb537bc592a393fbb9b3da9f68c46e6f13749cc54254a552eef4a6a7ea24c78c4184f67835153aaa91355df3b4558df18a85c74563f5c7ca63c"
+    },
+    {
+     "doc": "Every top-level function and every method, public or private, with its fingerprints.",
+     "line": 95,
+     "name": "collect",
+     "shape": "4178f9861ee208ca",
+     "signature": "collect(tree: ast.Module) -> list[dict]",
+     "size": 86,
+     "sketch": "01724d0c03180c8d07578dfb1038d3711235a6c312aecc2812fde6c914629eea1c3b2916217d7c3a3097e2773233116b3b9a33b63e9b0b4a487f3e344fbc3f664fde3abe53586c0f5852b9675e109cc56995c7f26cebf33371b70dac7459d84275a618c376577199798250cb81c8276f8229b8e483563d71848728ab86cf53fb"
+    },
+    {
+     "doc": "",
+     "line": 115,
+     "name": "_sketch",
+     "shape": "ded82cbf14aa89a5",
+     "signature": "_sketch(s: str) -> set[int]",
+     "size": 24,
+     "sketch": "2654a64529a1abc537ae710b3bdd6d55536cb1ce53fe28ec5d38bb09744f9a55760e959d8747f73589acded0a9b3227aaa461740ad2010bbad434d4caf69ae9fc4122124c684c1dac6bc4e78f1e32847"
+    },
+    {
+     "doc": "Estimated Jaccard similarity of two functions from their sketches.",
+     "line": 119,
+     "name": "similarity",
+     "shape": "62ffac5b16474372",
+     "signature": "similarity(a: set[int], b: set[int]) -> float",
+     "size": 40,
+     "sketch": "0092b21b0c923c4c10b8da42179771be265f9bac2729b2b42778a2a22b640dff2b998959300d5ae537644411658ad48c7030fa5875ccf756791295577b4cbe3f7e77259899965d589ba4121f9dab8f69aab38896ab9af12eb3e766afbf911f3fc41522bbc7bbf776d28a0e2dd472efa4dd680584e24c95f1ee303cdcf0bba3b0"
+    },
+    {
+     "doc": "{\"identical\": [[id, ...]], \"similar\": [[id, id, score]]} over non-test modules.",
+     "line": 125,
+     "name": "duplicates",
+     "shape": "3b84fe45f7a11e43",
+     "signature": "duplicates(modules: dict) -> dict",
+     "size": 203,
+     "sketch": "004939650116727301c38a4d01da66710435e5fb0579a3a405b99c9e05bb6ca30761f900082bcd960b6b46090bf112150ce169b60e01601511c6213f1311ad7a148978d31964033a19e2ddf41c2db4f81ed21e1c21f9cb2d2201dc5c22c33dcf23dd574f2456b9c52533b115279a9bdd297d449e2b37cc592be98a15300ab380"
+    },
+    {
+     "doc": "Readable lines for duplicates present in `new` but not in `old`.",
+     "line": 148,
+     "name": "new_duplicates",
+     "shape": "06366f9da44ce360",
+     "signature": "new_duplicates(old: dict, new: dict) -> list[str]",
+     "size": 97,
+     "sketch": "0092b21b03f6057405bddf7c06558a730b6b46090cabdeb00eac972018370b3c1a9c86471b294e141bf902f51dd86b172239c15f225e664a249856222a1d1c4e2be98a152d431f232dd8ed582fe6ec45329bceb83655dc773fceda044c7751e24e60e10d510396c151533962562b2068564ddea759d1fe5a5a86f0095b3dd3c0"
+    },
+    {
+     "doc": "A function's signature with its class (and optionally module) in front of the name.",
+     "line": 159,
+     "name": "qualified",
+     "shape": "5fa7917d968be086",
+     "signature": "qualified(f: dict, module: str='') -> str",
+     "size": 37,
+     "sketch": "11d7fa001a4cf8e91b772cfb251cd55b2977c35d2f06aabe38e019b439f3d5013df3466e4126c505530d84ac606776d86f80cef47707babc7b207bd77b99706780d31acb836d10ab888d3e5c8b5680198ff6d1bea0e5808aa3845cf4a4891005b72a9b44b9cbeecebf323449da36c8eedf3cd233ea7b2e01f6d324cff86420a4"
+    },
+    {
+     "doc": "",
+     "line": 165,
+     "name": "_where",
+     "shape": "7e5d0c5d32a300bf",
+     "signature": "_where(modules: dict, fid: str) -> str",
+     "size": 53,
+     "sketch": "0497fdd0064409c0174a2ed51a0e0c081dd86b17337e15e135c8f7bf379020c63c59f58b3ce2b86c3da1e5ff43f1b27a4922d0ad4c45a67e4c78c41852b7dcbc58ef0e675b14f4655b3dd3c05b9e937f5fdf5c2f6d14eec76d52e7c06efa86a271b83ef2747859f47a17046f7ecfcae28cf2fe468fe198a594ac01e99a9413a2"
+    },
+    {
+     "doc": "",
+     "line": 171,
+     "name": "render_functions",
+     "shape": "c81654655c2aedee",
+     "signature": "render_functions(modules: dict) -> str",
+     "size": 123,
+     "sketch": "007b4a6800b7d678024b47e6084d969308c8235b0b0d40b00bdceb7d0d1778bf0e0cd62914a47276155ace9815823a231836886e18bad43e194f21c81b81abfd1c0527501dd86b171ed21e1c25f7e795264bd74a27f0e91b2a36eb7e2b7f3fc82f245d3131b1461c32005df13233116b381321ad3840d8253aa531643def233e"
+    },
+    {
+     "doc": "",
+     "line": 185,
+     "name": "render_duplicates",
+     "shape": "db1a1e888ca58ca7",
+     "signature": "render_duplicates(modules: dict, dups: dict) -> str",
+     "size": 130,
+     "sketch": "0092b21b00bbe84404eb966705ccd80b0e0cd6290e467a9c14c15ae615bb7a631a756d081a9c86471bdc87321bf902f524b1ed6b254592f027f0e91b2b7f3fc82be98a152d431f233233116b329bceb833c03f483e07e8253fceda04436625b4449b5f0044ee972644fa2376532f50be53895f255524efe1558b5d7156b901a9"
+    },
+    {
+     "doc": "",
+     "line": 205,
+     "name": "_words",
+     "shape": "f038e053ea76f5bf",
+     "signature": "_words(text: str) -> set[str]",
+     "size": 27,
+     "sketch": "0ef38004148978d323369a6834b333a43ebbd6954678354f5d4d78e5641b1747722faaf0764363387929fb017f3880bd8d451343a869b801c20d94f3c798ed98cf7a1747d9b3bf16dbb96570e721f9c6eb4572c9ec4718ddfd819e13"
+    },
+    {
+     "doc": "Query words found in `have`, allowing one to be a prefix of the other (discount/discounts).",
+     "line": 210,
+     "name": "_match",
+     "shape": "89b957388d6bd1e4",
+     "signature": "_match(want: set[str], have: set[str]) -> set[str]",
+     "size": 42,
+     "sketch": "034301b310b8da42251e390635de9fe636f1f8c3399952f343e0011049ae63124f069392571af5db5832da93797b671d81fa2cfc8690de4a877614d396db150b9c20bf009ee677bba346d04aa61efd83aa932fa0c02963a9c3269810cb7a5084d6e95b78dd4e927fee30051af5261f00f685e54b"
+    },
+    {
+     "doc": "Functions ranked by how many query words appear in their name, description or module.",
+     "line": 216,
+     "name": "find",
+     "shape": "05d9b86e45148c0a",
+     "signature": "find(modules: dict, query: list[str], limit: int=15) -> list[dict]",
+     "size": 131,
+     "sketch": "03d4002809ad349710408102107f916111270ba011c6213f1311ad7a1374cf72142eac97174a2ed5188fbd811c5dd6381cfc812e1e39a131221f2277222a99b7254ac7da285618da28e9d8da2a5452732c0c11732c1f194a3259caf8336c9e5a34230f7335c450c43a8890f83aa531643f39043341d901f645c8f4ba480bae73"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "MIN_SIZE",
+     "signature": "MIN_SIZE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "NEAR",
+     "signature": "NEAR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SKETCH",
+     "signature": "SKETCH"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "WINDOW",
+     "signature": "WINDOW"
+    },
+    {
+     "doc": "First paragraph of a docstring as one line.",
+     "kind": "function",
+     "name": "first_line",
+     "signature": "first_line(doc: str | None) -> str"
+    },
+    {
+     "doc": "`name(args) -> returns` for a function node.",
+     "kind": "function",
+     "name": "signature",
+     "signature": "signature(fn) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "fingerprint",
+     "signature": "fingerprint(fn) -> dict"
+    },
+    {
+     "doc": "Every top-level function and every method, public or private, with its fingerprints.",
+     "kind": "function",
+     "name": "collect",
+     "signature": "collect(tree: ast.Module) -> list[dict]"
+    },
+    {
+     "doc": "Estimated Jaccard similarity of two functions from their sketches.",
+     "kind": "function",
+     "name": "similarity",
+     "signature": "similarity(a: set[int], b: set[int]) -> float"
+    },
+    {
+     "doc": "{\"identical\": [[id, ...]], \"similar\": [[id, id, score]]} over non-test modules.",
+     "kind": "function",
+     "name": "duplicates",
+     "signature": "duplicates(modules: dict) -> dict"
+    },
+    {
+     "doc": "Readable lines for duplicates present in `new` but not in `old`.",
+     "kind": "function",
+     "name": "new_duplicates",
+     "signature": "new_duplicates(old: dict, new: dict) -> list[str]"
+    },
+    {
+     "doc": "A function's signature with its class (and optionally module) in front of the name.",
+     "kind": "function",
+     "name": "qualified",
+     "signature": "qualified(f: dict, module: str='') -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "render_functions",
+     "signature": "render_functions(modules: dict) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "render_duplicates",
+     "signature": "render_duplicates(modules: dict, dups: dict) -> str"
+    },
+    {
+     "doc": "Functions ranked by how many query words appear in their name, description or module.",
+     "kind": "function",
+     "name": "find",
+     "signature": "find(modules: dict, query: list[str], limit: int=15) -> list[dict]"
+    }
+   ],
+   "kind": "source",
+   "lines": 229,
+   "name": "vibeagent.functions",
+   "path": "vibeagent/functions.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Repo-wide function index and structural duplicate detection, from the same AST the map uses.",
+   "responsibility_source": "docstring",
+   "sha": "61844ff912249ccb",
+   "summary": "Repo-wide function index and structural duplicate detection, from the same AST the map uses."
+  },
   "vibeagent.history": {
    "depends_on": {
     "vibeagent.scan": [
@@ -1556,6 +2976,44 @@
    "external": [
     "__future__",
     "pathlib"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 12,
+     "name": "head",
+     "shape": "751ecc7686b6341c",
+     "signature": "head(repo: Path) -> str | None",
+     "size": 16,
+     "sketch": "05a5e73608ab11ce13c9a6ed42082b094da761c05c6eedf261da365ba6b9add8bb072863c798ed98cd77572deac84725"
+    },
+    {
+     "doc": "",
+     "line": 17,
+     "name": "is_ancestor",
+     "shape": "55085a206edbdb9d",
+     "signature": "is_ancestor(repo: Path, old: str) -> bool",
+     "size": 14,
+     "sketch": "04759cbe0e38038c46f1f0d55c6eedf25f692f568c8b3a6ea7cfe0d8af9c6db0d6ec458dd8084974"
+    },
+    {
+     "doc": "{path: [commit, ...]} newest first. With `since`, only commits after that revision.",
+     "line": 21,
+     "name": "log",
+     "shape": "e197af2266af8747",
+     "signature": "log(repo: Path, since: str | None=None) -> dict[str, list[dict]]",
+     "size": 156,
+     "sketch": "01ff8f920376c45c044629c4046bf5ec05bb6ca306043e2e088d9c0f08ab11ce08f1bad7099dc91e0be911f60d81db1b0e0cd62912d45bc718f232fb1aa5ba5d1b4f66371bdb68ce1d0f75bb1da156471ddde23a21de476c22c33dcf259256af2654be2d2d2a4f7c2de24a7c2e5c2dee2f4c28c42fae213f300ab38030773700"
+    },
+    {
+     "doc": "Merge newly seen commits (newest first) in front of a module's stored history.",
+     "line": 42,
+     "name": "provenance",
+     "shape": "ccf606b31a789705",
+     "signature": "provenance(commits: list[dict], previous: dict | None=None) -> dict",
+     "size": 80,
+     "sketch": "01ff8f9204d018bd07d138320f0c3c2f107336ab14804b2b15deec6e16912d4c17bfb6e818370b3c192d40081ca7cb4b22e366af2575c1eb26e293782d2a4f7c2ed675a134b333a4368854893a3a1d873ccb14cf3dcf8ce13e5cb4d240544ab440753bab44b364d4553c7a6458665e095943afc75ce0830e5eed619167fb73f7"
+    }
    ],
    "interface": [
     {
@@ -1615,6 +3073,12 @@
     "vibeagent": [
      "__version__"
     ],
+    "vibeagent.functions": [
+     "duplicates",
+     "new_duplicates",
+     "render_duplicates",
+     "render_functions"
+    ],
     "vibeagent.history": [
      "head",
      "is_ancestor",
@@ -1632,6 +3096,170 @@
     "__future__",
     "json",
     "pathlib"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 41,
+     "name": "_read",
+     "shape": "5adfd4268f739464",
+     "signature": "_read(p: Path) -> str | None",
+     "size": 17,
+     "sketch": "08e6fd341f53274222a2793e31cb2dd252c0676b584a9eac5d37cf5d72f9d1d1876eb9df9c074e7ec91c8b27db176be9f59856ca"
+    },
+    {
+     "doc": "",
+     "line": 48,
+     "name": "_write_if_changed",
+     "shape": "933d4b3f24fba9cf",
+     "signature": "_write_if_changed(p: Path, text: str) -> bool",
+     "size": 39,
+     "sketch": "0cad599b0ec0362a22becf352baed1092e3d092539f26b763cfe13db4e6ed7a254c09a5b5894cf7c5bd662626ddbdc8d7aa744ba85849e098a21dfd0942c764a95ae8f1e97d606a497db9c6da6bc23eda96c4ebdacc8b034b0720480b17f606cb94b3027bc266160bd39d720cf56dd1ad4d6b5f5e0629ec6e36d0745e7a0ef0e"
+    },
+    {
+     "doc": "",
+     "line": 57,
+     "name": "load_state",
+     "shape": "48bcf288b3c8a7e5",
+     "signature": "load_state(repo: Path) -> dict | None",
+     "size": 26,
+     "sketch": "0b8b795a17679a3424dfaf4836b5d4484b88e3ce5489d09456fa04e284640d9e96c001c59dcb313da2b57d38ab4f69c4bafcee5fc776dee4c798ed98d08ed6a8d13687eedadf4a1fe3934b6df28041c2f775b378fefda937"
+    },
+    {
+     "doc": "",
+     "line": 65,
+     "name": "_exclude",
+     "shape": "cc8d1e4209c12a3e",
+     "signature": "_exclude(repo: Path) -> list[str]",
+     "size": 34,
+     "sketch": "01c020930bec027217679a34210c6ddf2484b0f924dfaf48347e13123ff8cc304b88e3ce5489d09456fa04e27765e7ba777c481684640d9e9dcb313da2b57d38aac0ce1cab4f69c4ad53d552b2d807a2b89a5729bafcee5fbde2ef36c2a6f686c776dee4c798ed98c7dbbd07ccecdd2bd13687eee3934b6d"
+    },
+    {
+     "doc": "Body text of each `## ` section of a module file.",
+     "line": 75,
+     "name": "_sections",
+     "shape": "e6cf0f46274d9c19",
+     "signature": "_sections(md: str | None) -> dict[str, str]",
+     "size": 69,
+     "sketch": "011fe2e30329b17c08cb68910bd7ff2e0c978e4910a19c8d10da6573112aa113199dd2e61b68e0d61cff0b4d1da156471ebd0406248f23342aed9ef82c7168fa2cd10e382eab09dd33c299ba35ecf3f237bc592a3c8496183e6d37c44012f45b4c78c4184d648ea54d8fec915282a35b5b5791ef623e131b629dc2ee634033a4"
+    },
+    {
+     "doc": "{module: {module that imports it: [names used]}}",
+     "line": 90,
+     "name": "cross_refs",
+     "shape": "5991b7116b598547",
+     "signature": "cross_refs(modules: dict) -> dict[str, dict[str, list[str]]]",
+     "size": 51,
+     "sketch": "00cbd27101da667105bb6ca30ba806f40ef19f2b0ff72e8916a2a144180880681c74316122c33dcf3328862a333f08d735bdda3538e5b1c63b0d68213b376c614142ec2143a2dc904a66bcf95114ed11776d23b77d32b1178acd561d90d8ab2e948bfcae988f1da29b687715a165d82ba8182208a9430773ae194f08b04a5793"
+    },
+    {
+     "doc": "",
+     "line": 100,
+     "name": "_uses",
+     "shape": "a3d2193b6c5f36cd",
+     "signature": "_uses(names: list[str]) -> str",
+     "size": 21,
+     "sketch": "011a54ed1dd86b17249856222c21854c4009e6ad4c7751e25185df2054c4b18a60596ccf6ff9a430767f3cb09fc26658ad773982b0fbfc35c6c83d93f4a6622af9f8e797"
+    },
+    {
+     "doc": "",
+     "line": 104,
+     "name": "render_module",
+     "shape": "48fa70fd964b7336",
+     "signature": "render_module(rec: dict, modules: dict, used_by: dict, notes: str) -> str",
+     "size": 418,
+     "sketch": "00b7d67800cbd271012e20cb013c8a5e02c376c8041abaec04a0caeb04d018bd04eb966708c8235b0b4edf9f0cb32d390db5fd7d0ef19f2b121f85df136003fe17093d0718370b3c1a77f3a21b81abfd1bdc87321beeea811dd86b17237621022472a16a2498562224b1ed6b27f0e91b296688f92c8b1bda2df7d14530216dc5"
+    },
+    {
+     "doc": "",
+     "line": 148,
+     "name": "render_map",
+     "shape": "939ad53a868b7013",
+     "signature": "render_map(modules: dict, used_by: dict) -> str",
+     "size": 212,
+     "sketch": "00b7d678012e20cb04d018bd0579a3a406cba9840a2245df0ad26e1b0ad309a70b0d40b00b14b9fa0baba3010e0cd629110df35611c6213f1384a90e13d8b668155ace98174a2ed51836886e18370b3c1acf8f881b92932b1bdc87321beeea811dd86b1721ad32022472a16a2498562224b1ed6b264bd74a26e2937827f0e91b"
+    },
+    {
+     "doc": "",
+     "line": 175,
+     "name": "_flat",
+     "shape": "82dc7ddc155a5b22",
+     "signature": "_flat(interface: list[dict]) -> dict[str, tuple[str, str]]",
+     "size": 50,
+     "sketch": "00b7d67801f94d700ce169b611ab83c01800b4d039f9194e4af6a0c24c11f0d450a0b5c9522580f45711f50b624e660c63aaca6c6ee9abd76fec9085856fcc0a8615dab68a996c2591bbd53791e11f43939fd58794f2051f9e6a034ba8cbcc48b8e3aa54bcbe6d11c0a80000c417a92ec7bce3b0cbdb9d10d78191e4d943586c"
+    },
+    {
+     "doc": "Human-readable differences in the derived facts of one module.",
+     "line": 184,
+     "name": "diff_records",
+     "shape": "d6faff533b6a389c",
+     "signature": "diff_records(old: dict, new: dict) -> list[str]",
+     "size": 455,
+     "sketch": "0092b21b00b7d67800c4370b0116727302a09fdb02ec9a1204903b680894afec094f6c6e0b5809340b6b46090ce169b60cf79a9f0d3cd3e610b8da4213eb8d2d14500ee11457ed4616b7a7ef197dd58419e2ddf41a0e0c081a15322e1a967d4a1c4dd2401d6233001dd86b171f8d500820e3a47521d09265220af6d3243c1668"
+    },
+    {
+     "doc": "Fresh derived records for every module, reusing `prev` records for unchanged files.",
+     "line": 218,
+     "name": "_scan",
+     "shape": "848fa33288fa20e9",
+     "signature": "_scan(repo: Path, prev: dict | None) -> tuple[dict, dict]",
+     "size": 163,
+     "sketch": "0092b21b079b75cb08c5a1120a14388c0a7d29430abc91210b2e89e50bd433ab0c83d1681056db9f110b42d11123e97814500ee1174a2ed51758518217bd4367190d908919851fe41a56aebe1ab233032188ec5c26bc6c6826fbef572879a2c229c43b872ce5adc62da0157e2fb784e030abd7d334180eb034b333a434d8ef1b"
+    },
+    {
+     "doc": "",
+     "line": 240,
+     "name": "_attach_history",
+     "shape": "6b87184ddfae328f",
+     "signature": "_attach_history(repo: Path, modules: dict, prev: dict | None) -> tuple[str | None, int]",
+     "size": 121,
+     "sketch": "0049396500978dcd01c38a4d04ac008206bf95ac07bd372607cc707c07d0d2730afb813c0ce169b60d42cc3b17113866174a2ed518cfe5341ba30d1a1c0527501d51e10f1d6770591e6969b6217a432b254ac7da2607b9672899d4f029d039ea2dc1ca332df411242ef095f937ab5d9238cf0e893a4449b840087cf745853d10"
+    },
+    {
+     "doc": "Set each record's responsibility, keeping hand-written text. Returns preserved notes.",
+     "line": 253,
+     "name": "_apply_authored",
+     "shape": "b80081c069399fd1",
+     "signature": "_apply_authored(repo: Path, modules: dict, prev: dict | None) -> dict[str, str]",
+     "size": 152,
+     "sketch": "00263b7201c38a4d04903b68077f80340bc505750c83d1680ce169b61052726d108ed61e190bc3d01dfcedef1ecb12111ed8d20c1f985a1e20688dc924f6219e29c078612a98a7102c505eb02d9db52a2dde34152fb784e03077370032c8ef4f35fcd75937ab5d9237bc592a383c604f39ae5df639e66d913a9c5b4d3b9ff53c"
+    },
+    {
+     "doc": "",
+     "line": 273,
+     "name": "_write",
+     "shape": "2c0e406d866a68c2",
+     "signature": "_write(repo: Path, state: dict, notes: dict[str, str]) -> list[str]",
+     "size": 173,
+     "sketch": "0257598704109bc2045c81c104f37b0c06f08cf107dc59b808e347190937d95609a136f50cbafc300f7d24a11048b01d107336ab10dd890f123ce7ea12a6e2431457ed46161baeae16e07db0173920851bebf38b1dd86b1720c77ff424a4f9fe258e935e2a5a318c2a8a50a92c8d4bf02d9bc8153233116b37bc592a3ce536e8"
+    },
+    {
+     "doc": "Generate (incremental=False) or update (incremental=True) the map. Returns a report.",
+     "line": 294,
+     "name": "build",
+     "shape": "9a2a8526ab396cad",
+     "signature": "build(repo: Path, incremental: bool) -> dict",
+     "size": 306,
+     "sketch": "0092b21b04a9f75104ed3eae04fcc26805b3bdc207cc707c0b0d40b00b4f9bfc0c5627f40ce169b60ce9b80f0db5fd7d0e24c46d0e653b4c0ef55d180fbd93ac11f45c53124863691288b297129f9a6d12b1bb6c136003fe14500ee114aa03c314e98f9b14f087dc1739666b17accaeb18242575191a10ee19af52501b2e6a7c"
+    },
+    {
+     "doc": "Put the README-AI pointer into the files agents and people open first. Returns files changed.",
+     "line": 336,
+     "name": "ensure_pointers",
+     "shape": "1867becb5bb68055",
+     "signature": "ensure_pointers(repo: Path) -> list[str]",
+     "size": 129,
+     "sketch": "000d0cad028a2390071bf48c074470d9086b4ae308754a2c09dcb0ae0e5962810e77c1c51098a69f1237792514184d8a1605ba2618cfe53419f1cad21cfc812e1f64f2122055e19720bff2d622d02118248f233425a55068264b766c29d039ea2fae234b35c8f7bf37bc592a3c53025b3fc3e9343fe186394043b5c241396746"
+    },
+    {
+     "doc": "Compare the stored map with the code. Writes nothing.",
+     "line": 358,
+     "name": "check",
+     "shape": "e430e1828c229365",
+     "signature": "check(repo: Path) -> dict",
+     "size": 537,
+     "sketch": "00263b7201b7d8ef01da667101dc4292025b80d604903b6804d018bd04ed3eae04fcc26805c01a3b0643b504064409c0094f6c6e0ba806f40c83d1680ce169b60ce9b80f0d3cd3e60d3e7a3e0db5fd7d0dd226ab0f7d24a11097401110dd890f123b80ab127e447212a6e24314500ee11457ed46155ace98163ffc891673f2b4"
+    }
    ],
    "interface": [
     {
@@ -1732,7 +3360,7 @@
     }
    ],
    "kind": "source",
-   "lines": 392,
+   "lines": 424,
    "name": "vibeagent.layer",
    "path": "vibeagent/layer.py",
    "provenance": {
@@ -1755,17 +3383,106 @@
    },
    "responsibility": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code.",
    "responsibility_source": "docstring",
-   "sha": "e70d97f23a85cf2c",
+   "sha": "06ef9ada50a44b9f",
    "summary": "The `.vibe/` architecture map: build it, update it incrementally, check it against the code."
   },
   "vibeagent.scan": {
-   "depends_on": {},
+   "depends_on": {
+    "vibeagent.functions": [
+     "collect",
+     "first_line",
+     "signature"
+    ]
+   },
    "external": [
     "__future__",
     "ast",
     "hashlib",
     "pathlib",
     "subprocess"
+   ],
+   "functions": [
+    {
+     "doc": "Run git in `repo`; None if git fails or the directory is not a repository.",
+     "line": 18,
+     "name": "git",
+     "shape": "588c382eef1634be",
+     "signature": "git(repo: Path, *args: str) -> str | None",
+     "size": 44,
+     "sketch": "02f46ab10bfbb97f1423e28f1a415c061f73bfc3233259cc2591e2d326ef7f092f75ff1d2fd91b0d343b50eb38d6333d3c7b569347941f5948e8cc1e499ca8224bf1d0fc4e65df9462e0ced367c4edd86f05c530752259ba77e5dd667934e5088b33939f9379ff29968a15e09a8faa9c9db0c43d9ffb0ea8aca1c6fdb2d7231a"
+    },
+    {
+     "doc": "Repo-relative posix paths of Python files, honouring .gitignore when git is available.",
+     "line": 28,
+     "name": "list_sources",
+     "shape": "6b6e9872a3daefc0",
+     "signature": "list_sources(repo: Path, exclude: list[str]) -> list[str]",
+     "size": 119,
+     "sketch": "0092b21b05c0cc0b08ab11ce0ad26e1b0f2b10f910cc86bb138591521587d205170920dc17a2792518ec867b18f2972c198911ec248f233426e29378272a5dc228a6d9df2c15257e2f2e1b6f300974d630216dc53493f85635c8f7bf35d840c735da06a9382539d63c180fa83c5082c13c6294a6424862d7428efeaf43e7f1ba"
+    },
+    {
+     "doc": "",
+     "line": 47,
+     "name": "module_name",
+     "shape": "9c0a57b844aca5b4",
+     "signature": "module_name(path: str) -> str",
+     "size": 64,
+     "sketch": "0a8d1c640ee8831a11d7fa00148978d31dd94a2a21d0926523162873237621022ba8a63937a942eb441405ee4711c0964a3316f05c3dfd175e5ce3ce6ea3a0e771f3cd937832cf8f7d6ad29d7f6023e580282a9581fa2cfc83eaeec78ca2f97a94c3d2c994e2f1a595dd16369617e9a99805e0e998a4078f9b819d2e9e0e889a"
+    },
+    {
+     "doc": "",
+     "line": 56,
+     "name": "kind_of",
+     "shape": "fdb683a36016d02e",
+     "signature": "kind_of(path: str) -> str",
+     "size": 57,
+     "sketch": "0527449317ae37a118370b3c1cbd711f1ce31cc920e8b34725d6cc922b545c5d2ba8a639304a127630e5d49d320ca68035c8f7bf3feb6e1944360534454feb964b98f3c551c3b03851f5f04457848168665ad8f8692d9dc46f7f6e847b51aa0e811a53bb8379f42b8e660f4e94c3d2c998a4b8829a69d15da10d2512a2f801b6"
+    },
+    {
+     "doc": "Hash with line endings normalised, so a CRLF checkout is not reported as a change.",
+     "line": 65,
+     "name": "content_hash",
+     "shape": "f50b4442e22a3bab",
+     "signature": "content_hash(text: str) -> str",
+     "size": 19,
+     "sketch": "01c01b6f124741b113e38a151b0bb24d23369a68315ff9223323bdb54e94a3e65339c30158df18a865761a377cb6b8ef9407f2edb5d3ba5bc272e9cd"
+    },
+    {
+     "doc": "",
+     "line": 70,
+     "name": "_interface",
+     "shape": "7aceb9c719fdb113",
+     "signature": "_interface(tree: ast.Module) -> list[dict]",
+     "size": 284,
+     "sketch": "001ae7bd01bec3f9020e185302117ec5023652b1059d515108d8782a09bc70d00a0595080c069fb50c1fefdb0f46ea3f11e0df0f137504b414500ee11457ed4615467e431623935d1674893b17a5e74118680b8f1952a0bd1ccba77e1cdb48f41d48f98a1d4f27341dd86b171e27ad3a20f9846022d9157124a17b4825cd55d0"
+    },
+    {
+     "doc": "",
+     "line": 106,
+     "name": "_dotted",
+     "shape": "c5c3acceb655535e",
+     "signature": "_dotted(node: ast.AST) -> str | None",
+     "size": 40,
+     "sketch": "055ece000795a81e102fb10712193c592026b348213824e822d6f0232cc14c772ce315f83b09ee884804f7f4493b5ce04d337f484fde3abe5919355a5ee769a77d53ac8c8454b097915db33e9e38873fac4e1c31b4e15f50bf29dd11bf9d9217c42ce5d2c761c99dc90e0b26cdd55a62d6281156dd40a30ae1153f95e2d57203"
+    },
+    {
+     "doc": "Internal dependencies as {module: [names used]} and external top-level packages.",
+     "line": 116,
+     "name": "_imports",
+     "shape": "84d91fac0329a352",
+     "signature": "_imports(tree: ast.Module, name: str, is_package: bool, known: set[str]) -> tuple[dict, list[str]]",
+     "size": 423,
+     "sketch": "0140e82001a5253801e994b305d05e5205d27421066dbfaf07d13832086a606408d6a05b08de1449092aaf3a092df4af0abd8a260b8bd9a80ba806f40c3fc2860c58c2f10db5fd7d0dd226ab0e1e179510bf163f1141508312634dc7126638da12b993981309ba50148978d317782190179dc2cb195f391019c267a31a82b722"
+    },
+    {
+     "doc": "The derived facts for one module. `known` is the set of all module names in the repo.",
+     "line": 175,
+     "name": "analyse",
+     "shape": "457fb1e9846d45d8",
+     "signature": "analyse(repo: Path, path: str, known: set[str]) -> dict",
+     "size": 134,
+     "sketch": "00310fd8013983af033c19c3048fa2e804af23a604bd79b206043e2e08c8235b09aca9a10ce169b60d45dd020e85ee850f2b10f90f3f8a65113b6c4211fb4f511474145617b00e0e17bd43671b15d85b1eefe7ff1f45741120f98460236371ce23d1cf50259256af2ce5adc62d73ef6b2fae213f3017309130216dc5337546b5"
+    }
    ],
    "interface": [
     {
@@ -1818,7 +3535,7 @@
     }
    ],
    "kind": "source",
-   "lines": 202,
+   "lines": 191,
    "name": "vibeagent.scan",
    "path": "vibeagent/scan.py",
    "provenance": {
@@ -1835,10 +3552,10 @@
    },
    "responsibility": "Find a repository's Python modules and extract architecture facts from each with `ast`.",
    "responsibility_source": "docstring",
-   "sha": "14e54872e2a4b710",
+   "sha": "536cddb999d95343",
    "summary": "Find a repository's Python modules and extract architecture facts from each with `ast`."
   }
  },
- "schema": 1,
+ "schema": 2,
  "tool": "vibeagent 0.1.0"
 }

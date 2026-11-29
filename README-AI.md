@@ -23,6 +23,17 @@ next session can trust it.
    - **Notes** holds decisions and constraints that are not visible in the code.
 4. Open only the source files you now know you need.
 
+## Before you write a new function
+
+Check whether it already exists. Run `vibe find . <words describing what it does>`, or search
+`.vibe/FUNCTIONS.md`, which lists every function and method in the repository with its signature,
+location and one-line description, private helpers included. The search matches words in names and
+descriptions, so try a synonym or two before concluding nothing is there. If a suitable function
+exists, call it or move it somewhere both callers can reach; do not write a second one.
+
+`.vibe/DUPLICATES.md` lists functions that are already structural copies of each other. If your
+task touches one of them, change every copy or, better, merge them.
+
 If the map looks wrong or incomplete, run `vibe check .` and trust the code over the map. The map
 covers Python modules only and resolves imports statically, so dynamic imports and non-Python
 files are not in it.
@@ -31,7 +42,9 @@ files are not in it.
 
 1. Run `vibe update .`. It re-analyses only the files that changed, rewrites the affected map
    files and prints what it found. Read that output: an interface or dependency change you did
-   not intend is a sign the edit went further than planned.
+   not intend is a sign the edit went further than planned. A line starting `NEW DUPLICATE` means
+   a function you wrote has the same structure as one that already existed; reuse that one unless
+   the copy is deliberate.
 2. If you learned something the code does not say (why a design was chosen, an invariant, a trap),
    add it under `## Notes` in the module's map file. If a module's `## Responsibility` is missing
    or wrong, rewrite it in one or two sentences. These two sections are kept across updates; every

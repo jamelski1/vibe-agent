@@ -9,6 +9,8 @@ import hashlib
 import subprocess
 from pathlib import Path
 
+from . import functions
+
 SKIP_DIRS = {".git", ".vibe", "__pycache__", "node_modules", ".venv", "venv", "build", "dist", ".tox"}
 SOURCE_ROOTS = ("src",)  # leading directories that are not part of the import path
 
@@ -65,20 +67,6 @@ def content_hash(text: str) -> str:
     return hashlib.sha1(text.replace("\r\n", "\n").encode("utf-8")).hexdigest()[:16]
 
 
-def _first_line(doc: str | None) -> str:
-    if not doc:
-        return ""
-    para = doc.strip().split("\n\n")[0]
-    return " ".join(line.strip() for line in para.splitlines()).strip()
-
-
-def _signature(fn: ast.AST) -> str:
-    sig = f"{fn.name}({ast.unparse(fn.args)})"
-    if fn.returns is not None:
-        sig += f" -> {ast.unparse(fn.returns)}"
-    return ("async " if isinstance(fn, ast.AsyncFunctionDef) else "") + sig
-
-
 def _interface(tree: ast.Module) -> list[dict]:
     exported = None
     for node in tree.body:
@@ -94,19 +82,19 @@ def _interface(tree: ast.Module) -> list[dict]:
     items = []
     for node in tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and public(node.name):
-            items.append({"name": node.name, "kind": "function", "signature": _signature(node),
-                          "doc": _first_line(ast.get_docstring(node))})
+            items.append({"name": node.name, "kind": "function", "signature": functions.signature(node),
+                          "doc": functions.first_line(ast.get_docstring(node))})
         elif isinstance(node, ast.ClassDef) and public(node.name):
             bases = ", ".join(ast.unparse(b) for b in node.bases)
             methods = [
-                {"name": m.name, "signature": _signature(m), "doc": _first_line(ast.get_docstring(m))}
+                {"name": m.name, "signature": functions.signature(m), "doc": functions.first_line(ast.get_docstring(m))}
                 for m in node.body
                 if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef))
                 and (not m.name.startswith("_") or m.name == "__init__")
             ]
             items.append({"name": node.name, "kind": "class",
                           "signature": f"class {node.name}" + (f"({bases})" if bases else ""),
-                          "doc": _first_line(ast.get_docstring(node)), "methods": methods})
+                          "doc": functions.first_line(ast.get_docstring(node)), "methods": methods})
         elif isinstance(node, (ast.Assign, ast.AnnAssign)):
             targets = node.targets if isinstance(node, ast.Assign) else [node.target]
             for t in targets:
@@ -190,13 +178,14 @@ def analyse(repo: Path, path: str, known: set[str]) -> dict:
     name = module_name(path)
     rec = {"name": name, "path": path, "kind": kind_of(path), "sha": content_hash(text),
            "lines": text.count("\n") + (1 if text and not text.endswith("\n") else 0),
-           "summary": "", "interface": [], "depends_on": {}, "external": []}
+           "summary": "", "interface": [], "functions": [], "depends_on": {}, "external": []}
     try:
         tree = ast.parse(text)
     except SyntaxError as e:
         rec["parse_error"] = f"line {e.lineno}: {e.msg}"
         return rec
-    rec["summary"] = _first_line(ast.get_docstring(tree))
+    rec["summary"] = functions.first_line(ast.get_docstring(tree))
     rec["interface"] = _interface(tree)
+    rec["functions"] = functions.collect(tree)
     rec["depends_on"], rec["external"] = _imports(tree, name, path.endswith("__init__.py"), known)
     return rec

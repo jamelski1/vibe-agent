@@ -5,7 +5,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import layer
+from . import functions, layer
 
 
 def _report_build(rep: dict, verb: str) -> None:
@@ -17,6 +17,10 @@ def _report_build(rep: dict, verb: str) -> None:
     for name, msgs in rep["changes"].items():
         for m in msgs:
             print(f"  {name}: {m}")
+    for line in rep["new_duplicates"]:
+        print(f"  NEW DUPLICATE: {line}. Reuse the existing function unless the copy is intended.")
+    if rep["duplicates"]:
+        print(f"{rep['duplicates']} duplicate function group(s) in total; see .vibe/DUPLICATES.md.")
     if rep["written"]:
         print(f"wrote {len(rep['written'])} file(s) in .vibe/: " + ", ".join(rep["written"][:12])
               + (" ..." if len(rep["written"]) > 12 else ""))
@@ -32,6 +36,9 @@ def main(argv=None) -> int:
                         ("check", "report where the map disagrees with the code (exit 1 on drift)")):
         p = sub.add_parser(name, help=help_)
         p.add_argument("repo", nargs="?", default=".")
+    p = sub.add_parser("find", help="search the function index for existing code")
+    p.add_argument("repo")
+    p.add_argument("words", nargs="+", help="words describing what the function does")
     p = sub.add_parser("eval", help="run a task with and without the map and compare")
     p.add_argument("task_dir", help="directory holding task.json and the fixture repo/")
     p.add_argument("--out", default="", help="where to keep workspaces and results (default: a temp dir)")
@@ -45,6 +52,16 @@ def main(argv=None) -> int:
     repo = Path(a.repo).resolve()
     if not repo.is_dir():
         raise SystemExit(f"not a directory: {repo}")
+    if a.cmd == "find":
+        state = layer.load_state(repo)
+        if state is None or state.get("schema") != layer.SCHEMA:
+            raise SystemExit(f"no current map in {repo / layer.VIBE}; run `vibe init` first")
+        hits = functions.find(state["modules"], a.words)
+        for h in hits:
+            print(f"{functions.qualified(h, h['module'])}  [{h['path']}:{h['line']}]" + (f"\n    {h['doc']}" if h["doc"] else ""))
+        if not hits:
+            print("no function name, description or module matches those words.")
+        return 0
     if a.cmd == "init":
         _report_build(layer.build(repo, incremental=False), "generated")
     elif a.cmd == "update":

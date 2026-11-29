@@ -11,6 +11,7 @@ coding agents to consult before they act. The plan this followed is in `PLAN.md`
 | Incremental maintenance and drift report | `vibeagent/layer.py`; `vibe update`, `vibe check` | Working |
 | Agent-facing instructions | `vibeagent/README-AI.md`, copied to `README-AI.md` at the target's root, with a pointer added to its `README.md` (and `CLAUDE.md` / `AGENTS.md` if present) | Written |
 | Evaluation scaffold | `vibeagent/evalkit.py`, `evals/tinyshop/`; `vibe eval` | Working with a scripted agent |
+| Function index, search and duplicate detection | `vibeagent/functions.py`; `.vibe/FUNCTIONS.md`, `.vibe/DUPLICATES.md`; `vibe find` | Working |
 | This repo mapped with its own tool | `.vibe/`, `CLAUDE.md` | Done |
 
 The map is plain Markdown under `.vibe/`: `MAP.md` (index), `modules/<name>.md` (one per module:
@@ -31,8 +32,8 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 12 tests offline: the 2 existing Meta-Harness tests and 10 new ones
-(7 for the map, 3 for the evaluation scaffold). No API keys, no model calls, no new dependencies.
+`python -m pytest -q` runs 17 tests offline: the 2 existing Meta-Harness tests and 15 new ones
+(7 for the map, 5 for the function index and duplicates, 3 for the evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
 
@@ -56,17 +57,37 @@ Current output with the scripted agent:
 | Arm | Context tokens | Files read | Task succeeded | Tests pass |
 |---|---|---|---|---|
 | without map | 1351 | 4 | yes | yes |
-| with map | 2248 | 7 | yes | yes |
+| with map | 2483 | 7 | yes | yes |
 
 Read this as a check that the scaffold works, not as a finding. The agent is a scripted stand-in
 that follows one fixed search-then-read policy, and the fixture has eight small source files.
-On a repo that size, reading the instructions and index (about 1,100 tokens) costs more than
+On a repo that size, reading the instructions and index (about 1,300 tokens) costs more than
 searching the source directly. Whether a map pays for itself on a larger codebase with a real
 agent is the open question this scaffold exists to answer.
 
 To use a real agent instead, pass `--agent-cmd "<command>"`. The command runs in the workspace
 with the task prompt on stdin, and may write `{"context_tokens": N}` to the path in
 `$VIBE_EVAL_USAGE`; without that, tokens are recorded as unknown.
+
+## Function index and duplicates
+
+The same syntax tree that gives the map its interfaces is also used to list every function and
+method in the repository, private ones included, in `.vibe/FUNCTIONS.md`. `vibe find <repo> <words>`
+searches that list by words in names and descriptions, so an agent can check for existing code
+before writing more.
+
+Each function also gets a structural fingerprint: its body with the docstring removed and local
+names replaced by placeholders. Two functions with the same fingerprint are the same code under
+different names. A second, looser fingerprint estimates similarity, so lightly edited copies are
+found too (reported at 80% or more). Results go to `.vibe/DUPLICATES.md`; `vibe update` prints a
+`NEW DUPLICATE` line when a change introduces one, and `vibe check` mentions existing ones without
+failing. Functions under 25 syntax nodes are ignored as too generic.
+
+Limits: it finds copies, not equivalents. Two different implementations of the same behaviour are
+not detected, and search only sees names and docstrings, so an undocumented function with a vague
+name stays hard to find. Similar-pair detection compares every pair of functions, which is fine for
+thousands of functions and untested beyond that. The two thresholds (25 nodes, 80%) are first
+guesses, checked only against this repository and the fixture.
 
 ## What is still a stub
 
