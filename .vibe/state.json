@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "a7fdee62074048e003b1ee2eacfb940ec55038e8",
+ "head": "50aa53d83e2b7d67ef157bf22ddacca1684717de",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2132,9 +2132,15 @@
    "name": "tests.test_vibe_ci",
    "path": "tests/test_vibe_ci.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "0cf9e58",
+      "what": "CI: fetch the tool without a token now that the repository is public",
+      "why": ""
+     },
      {
       "date": "2026-11-29",
       "hash": "6f5b092",
@@ -3675,9 +3681,15 @@
    "name": "vibeagent.ci",
    "path": "vibeagent/ci.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "0cf9e58",
+      "what": "CI: fetch the tool without a token now that the repository is public",
+      "why": ""
+     },
      {
       "date": "2026-11-29",
       "hash": "6f5b092",
@@ -3759,9 +3771,15 @@
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
-    "commits": 6,
+    "commits": 7,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "0cf9e58",
+      "what": "CI: fetch the tool without a token now that the repository is public",
+      "why": ""
+     },
      {
       "date": "2026-11-29",
       "hash": "6f5b092",

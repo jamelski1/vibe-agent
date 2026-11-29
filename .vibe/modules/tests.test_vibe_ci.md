@@ -38,8 +38,9 @@ _No test module imports this module._
 
 ## Change history
 
-1 commit(s) since 2026-11-29. Most recent first:
+2 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `0cf9e58` CI: fetch the tool without a token now that the repository is public
 - 2026-11-29 `6f5b092` Add vibe ci: GitHub Actions workflow that keeps the map current — vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com
 
 ## Notes

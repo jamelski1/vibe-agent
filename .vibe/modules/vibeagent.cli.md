@@ -34,8 +34,9 @@ _No test module imports this module._
 
 ## Change history
 
-6 commit(s) since 2026-11-19. Most recent first:
+7 commit(s) since 2026-11-19. Most recent first:
 
+- 2026-11-29 `0cf9e58` CI: fetch the tool without a token now that the repository is public
 - 2026-11-29 `6f5b092` Add vibe ci: GitHub Actions workflow that keeps the map current — vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com
 - 2026-11-29 `081ce39` Add always-on maintenance: commit hook, background watcher, Settings panel — vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett
 - 2026-11-29 `72d0d47` Add automatic maintenance: vibe watch and a web auto-maintenance switch — A Watcher polls a repository's mapped files and git HEAD, and runs the incremental update once a change has settled, or on a timer. vibe watch runs it in the foreground for one or more repositories; vibe web runs it in the background per repository when switched on. Standard library only, so it poll
