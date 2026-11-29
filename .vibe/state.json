@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "72d0d47c93d7e30d9bee5cac5f7bc60d2f2259fe",
+ "head": "d5de05b0e63b2a1aefa2e08dd1db3e2e9e9ab70e",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1769,6 +1769,216 @@
    "sha": "21581813ada235a7",
    "summary": "Offline end-to-end test: mock model + scripted proposer. Run: python -m pytest tests -q"
   },
+  "tests.test_vibe_automation": {
+   "depends_on": {
+    "vibeagent.automation": [
+     "_hooks_dir",
+     "_sh",
+     "home",
+     "hook_status",
+     "load_config",
+     "run_background",
+     "save_config",
+     "set_background",
+     "set_hook",
+     "set_watched",
+     "startup_supported",
+     "status"
+    ],
+    "vibeagent.evalkit": [
+     "_GIT_ID",
+     "build_workspace"
+    ],
+    "vibeagent.layer": [
+     "build",
+     "check"
+    ],
+    "vibeagent.web": [
+     "ApiError",
+     "change_settings",
+     "settings"
+    ]
+   },
+   "external": [
+    "json",
+    "pathlib",
+    "pytest",
+    "subprocess",
+    "sys",
+    "threading",
+    "time"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 24,
+     "name": "sandbox",
+     "shape": "d2c5205c2fe8241e",
+     "signature": "sandbox(tmp_path, monkeypatch)",
+     "size": 78,
+     "sketch": "0092b21b060d3e73079743a207e3962208acc0b90d53b8430e7fa33c0f0c3c2f10dd654410fcb91a12d70914140a2c6a190d90891e485c921fbe5a91214398e6251cd55b2a5218022f8c5e0d2fae213f3162ff9c3170a2ff337546b5360f3140371f1237409ce331420013084288bd9f44d38ccd47953f984c651cc14cfecdc9"
+    },
+    {
+     "doc": "",
+     "line": 34,
+     "name": "repo",
+     "shape": "08214a8a316ba337",
+     "signature": "repo(tmp_path)",
+     "size": 22,
+     "sketch": "022a5df7061c4fce0923b0ce0d53b843140a2c6a1d32f2d72567da322baa10df2d9259a831021cde356ef411468820b54d016ab4c798ed98d70c228ce3fca4d0e5959f6ce688e3a6"
+    },
+    {
+     "doc": "",
+     "line": 40,
+     "name": "git",
+     "shape": "4e43e9ef306a5e56",
+     "signature": "git(repo, *args)",
+     "size": 22,
+     "sketch": "02f46ab10dbf2add103ead1e1a415c062591e2d328374b7b343b50eb41a545ee48e8cc1e49e3f0614efbf35b5984c49e67c4edd87934e5088b83caea8f7f37a3dccdbae9f3a02bc3"
+    },
+    {
+     "doc": "",
+     "line": 44,
+     "name": "test_commit_hook_refreshes_and_commits_the_map",
+     "shape": "661c56c2c4323011",
+     "signature": "test_commit_hook_refreshes_and_commits_the_map(repo)",
+     "size": 137,
+     "sketch": "05c560a706921f30079fda8d08ab11ce0bf73fa90c5627f40ee0bde8145a4d4e19a53ec42313c6e4236b61cd25ba726b26a686d02828a61d2969a02f297d6a5b2987a7fd2a5a318c2cf10c9e2e057c6631cb2dd2324b8fc3343188ef36527b92369fa9e439a06b673debe31a3f1e2188419db5d6424862d7468fc48f4d8d592a"
+    },
+    {
+     "doc": "",
+     "line": 64,
+     "name": "test_hook_never_blocks_a_commit_or_replaces_someone_elses",
+     "shape": "6bf36dc2d8fb6d9e",
+     "signature": "test_hook_never_blocks_a_commit_or_replaces_someone_elses(repo, tmp_path)",
+     "size": 138,
+     "sketch": "0210f99e05c560a7071ff6c108ab11ce0d53b8430d5d0acf0ee0bde80ffc4760140a2c6a14755cae17d28d19184b0cd0188a59581919346b1a2412b81adc90091b92932b1f23ea7c20a3180d228336a22313c6e423ad4b622828a61d2a5a318c2c785bfb2e40210e331712f433d8dd4638122ae13c36979e3c6c1f313cf4f94f"
+    },
+    {
+     "doc": "",
+     "line": 86,
+     "name": "test_background_switch_registers_startup_and_spawns_once",
+     "shape": "4273b240713de7e2",
+     "signature": "test_background_switch_registers_startup_and_spawns_once(sandbox, repo)",
+     "size": 121,
+     "sketch": "013e596e0210ebfb075330a307e39622091e46380981610c09f144df0d5d0acf11cbbcd212f2dc741457ed4615dc081716e3d1b5174a2ed5184651771898d0551dd86b171e7f08c921729ee6236b61cd28493e3d29baccba2bf9b03f2e292c582ea618bb2ed3d48b2f8c5e0d304baecc30ca7351313d8a1a335b40da33a22698"
+    },
+    {
+     "doc": "",
+     "line": 103,
+     "name": "test_background_process_follows_the_settings_file",
+     "shape": "4f7c34cc7b60aa96",
+     "signature": "test_background_process_follows_the_settings_file(repo)",
+     "size": 158,
+     "sketch": "003c3f7e018765fa0237c70806f8077c0807081208acc0b908d5d94a0bec3f410c6aefb40d53b8430e2add920eab6081100e4cd311a8654b12a58e99140a2c6a1421d05e16a6154d17c7de9018d3c935197618c01ce458091d28ce8b1e295e451fc5d5b320f65d6521abec5e21be7e1e222a4509238b04c62537f5a52573ce67"
+    },
+    {
+     "doc": "",
+     "line": 127,
+     "name": "test_settings_api",
+     "shape": "558db0ce2ec9b47b",
+     "signature": "test_settings_api(sandbox, repo, tmp_path)",
+     "size": 305,
+     "sketch": "0160197c022a5df702eb304e07947dd1083e4d0708aade6508f5c5060923b0ce09eaf84e0ba563da0d663b840dcac605111e7303119d94b611d277eb12c0c72212f2dc7413cf097716da060a174a2ed518465177196ecf371d3e1b961e7f08c91f429b441fab552820e1e2b621c09eb0236b61cd2398ab60245de492251812e5"
+    },
+    {
+     "doc": "",
+     "line": 159,
+     "name": "test_cli_hook_and_background_status",
+     "shape": "5516229cd2e669e2",
+     "signature": "test_cli_hook_and_background_status(repo, tmp_path)",
+     "size": 108,
+     "sketch": "0092b21b014d90df06f0eef9078737c3079fda8d08acc0b908e6d09d09c4b6510dcd37c90ee0bde812d95c091ea335141f123132206ab91c21027177227f0b5e23805ecb23c56b0726bd648c27d82dc92924aacf297d6a5b337546b5359c369d38122ae13ac773e03b9b555449f2ae2e4ca1b386523d4497537d710154dddfb4"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK_DIR",
+     "signature": "TASK_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK",
+     "signature": "TASK"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "sandbox",
+     "signature": "sandbox(tmp_path, monkeypatch)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "repo",
+     "signature": "repo(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "git",
+     "signature": "git(repo, *args)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_commit_hook_refreshes_and_commits_the_map",
+     "signature": "test_commit_hook_refreshes_and_commits_the_map(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_hook_never_blocks_a_commit_or_replaces_someone_elses",
+     "signature": "test_hook_never_blocks_a_commit_or_replaces_someone_elses(repo, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_background_switch_registers_startup_and_spawns_once",
+     "signature": "test_background_switch_registers_startup_and_spawns_once(sandbox, repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_background_process_follows_the_settings_file",
+     "signature": "test_background_process_follows_the_settings_file(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_settings_api",
+     "signature": "test_settings_api(sandbox, repo, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_cli_hook_and_background_status",
+     "signature": "test_cli_hook_and_background_status(repo, tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 167,
+   "name": "tests.test_vibe_automation",
+   "path": "tests/test_vibe_automation.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for always-on maintenance: git hook, background watcher, and their settings API.",
+   "responsibility_source": "docstring",
+   "sha": "c7035ffc9e1d178c",
+   "summary": "Offline tests for always-on maintenance: git hook, background watcher, and their settings API."
+  },
   "tests.test_vibe_eval": {
    "depends_on": {
     "vibeagent.evalkit": [
@@ -2754,8 +2964,361 @@
    "sha": "5190173298b45bc1",
    "summary": ""
   },
+  "vibeagent.automation": {
+   "depends_on": {
+    "vibeagent.layer": [
+     "AI_README",
+     "VIBE"
+    ],
+    "vibeagent.scan": [
+     "git"
+    ],
+    "vibeagent.watch": [
+     "Watcher"
+    ]
+   },
+   "external": [
+    "__future__",
+    "json",
+    "os",
+    "pathlib",
+    "subprocess",
+    "sys",
+    "time",
+    "winreg"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 38,
+     "name": "home",
+     "shape": "ff0d3e1ae385cba4",
+     "signature": "home() -> Path",
+     "size": 17,
+     "sketch": "0fd960ef1f5972ff2cdb98cd66cab0d46b3c02116cdd21076e915a098c55723b9696b6b0a928a3bfbb72b0a0bce2d40ee1077c05"
+    },
+    {
+     "doc": "",
+     "line": 42,
+     "name": "load_config",
+     "shape": "03e5d723f6ab49e3",
+     "signature": "load_config() -> dict",
+     "size": 96,
+     "sketch": "0216c5e407e717e30f51278e120392cc1a56aebe1c318c942136096f293180d12b5df79f2c9038912eef9da63475f8e434d8ef1b35fb03f13d3207193e1be95242d72a064628998c49ae09874a46892e52f1b93d555fefa75815180463920c9464fb55af69c2348e6bb6558e6fac36be7365b669765fb74b7660c64776621d1f"
+    },
+    {
+     "doc": "",
+     "line": 54,
+     "name": "save_config",
+     "shape": "8f1c51c7026e94d5",
+     "signature": "save_config(cfg: dict) -> dict",
+     "size": 49,
+     "sketch": "06ef212a071ba5cb073aa6fb0eacfa2c11260ef41741467c196a896b1a56aebe2d9ac9502e27426e34d8ef1b36a053cc3d528a6441d74bf9462439154deb84df4ebb37b351bdbd2c6009dec5606faf35677f96316d1ee73e6d3cbd8e82b3ed4e8a3593e38c2fd4a89004877c900cf66291ecbd47931cd132adc25297b60ccc46"
+    },
+    {
+     "doc": "Add a repository to, or remove it from, the background watch list.",
+     "line": 62,
+     "name": "set_watched",
+     "shape": "ea240eaa6efcb4ed",
+     "signature": "set_watched(repo: Path, on: bool) -> dict",
+     "size": 43,
+     "sketch": "0585754f1357283e142660b32bd84f8e352b7cc037bc592a3d8dff673fb61e6b4725fa73474a1fe049d364a649d72b7e4a2320ba4b21a1564c78c418507298ed634033a4692503d66ca881f86ee5db1d795023937f11c1fe8fe198a595507025984b48709df39e7fa41d05b8a872372fa9bea6a3b3768609b3d9ec1cb8dc41e7"
+    },
+    {
+     "doc": "Whether a background watcher is alive, judged by its heartbeat file.",
+     "line": 71,
+     "name": "status",
+     "shape": "406b72c01aa2cd84",
+     "signature": "status() -> dict",
+     "size": 73,
+     "sketch": "0297538503ea82d006d0f6df094a72060b3be8980d3e7a3e14b3d47418ad9905192d40081c318c9420b675fd2365d49d26c0ee1a27830d6d293180d12b5df79f2c52ee772e74805a2ec2ff093107529a3742729f39fe41243bde951f3c35050b42d72a064628998c512841c1555fefa7584b8c8258caeae0618a7fbc6557c989"
+    },
+    {
+     "doc": "",
+     "line": 83,
+     "name": "_log",
+     "shape": "9162b593569435f6",
+     "signature": "_log(line: str) -> None",
+     "size": 64,
+     "sketch": "01d256c6037ceb41065a97f106ef212a0ab75cf610a74b731443f8c617ec0fc422becf35233d587326bad9ce2cca3f69314a874e39edbf7a3a6be630436b2f9f5894cf7c5bd662625ee349d966cd454167a7feac6d177c3d6eda9dde720857ce7aa744ba80fb1f458763bb218e433730942c764a95e4535197bf8b6da3fae12f"
+    },
+    {
+     "doc": "The background process: watch every listed repository until switched off in the settings.",
+     "line": 94,
+     "name": "run_background",
+     "shape": "5606e015d4a486f8",
+     "signature": "run_background(max_cycles: int=0) -> int",
+     "size": 188,
+     "sketch": "01edcbcd053ffff406b59fbe073aa6fb0944cade0ba563da0d0354a80e14adba0e67ba790f0c3c2f108240f310fcb91a11d603c61292b97413a74d0215281a201a7f64851a8672f42027393320688dc921d0926522bbaf5b22c33dcf23cef9be2588cdda26e293782876fbc5291a0fc12c8a9b372da593e630395cb634b333a4"
+    },
+    {
+     "doc": "",
+     "line": 132,
+     "name": "startup_supported",
+     "shape": "673d3b92061a63f2",
+     "signature": "startup_supported() -> bool",
+     "size": 7,
+     "sketch": "19237c1954c47b56564daa84"
+    },
+    {
+     "doc": "An interpreter that opens no console window, where one exists.",
+     "line": 136,
+     "name": "_python_hidden",
+     "shape": "8c30404c295b5259",
+     "signature": "_python_hidden() -> str",
+     "size": 20,
+     "sketch": "10449fdd124f7c6c193bd58921f54dfc41d260aa5d0ba8a8614d886d7164a09871ab28017925cfe77d675d59948e74bfa00bf11faa216e13ad2a02aaefa20f95"
+    },
+    {
+     "doc": "",
+     "line": 142,
+     "name": "_write_launcher",
+     "shape": "3da5c7be26cf52a7",
+     "signature": "_write_launcher() -> Path",
+     "size": 32,
+     "sketch": "06ef212a073aa6fb09b3d91b11260ef4197a6e2633b2aa1e4624391548620d164a7ab31e4deb84df6d1ee73e6d24564281595f2482489a8882b3ed4e8c2fd4a89004877c900cf662931cd132b38e39deb6021a75bfd9233eca4eadb6d16e2f54d20fc035d7feb819d98c3702ed3eb556"
+    },
+    {
+     "doc": "",
+     "line": 153,
+     "name": "startup_command",
+     "shape": "76b0731430a2b6b9",
+     "signature": "startup_command() -> str",
+     "size": 12,
+     "sketch": "246ebe1e44ef7492593eb270933b011ca07271b9a5d2f21ab3f00687e4f8828d"
+    },
+    {
+     "doc": "Write (or with None, delete) this user's start-at-login entry. Windows registry, HKCU only.",
+     "line": 157,
+     "name": "_startup_set",
+     "shape": "f944b524abb4ee46",
+     "signature": "_startup_set(command: str | None) -> None",
+     "size": 41,
+     "sketch": "02caa8130a2d616d0ef0976415da2ed91f94d227216e9451267f4e8927cda67d3b2391324c8b556b5237f4055451fbc0553114ba5b8265f85ec92552625f5a7b6328e39a71c7fc5d87b84f6d8dde47c9948630f6974ca8ad9adb9cf7ade7ca96b010ebdbb6e200bcc27b8a93cd1c9a3ccf179248cf5df1cacfef18a2e03d4aad"
+    },
+    {
+     "doc": "",
+     "line": 171,
+     "name": "startup_registered",
+     "shape": "582afac9c928df3d",
+     "signature": "startup_registered() -> bool",
+     "size": 32,
+     "sketch": "00cb19d604736b930d6b35c014671d641bda79191f94d2272c9dbb392f745b524163e28245ae0992477c9e7e48b09d9856f1f5985b8265f861be2b8766a210fb87b84f6d8ae6e0518fb53589a69f8ee7ade7ca96c32a5a7fc429bd44c5b192a6d5b77d1ce6e78315eaa0bae3f3808170"
+    },
+    {
+     "doc": "Start the background watcher now, detached from this process.",
+     "line": 184,
+     "name": "_spawn",
+     "shape": "58061218dfb8fe10",
+     "signature": "_spawn() -> None",
+     "size": 39,
+     "sketch": "03b371000a81c10311c7aef0125da331131761bb1aa1f5e025b48d8a279ffa7728690bc42d5041df39c4340a3a04cac5580ac617676fc04f6ddccaf2724bb0eb7a8f589f7b459c787b742528877182d08cd8248d90757c739545692198866e79b3639e2fc0aac341c20415e5cff6980cd048e4a7d1ee6e3fdc4ed899f1f39ea0"
+    },
+    {
+     "doc": "Switch background maintenance on (register at login and start now) or off.",
+     "line": 191,
+     "name": "set_background",
+     "shape": "a0acff730e2ca27b",
+     "signature": "set_background(on: bool) -> dict",
+     "size": 56,
+     "sketch": "00310fd801ead49c022b279702d90bf804fd6a7809aca9a111fbdb1f1411bf541506c8b51a3b7e2422e1e18824322d6725ec456430a9858e343124b738ac134850b4337954a7d85058e342215a5820415fd44e806808a1596b2d01316cdde7bc6ed4b5c876dd5289864ac5e295c38c8f9ce99d92a9423d7fafd18c73b452a13c"
+    },
+    {
+     "doc": "",
+     "line": 208,
+     "name": "_hooks_dir",
+     "shape": "9b29daf9eaa3ab64",
+     "signature": "_hooks_dir(repo: Path) -> Path | None",
+     "size": 34,
+     "sketch": "15b9e7b81c0352461e2aef422380644c28c6b6d32aafbd8833100b364c9dfa8f829e998182c689b18bb3b1568e6b42649a598f26a1200e69a6828401ab9432b5acef5a1bb03cef7ab0ea9a93b14089f1bec2cd7ebf21c24cc14ab17dc2d41858c798ed98cb278392dc313b13e7124e4df031043bf128de2d"
+    },
+    {
+     "doc": "A path as a double-quoted POSIX shell word (git runs hooks with sh, on Windows too).",
+     "line": 216,
+     "name": "_sh",
+     "shape": "d0ddc660bad204c1",
+     "signature": "_sh(path) -> str",
+     "size": 30,
+     "sketch": "0848e71b0c0d6a28198fa6211dd86b172961b2462c6c55542cab25d234a7b5fe392e175944ddecf15005ec7652d207ef6b7d143477af7c5a8fc9faa89437a2e4b42963a7b8602c98b86d6daac4313a9ac798ed98c8da9050cac82989dbcab8b1e91c6207f4b91d73"
+    },
+    {
+     "doc": "",
+     "line": 224,
+     "name": "hook_script",
+     "shape": "528e73506e9fd341",
+     "signature": "hook_script() -> str",
+     "size": 26,
+     "sketch": "01a62a76087289fb09932f3e246495e531ba2c3539c38add3e70a1a6593eb2705fd3186f607538de7c09ccd491a5047793e572c0b09a1153be53e132c3d47ae6c3f15ddfc474db77cacff045cc4a2645f3025d5ff6d98ebe"
+    },
+    {
+     "doc": "'no-git', 'absent', 'installed', or 'foreign' (a pre-commit hook someone else wrote).",
+     "line": 235,
+     "name": "hook_status",
+     "shape": "7f5b348ee38956cd",
+     "signature": "hook_status(repo: Path) -> str",
+     "size": 41,
+     "sketch": "0f555f5a1535e1fc170e68cd1d5547a8222d17df34180eb0343f2e0336918033387483fc3ace591d3d9106bf4b98f3c54f5b728356cd86cc5d4aa1f05e83b49363e727646ab666d36c8fd43e71ccb8e7783b8e71790a59008a44839a8c274e479de40653a1d7b709ae719fc8b8256099c27b8a93c798ed98cf5df1cad521eafb"
+    },
+    {
+     "doc": "Install or remove the pre-commit hook. Returns the resulting hook_status.",
+     "line": 247,
+     "name": "set_hook",
+     "shape": "f2327ff9e808888f",
+     "signature": "set_hook(repo: Path, on: bool) -> str",
+     "size": 90,
+     "sketch": "0023d15d0092b21b01ad5ccf047ddbc607eca5400d3e7a3e0ec0362a15152eb71b2e6a7c20826a6722becf3523bb39112b3b51462baed1092cc00d5c2e3d092539f26b763fc390f0479ba1f547dc97814a7803824cf5660d4e6ed7a256773c9457f8cf7c5894cf7c58af0fc15bd66262611f4bb961945c1d6bd4f32a70f1347a"
+    },
+    {
+     "doc": "",
+     "line": 270,
+     "name": "main",
+     "shape": "45e54eb68bf5031f",
+     "signature": "main(args) -> int",
+     "size": 204,
+     "sketch": "003274bc031427fd065f274c08c8235b08ce94530a6123850b85fe3c0e8ac0f80f0df70916e49c4217a5529e1b46a7971bb208641cbd711f1cd901991e74608620a1525a228caaf82304c124237c6d6e2548a9a825d6cc9227d8006228493ca22d3bd1813108751334f95b6536c09afc37bc592a381321ad3845e3cc3861da20"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PKG_PARENT",
+     "signature": "PKG_PARENT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RUN_KEY",
+     "signature": "RUN_KEY"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RUN_VALUE",
+     "signature": "RUN_VALUE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "HOOK_MARK",
+     "signature": "HOOK_MARK"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "DEFAULTS",
+     "signature": "DEFAULTS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "LOG_LIMIT",
+     "signature": "LOG_LIMIT"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "home",
+     "signature": "home() -> Path"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_config",
+     "signature": "load_config() -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "save_config",
+     "signature": "save_config(cfg: dict) -> dict"
+    },
+    {
+     "doc": "Add a repository to, or remove it from, the background watch list.",
+     "kind": "function",
+     "name": "set_watched",
+     "signature": "set_watched(repo: Path, on: bool) -> dict"
+    },
+    {
+     "doc": "Whether a background watcher is alive, judged by its heartbeat file.",
+     "kind": "function",
+     "name": "status",
+     "signature": "status() -> dict"
+    },
+    {
+     "doc": "The background process: watch every listed repository until switched off in the settings.",
+     "kind": "function",
+     "name": "run_background",
+     "signature": "run_background(max_cycles: int=0) -> int"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "startup_supported",
+     "signature": "startup_supported() -> bool"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "startup_command",
+     "signature": "startup_command() -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "startup_registered",
+     "signature": "startup_registered() -> bool"
+    },
+    {
+     "doc": "Switch background maintenance on (register at login and start now) or off.",
+     "kind": "function",
+     "name": "set_background",
+     "signature": "set_background(on: bool) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "hook_script",
+     "signature": "hook_script() -> str"
+    },
+    {
+     "doc": "'no-git', 'absent', 'installed', or 'foreign' (a pre-commit hook someone else wrote).",
+     "kind": "function",
+     "name": "hook_status",
+     "signature": "hook_status(repo: Path) -> str"
+    },
+    {
+     "doc": "Install or remove the pre-commit hook. Returns the resulting hook_status.",
+     "kind": "function",
+     "name": "set_hook",
+     "signature": "set_hook(repo: Path, on: bool) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(args) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 301,
+   "name": "vibeagent.automation",
+   "path": "vibeagent/automation.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Always-on maintenance: a background watcher that starts at login, and a git hook per repository.",
+   "responsibility_source": "docstring",
+   "sha": "80c61265b7bbb4ae",
+   "summary": "Always-on maintenance: a background watcher that starts at login, and a git hook per repository."
+  },
   "vibeagent.cli": {
    "depends_on": {
+    "vibeagent.automation": [
+     "main"
+    ],
     "vibeagent.evalkit": [
      "main"
     ],
@@ -2797,10 +3360,10 @@
      "doc": "",
      "line": 31,
      "name": "main",
-     "shape": "bbdab21f4d9ad899",
+     "shape": "b70967d0f80cfcde",
      "signature": "main(argv=None) -> int",
-     "size": 471,
-     "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee520746315607836ddc08c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e41018ac3f10322cba11ebbc531217fdac14967d94"
+     "size": 545,
+     "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee520746315607836ddc07a4eec108c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e41018ac3f10322cba109fa4c011ebbc53"
     }
    ],
    "interface": [
@@ -2812,7 +3375,7 @@
     }
    ],
    "kind": "source",
-   "lines": 98,
+   "lines": 108,
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
@@ -2847,7 +3410,7 @@
    },
    "responsibility": "vibe \u2014 generate, maintain and evaluate a repository's architecture map.",
    "responsibility_source": "docstring",
-   "sha": "7ee1aebc79c399c0",
+   "sha": "70d1a6755ac2e131",
    "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
   },
   "vibeagent.evalkit": {
@@ -4207,6 +4770,18 @@
     "vibeagent": [
      "__version__"
     ],
+    "vibeagent.automation": [
+     "home",
+     "hook_status",
+     "load_config",
+     "save_config",
+     "set_background",
+     "set_hook",
+     "set_watched",
+     "startup_registered",
+     "startup_supported",
+     "status"
+    ],
     "vibeagent.functions": [
      "find",
      "qualified"
@@ -4311,8 +4886,26 @@
      "sketch": "1add6baf354b8a06359fea044ef440f47efc3915a4b1190dae840a3ebf4a6647d10fe06ddfd13e66ede689e3"
     },
     {
-     "doc": "",
+     "doc": "Always-on maintenance settings: the background watcher, and the open repository's options.",
      "line": 108,
+     "name": "settings",
+     "shape": "eb615d9bdfb07de0",
+     "signature": "settings(path: str='') -> dict",
+     "size": 140,
+     "sketch": "00263b72013d56840475ec13059c9ebe0ba563da0bc505750c83d1680ce169b60ce1ad9a0ed7c68911e744581699cdfb18b1804d196ecf371d3ef1081d8c4f8724340fa4261a9b0426976c5f26eac167273a04f427fee9ab296688f929c078612e4ea1702fae213f30216dc53279187d3339e1d2343b50eb3762ebb237bc592a"
+    },
+    {
+     "doc": "Apply any of: background (bool), interval, every_minutes, watch {repo, on}, hook {repo, on}.",
+     "line": 128,
+     "name": "change_settings",
+     "shape": "34174d845f642ed4",
+     "signature": "change_settings(body: dict) -> dict",
+     "size": 144,
+     "sketch": "01d8202d01da66710349dc50036bdd8e044df76104903b68064409c00648ecf2083bb9500b0e7f1a0b7d3ba80ba806f40cb32d390ea2cb6711a8654b149bc0c21743a7ec18a5cb0a18ad9905190745bf1c7d5cdc22f2a3d52518bfdf251ac8362604f7e826858cd6289ccba728bd8e6229f51d952bc600202cf10c9e2d64f3ec"
+    },
+    {
+     "doc": "",
+     "line": 152,
      "name": "modules",
      "shape": "134853a062540589",
      "signature": "modules(path: str) -> dict",
@@ -4321,7 +4914,7 @@
     },
     {
      "doc": "",
-     "line": 120,
+     "line": 164,
      "name": "module",
      "shape": "bd387e02315143cd",
      "signature": "module(path: str, name: str) -> dict",
@@ -4330,7 +4923,7 @@
     },
     {
      "doc": "",
-     "line": 142,
+     "line": 186,
      "name": "find",
      "shape": "e795f7c5e447fdb0",
      "signature": "find(path: str, query: str) -> dict",
@@ -4339,7 +4932,7 @@
     },
     {
      "doc": "",
-     "line": 149,
+     "line": 193,
      "name": "duplicates",
      "shape": "74b93ada3e7f032c",
      "signature": "duplicates(path: str) -> dict",
@@ -4348,7 +4941,7 @@
     },
     {
      "doc": "Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.",
-     "line": 162,
+     "line": 206,
      "name": "browse",
      "shape": "aed7d700619c2b5b",
      "signature": "browse(path: str) -> dict",
@@ -4357,7 +4950,7 @@
     },
     {
      "doc": "",
-     "line": 195,
+     "line": 241,
      "name": "make_server",
      "shape": "f256eba47d68cfbe",
      "signature": "make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer",
@@ -4366,7 +4959,7 @@
     },
     {
      "doc": "",
-     "line": 266,
+     "line": 312,
      "name": "main",
      "shape": "cf7fb210c658a120",
      "signature": "main(repo: str='', port: int=8765, open_browser: bool=True) -> int",
@@ -4425,6 +5018,18 @@
      "signature": "stop_watchers() -> None"
     },
     {
+     "doc": "Always-on maintenance settings: the background watcher, and the open repository's options.",
+     "kind": "function",
+     "name": "settings",
+     "signature": "settings(path: str='') -> dict"
+    },
+    {
+     "doc": "Apply any of: background (bool), interval, every_minutes, watch {repo, on}, hook {repo, on}.",
+     "kind": "function",
+     "name": "change_settings",
+     "signature": "change_settings(body: dict) -> dict"
+    },
+    {
      "doc": "",
      "kind": "function",
      "name": "modules",
@@ -4480,7 +5085,7 @@
     }
    ],
    "kind": "source",
-   "lines": 284,
+   "lines": 330,
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
@@ -4503,7 +5108,7 @@
    },
    "responsibility": "Local web interface: point vibe at a repository, build its map, and browse the result.",
    "responsibility_source": "docstring",
-   "sha": "6b6786a6fccf5a24",
+   "sha": "752c9e77f575b459",
    "summary": "Local web interface: point vibe at a repository, build its map, and browse the result."
   }
  },

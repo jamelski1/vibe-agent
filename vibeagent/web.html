@@ -82,12 +82,20 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:
 .browser div.entry:hover { background: var(--soft); }
 .recent { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .recent button { padding: 3px 10px; font-size: 13px; font-family: var(--mono); }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.opt:last-child { border-bottom: none; }
+.opt input[type=checkbox] { margin-top: 4px; width: 16px; height: 16px; }
+.opt .why { color: var(--muted); font-size: 13px; }
+input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--ink); font: inherit; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Vibe Agent</h1>
+  <div class="row" style="justify-content:space-between">
+    <h1>Vibe Agent</h1>
+    <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+  </div>
   <p class="sub">Point at a repository to build and inspect its architecture map. Runs only on this computer.</p>
 
   <section class="panel" aria-label="Choose a repository">
@@ -106,6 +114,13 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:
       <div class="browser" id="browse-list"></div>
     </div>
     <div class="error" id="open-error" hidden role="alert"></div>
+  </section>
+
+  <section class="panel" id="settings-panel" hidden aria-label="Settings">
+    <h2>Settings</h2>
+    <p class="sub">Ways to keep a map current without pressing Maintenance. They are independent; use any or none.</p>
+    <div id="settings-body"></div>
+    <div class="error" id="settings-error" hidden role="alert"></div>
   </section>
 
   <section class="panel" id="repo-panel" hidden aria-live="polite">
@@ -217,6 +232,7 @@ function card(k, v) { return el("div", { class: "card" }, el("div", { class: "k"
 function pill(kind, text) { return el("span", { class: "pill " + kind }, text); }
 
 async function draw() {
+  if (!$("settings-panel").hidden) loadSettings();
   $("repo-panel").hidden = false;
   $("repo-name").textContent = info.name; $("repo-path").textContent = info.repo;
   const cards = [card("Git history", info.git ? pill("ok", "available") : pill("warn", "none")),
@@ -418,6 +434,56 @@ function drawCheck() {
     info.notes.length ? list(info.notes, "plain") : null);
 }
 
+function option(checked, disabled, title, why, onchange) {
+  const box = el("input", { type: "checkbox" });
+  box.checked = checked; box.disabled = disabled;
+  box.addEventListener("change", () => onchange(box.checked));
+  return el("label", { class: "opt" }, box, el("span", null, el("strong", null, title), el("div", { class: "why" }, why)));
+}
+async function changeSettings(body) {
+  show("settings-error", "");
+  try { drawSettings(await api("/api/settings", null, Object.assign({ repo }, body))); }
+  catch (e) { show("settings-error", e.message); loadSettings(); }
+}
+async function loadSettings() {
+  try { drawSettings(await api("/api/settings", { repo })); } catch (e) { show("settings-error", e.message); }
+}
+function drawSettings(st) {
+  const b = st.background, r = st.repo, parts = [];
+  parts.push(el("h3", null, r ? "This repository: " + r.name : "This repository"));
+  if (!r) parts.push(el("p", { class: "muted" }, "Open a repository to see its options."));
+  else {
+    const needMap = r.has_map ? "" : " Generate a map first.";
+    const hookWhy = r.hook === "no-git" ? "Not available: this folder is not a git repository."
+      : r.hook === "foreign" ? "Not available: this repository already has a pre-commit hook that Vibe Agent did not write, and it was left alone."
+      : "Installs a git pre-commit hook here. Each commit refreshes the map and includes it, so the committed map is never stale. It never blocks a commit." + needMap;
+    parts.push(option(r.hook === "installed", r.hook === "no-git" || r.hook === "foreign" || (!r.has_map && r.hook !== "installed"),
+      "Refresh the map on every commit", hookWhy, (on) => changeSettings({ hook: { repo: r.path, on } })));
+    parts.push(option(r.watched, !r.has_map && !r.watched, "Watch this repository in the background",
+      "Adds it to the background watch list below. Takes effect when background maintenance is on." + needMap,
+      (on) => changeSettings({ watch: { repo: r.path, on } })));
+  }
+  parts.push(el("h3", null, "Background maintenance"));
+  parts.push(option(b.enabled, !st.startup_supported && !b.enabled, "Run in the background and start when I log in",
+    st.startup_supported
+      ? "Runs a hidden process that refreshes the map of every watched repository when its code changes. It is added to this Windows account's start-up programs; switching it off removes that entry and stops the process within a few seconds."
+      : "Not available on this system yet: starting at login is implemented for Windows only. Use vibe watch in a terminal, or the commit hook.",
+    (on) => changeSettings({ background: on })));
+  parts.push(el("p", null, "Status: ", b.running ? pill("ok", "running") : pill("plain", "not running"), " ",
+    b.starts_at_login ? pill("ok", "starts at login") : pill("plain", "does not start at login")));
+  const every = el("input", { type: "number", min: "1", max: "3600", step: "1", value: String(b.interval), "aria-label": "Seconds between checks" });
+  const timer = el("input", { type: "number", min: "0", max: "1440", step: "1", value: String(b.every_minutes), "aria-label": "Minutes between scheduled runs" });
+  parts.push(el("div", { class: "row" }, "Check for changes every", every, "seconds, and also run every", timer, "minutes (0 = only on change)",
+    el("button", { type: "button", onclick: () => changeSettings({ interval: every.value, every_minutes: timer.value }) }, "Save")));
+  parts.push(el("h3", null, "Watched repositories"));
+  parts.push(b.repos.length ? el("ul", { class: "plain" }, ...b.repos.map((w) => el("li", null,
+      el("span", { class: "mono" }, w.path), w.exists ? null : el("span", null, " ", pill("warn", "folder missing")),
+      w.last_run ? el("span", { class: "muted" }, "  last run " + w.last_run.time + " (" + w.last_run.reason + ")") : null, " ",
+      el("a", { class: "link", onclick: () => changeSettings({ watch: { repo: w.path, on: false } }) }, "Remove"))))
+    : el("p", { class: "muted" }, "None yet. Open a repository and switch on \"Watch this repository in the background\"."));
+  parts.push(el("p", { class: "hint" }, "Background runs are logged to " + b.log + ". The Auto-maintenance checkbox on a repository is separate: it works only while this page's server is running."));
+  $("settings-body").replaceChildren(...parts);
+}
 async function browseTo(path) {
   show("open-error", "");
   let b;
@@ -439,6 +505,11 @@ $("init-btn").addEventListener("click", () => act("init"));
 $("update-btn").addEventListener("click", () => act("update"));
 $("check-btn").addEventListener("click", () => act("check"));
 $("auto").addEventListener("change", toggleAuto);
+$("settings-btn").addEventListener("click", () => {
+  const panel = $("settings-panel"); panel.hidden = !panel.hidden;
+  $("settings-btn").setAttribute("aria-expanded", String(!panel.hidden));
+  if (!panel.hidden) loadSettings();
+});
 $("mod-filter").addEventListener("input", drawModules);
 $("view-tree").addEventListener("click", () => setView("tree"));
 $("view-list").addEventListener("click", () => setView("list"));

@@ -44,6 +44,13 @@ def main(argv=None) -> int:
     p.add_argument("--interval", type=float, default=5.0, help="seconds between checks for changes (default 5)")
     p.add_argument("--every", type=float, default=0.0, metavar="MINUTES",
                    help="also run maintenance this often even if no change was seen")
+    p = sub.add_parser("hook", help="git pre-commit hook that refreshes and stages the map on every commit")
+    p.add_argument("action", choices=["install", "remove", "status"])
+    p.add_argument("repo", nargs="?", default=".")
+    p = sub.add_parser("background", help="background maintenance that starts at login (Windows)")
+    p.add_argument("action", choices=["on", "off", "status", "add", "remove", "run"],
+                   help="on/off: switch it; add/remove: change the watch list; run: what the login entry runs")
+    p.add_argument("repo", nargs="?", default="")
     p = sub.add_parser("web", help="open the local web interface")
     p.add_argument("repo", nargs="?", default="", help="repository to open straight away")
     p.add_argument("--port", type=int, default=8765)
@@ -54,6 +61,9 @@ def main(argv=None) -> int:
     p.add_argument("--agent-cmd", default="", help="shell command to use as the agent instead of the scripted stand-in")
     a = ap.parse_args(argv)
 
+    if a.cmd in ("hook", "background"):
+        from . import automation
+        return automation.main(a)
     if a.cmd == "watch":
         from . import watch
         return watch.main(a.repos, a.interval, a.every)

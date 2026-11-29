@@ -43,6 +43,7 @@ Evaluation scaffold: run one modification task twice, with and without the archi
 
 ## Tested by
 
+- `tests.test_vibe_automation` — uses `_GIT_ID`, `build_workspace`
 - `tests.test_vibe_eval` — uses `evaluate`
 - `tests.test_vibe_functions` — uses `_run`, `build_workspace`
 - `tests.test_vibe_map` — uses `_GIT_ID`, `build_workspace`

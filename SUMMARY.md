@@ -33,9 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 26 tests offline: the 2 existing Meta-Harness tests and 24 new ones
+`python -m pytest -q` runs 32 tests offline: the 2 existing Meta-Harness tests and 30 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -116,6 +116,22 @@ start, skips repositories that have no map, and keeps going if a run fails.
 The web page has the same thing as an **Auto-maintenance** switch per repository, which runs in
 the background while `vibe web` is running and shows the last automatic run.
 
+## Always-on maintenance and Settings
+
+Two further options, both switched from the web page's **Settings** panel or the command line:
+
+- **Commit hook** (`vibe hook install|remove|status <repo>`): a git `pre-commit` hook in one
+  repository that runs `vibe update` and stages `.vibe/` and `README-AI.md`, so the map is
+  committed with the code it describes. It never blocks a commit and never replaces a
+  pre-commit hook it did not write.
+- **Background maintenance** (`vibe background on|off|status|add <repo>|remove <repo>`): a hidden
+  process that watches every repository on a per-user watch list and starts at login. It is
+  registered under the current user's start-up programs (no administrator rights), and it follows
+  the settings file in `~/.vibe-agent`: switching it off removes the start-up entry and the
+  process exits by itself on its next cycle. Runs are logged to `~/.vibe-agent/watch.log`.
+
+Settings also holds the check interval, the optional timer, and the watch list.
+
 ## What is still a stub
 
 - **The agent in the evaluation is scripted, not a model.** No run with a real coding agent has
@@ -132,8 +148,12 @@ the background while `vibe web` is running and shows the last automatic run.
   documented" until a person or agent writes the line. Nothing drafts it automatically.
 - **Renames are not followed.** A moved file starts a fresh change history.
 - **A module is one file.** There is no grouping into higher-level components or layers.
-- **Automatic maintenance needs a running process.** `vibe watch` and the web page's
-  auto-maintenance keep the map current only while they are running. Nothing starts them at
-  login, and there is no git hook or CI job that runs `vibe check`.
+- **Start at login is Windows only.** On other systems the background switch is refused; use
+  `vibe watch` or the commit hook there. The start-up entry and the detached start have not been
+  exercised for real: tests replace both, so the first real use is the first real test.
+- **The commit hook maps the working tree, not the staged files.** With a partial commit, the map
+  can describe changes that were not committed. It also embeds the path of the Python and of this
+  checkout that installed it, so moving either means reinstalling the hook.
+- **No CI check.** Nothing runs `vibe check` on a server.
 - **Watching is by polling.** Changes are picked up a few seconds late, and every poll lists and
   stats the repo's Python files, which is untested on very large repositories.

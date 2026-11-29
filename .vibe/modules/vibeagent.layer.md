@@ -38,6 +38,7 @@ The `.vibe/` architecture map: build it, update it incrementally, check it again
 
 ## Used by
 
+- `vibeagent.automation` — uses `AI_README`, `VIBE`
 - `vibeagent.cli` — uses `SCHEMA`, `VIBE`, `build`, `check`, `load_state`
 - `vibeagent.evalkit` — uses `AI_README`, `_sections`, `build`, `check`
 - `vibeagent.watch` — uses `_exclude`, `build`, `check`
@@ -45,6 +46,7 @@ The `.vibe/` architecture map: build it, update it incrementally, check it again
 
 ## Tested by
 
+- `tests.test_vibe_automation` — uses `build`, `check`
 - `tests.test_vibe_functions` — uses `POINTER`, `_sections`, `build`, `check`, `load_state`
 - `tests.test_vibe_map` — uses `NOTES_PLACEHOLDER`, `POINTER`, `_sections`, `build`, `check`
 - `tests.test_vibe_watch` — uses `build`, `check`, `load_state`

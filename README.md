@@ -32,6 +32,20 @@ regardless). Several repositories can be given at once. It works by polling, nee
 already, and stops when you close it; it is not installed as a system service. The web page has
 the same thing as an Auto-maintenance switch.
 
+### Always on
+
+```bash
+vibe hook install path/to/repo     # refresh and commit the map on every git commit
+vibe background add path/to/repo   # put a repo on the background watch list
+vibe background on                 # watch that list in the background, starting at login (Windows)
+vibe background off
+```
+
+The same switches are in the web page under **Settings**. The hook never blocks a commit and
+leaves an existing pre-commit hook alone. Background maintenance adds one entry to your account's
+start-up programs and keeps its settings and log in `~/.vibe-agent`; turning it off removes the
+entry and stops the process.
+
 ## Web interface
 
 `vibe web` starts a local page at `http://127.0.0.1:8765/` and opens it. Type or browse to a

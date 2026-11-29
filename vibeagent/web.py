@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import __version__, functions, history, layer, scan, watch
+from . import __version__, automation, functions, history, layer, scan, watch
 
 PAGE = Path(__file__).with_name("web.html")
 LOOPBACK = {"127.0.0.1", "localhost", "[::1]"}
@@ -105,6 +105,50 @@ def stop_watchers() -> None:
         _watchers.pop(key)[1].set()
 
 
+def settings(path: str = "") -> dict:
+    """Always-on maintenance settings: the background watcher, and the open repository's options."""
+    cfg, st = automation.load_config(), automation.status()
+    runs = st.get("last_runs", {})
+    out = {"startup_supported": automation.startup_supported(),
+           "background": {"enabled": cfg["background"], "running": st["running"],
+                          "starts_at_login": automation.startup_registered(),
+                          "interval": cfg["interval"], "every_minutes": cfg["every_minutes"],
+                          "repos": [{"path": p, "exists": Path(p).is_dir(), "last_run": runs.get(p)} for p in cfg["watch"]],
+                          "log": str(automation.home() / "watch.log")},
+           "repo": None}
+    if path.strip():
+        repo = _repo(path)
+        state = layer.load_state(repo)
+        out["repo"] = {"path": str(repo), "name": repo.name,
+                       "has_map": state is not None and state.get("schema") == layer.SCHEMA,
+                       "watched": str(repo) in cfg["watch"], "hook": automation.hook_status(repo)}
+    return out
+
+
+def change_settings(body: dict) -> dict:
+    """Apply any of: background (bool), interval, every_minutes, watch {repo, on}, hook {repo, on}."""
+    try:
+        if "interval" in body or "every_minutes" in body:
+            cfg = automation.load_config()
+            for key in ("interval", "every_minutes"):
+                if key in body:
+                    cfg[key] = float(body[key])
+            automation.save_config(cfg)
+        for key, apply in (("watch", automation.set_watched), ("hook", automation.set_hook)):
+            if isinstance(body.get(key), dict):
+                repo = _repo(str(body[key].get("repo", "")))
+                if body[key].get("on"):
+                    _state(repo)  # both options need a map to maintain
+                apply(repo, bool(body[key].get("on")))
+        if "background" in body:
+            automation.set_background(bool(body["background"]))
+    except (RuntimeError, OSError) as e:
+        raise ApiError(str(e)) from None
+    except (TypeError, ValueError):
+        raise ApiError("Intervals must be numbers.") from None
+    return settings(str(body.get("repo", "")))
+
+
 def modules(path: str) -> dict:
     repo = _repo(path)
     mods = _state(repo)["modules"]
@@ -184,10 +228,12 @@ GET = {"/api/status": lambda q: status(q("repo")),
        "/api/module": lambda q: module(q("repo"), q("name")),
        "/api/find": lambda q: find(q("repo"), q("q")),
        "/api/duplicates": lambda q: duplicates(q("repo")),
-       "/api/browse": lambda q: browse(q("path"))}
+       "/api/browse": lambda q: browse(q("path")),
+       "/api/settings": lambda q: settings(q("repo"))}
 POST = {"/api/init": lambda b: build(b.get("repo", ""), incremental=False),
         "/api/update": lambda b: build(b.get("repo", ""), incremental=True),
-        "/api/watch": lambda b: set_watching(b.get("repo", ""), bool(b.get("on")))}
+        "/api/watch": lambda b: set_watching(b.get("repo", ""), bool(b.get("on"))),
+        "/api/settings": change_settings}
 
 
 # ----------------------------------------------------------------------- server

@@ -31,6 +31,7 @@ Automatic maintenance: watch a repository and refresh its map when the code chan
 
 ## Used by
 
+- `vibeagent.automation` — uses `Watcher`
 - `vibeagent.cli` — uses `main`
 - `vibeagent.web` — uses `LOCK`, `Watcher`
 

@@ -27,6 +27,7 @@ Find a repository's Python modules and extract architecture facts from each with
 
 ## Used by
 
+- `vibeagent.automation` — uses `git`
 - `vibeagent.evalkit` — uses `git`
 - `vibeagent.history` — uses `git`
 - `vibeagent.layer` — uses `analyse`, `content_hash`, `list_sources`, `module_name`
