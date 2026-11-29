@@ -15,108 +15,205 @@
 </script>
 <style>
 :root {
-  --bg: #f6f7f9; --panel: #ffffff; --ink: #1b2330; --muted: #5d6878; --line: #dde2e9;
-  --accent: #1f5fa8; --accent-ink: #ffffff; --soft: #eef3fa;
-  --ok: #1d7a46; --ok-bg: #e6f4ec; --warn: #9a5b00; --warn-bg: #fdf1dc; --bad: #b3261e; --bad-bg: #fbe9e7;
-  --veil: rgba(244, 246, 249, .72);
+  --bg: #f4f6f9; --panel: rgba(255, 255, 255, .93); --solid: #ffffff; --ink: #18202c; --muted: #5a6577; --line: #dfe4ec;
+  --accent: #2f5fd0; --accent-hover: #2552bd; --accent-ink: #ffffff; --soft: #eef2fb; --tile: rgba(246, 248, 252, .9);
+  --btn: #ffffff; --btn-hover: #f1f4f9; --ring: rgba(47, 95, 208, .28);
+  --ok: #17764a; --ok-bg: #e3f4ea; --warn: #8f5600; --warn-bg: #fcefd6; --bad: #b3261e; --bad-bg: #fbe8e6;
+  --veil: rgba(244, 246, 249, .72); --bar: rgba(255, 255, 255, .78);
+  --shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 8px 24px rgba(20, 30, 50, .07);
   --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
 }
 :root[data-theme="dark"] {
-  --bg: #12161c; --panel: #1a2029; --ink: #e6eaf0; --muted: #98a3b3; --line: #2c3542;
-  --accent: #6aa9ee; --accent-ink: #0d1218; --soft: #212b38;
-  --ok: #6fcf97; --ok-bg: #173224; --warn: #f0b860; --warn-bg: #382a12; --bad: #f28b82; --bad-bg: #3a1c1a;
-  --veil: rgba(13, 17, 23, .76);
+  --bg: #10141a; --panel: rgba(24, 30, 40, .90); --solid: #1a212c; --ink: #e7ebf2; --muted: #9aa6b8; --line: #2b3545;
+  --accent: #7aa7ff; --accent-hover: #94b8ff; --accent-ink: #0b1220; --soft: #222c3c; --tile: rgba(30, 38, 50, .85);
+  --btn: #212a38; --btn-hover: #2a3546; --ring: rgba(122, 167, 255, .35);
+  --ok: #6fd3a0; --ok-bg: #163324; --warn: #f1bb66; --warn-bg: #3a2b11; --bad: #f59a92; --bad-bg: #3c1d1b;
+  --veil: rgba(13, 17, 23, .76); --bar: rgba(16, 20, 27, .78);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .28);
 }
 * { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
 body { margin: 0; min-height: 100vh; color: var(--ink);
   /* photo behind a veil of the page colour, so text keeps its contrast in both themes */
-  background: linear-gradient(var(--veil), var(--veil)), url("/background.webp") center / cover fixed no-repeat, var(--bg); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
-main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
-h1 { font-size: 20px; margin: 0; }
-h2 { font-size: 16px; margin: 0 0 8px; }
-h3 { font-size: 13px; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  background: linear-gradient(var(--veil), var(--veil)), url("/background.webp") center / cover fixed no-repeat, var(--bg);
+  font: 15px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* ---- app bar */
+.bar { position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.bar-in { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand svg { flex: none; }
+h1 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 48px; }
+h2 { font-size: 17px; margin: 0 0 6px; letter-spacing: -.01em; }
+h3 { font-size: 12px; margin: 20px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
 .sub { color: var(--muted); margin: 2px 0 16px; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+#tagline { font-size: 16px; color: var(--ink); opacity: .82; margin: 0 0 18px; max-width: 70ch; }
+
+/* ---- surfaces */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px;
+  box-shadow: var(--shadow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-input[type=text] { flex: 1 1 320px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px;
-  background: var(--bg); color: var(--ink); font: inherit; }
-input.path { font-family: var(--mono); font-size: 14px; }
-button { padding: 9px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-  font: inherit; cursor: pointer; }
-button:hover { border-color: var(--accent); }
-button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
-button:disabled { opacity: .55; cursor: default; }
-button:focus-visible, input:focus-visible, a:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 16px; }
+.step { background: var(--tile); border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; }
+.step b { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.step .n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+  font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; }
+.step span.t { color: var(--muted); font-size: 13.5px; }
+
+/* ---- controls */
+input[type=text], input[type=number] { height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--solid); color: var(--ink); font: inherit; transition: border-color .12s, box-shadow .12s; }
+input[type=text] { flex: 1 1 320px; min-width: 0; }
+input[type=number] { width: 84px; }
+input::placeholder { color: var(--muted); opacity: .8; }
+input[type=text]:hover, input[type=number]:hover { border-color: var(--muted); }
+input[type=text]:focus, input[type=number]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+input.path { font-family: var(--mono); font-size: 13.5px; }
+
+button, a.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px;
+  border-radius: 9px; border: 1px solid var(--line); background: var(--btn); color: var(--ink); font: inherit; font-weight: 550;
+  line-height: 1; white-space: nowrap; cursor: pointer; text-decoration: none; user-select: none;
+  box-shadow: 0 1px 1px rgba(20, 30, 50, .05);
+  transition: background .12s, border-color .12s, box-shadow .12s, transform .06s, color .12s; }
+button:hover, a.btn:hover { background: var(--btn-hover); border-color: var(--muted); }
+button:active, a.btn:active { transform: translateY(1px); box-shadow: none; }
+button.primary, a.btn { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 650;
+  box-shadow: 0 1px 2px var(--ring), 0 4px 12px var(--ring); }
+button.primary:hover, a.btn:hover { background: var(--accent-hover); border-color: transparent; }
+button.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); }
+button.ghost:hover { background: var(--btn-hover); color: var(--ink); border-color: transparent; }
+button.danger { color: var(--bad); }
+button.danger:hover, button.danger.armed { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+button:disabled { opacity: .5; cursor: default; transform: none; }
+button:focus-visible, a:focus-visible, summary:focus-visible, .leaf:focus-visible, tr:focus-visible, .entry:focus-visible,
+input[type=checkbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-busy=true] { pointer-events: none; }
+button[aria-busy=true]::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor;
+  border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+a.btn.big { height: 46px; padding: 0 22px; font-size: 16px; border-radius: 11px; }
+:root[data-theme="dark"] .i-moon, :root[data-theme="light"] .i-sun { display: none; }
+
+/* switches: every checkbox on the page is an on/off setting */
+input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 38px; height: 22px; margin: 0; border-radius: 999px;
+  background: var(--line); border: 1px solid var(--line); position: relative; cursor: pointer; transition: background .15s, border-color .15s; }
+input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform .15s; }
+input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox]:checked::after { transform: translateX(16px); }
+input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+
+/* ---- feedback */
 .hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
-.error { background: var(--bad-bg); color: var(--bad); border-radius: 7px; padding: 9px 12px; margin-top: 10px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
-.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-.card .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-.card .v { font-size: 18px; font-weight: 600; }
-.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.error { background: var(--bad-bg); color: var(--bad); border-left: 3px solid var(--bad); border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+.log { font-size: 14px; margin-top: 12px; padding: 10px 14px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; }
+.log ul { margin: 6px 0 0; padding-left: 18px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 650; line-height: 1.5; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
 .pill.bad { background: var(--bad-bg); color: var(--bad); } .pill.plain { background: var(--soft); color: var(--muted); }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
-.tabs button { border: none; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); padding: 8px 12px; }
-.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
-.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+.pill.plain::before { display: none; }
+
+/* ---- repository summary */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+.card { background: var(--tile); border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; }
+.card .k { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.card .v { font-size: 22px; font-weight: 700; letter-spacing: -.01em; min-height: 33px; display: flex; align-items: center; }
+#auto-row { background: var(--tile); border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px; cursor: pointer; }
+
+/* ---- tabs and segmented switch */
+.tabs, .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--soft); border: 1px solid var(--line); border-radius: 11px; flex-wrap: wrap; }
+.tabs { margin-bottom: 16px; }
+.tabs button, .seg button { height: 32px; padding: 0 13px; border: none; border-radius: 8px; background: transparent; color: var(--muted);
+  box-shadow: none; font-weight: 550; }
+.tabs button:hover, .seg button:hover { background: transparent; color: var(--ink); }
+.tabs button[aria-selected=true], .seg button[aria-pressed=true] { background: var(--solid); color: var(--ink); font-weight: 650;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, .14); }
+.tabs button[data-count]:not([data-count=""])::after { content: attr(data-count); min-width: 20px; padding: 1px 6px; border-radius: 999px;
+  background: var(--warn-bg); color: var(--warn); font-size: 12px; font-weight: 700; }
+.tabs button[data-tone=bad]::after { background: var(--bad-bg); color: var(--bad); }
+
+/* ---- module browser */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+#mod-detail { position: sticky; top: 72px; max-height: calc(100vh - 92px); overflow: auto; background: var(--tile);
+  border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+#mod-detail > h2 { overflow-wrap: anywhere; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } #mod-detail { position: static; max-height: none; } }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+th { text-align: left; color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em;
   padding: 6px 8px; border-bottom: 1px solid var(--line); }
-td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-tr.pick { cursor: pointer; } tr.pick:hover, tr.pick[aria-selected=true] { background: var(--soft); }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-.seg button { border: none; border-radius: 0; padding: 8px 12px; color: var(--muted); }
-.seg button[aria-pressed=true] { background: var(--soft); color: var(--ink); font-weight: 600; }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.pick { cursor: pointer; transition: background .1s; }
+tr.pick:hover { background: var(--btn-hover); }
+tr.pick[aria-selected=true] { background: var(--soft); box-shadow: inset 3px 0 0 var(--accent); }
 .tree details { margin-left: 14px; } .tree > details { margin-left: 0; }
-.tree summary { cursor: pointer; padding: 5px 6px; border-radius: 6px; font-family: var(--mono); font-size: 13.5px; }
-.tree summary:hover { background: var(--soft); }
-.tree .count { color: var(--muted); font-family: system-ui, sans-serif; font-size: 12.5px; margin-left: 6px; }
-.tree .leaf { margin-left: 14px; padding: 5px 6px 5px 20px; border-radius: 6px; cursor: pointer; }
+.tree summary { cursor: pointer; padding: 6px 8px; border-radius: 8px; font-family: var(--mono); font-size: 13.5px; font-weight: 600; }
+.tree summary:hover { background: var(--btn-hover); }
+.tree .count { color: var(--muted); font-family: system-ui, sans-serif; font-size: 12.5px; font-weight: 400; margin-left: 6px; }
+.tree .leaf { margin: 1px 0 1px 14px; padding: 6px 8px 6px 20px; border-radius: 8px; cursor: pointer; transition: background .1s; }
 .tree > .leaf { margin-left: 0; }
-.tree .leaf:hover, .tree .leaf[aria-selected=true] { background: var(--soft); }
+.tree .leaf:hover { background: var(--btn-hover); }
+.tree .leaf[aria-selected=true] { background: var(--soft); box-shadow: inset 3px 0 0 var(--accent); }
 .tree .leaf .file { font-family: var(--mono); font-size: 13.5px; }
 .tree .leaf .what { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 code, .mono { font-family: var(--mono); font-size: 13px; }
 .muted { color: var(--muted); }
 ul.plain { list-style: none; margin: 0; padding: 0; }
-ul.plain li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+ul.plain li { padding: 7px 0; border-bottom: 1px solid var(--line); }
 ul.plain li:last-child { border-bottom: none; }
 .sig { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
-a.btn { display: inline-block; padding: 9px 14px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
-a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:hover { text-decoration: underline; }
-.log { font-size: 14px; margin-top: 12px; padding: 10px 12px; background: var(--soft); border-radius: 7px; }
-.log ul { margin: 6px 0 0; padding-left: 18px; }
-.browser { max-height: 300px; overflow-y: auto; border: 1px solid var(--line); border-radius: 7px; margin-top: 10px; }
-.browser div.entry { padding: 7px 10px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; gap: 8px; align-items: center; }
-.browser div.entry:hover { background: var(--soft); }
-.recent { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.recent button { padding: 3px 10px; font-size: 13px; font-family: var(--mono); }
-.opt { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+a.link { color: var(--accent); cursor: pointer; text-decoration: none; font-weight: 550; } a.link:hover { text-decoration: underline; }
+
+/* ---- pickers and lists */
+.browser { max-height: 300px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; background: var(--solid); }
+.browser div.entry { padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.browser div.entry:last-child { border-bottom: none; }
+.browser div.entry:hover { background: var(--btn-hover); }
+.recent { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.recent:not(:empty)::before { content: "Recent"; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin-right: 2px; }
+.recent button, #repo-list button { height: 30px; padding: 0 11px; font-size: 13px; border-radius: 8px; }
+.recent button { font-family: var(--mono); font-weight: 500; }
+#repo-list li { padding: 10px 0; }
+.opt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 .opt:last-child { border-bottom: none; }
-.opt input[type=checkbox] { margin-top: 4px; width: 16px; height: 16px; }
+.opt input[type=checkbox] { margin-top: 2px; }
 .opt .why { color: var(--muted); font-size: 13px; }
-input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--ink); font: inherit; }
+#signin-panel { max-width: 460px; margin: 56px auto; padding: 34px 30px; text-align: center; }
+#signin-panel h2 { font-size: 22px; margin-bottom: 8px; }
+.foot { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 26px; }
 [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 1.6s !important; } }
 </style>
 </head>
 <body>
-<main>
-  <div class="row" style="justify-content:space-between">
-    <h1>Vibe Agent</h1>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--accent)"/><path d="M9 9l10 5-10 5" fill="none" stroke="var(--accent-ink)" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/><circle cx="9" cy="9" r="2.6" fill="var(--accent-ink)"/><circle cx="19" cy="14" r="2.6" fill="var(--accent-ink)"/><circle cx="9" cy="19" r="2.6" fill="var(--accent-ink)"/></svg>
+      <h1>Vibe Agent</h1>
+    </div>
     <div class="row">
-      <button type="button" id="theme-btn">Dark mode</button>
-      <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+      <button type="button" class="ghost" id="theme-btn">
+        <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+      <button type="button" class="ghost" id="settings-btn" aria-expanded="false" aria-controls="settings-panel">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg>
+        Settings</button>
     </div>
   </div>
+</header>
+<main>
   <p class="sub" id="tagline">Point at a repository to build and inspect its architecture map. Runs only on this computer.</p>
 
   <section class="panel" id="signin-panel" hidden aria-label="Sign in">
     <h2>Sign in</h2>
     <p>Sign in to add public GitHub repositories and browse their architecture maps.</p>
-    <p><a class="btn" href="/login">Sign in with Google</a></p>
+    <p><a class="btn big" href="/login">Sign in with Google</a></p>
     <p class="hint">Sign-in only identifies you. It gives this site no access to your Google data or to GitHub.</p>
   </section>
 
@@ -151,6 +248,11 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
       <div class="browser" id="browse-list"></div>
     </div>
     <div class="error" id="open-error" hidden role="alert"></div>
+    <div class="steps" id="welcome">
+      <div class="step"><b><span class="n">1</span>Open a repository</b><span class="t">Type its folder path above, or browse to it.</span></div>
+      <div class="step"><b><span class="n">2</span>Generate its map</b><span class="t">Modules, interfaces, dependencies and change history are written into a .vibe folder in the repository.</span></div>
+      <div class="step"><b><span class="n">3</span>Keep it current</b><span class="t">Press Maintenance after changes, or switch on automatic options in Settings.</span></div>
+    </div>
   </section>
 
   <section class="panel" id="settings-panel" hidden aria-label="Settings">
@@ -171,7 +273,7 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
       </div>
     </div>
     <div class="cards" id="cards"></div>
-    <label class="row" id="auto-row" hidden style="gap:8px; margin-bottom:6px">
+    <label class="row" id="auto-row" hidden style="gap:10px; margin-bottom:6px">
       <input type="checkbox" id="auto"> <span><strong>Auto-maintenance</strong>
       <span class="muted">— refresh the map whenever Python files or commits change, while this server is running</span></span>
     </label>
@@ -220,7 +322,7 @@ input[type=number] { width: 84px; padding: 6px 8px; border: 1px solid var(--line
     <div data-pane="check" hidden><div id="check-body"></div></div>
   </section>
 
-  <p class="hint">vibe {{VERSION}} · Python modules only · Background photo by Mike Wilson on Unsplash</p>
+  <p class="foot">vibe {{VERSION}} · Python modules only · Background photo by Mike Wilson on Unsplash</p>
 </main>
 
 <script>
@@ -247,6 +349,8 @@ async function api(path, params, body) {
   if (!res.ok) throw new Error(data.error || "Request failed.");
   return data;
 }
+// replaceChildren, minus the nulls that conditional pieces leave behind (the DOM would print them as "null")
+function fill(node, ...kids) { node.replaceChildren(...kids.filter((k) => k != null)); }
 function show(id, text) { const n = $(id); n.hidden = !text; n.textContent = text || ""; }
 function recent() { try { return JSON.parse(localStorage.getItem("vibe.recent") || "[]"); } catch { return []; } }
 function remember(path) {
@@ -254,7 +358,7 @@ function remember(path) {
   drawRecent();
 }
 function drawRecent() {
-  $("recent").replaceChildren(...recent().map((p) => el("button", { type: "button", title: "Open " + p, onclick: () => openRepo(p) }, p)));
+  fill($("recent"), ...recent().map((p) => el("button", { type: "button", title: "Open " + p, onclick: () => openRepo(p) }, p)));
 }
 
 async function openRepo(path) {
@@ -262,8 +366,8 @@ async function openRepo(path) {
   try {
     info = await api("/api/status", { repo: path });
   } catch (e) { show("open-error", e.message); return; }
-  if (info.repo !== repo) { selected = ""; closedFolders.clear(); $("mod-detail").replaceChildren(el("p", { class: "muted" }, "Select a module to see its interface, dependencies and history.")); }
-  repo = info.repo;
+  if (info.repo !== repo) { selected = ""; closedFolders.clear(); fill($("mod-detail"), el("p", { class: "muted" }, "Select a module to see its interface, dependencies and history.")); }
+  repo = info.repo; $("welcome").hidden = true;
   if (MODE === "local") { $("repo").value = repo; remember(repo); }
   history.replaceState(null, "", "#" + encodeURIComponent(repo));
   $("browser").hidden = true;
@@ -291,13 +395,17 @@ async function draw() {
       : "No Python files were found here, so a map would be empty. Only Python is supported for now.";
     if (!info.git) hint += " This folder is not a git repository with commits, so change history will be empty.";
   }
-  $("cards").replaceChildren(...cards);
+  fill($("cards"), ...cards);
   $("repo-hint").textContent = hint;
   $("init-btn").textContent = info.has_map ? "Regenerate map" : "Generate map";
   $("init-btn").className = info.has_map ? "" : "primary";
   $("update-btn").className = info.has_map && info.drift.length ? "primary" : "";
   $("update-btn").hidden = !info.has_map;
   $("map-panel").hidden = !info.has_map;
+  const tab = (name) => document.querySelector('[data-tab="' + name + '"]');
+  tab("duplicates").dataset.count = info.duplicates ? String(info.duplicates) : "";
+  tab("check").dataset.count = info.drift && info.drift.length ? String(info.drift.length) : "";
+  tab("check").dataset.tone = "bad";
   $("auto-row").hidden = !info.has_map || MODE === "hosted"; $("auto").checked = Boolean(info.watching);
   if (MODE === "hosted") { $("init-btn").hidden = true; $("update-btn").hidden = true; $("refresh-btn").hidden = false;
     $("repo-path").textContent = "github.com/" + info.name + (info.head ? "  ·  " + info.head : ""); $("repo-hint").textContent = info.drift && info.drift.length ? "The stored map is behind the code. Refresh from GitHub rebuilds it." : ""; }
@@ -335,6 +443,7 @@ async function act(kind) {
   show("repo-error", "");
   const buttons = ["init-btn", "update-btn", "check-btn"].map($);
   buttons.forEach((b) => (b.disabled = true));
+  const busy = $(kind + "-btn"); busy.setAttribute("aria-busy", "true");
   try {
     if (kind !== "check") {
       const rep = await api("/api/" + kind, null, { repo });
@@ -342,7 +451,7 @@ async function act(kind) {
       const lines = [];
       for (const [mod, msgs] of Object.entries(rep.changes)) for (const m of msgs) lines.push(mod + ": " + m.replaceAll("`", ""));
       for (const d of rep.new_duplicates) lines.push("New duplicate: " + d.replaceAll("`", ""));
-      log.replaceChildren(el("strong", null, (kind === "init" ? "Map generated" : "Maintenance run") + " at " + new Date().toLocaleTimeString() + "."),
+      fill(log, el("strong", null, (kind === "init" ? "Map generated" : "Maintenance run") + " at " + new Date().toLocaleTimeString() + "."),
         " " + rep.modules + " module(s): " + rep.reanalysed.length + " analysed, " + rep.reused + " unchanged. " +
         (rep.written.length ? rep.written.length + " file(s) written." : "Nothing needed writing."),
         lines.length ? el("ul", null, ...lines.slice(0, 40).map((t) => el("li", null, t))) : null);
@@ -353,6 +462,7 @@ async function act(kind) {
       info.drift.length ? info.drift.length + " disagreement(s) remain; see the Map vs code tab." : "The map now agrees with the code."));
   } catch (e) { show("repo-error", e.message); }
   buttons.forEach((b) => (b.disabled = false));
+  busy.removeAttribute("aria-busy");
 }
 
 async function loadModules() {
@@ -407,10 +517,10 @@ function drawModules() {
   $("view-tree").setAttribute("aria-pressed", String(tree)); $("view-list").setAttribute("aria-pressed", String(!tree));
   if (tree) {
     // while filtering, every folder that still has a match is shown open
-    $("mod-tree").replaceChildren(...(rows.length ? drawFolder(folderTree(rows), "", Boolean(q)) : [el("p", { class: "muted" }, "No module matches.")]));
+    fill($("mod-tree"), ...(rows.length ? drawFolder(folderTree(rows), "", Boolean(q)) : [el("p", { class: "muted" }, "No module matches.")]));
     return;
   }
-  $("mod-rows").replaceChildren(...rows.map((m) => el("tr", Object.assign({ class: "pick" }, pick(m.name)),
+  fill($("mod-rows"), ...rows.map((m) => el("tr", Object.assign({ class: "pick" }, pick(m.name)),
     el("td", null, el("div", { class: "mono" }, m.name), m.kind === "test" ? pill("plain", "test") : null),
     el("td", null, m.responsibility || el("span", { class: "muted" }, "Not documented")))));
   if (!rows.length) $("mod-rows").append(el("tr", null, el("td", { colspan: "2", class: "muted" }, "No module matches.")));
@@ -426,11 +536,11 @@ async function showModule(name) {
   selected = name;
   for (const n of document.querySelectorAll("#mod-tree [data-name], #mod-rows [data-name]")) n.setAttribute("aria-selected", n.dataset.name === name ? "true" : "false");
   let m;
-  try { m = await api("/api/module", { repo, name }); } catch (e) { $("mod-detail").replaceChildren(el("div", { class: "error" }, e.message)); return; }
+  try { m = await api("/api/module", { repo, name }); } catch (e) { fill($("mod-detail"), el("div", { class: "error" }, e.message)); return; }
   const h = m.history;
   const pub = new Set(m.interface.flatMap((i) => [i.name, ...(i.methods || []).map((x) => i.name + "." + x.name)]));
   const internal = m.functions.filter((f) => !pub.has(f.name));
-  $("mod-detail").replaceChildren(
+  fill($("mod-detail"), 
     el("h2", { class: "mono" }, m.name),
     el("div", { class: "muted mono" }, m.path + " · " + m.kind + " · " + m.lines + " lines"),
     m.parse_error ? el("div", { class: "error" }, "Could not be parsed: " + m.parse_error) : null,
@@ -458,9 +568,9 @@ function place(w) { return el("span", null, modLink(w.module), el("span", { clas
 async function loadDuplicates() {
   const d = await api("/api/duplicates", { repo });
   const body = $("dup-body");
-  if (!d.identical.length && !d.similar.length) { body.replaceChildren(el("p", null, "No structural duplicates found."),
+  if (!d.identical.length && !d.similar.length) { fill(body, el("p", null, "No structural duplicates found."),
     el("p", { class: "hint" }, "This looks for copied and lightly edited functions. It does not detect two different implementations of the same behaviour.")); return; }
-  body.replaceChildren(
+  fill(body, 
     el("h3", null, "Identical structure"),
     d.identical.length ? el("ul", { class: "plain" }, ...d.identical.map((g) => el("li", null, ...g.map((w, i) => el("div", null, i ? el("span", { class: "muted" }, "same as ") : null, place(w))))))
       : el("p", { class: "muted" }, "None."),
@@ -470,7 +580,7 @@ async function loadDuplicates() {
 }
 function drawCheck() {
   const list = (items, kind) => el("ul", { class: "plain" }, ...items.map((d) => el("li", null, pill(kind, d.module), " " + d.message.replaceAll("`", ""))));
-  $("check-body").replaceChildren(
+  fill($("check-body"), 
     info.drift.length ? el("p", null, "The map says something the code contradicts in " + info.drift.length + " place(s).") : el("p", null, "The map agrees with the code."),
     info.drift.length ? list(info.drift, "bad") : null,
     info.notes.length ? el("h3", null, "Would be refreshed by an update") : null,
@@ -531,20 +641,31 @@ function drawSettings(st) {
       el("a", { class: "link", onclick: () => changeSettings({ watch: { repo: w.path, on: false } }) }, "Remove"))))
     : el("p", { class: "muted" }, "None yet. Open a repository and switch on \"Watch this repository in the background\"."));
   parts.push(el("p", { class: "hint" }, "Background runs are logged to " + b.log + ". The Auto-maintenance checkbox on a repository is separate: it works only while this page's server is running."));
-  $("settings-body").replaceChildren(...parts);
+  fill($("settings-body"), ...parts);
+}
+// A destructive button that asks once more before acting: first click arms it, second click runs it.
+function confirmButton(label, action) {
+  const b = el("button", { type: "button", class: "danger" }, label);
+  let timer = null;
+  b.addEventListener("click", () => {
+    if (b.classList.contains("armed")) { clearTimeout(timer); action(); return; }
+    b.classList.add("armed"); b.textContent = "Click again to " + label.toLowerCase();
+    timer = setTimeout(() => { b.classList.remove("armed"); b.textContent = label; }, 4000);
+  });
+  return b;
 }
 // ---- hosted mode: sign-in, and a per-user list of GitHub repositories
 let repoPoll = null;
 function drawRepos(list) {
   const busy = list.some((r) => r.status === "queued" || r.status === "working");
-  $("repo-list").replaceChildren(...list.map((r) => el("li", null, el("div", { class: "row" },
+  fill($("repo-list"), ...list.map((r) => el("li", null, el("div", { class: "row" },
     el("span", { class: "mono" }, r.name), r.head ? el("span", { class: "muted mono" }, r.head) : r.branch ? el("span", { class: "muted mono" }, r.branch) : null,
     r.status === "ready" ? pill("ok", "ready") : r.status === "failed" ? pill("bad", "failed") : pill("plain", "fetching…"),
     r.status === "ready" ? el("button", { type: "button", class: "primary", onclick: () => openRepo(String(r.id)) }, "Open") : null,
     r.status === "ready" || r.status === "failed" ? el("button", { type: "button", onclick: () => repoAction("/api/repos/refresh", { id: r.id }) }, "Refresh") : null,
-    el("button", { type: "button", onclick: () => repoAction("/api/repos/remove", { id: r.id }) }, "Remove")),
+    confirmButton("Remove", () => repoAction("/api/repos/remove", { id: r.id }))),
     r.error ? el("div", { class: "muted" }, r.error) : null)));
-  if (!list.length) $("repo-list").replaceChildren(el("li", { class: "muted" }, "No repositories yet. Add one above."));
+  if (!list.length) fill($("repo-list"), el("li", { class: "muted" }, "No repositories yet. Add one above."));
   if (busy && !repoPoll) repoPoll = setInterval(loadRepos, 2500);
   if (!busy && repoPoll) { clearInterval(repoPoll); repoPoll = null; if (repo) openRepo(repo); }
 }
@@ -578,7 +699,7 @@ async function browseTo(path) {
   for (const d of b.dirs) rows.push(el("div", { class: "entry", tabindex: "0", onclick: () => browseTo(d.path) },
     el("span", null, d.name), d.git ? pill("plain", "git") : null, d.mapped ? pill("ok", "mapped") : null));
   if (!b.dirs.length) rows.push(el("div", { class: "entry muted" }, "No sub-folders."));
-  $("browse-list").replaceChildren(...rows);
+  fill($("browse-list"), ...rows);
 }
 
 $("open-form").addEventListener("submit", (e) => { e.preventDefault(); openRepo($("repo").value); });
@@ -590,7 +711,7 @@ $("check-btn").addEventListener("click", () => act("check"));
 $("auto").addEventListener("change", toggleAuto);
 function drawTheme() {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  $("theme-btn").textContent = dark ? "Light mode" : "Dark mode";
+  $("theme-label").textContent = dark ? "Light mode" : "Dark mode";
   $("theme-btn").setAttribute("aria-label", "Switch to " + (dark ? "light" : "dark") + " mode");
 }
 $("theme-btn").addEventListener("click", () => {
@@ -613,10 +734,10 @@ $("find-form").addEventListener("submit", async (e) => {
   const out = $("find-results");
   try {
     const hits = (await api("/api/find", { repo, q: $("find-q").value })).hits;
-    out.replaceChildren(...hits.map((h) => el("li", null, el("div", { class: "sig" }, h.module + "." + h.signature),
+    fill(out, ...hits.map((h) => el("li", null, el("div", { class: "sig" }, h.module + "." + h.signature),
       el("div", { class: "muted" }, el("span", { class: "mono" }, h.path + ":" + h.line), h.doc ? " · " + h.doc : ""))));
-    if (!hits.length) out.replaceChildren(el("li", { class: "muted" }, "No function name, description or module matches those words."));
-  } catch (err) { out.replaceChildren(el("li", { class: "error" }, err.message)); }
+    if (!hits.length) fill(out, el("li", { class: "muted" }, "No function name, description or module matches those words."));
+  } catch (err) { fill(out, el("li", { class: "error" }, err.message)); }
 });
 for (const tab of document.querySelectorAll("[role=tab]")) tab.addEventListener("click", () => {
   for (const t of document.querySelectorAll("[role=tab]")) t.setAttribute("aria-selected", t === tab ? "true" : "false");
