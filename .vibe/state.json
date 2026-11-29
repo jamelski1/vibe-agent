@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "d4946f33c33cb07365f6d6ee0e8d3effc7d54da6",
+ "head": "26df400a305f12024aa6db1ed068263f9d32fe8b",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -3226,9 +3226,15 @@
    "name": "tests.test_vibe_hosted",
    "path": "tests/test_vibe_hosted.py",
    "provenance": {
-    "commits": 4,
+    "commits": 5,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "26df400",
+      "what": "Hosted: let a Google account connect GitHub for the repository pickers",
+      "why": "Someone signed in with Google can connect a GitHub account from the account panel. The GitHub login is recorded on their Google account so the repository and branch dropdowns work; they still sign in with Google, nothing is merged, and the link can be removed. A later Google sign-in no longer clears"
+     },
      {
       "date": "2026-11-29",
       "hash": "abc3352",
@@ -3728,9 +3734,15 @@
    "name": "tests.test_vibe_storage",
    "path": "tests/test_vibe_storage.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "26df400",
+      "what": "Hosted: let a Google account connect GitHub for the repository pickers",
+      "why": "Someone signed in with Google can connect a GitHub account from the account panel. The GitHub login is recorded on their Google account so the repository and branch dropdowns work; they still sign in with Google, nothing is merged, and the link can be removed. A later Google sign-in no longer clears"
+     },
      {
       "date": "2026-11-29",
       "hash": "e9a5218",
@@ -6344,9 +6356,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 7,
+    "commits": 8,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "26df400",
+      "what": "Hosted: let a Google account connect GitHub for the repository pickers",
+      "why": "Someone signed in with Google can connect a GitHub account from the account panel. The GitHub login is recorded on their Google account so the repository and branch dropdowns work; they still sign in with Google, nothing is merged, and the link can be removed. A later Google sign-in no longer clears"
+     },
      {
       "date": "2026-11-29",
       "hash": "e9a5218",
@@ -7445,9 +7463,15 @@
    "name": "vibeagent.storage",
    "path": "vibeagent/storage.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "26df400",
+      "what": "Hosted: let a Google account connect GitHub for the repository pickers",
+      "why": "Someone signed in with Google can connect a GitHub account from the account panel. The GitHub login is recorded on their Google account so the repository and branch dropdowns work; they still sign in with Google, nothing is merged, and the link can be removed. A later Google sign-in no longer clears"
+     },
      {
       "date": "2026-11-29",
       "hash": "e9a5218",

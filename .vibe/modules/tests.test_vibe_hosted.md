@@ -65,8 +65,9 @@ _No test module imports this module._
 
 ## Change history
 
-4 commit(s) since 2026-11-29. Most recent first:
+5 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `26df400` Hosted: let a Google account connect GitHub for the repository pickers — Someone signed in with Google can connect a GitHub account from the account panel. The GitHub login is recorded on their Google account so the repository and branch dropdowns work; they still sign in with Google, nothing is merged, and the link can be removed. A later Google sign-in no longer clears
 - 2026-11-29 `abc3352` Hosted: allow-list GitHub sign-in by login — VIBE_HOSTED_ALLOWED_GITHUB_LOGINS, when set, alone decides who may sign in with GitHub; when empty, GitHub sign-in falls back to the allowed-emails rule using the account's verified primary email. Google sign-in is unchanged. Adds the variable to render.yaml and tests for config parsing, the allow-l
 - 2026-11-29 `d6c7a29` Hosted: GitHub sign-in with repo and branch pickers, account panel — Sign in with GitHub (identity and email only) or Google; the buttons carry each provider's mark. A GitHub user picks a repository and branch from dropdowns of their public repositories. An account panel shows the profile, preferences and a delete-account control that removes the account, its reposit
 - 2026-11-29 `96bbed1` Hosted: track a chosen branch and refresh it on a timer — A repository can be added with a branch, typed or pasted as GitHub's /tree/<branch> address, and once per branch. Tracked branches are checked for new commits every VIBE_HOSTED_REFRESH_MINUTES and re-mapped when they move. Older databases are upgraded in place.

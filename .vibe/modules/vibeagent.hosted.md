@@ -63,8 +63,9 @@ Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for publi
 
 ## Change history
 
-7 commit(s) since 2026-11-29. Most recent first:
+8 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `26df400` Hosted: let a Google account connect GitHub for the repository pickers — Someone signed in with Google can connect a GitHub account from the account panel. The GitHub login is recorded on their Google account so the repository and branch dropdowns work; they still sign in with Google, nothing is merged, and the link can be removed. A later Google sign-in no longer clears
 - 2026-11-29 `e9a5218` Hosted: Postgres storage backend and maps that survive restarts — The hosted store moves to vibeagent/storage.py: one Store over a SQLite backend (default, standard library only) or a Postgres backend chosen by DATABASE_URL (psycopg v3, installed only by the hosted extra and the Docker image). Finished maps are stored in the database, so after a restart on an empt
 - 2026-11-29 `5fc3026` Hosted: API keys, a versioned REST API and an MCP endpoint — Personal API keys (created in the account panel, shown once, stored as a hash, revocable, rate-limited) authenticate /api/v1, a REST API for listing, adding, refreshing, removing and reading repositories, and /mcp, a stateless tools-only MCP server with eight tools. The MCP endpoint serves clients t
 - 2026-11-29 `abc3352` Hosted: allow-list GitHub sign-in by login — VIBE_HOSTED_ALLOWED_GITHUB_LOGINS, when set, alone decides who may sign in with GitHub; when empty, GitHub sign-in falls back to the allowed-emails rule using the account's verified primary email. Google sign-in is unchanged. Adds the variable to render.yaml and tests for config parsing, the allow-l
