@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "ce47340f334abbb476c894cd90bf6e31a19b0aee",
+ "head": "96bbed105163b7cde84003e525d9ab819bf48ba2",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2822,9 +2822,15 @@
    "name": "tests.test_vibe_hosted",
    "path": "tests/test_vibe_hosted.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "96bbed1",
+      "what": "Hosted: track a chosen branch and refresh it on a timer",
+      "why": "A repository can be added with a branch, typed or pasted as GitHub's /tree/<branch> address, and once per branch. Tracked branches are checked for new commits every VIBE_HOSTED_REFRESH_MINUTES and re-mapped when they move. Older databases are upgraded in place."
+     },
      {
       "date": "2026-11-29",
       "hash": "c308cf7",
@@ -5353,9 +5359,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "96bbed1",
+      "what": "Hosted: track a chosen branch and refresh it on a timer",
+      "why": "A repository can be added with a branch, typed or pasted as GitHub's /tree/<branch> address, and once per branch. Tracked branches are checked for new commits every VIBE_HOSTED_REFRESH_MINUTES and re-mapped when they move. Older databases are upgraded in place."
+     },
      {
       "date": "2026-11-29",
       "hash": "c308cf7",
