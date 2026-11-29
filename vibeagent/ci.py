@@ -8,8 +8,8 @@ that file is pushed, GitHub runs it on every push. Two modes:
 
 The workflow needs the vibe tool itself. When the target repository is this project, the tool is
 already in the checkout. Otherwise the workflow checks this project out beside the code, from the
-GitHub repository and branch given as `source` and `ref`; if that repository is private, the
-target needs a secret holding a token that can read it.
+GitHub repository and branch given as `source` and `ref`. That repository is public, so no token
+is needed; for a private fork, name a secret holding a token that can read it.
 """
 from __future__ import annotations
 
@@ -117,7 +117,7 @@ def status(repo: Path) -> str:
 
 
 def install(repo: Path, mode: str = "commit", source: str | None = None, ref: str = "",
-            token_secret: str = "VIBE_AGENT_TOKEN") -> dict:
+            token_secret: str = "") -> dict:
     """Write the workflow into `repo`. Returns what was written and what the user still has to do."""
     repo = Path(repo).resolve()
     if status(repo) == "foreign":
@@ -137,9 +137,8 @@ def install(repo: Path, mode: str = "commit", source: str | None = None, ref: st
         f.write(workflow(mode, source, ref, token_secret))
     todo = [f"Commit and push {WORKFLOW}; GitHub runs it on every push from then on."]
     if source and token_secret:
-        todo.append(f"If {source} is private, add a repository secret named {token_secret} holding a token "
-                    f"that can read it (Settings > Secrets and variables > Actions). If it is public, "
-                    f"reinstall with --token-secret \"\" instead.")
+        todo.append(f"Add a repository secret named {token_secret} holding a token that can read {source} "
+                    f"(Settings > Secrets and variables > Actions).")
     if mode == "commit":
         todo.append("Each push is followed by a commit from the workflow when the map changed, so pull "
                     "before your next push.")

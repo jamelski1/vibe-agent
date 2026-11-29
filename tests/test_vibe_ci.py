@@ -57,6 +57,9 @@ def test_install_remove_and_status(tmp_path):
     info = ci.install(repo, source="acme/vibe-agent", ref="main")
     text = (repo / ci.WORKFLOW).read_text(encoding="utf-8")
     assert ci.status(repo) == "commit" and "repository: acme/vibe-agent" in text
+    assert "token:" not in text and not any("secret" in t for t in info["todo"])   # public source: no token
+    info = ci.install(repo, source="acme/private-fork", token_secret="VIBE_AGENT_TOKEN")
+    assert "token: ${{ secrets.VIBE_AGENT_TOKEN }}" in (repo / ci.WORKFLOW).read_text(encoding="utf-8")
     assert any("secret named VIBE_AGENT_TOKEN" in t for t in info["todo"])
     ci.install(repo, mode="check", source="acme/vibe-agent")            # reinstalling replaces its own file
     assert ci.status(repo) == "check"
@@ -124,7 +127,7 @@ def test_settings_switch_and_cli(tmp_path, monkeypatch):
     assert web.change_settings({"repo": str(repo), "ci": {"repo": str(repo), "on": False}})["repo"]["ci"] == "absent"
 
     run = lambda *a: subprocess.run([sys.executable, "-m", "vibeagent", *map(str, a)], cwd=ROOT, capture_output=True, text=True)
-    out = run("ci", "install", repo, "--mode", "check", "--source", "acme/vibe-agent", "--token-secret", "")
+    out = run("ci", "install", repo, "--mode", "check", "--source", "acme/vibe-agent")
     assert "mode: check, tool from: acme/vibe-agent" in out.stdout and "secret named" not in out.stdout
     assert run("ci", "status", repo).stdout.strip() == "check"
     assert "removed" in run("ci", "remove", repo).stdout

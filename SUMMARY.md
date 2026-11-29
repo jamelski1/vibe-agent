@@ -162,9 +162,9 @@ web page's Settings panel has the same switch. This repository has the workflow 
 - **The commit hook maps the working tree, not the staged files.** With a partial commit, the map
   can describe changes that were not committed. It also embeds the path of the Python and of this
   checkout that installed it, so moving either means reinstalling the hook.
-- **CI in other repositories needs access to this one.** The workflow fetches the vibe tool from
-  this GitHub repository, which is private, so a target repository needs a token secret that can
-  read it. That path is generated and tested as text only; it has not been run on GitHub.
+- **CI in other repositories is unproven.** There the workflow fetches the vibe tool from this
+  GitHub repository, which is public, so no token is needed. That path is generated and tested as
+  text only; it has not been run on GitHub from a second repository.
 - **CI commits follow your pushes.** In commit mode the workflow adds a commit when the map
   changed, so the next local push needs a pull first.
 - **Watching is by polling.** Changes are picked up a few seconds late, and every poll lists and

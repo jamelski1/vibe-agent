@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "6f5b09254ec926be03fb913661fd09ae12f6ff89",
+ "head": "a7fdee62074048e003b1ee2eacfb940ec55038e8",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2053,14 +2053,14 @@
      "doc": "",
      "line": 54,
      "name": "test_install_remove_and_status",
-     "shape": "573998391eb53c7a",
+     "shape": "681b0b0e65d79c31",
      "signature": "test_install_remove_and_status(tmp_path)",
-     "size": 177,
-     "sketch": "002458c900d8fdc70223c7cd022a5df7027d9b0d038ad643070415290771cbeb0923b0ce096e19520a7c0d160ab5d4eb0bf73fa90d5d0acf14a09011167f7edc175140d2189e66511999f9061a6b50471b306cd11ba791af1ff24d4a2118c35e22f950692567da322815ba76289281182b7ef60c2baa10df2cdd95632d64054d"
+     "size": 221,
+     "sketch": "002458c900d8fdc70223c7cd022a5df7027d9b0d038ad64304d018bd06f8077c070415290771cbeb0923b0ce096e19520a7c0d160ab5d4eb0bf73fa90d5d0acf14a09011167f7edc175140d2189e66511999f9061a6b50471b306cd11ba791af1eec5a761ff24d4a2118c35e21be7e1e22f95069249d3a8424aed3792567da32"
     },
     {
      "doc": "",
-     "line": 77,
+     "line": 80,
      "name": "test_the_workflow_steps_refresh_commit_and_push",
      "shape": "4afe178902b291f4",
      "signature": "test_the_workflow_steps_refresh_commit_and_push(tmp_path)",
@@ -2069,11 +2069,11 @@
     },
     {
      "doc": "",
-     "line": 117,
+     "line": 120,
      "name": "test_settings_switch_and_cli",
-     "shape": "389547452e700254",
+     "shape": "3692d6cb46b7ee5d",
      "signature": "test_settings_switch_and_cli(tmp_path, monkeypatch)",
-     "size": 181,
+     "size": 179,
      "sketch": "014d90df021dbf50022a5df703665850038ad6430743e710078737c3079743a208acc0b90923b0ce09eaf84e0d53b8430ee0bde810f670bd12d95c0913357715140a2c6a184b0cd01b92932b1d32f2d71e7f08c91ea335141f1231321f2d4bc5206ab91c214398e621c09eb0227f0b5e236b61cd23805ecb2567da32268fe327"
     }
    ],
@@ -2128,7 +2128,7 @@
     }
    ],
    "kind": "test",
-   "lines": 130,
+   "lines": 133,
    "name": "tests.test_vibe_ci",
    "path": "tests/test_vibe_ci.py",
    "provenance": {
@@ -2145,7 +2145,7 @@
    },
    "responsibility": "Offline tests for the GitHub Actions workflow generator.",
    "responsibility_source": "docstring",
-   "sha": "18892137e4f79da7",
+   "sha": "ecfef3f4e36428af",
    "summary": "Offline tests for the GitHub Actions workflow generator."
   },
   "tests.test_vibe_eval": {
@@ -3560,14 +3560,14 @@
      "doc": "Write the workflow into `repo`. Returns what was written and what the user still has to do.",
      "line": 119,
      "name": "install",
-     "shape": "efd2791a35881599",
-     "signature": "install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='VIBE_AGENT_TOKEN') -> dict",
+     "shape": "c916b24d2a117e3a",
+     "signature": "install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='') -> dict",
      "size": 176,
      "sketch": "031c345f06a5a4450a5e87540aa2a2ad0d81db1b0ec0362a1411d5041457ed46178977af17bfb6e818a7ea1b192d4008196ecf37199dd2e61a1f8a931b2e6a7c1da156471dd86b171e02ad8c1fa2d3ec216a8d1821ce4b8822130237228336a222becf352380644c2381d1f723bb39112423f22228c6b6d32baed1092c88cb7d"
     },
     {
      "doc": "",
-     "line": 149,
+     "line": 148,
      "name": "remove",
      "shape": "63820f8cab209870",
      "signature": "remove(repo: Path) -> str",
@@ -3576,7 +3576,7 @@
     },
     {
      "doc": "",
-     "line": 159,
+     "line": 158,
      "name": "main",
      "shape": "5ff55ce6bef868a8",
      "signature": "main(args) -> int",
@@ -3655,7 +3655,7 @@
      "doc": "Write the workflow into `repo`. Returns what was written and what the user still has to do.",
      "kind": "function",
      "name": "install",
-     "signature": "install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='VIBE_AGENT_TOKEN') -> dict"
+     "signature": "install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='') -> dict"
     },
     {
      "doc": "",
@@ -3671,7 +3671,7 @@
     }
    ],
    "kind": "source",
-   "lines": 175,
+   "lines": 174,
    "name": "vibeagent.ci",
    "path": "vibeagent/ci.py",
    "provenance": {
@@ -3688,7 +3688,7 @@
    },
    "responsibility": "Server-side maintenance: a GitHub Actions workflow that keeps a repository's map current.",
    "responsibility_source": "docstring",
-   "sha": "6730a5799873dc4f",
+   "sha": "e5f0e8bcfa12eae1",
    "summary": "Server-side maintenance: a GitHub Actions workflow that keeps a repository's map current."
   },
   "vibeagent.cli": {
@@ -3740,7 +3740,7 @@
      "doc": "",
      "line": 31,
      "name": "main",
-     "shape": "505ed2b229e3a63f",
+     "shape": "b3151a69fe793f02",
      "signature": "main(argv=None) -> int",
      "size": 625,
      "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee520746315607836ddc07a4eec108c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e1e21ce0e2dfd480efd21330fd4d0e41018ac3f10322cba109fa4c0"
@@ -3802,7 +3802,7 @@
    },
    "responsibility": "vibe \u2014 generate, maintain and evaluate a repository's architecture map.",
    "responsibility_source": "docstring",
-   "sha": "24c14fdbbe3d3dfd",
+   "sha": "2b7c305d808aaf29",
    "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
   },
   "vibeagent.evalkit": {

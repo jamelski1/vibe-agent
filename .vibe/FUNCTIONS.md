@@ -168,9 +168,9 @@
 - `is_tool_repo(repo: Path) -> bool` (line 53) — True when the target already contains the vibe tool, so CI needs no second checkout.
 - `workflow(mode: str='commit', source: str='', ref: str='', token_secret: str='') -> str` (line 58) — The workflow file's text. `source` empty means the tool is in the target repository.
 - `status(repo: Path) -> str` (line 108) — 'absent', 'commit', 'check', or 'foreign' (a file of that name vibe did not write).
-- `install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='VIBE_AGENT_TOKEN') -> dict` (line 119) — Write the workflow into `repo`. Returns what was written and what the user still has to do.
-- `remove(repo: Path) -> str` (line 149)
-- `main(args) -> int` (line 159)
+- `install(repo: Path, mode: str='commit', source: str | None=None, ref: str='', token_secret: str='') -> dict` (line 119) — Write the workflow into `repo`. Returns what was written and what the user still has to do.
+- `remove(repo: Path) -> str` (line 148)
+- `main(args) -> int` (line 158)
 
 ## vibeagent.cli
 

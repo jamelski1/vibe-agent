@@ -58,8 +58,8 @@ def main(argv=None) -> int:
                    help="commit: refresh and commit the map; check: fail the run when the map is stale")
     p.add_argument("--source", default=None, help="owner/name of the GitHub repo CI fetches vibe from")
     p.add_argument("--ref", default="", help="branch or tag of that repo")
-    p.add_argument("--token-secret", default="VIBE_AGENT_TOKEN",
-                   help="name of the secret holding a token for a private source repo; \"\" for a public one")
+    p.add_argument("--token-secret", default="",
+                   help="only for a private source repo: name of the secret holding a token that can read it")
     p = sub.add_parser("web", help="open the local web interface")
     p.add_argument("repo", nargs="?", default="", help="repository to open straight away")
     p.add_argument("--port", type=int, default=8765)
