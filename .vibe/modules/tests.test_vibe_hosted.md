@@ -50,7 +50,9 @@ _No test module imports this module._
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `c308cf7` Add vibe serve: hosted multi-user site with Google sign-in — A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar
 
 ## Notes
 

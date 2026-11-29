@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "03b9f81a1cdb3a355a6eff0bda264c1ffee6bf84",
+ "head": "c308cf7693e4ded1fd4f7d41e25f6fbbeb74e2c0",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2789,9 +2789,16 @@
    "name": "tests.test_vibe_hosted",
    "path": "tests/test_vibe_hosted.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "c308cf7",
+      "what": "Add vibe serve: hosted multi-user site with Google sign-in",
+      "why": "A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar"
+     }
+    ]
    },
    "responsibility": "Offline tests for the hosted site. A small local server stands in for Google's OAuth endpoints, and local git repositories stand in for GitHub (allowed only by a test-only setting).",
    "responsibility_source": "docstring",
@@ -4073,9 +4080,15 @@
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
-    "commits": 7,
+    "commits": 8,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "c308cf7",
+      "what": "Add vibe serve: hosted multi-user site with Google sign-in",
+      "why": "A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar"
+     },
      {
       "date": "2026-11-29",
       "hash": "0cf9e58",
@@ -5258,9 +5271,16 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "c308cf7",
+      "what": "Add vibe serve: hosted multi-user site with Google sign-in",
+      "why": "A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar"
+     }
+    ]
    },
    "responsibility": "Hosted Vibe Agent: a multi-user website with Google sign-in, for public GitHub repositories.",
    "responsibility_source": "docstring",
@@ -6267,9 +6287,15 @@
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
-    "commits": 4,
+    "commits": 5,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "c308cf7",
+      "what": "Add vibe serve: hosted multi-user site with Google sign-in",
+      "why": "A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar"
+     },
      {
       "date": "2026-11-29",
       "hash": "6f5b092",
