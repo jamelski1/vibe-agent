@@ -22,5 +22,7 @@ services:
         sync: false
       - key: VIBE_HOSTED_ALLOWED_GITHUB_LOGINS
         sync: false
+      - key: DATABASE_URL
+        sync: false
       - key: VIBE_HOSTED_SECRET
         generateValue: true

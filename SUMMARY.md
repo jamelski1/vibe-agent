@@ -33,9 +33,10 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 53 tests offline: the 2 existing Meta-Harness tests and 51 new ones
+`python -m pytest -q` runs 62 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
+Meta-Harness tests and 60 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 11 for the hosted site, 6 for its API and MCP endpoint, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 11 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -171,7 +172,8 @@ State of it:
 - **No abuse controls beyond basics.** Ten repositories per user, a 300 MB clone limit and a
   three-minute fetch limit, but no rate limiting, and parsing a hostile repository can still use
   a lot of CPU. An email allow-list is available and worth using at first.
-- **One server, one disk.** SQLite and local clones mean it does not scale across machines.
+- **One server.** Clones are local and background work runs in the server process, so it does not
+  scale across machines even with Postgres.
 
 ## API and MCP server
 
@@ -194,7 +196,41 @@ State of it:
 - **API keys, not the MCP OAuth flow.** A client must be able to send a custom `Authorization`
   header. Clients that only support MCP's own OAuth sign-in cannot connect.
 - **A key has the owner's full powers.** There are no read-only keys or per-repository scopes.
-- **On Render's free plan keys vanish on restart**, with the rest of the data.
+- **Keys survive restarts only with a database.** Set `DATABASE_URL`; see Persistence below.
+
+## Persistence (Phase 1)
+
+`vibeagent/storage.py` is the hosted site's storage layer: one `Store` with every query, over a
+SQLite backend (the default, standard library only) or a Postgres backend chosen by setting
+`DATABASE_URL` (needs `psycopg`, installed by the Docker image and the `hosted` extra only).
+Tables: `users`, `repos`, `api_keys`, `maps`. Sessions are signed cookies and preferences live in
+the browser, so neither has a table.
+
+`maps` holds, per repository, the `.vibe/` files of its finished map, the commit they were built
+from, and a status summary. When a clone is missing, the files are written back to disk from the
+database and served from there, so after a restart on an empty disk a repository is still listed
+as ready and still answers in the page, the REST API and MCP. A refresh re-clones and replaces
+the stored map. Fetches interrupted by a restart are put back to their stored map, or marked
+failed if they never had one.
+
+Verified: the store's tests and the restart scenario pass on SQLite, on a stand-in for the
+Postgres driver, and on a real Postgres 16 server run locally for the purpose. Not verified: a
+managed Postgres such as Render's, and behaviour over a TLS connection.
+
+Left for Phase 2:
+
+- **GitHub tokens are still memory only.** After a restart the repository and branch dropdowns
+  use GitHub's public, rate-limited listing until the person signs in again.
+- **One map per repository.** The latest map replaces the previous one; maps are not kept per
+  commit, so there is no history or comparison between commits.
+- **One database connection, no pool.** Queries are serialised through a single connection that
+  is re-opened if it drops. Fine for a few users, a bottleneck beyond that.
+- **No migration tooling.** Tables are created if missing; changing an existing Postgres table
+  later will need a migration step that does not exist yet. There is also no tool to copy a
+  SQLite database into Postgres.
+- **Maps are stored as plain text**, uncompressed, up to 30 MB each.
+- **Rate limits and sync bookkeeping are in memory**, so they reset on restart and are per process.
+- **Clones are not kept**, by design: the first refresh after a restart is a full clone.
 
 ## What is still a stub
 

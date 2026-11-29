@@ -6,7 +6,7 @@ WORKDIR /app
 COPY pyproject.toml README.md LICENSE ./
 COPY vibeagent ./vibeagent
 COPY metaharness ./metaharness
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir ".[hosted]"
 RUN useradd --create-home vibe && mkdir /data
 ENV VIBE_HOSTED_DATA=/data
 EXPOSE 8080

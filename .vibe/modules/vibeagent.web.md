@@ -46,15 +46,17 @@ Local web interface: point vibe at a repository, build its map, and browse the r
 
 ## Used by
 
-- `vibeagent.api` — uses `ApiError`, `duplicates`, `find`, `module`, `modules`, `status`
+- `vibeagent.api` — uses `ApiError`, `duplicates`, `find`, `module`, `modules`
 - `vibeagent.cli` — uses `main`
 - `vibeagent.hosted` — uses `ApiError`, `BACKGROUND`, `PAGE`, `duplicates`, `find`, `module`, `modules`, `status`
+- `vibeagent.storage` — uses `ApiError`
 
 ## Tested by
 
 - `tests.test_vibe_automation` — uses `ApiError`, `change_settings`, `settings`
 - `tests.test_vibe_ci` — uses `change_settings`, `settings`
 - `tests.test_vibe_hosted` — uses `ApiError`
+- `tests.test_vibe_storage` — uses `ApiError`
 - `tests.test_vibe_watch` — uses `ApiError`, `_watchers`, `set_watching`, `status`, `stop_watchers`
 - `tests.test_vibe_web` — uses `make_server`
 

@@ -112,7 +112,8 @@ Then set these and start it:
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | From the GitHub OAuth App. Same care with the secret. |
 | `VIBE_HOSTED_URL` | The site's public address, e.g. `https://vibe.example.com`. |
 | `VIBE_HOSTED_SECRET` | A random string of at least 32 characters; signs session cookies. |
-| `VIBE_HOSTED_DATA` | Folder for the database and clones (default `./hosted-data`). Must persist. |
+| `DATABASE_URL` | Optional Postgres connection string. When set, accounts, repositories, API keys and maps are stored in Postgres and survive restarts. When unset, a SQLite file in the data folder is used. Never printed. |
+| `VIBE_HOSTED_DATA` | Folder for clones, and for the SQLite file when `DATABASE_URL` is unset (default `./hosted-data`). |
 | `VIBE_HOSTED_ALLOWED_EMAILS` | Optional comma-separated list; if set, only these accounts may sign in. |
 | `VIBE_HOSTED_ALLOWED_GITHUB_LOGINS` | Optional comma-separated GitHub logins. If set, only these may sign in with GitHub; if empty, GitHub sign-in uses the allowed-emails rule with the account's verified email. |
 | `VIBE_HOSTED_REFRESH_MINUTES` | How often to look for new commits on tracked branches (default 30; 0 = never). |
@@ -122,10 +123,20 @@ Then set these and start it:
 python -m vibeagent serve        # or: docker build -t vibe . && docker run -p 8080:8080 --env-file .env -v vibe-data:/data vibe
 ```
 
+#### Keeping data across restarts
+
+On a host with no persistent disk (Render's free plan, for one), set `DATABASE_URL` to a Postgres
+database. Everything the site needs to remember then lives there: accounts, tracked repositories,
+API keys, and each repository's finished map. Clones are still throwaway. After a restart a
+tracked repository is listed as ready straight away and its map is served from the database; the
+repository is cloned again only when it is next refreshed. The Docker image installs the Postgres
+driver (`psycopg`); for a manual install use `pip install ".[hosted]"`. At start-up the server
+prints `storage backend: postgres` or `storage backend: sqlite`.
+
 It serves plain HTTP and expects the host to put HTTPS in front of it, as hosting platforms do.
 `render.yaml` describes the service for Render's free plan (Docker, a health check at `/healthz`).
-The free plan has no persistent disk, so accounts and repository lists are lost whenever the
-service restarts; a paid plan with a disk mounted at `/data` keeps them.
+The free plan has no persistent disk, so set `DATABASE_URL` there to keep accounts, repositories,
+keys and maps across restarts; without it they are lost whenever the service restarts.
 Session cookies are marked Secure when `VIBE_HOSTED_URL` starts with `https://`.
 
 ### API and MCP server
@@ -162,7 +173,9 @@ the same Markdown that `vibe` writes into a repository's `.vibe/` folder.
 `SUMMARY.md` describes what is built, what is still a stub, and how to run the evaluation.
 `PLAN.md` is the design. This repository is mapped with its own tool; see `.vibe/`.
 
-Python standard library only. Python modules only, for now.
+Python standard library only, with one exception: the hosted site needs `psycopg` when it is
+pointed at Postgres. The `vibe` command and the local web page never need it. Python modules only,
+for now.
 
 Licensed under the MIT License; see `LICENSE`. The web page's background photo
 (`vibeagent/background.webp`) is by Mike Wilson, from Unsplash

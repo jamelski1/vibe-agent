@@ -36,10 +36,10 @@ import threading
 import time
 from pathlib import Path
 
-from . import __version__, layer, web
+from . import __version__, layer, storage, web
 
 KEY_PREFIX = "vibe_"
-MAX_KEYS = 5
+MAX_KEYS = storage.MAX_KEYS
 RATE_LIMIT = 120          # requests per key per minute
 MODERN = "2026-07-28"
 LEGACY = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -105,7 +105,7 @@ def _ready(site: Site, user: dict, repo_id) -> tuple[dict, str]:
     if row["status"] != "ready":
         detail = f" It failed: {row['error']}" if row["status"] == "failed" else " It is still being fetched; try again shortly."
         raise web.ApiError("This repository has no map yet." + detail, 409)
-    return row, str(site.store.clone_dir(row["id"]))
+    return row, str(site.store.map_dir(row["id"]))
 
 
 def _public(row: dict) -> dict:
@@ -145,7 +145,7 @@ def repo_status(site: Site, user: dict, repo_id) -> dict:
         raise web.ApiError("No such repository.", 404)
     out = _public(row)
     if row["status"] == "ready":
-        st = web.status(str(site.store.clone_dir(row["id"])))
+        st = site.store.map_summary(row["id"])
         out.update({k: st[k] for k in ("modules", "source_modules", "functions", "duplicates", "drift", "notes") if k in st})
     return out
 

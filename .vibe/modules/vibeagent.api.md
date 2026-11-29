@@ -42,7 +42,8 @@ Programmatic access to the hosted site: API keys, the versioned REST API, and an
 
 - `vibeagent` — uses `__version__`
 - `vibeagent.layer` — uses `VIBE`, `_read`
-- `vibeagent.web` — uses `ApiError`, `duplicates`, `find`, `module`, `modules`, `status`
+- `vibeagent.storage` — uses `MAX_KEYS`
+- `vibeagent.web` — uses `ApiError`, `duplicates`, `find`, `module`, `modules`
 - external: `__future__`, `hashlib`, `json`, `pathlib`, `re`, `secrets`, `threading`, `time`
 
 ## Used by
@@ -52,6 +53,7 @@ Programmatic access to the hosted site: API keys, the versioned REST API, and an
 ## Tested by
 
 - `tests.test_vibe_api` — uses `MAX_KEYS`, `RATE_LIMIT`, `RateLimiter`, `hash_key`
+- `tests.test_vibe_storage`
 
 ## Change history
 

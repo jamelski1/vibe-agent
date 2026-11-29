@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 anthropic = ["anthropic>=0.100"]
+hosted = ["psycopg[binary]>=3.1"]   # only for `vibe serve` with DATABASE_URL (Postgres)
 
 [project.scripts]
 mh = "metaharness.cli:main"

@@ -12,7 +12,12 @@ Configuration comes from the environment:
     VIBE_HOSTED_URL       public address of the site, e.g. https://vibe.example.com
                           (its /auth/callback must be an authorised redirect URI of the client)
     VIBE_HOSTED_SECRET    long random string; signs session cookies
-    VIBE_HOSTED_DATA      folder for the database and the clones (default ./hosted-data)
+    VIBE_HOSTED_DATA      folder for the clones, and for the SQLite file when that is the database
+                          (default ./hosted-data)
+    DATABASE_URL          optional Postgres connection string. When set, accounts, repositories,
+                          API keys and maps are kept in Postgres and survive restarts on hosts
+                          with no persistent disk; when unset, a SQLite file in the data folder
+                          is used. The value is never printed.
     VIBE_HOSTED_ALLOWED_EMAILS   optional comma-separated list; if set, only these may sign in
     VIBE_HOSTED_ALLOWED_GITHUB_LOGINS   optional comma-separated GitHub logins. If set, it alone
                           decides who may sign in with GitHub; if empty, GitHub sign-in falls
@@ -42,7 +47,6 @@ import os
 import re
 import secrets
 import shutil
-import sqlite3
 import subprocess
 import threading
 import time
@@ -53,12 +57,12 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import __version__, api, evalkit, layer, watch, web
+from . import __version__, api, evalkit, layer, storage, watch, web
 
 GITHUB_URL = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:/tree/(.+?))?/?")
 BRANCH = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]{0,199}")
 SESSION_DAYS = 14
-MAX_REPOS_PER_USER = 10
+MAX_REPOS_PER_USER = storage.MAX_REPOS_PER_USER
 MAX_CLONE_BYTES = 300 * 1024 * 1024
 CLONE_TIMEOUT = 180
 MAX_BODY = 64 * 1024
@@ -74,6 +78,7 @@ class Config:
         self.base_url = env.get("VIBE_HOSTED_URL", "").rstrip("/")
         self.secret = env.get("VIBE_HOSTED_SECRET", "")
         self.data = Path(env.get("VIBE_HOSTED_DATA", "hosted-data")).resolve()
+        self.database_url = env.get("DATABASE_URL", "").strip()
         self.allowed = {e.strip().lower() for e in env.get("VIBE_HOSTED_ALLOWED_EMAILS", "").split(",") if e.strip()}
         self.allowed_logins = {x.strip().lower() for x in env.get("VIBE_HOSTED_ALLOWED_GITHUB_LOGINS", "").split(",")
                                if x.strip()}
@@ -103,6 +108,8 @@ class Config:
                              ("GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", self.gh_client_id, self.gh_client_secret)):
             if bool(av) != bool(bv):
                 out.append(f"{a} and {b} must be set together")
+        if self.database_url and storage.check_database_url(self.database_url):
+            out.append(storage.check_database_url(self.database_url))
         if not self.providers():
             out.append("no sign-in provider is configured: set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, "
                        "or GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET")
@@ -141,147 +148,7 @@ def csrf_token(secret: str, user_id: int) -> str:
 
 # ----------------------------------------------------------------------- storage
 
-class Store:
-    """Users and their repositories, in one SQLite file. A connection per call keeps it thread-safe."""
-
-    def __init__(self, data: Path):
-        self.data = data
-        data.mkdir(parents=True, exist_ok=True)
-        with self._db() as db:
-            db.executescript(
-                "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, google_sub TEXT UNIQUE NOT NULL,"
-                " email TEXT NOT NULL, name TEXT NOT NULL, created REAL NOT NULL);"
-                "CREATE TABLE IF NOT EXISTS repos (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL,"
-                " url TEXT NOT NULL, name TEXT NOT NULL, status TEXT NOT NULL, error TEXT NOT NULL DEFAULT '',"
-                " updated REAL NOT NULL, branch TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '',"
-                " UNIQUE(user_id, url, branch));")
-            db.execute("CREATE TABLE IF NOT EXISTS api_keys (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL,"
-                       " name TEXT NOT NULL, prefix TEXT NOT NULL, hash TEXT UNIQUE NOT NULL, created REAL NOT NULL,"
-                       " last_used REAL NOT NULL DEFAULT 0)")
-            have = {r["name"] for r in db.execute("PRAGMA table_info(users)")}
-            for col in ("provider TEXT NOT NULL DEFAULT 'google'", "login TEXT NOT NULL DEFAULT ''"):
-                if col.split()[0] not in have:  # database from before GitHub sign-in existed
-                    db.execute(f"ALTER TABLE users ADD COLUMN {col}")
-            if "branch" not in {r["name"] for r in db.execute("PRAGMA table_info(repos)")}:
-                # database from before branches existed: rebuild the table with the new columns and key
-                db.executescript(
-                    "ALTER TABLE repos RENAME TO repos_old;"
-                    "CREATE TABLE repos (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, url TEXT NOT NULL,"
-                    " name TEXT NOT NULL, status TEXT NOT NULL, error TEXT NOT NULL DEFAULT '', updated REAL NOT NULL,"
-                    " branch TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '', UNIQUE(user_id, url, branch));"
-                    "INSERT INTO repos (id, user_id, url, name, status, error, updated)"
-                    " SELECT id, user_id, url, name, status, error, updated FROM repos_old;"
-                    "DROP TABLE repos_old;")
-
-    def _db(self) -> sqlite3.Connection:
-        db = sqlite3.connect(self.data / "vibe.sqlite3", timeout=30)
-        db.row_factory = sqlite3.Row
-        return db
-
-    def upsert_user(self, sub: str, email: str, name: str, provider: str = "google", login: str = "") -> int:
-        """Create or refresh an account. `sub` is the provider's stable id for the person (the column is
-        named for Google, the first provider; GitHub accounts are stored as "github:<id>")."""
-        with self._db() as db:
-            db.execute("INSERT INTO users (google_sub, email, name, created, provider, login) VALUES (?, ?, ?, ?, ?, ?) "
-                       "ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name, "
-                       "login = excluded.login", (sub, email, name, time.time(), provider, login))
-            return db.execute("SELECT id FROM users WHERE google_sub = ?", (sub,)).fetchone()["id"]
-
-    def user(self, user_id: int) -> dict | None:
-        with self._db() as db:
-            row = db.execute("SELECT id, email, name, provider, login, created FROM users WHERE id = ?",
-                             (user_id,)).fetchone()
-        return dict(row) if row else None
-
-    def delete_user(self, user_id: int) -> list[int]:
-        """Remove an account and its repository records. Returns the repository ids, so clones can go too."""
-        with self._db() as db:
-            ids = [r["id"] for r in db.execute("SELECT id FROM repos WHERE user_id = ?", (user_id,))]
-            db.execute("DELETE FROM repos WHERE user_id = ?", (user_id,))
-            db.execute("DELETE FROM api_keys WHERE user_id = ?", (user_id,))
-            db.execute("DELETE FROM users WHERE id = ?", (user_id,))
-        return ids
-
-    def keys(self, user_id: int) -> list[dict]:
-        """A user's API keys, without anything that could be used to authenticate."""
-        with self._db() as db:
-            return [dict(r) for r in db.execute("SELECT id, name, prefix, created, last_used FROM api_keys "
-                                                "WHERE user_id = ? ORDER BY id", (user_id,))]
-
-    def create_key(self, user_id: int, name: str, prefix: str, digest: str) -> int:
-        with self._db() as db:
-            if db.execute("SELECT COUNT(*) FROM api_keys WHERE user_id = ?", (user_id,)).fetchone()[0] >= api.MAX_KEYS:
-                raise web.ApiError(f"You can have up to {api.MAX_KEYS} API keys. Revoke one first.")
-            return db.execute("INSERT INTO api_keys (user_id, name, prefix, hash, created) VALUES (?, ?, ?, ?, ?)",
-                              (user_id, name, prefix, digest, time.time())).lastrowid
-
-    def revoke_key(self, user_id: int, key_id) -> None:
-        try:
-            kid = int(key_id)
-        except (TypeError, ValueError):
-            raise web.ApiError("No such API key.", 404) from None
-        with self._db() as db:
-            if not db.execute("DELETE FROM api_keys WHERE id = ? AND user_id = ?", (kid, user_id)).rowcount:
-                raise web.ApiError("No such API key.", 404)
-
-    def key_owner(self, digest: str) -> tuple[int, dict] | None:
-        """(key id, user) for the hash of a presented key, recording that it was used."""
-        with self._db() as db:
-            row = db.execute("SELECT id, user_id FROM api_keys WHERE hash = ?", (digest,)).fetchone()
-            if row is None:
-                return None
-            db.execute("UPDATE api_keys SET last_used = ? WHERE id = ?", (time.time(), row["id"]))
-        user = self.user(row["user_id"])
-        return (row["id"], user) if user else None
-
-    def repos(self, user_id: int) -> list[dict]:
-        with self._db() as db:
-            rows = db.execute("SELECT id, url, name, branch, head, status, error, updated FROM repos "
-                              "WHERE user_id = ? ORDER BY name, branch", (user_id,)).fetchall()
-        return [dict(r) for r in rows]
-
-    def repo(self, user_id: int, repo_id) -> dict | None:
-        """One repository, only if it belongs to this user."""
-        try:
-            rid = int(repo_id)
-        except (TypeError, ValueError):
-            return None
-        with self._db() as db:
-            row = db.execute("SELECT id, url, name, branch, head, status, error FROM repos WHERE id = ? AND user_id = ?",
-                             (rid, user_id)).fetchone()
-        return dict(row) if row else None
-
-    def ready(self) -> list[dict]:
-        """Every repository that currently has a map, across all users (for the refresh timer)."""
-        with self._db() as db:
-            return [dict(r) for r in db.execute("SELECT id, url, branch FROM repos WHERE status = 'ready'")]
-
-    def set_head(self, repo_id: int, head: str) -> None:
-        with self._db() as db:
-            db.execute("UPDATE repos SET head = ? WHERE id = ?", (head, repo_id))
-
-    def add_repo(self, user_id: int, url: str, name: str, branch: str = "") -> int:
-        with self._db() as db:
-            if db.execute("SELECT COUNT(*) FROM repos WHERE user_id = ?", (user_id,)).fetchone()[0] >= MAX_REPOS_PER_USER:
-                raise web.ApiError(f"You can add up to {MAX_REPOS_PER_USER} repositories. Remove one first.")
-            try:
-                cur = db.execute("INSERT INTO repos (user_id, url, name, branch, status, updated) "
-                                 "VALUES (?, ?, ?, ?, 'queued', ?)", (user_id, url, name, branch, time.time()))
-            except sqlite3.IntegrityError:
-                raise web.ApiError("You have already added that repository" + (" and branch." if branch else ".")) from None
-            return cur.lastrowid
-
-    def set_status(self, repo_id: int, status: str, error: str = "") -> None:
-        with self._db() as db:
-            db.execute("UPDATE repos SET status = ?, error = ?, updated = ? WHERE id = ?",
-                       (status, error[:500], time.time(), repo_id))
-
-    def remove_repo(self, repo_id: int) -> None:
-        with self._db() as db:
-            db.execute("DELETE FROM repos WHERE id = ?", (repo_id,))
-
-    def clone_dir(self, repo_id: int) -> Path:
-        return self.data / "repos" / str(int(repo_id))
+Store = storage.Store   # the storage layer lives in storage.py; SQLite by default, Postgres when DATABASE_URL is set
 
 
 # ------------------------------------------------------------------ repositories
@@ -358,7 +225,10 @@ def sync_repo(store: Store, repo_id: int, url: str, branch: str = "") -> None:
         with watch.LOCK:
             layer.build(dest, incremental=state is not None and state.get("schema") == layer.SCHEMA)
         on = branch or _git(["rev-parse", "--abbrev-ref", "HEAD"], dest)[1] or "default branch"
-        store.set_head(repo_id, f"{on} @ {_git(['rev-parse', '--short', 'HEAD'], dest)[1]}")
+        commit = _git(["rev-parse", "HEAD"], dest)[1]
+        summary = {k: v for k, v in web.status(str(dest)).items() if k not in ("repo", "name", "watching", "runs")}
+        store.save_map(repo_id, commit, summary)   # from here on the map no longer depends on the clone
+        store.set_head(repo_id, f"{on} @ {commit[:7]}")
         store.set_status(repo_id, "ready")
     except Exception as e:  # recorded for the user; one bad repository must not take the server down
         store.set_status(repo_id, "failed", str(e) if isinstance(e, RuntimeError) else f"{type(e).__name__}: {e}")
@@ -370,14 +240,17 @@ def sync_repo(store: Store, repo_id: int, url: str, branch: str = "") -> None:
 def refresh_changed(store: Store) -> list[int]:
     """Re-fetch every ready repository whose tracked branch has new commits. Returns the ids refreshed.
 
-    One cheap `git ls-remote` per repository decides whether anything needs doing.
+    One cheap `git ls-remote` per repository decides whether anything needs doing. It is compared
+    with the commit the stored map was built from, so this works whether or not a clone exists.
     """
     refreshed = []
     for row in store.ready():
-        dest = store.clone_dir(row["id"])
-        ok, remote = _git(["ls-remote", "origin", row["branch"] or "HEAD"], dest)
-        local = _git(["rev-parse", "HEAD"], dest)[1]
-        if ok and remote and local and remote.split()[0] != local:
+        want = f"refs/heads/{row['branch']}" if row["branch"] else "HEAD"
+        ok, out = _git(["ls-remote", "--", row["url"], row["branch"] or "HEAD"])
+        lines = [line.split() for line in out.splitlines() if len(line.split()) == 2] if ok else []
+        remote = next((sha for sha, ref in lines if ref == want), lines[0][0] if lines else "")
+        local = store.map_commit(row["id"])
+        if remote and local and remote != local:
             sync_repo(store, row["id"], row["url"], row["branch"])
             refreshed.append(row["id"])
     return refreshed
@@ -480,13 +353,14 @@ def github_branches(cfg: Config, full_name: str, token: str = "") -> list[str]:
 
 # ------------------------------------------------------------------------ server
 
-VIEWS = {"/api/status": lambda p, q: web.status(p), "/api/modules": lambda p, q: web.modules(p),
+VIEWS = {"/api/status": None, "/api/modules": lambda p, q: web.modules(p),   # status comes from the stored summary
          "/api/module": lambda p, q: web.module(p, q("name")), "/api/find": lambda p, q: web.find(p, q("q")),
          "/api/duplicates": lambda p, q: web.duplicates(p)}
 
 
 def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
-    store = Store(cfg.data)
+    store = Store(cfg.data, cfg.database_url)
+    store.recover_interrupted()
     secure = cfg.base_url.startswith("https://")
     gh_tokens: dict[int, str] = {}   # user id -> GitHub token; memory only, gone on restart
     limiter = api.RateLimiter()
@@ -616,7 +490,7 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                 raise web.ApiError("No such repository.", 404)
             if row["status"] != "ready":
                 raise web.ApiError("This repository is not ready yet.", 409)
-            return row, store.clone_dir(row["id"])
+            return row, store.map_dir(row["id"])   # the clone, or the stored map written back to disk
 
         def _run(self, fn) -> None:
             try:
@@ -694,10 +568,10 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                 if user:
                     def view():
                         row, path = self._clone(user, q("repo"))
-                        out = VIEWS[url.path](str(path), q)
-                        if url.path == "/api/status":  # never tell the browser where clones live on the server
-                            out.update(repo=str(row["id"]), name=row["name"], head=row["head"], watching=False, runs=[])
-                        return out
+                        if url.path == "/api/status":   # recorded when the map was built; no server paths in it
+                            return {**store.map_summary(row["id"]), "repo": str(row["id"]), "name": row["name"],
+                                    "head": row["head"], "watching": False, "runs": []}
+                        return VIEWS[url.path](str(path), q)
                     self._run(view)
             elif url.path == "/api/keys":
                 user = self._api_user()
@@ -791,7 +665,11 @@ def main() -> int:
     if problems:
         raise SystemExit("vibe serve is not configured:\n  " + "\n  ".join(problems)
                          + "\nSee the 'Hosted version' section of README.md.")
-    server = make_server(cfg)
+    try:
+        server = make_server(cfg)
+    except storage.StorageError as e:
+        raise SystemExit(f"vibe serve could not open its storage: {e}") from None
+    print(f"storage backend: {server.store.backend}", flush=True)
     print(f"vibe hosted is listening on port {server.server_address[1]} for {cfg.base_url}")
     try:
         server.serve_forever()
