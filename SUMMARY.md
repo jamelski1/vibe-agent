@@ -33,8 +33,9 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 21 tests offline: the 2 existing Meta-Harness tests and 19 new ones
-(7 for the map, 5 for the function index and duplicates, 4 for the web interface, 3 for the
+`python -m pytest -q` runs 26 tests offline: the 2 existing Meta-Harness tests and 24 new ones
+(7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
+automatic maintenance, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -101,7 +102,19 @@ dependency. It answers only on the local machine (loopback address, host-name ch
 token), because it writes into whatever folder it is pointed at.
 
 Not in it yet: editing a module's Responsibility or Notes from the page, running the evaluation,
-and watching a repository for changes (the page re-checks when asked).
+and anything that outlives the server (auto-maintenance stops when `vibe web` stops).
+
+## Automatic maintenance
+
+`vibe watch <repo> [<repo> ...]` stays running and keeps each map current. Every few seconds
+(`--interval`, default 5) it compares the name, size and modification time of each mapped file
+and the git HEAD with what it saw last. When something changed and has then been still for two
+seconds, it runs the same incremental update as `vibe update` and prints what it found.
+`--every MINUTES` also runs it on a timer whether or not a change was seen. It runs once at
+start, skips repositories that have no map, and keeps going if a run fails.
+
+The web page has the same thing as an **Auto-maintenance** switch per repository, which runs in
+the background while `vibe web` is running and shows the last automatic run.
 
 ## What is still a stub
 
@@ -119,4 +132,8 @@ and watching a repository for changes (the page re-checks when asked).
   documented" until a person or agent writes the line. Nothing drafts it automatically.
 - **Renames are not followed.** A moved file starts a fresh change history.
 - **A module is one file.** There is no grouping into higher-level components or layers.
-- **Nothing enforces freshness.** `vibe check` exists, but no pre-commit hook or CI job runs it.
+- **Automatic maintenance needs a running process.** `vibe watch` and the web page's
+  auto-maintenance keep the map current only while they are running. Nothing starts them at
+  login, and there is no git hook or CI job that runs `vibe check`.
+- **Watching is by polling.** Changes are picked up a few seconds late, and every poll lists and
+  stats the repo's Python files, which is untested on very large repositories.

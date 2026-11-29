@@ -25,6 +25,7 @@ Provenance from git: for each file, what changed, when, and why.
 ## Used by
 
 - `vibeagent.layer` — uses `head`, `is_ancestor`, `log`, `provenance`
+- `vibeagent.watch` — uses `head`
 - `vibeagent.web` — uses `head`
 
 ## Tested by

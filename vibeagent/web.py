@@ -17,11 +17,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import __version__, functions, history, layer, scan
+from . import __version__, functions, history, layer, scan, watch
 
 PAGE = Path(__file__).with_name("web.html")
 LOOPBACK = {"127.0.0.1", "localhost", "[::1]"}
-_write_lock = threading.Lock()  # one map build at a time
+_watchers: dict[str, tuple[watch.Watcher, threading.Event]] = {}  # repo path -> background watcher
 
 
 class ApiError(Exception):
@@ -57,6 +57,9 @@ def status(path: str) -> dict:
     out = {"repo": str(repo), "name": repo.name, "git": history.head(repo) is not None,
            "python_files": len(scan.list_sources(repo, layer._exclude(repo))),
            "has_map": False, "outdated_map": state is not None and state.get("schema") != layer.SCHEMA}
+    w = _watchers.get(str(repo))
+    out["watching"] = w is not None
+    out["runs"] = w[0].runs[-5:] if w else []
     if state is None or out["outdated_map"]:
         return out
     res = layer.check(repo)
@@ -74,12 +77,32 @@ def status(path: str) -> dict:
 def build(path: str, incremental: bool) -> dict:
     """Generate (or update) the map and return the build report."""
     repo = _repo(path)
-    with _write_lock:
+    with watch.LOCK:
         try:
             rep = layer.build(repo, incremental=incremental)
         except SystemExit as e:  # layer reports "no map yet" this way for the CLI
             raise ApiError(str(e), 409) from None
     return rep
+
+
+def set_watching(path: str, on: bool) -> dict:
+    """Switch background auto-maintenance for a repository on or off."""
+    repo = _repo(path)
+    key = str(repo)
+    if on and key not in _watchers:
+        _state(repo)  # refuse to watch a repository that has no map yet
+        stop = threading.Event()
+        w = watch.Watcher(repo)
+        threading.Thread(target=w.run, args=(stop,), daemon=True).start()
+        _watchers[key] = (w, stop)
+    elif not on and key in _watchers:
+        _watchers.pop(key)[1].set()
+    return {"watching": key in _watchers}
+
+
+def stop_watchers() -> None:
+    for key in list(_watchers):
+        _watchers.pop(key)[1].set()
 
 
 def modules(path: str) -> dict:
@@ -163,7 +186,8 @@ GET = {"/api/status": lambda q: status(q("repo")),
        "/api/duplicates": lambda q: duplicates(q("repo")),
        "/api/browse": lambda q: browse(q("path"))}
 POST = {"/api/init": lambda b: build(b.get("repo", ""), incremental=False),
-        "/api/update": lambda b: build(b.get("repo", ""), incremental=True)}
+        "/api/update": lambda b: build(b.get("repo", ""), incremental=True),
+        "/api/watch": lambda b: set_watching(b.get("repo", ""), bool(b.get("on")))}
 
 
 # ----------------------------------------------------------------------- server
@@ -255,5 +279,6 @@ def main(repo: str = "", port: int = 8765, open_browser: bool = True) -> int:
     except KeyboardInterrupt:
         print("\nstopped.")
     finally:
+        stop_watchers()
         server.server_close()
     return 0

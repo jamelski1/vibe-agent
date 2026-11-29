@@ -64,7 +64,7 @@ def test_point_at_a_repo_generate_and_browse(server, tmp_path):
 
     _, st = call(server, "/api/status", repo=str(repo))
     assert st == {"repo": str(repo.resolve()), "name": "shop", "git": True, "python_files": 12,
-                  "has_map": False, "outdated_map": False}
+                  "has_map": False, "outdated_map": False, "watching": False, "runs": []}
     assert call(server, "/api/modules", repo=str(repo))[0] == 409      # nothing to show before a map exists
     assert call(server, "/api/update", body={"repo": str(repo)})[0] == 409
 

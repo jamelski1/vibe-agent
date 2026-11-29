@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "98a10ba8ae64aeba1039938a889049d88e6acd3e",
+ "head": "f6b9d85b804041d80fcaaaf386c642ae91950c89",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2365,6 +2365,163 @@
    "sha": "e568e0e720918d33",
    "summary": "Offline tests for the architecture map: generate, update incrementally, detect drift."
   },
+  "tests.test_vibe_watch": {
+   "depends_on": {
+    "vibeagent.evalkit": [
+     "_GIT_ID",
+     "build_workspace"
+    ],
+    "vibeagent.layer": [
+     "build",
+     "check",
+     "load_state"
+    ],
+    "vibeagent.watch": [
+     "Watcher"
+    ],
+    "vibeagent.web": [
+     "ApiError",
+     "_watchers",
+     "set_watching",
+     "status",
+     "stop_watchers"
+    ]
+   },
+   "external": [
+    "json",
+    "os",
+    "pathlib",
+    "pytest",
+    "subprocess",
+    "threading",
+    "time"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 19,
+     "name": "repo",
+     "shape": "08214a8a316ba337",
+     "signature": "repo(tmp_path)",
+     "size": 22,
+     "sketch": "022a5df7061c4fce0923b0ce0d53b843140a2c6a1d32f2d72567da322baa10df2d9259a831021cde356ef411468820b54d016ab4c798ed98d70c228ce3fca4d0e5959f6ce688e3a6"
+    },
+    {
+     "doc": "",
+     "line": 25,
+     "name": "touch_edit",
+     "shape": "e37f0ed0e9c15f54",
+     "signature": "touch_edit(repo, rel, old, new)",
+     "size": 47,
+     "sketch": "014b6e7701e96e950c5627f40cdbb44d107336ab1aee5ed326a686d028a6d9df2969a02f2cc9d34131cb2dd239256ea83d3fb66b40dacb2e470df5dc4b1551754c9dfa8f50ebcd785ff6b0177f23b3558f1969e992a3644b937e26da96cb582ba83f2e0ca8ab8953b049d606b2abb138b57eb2dcba7d2175bb11651bbc7117bf"
+    },
+    {
+     "doc": "",
+     "line": 32,
+     "name": "test_runs_once_at_start_then_only_after_a_change_settles",
+     "shape": "ae26bc6065d9b104",
+     "signature": "test_runs_once_at_start_then_only_after_a_change_settles(repo)",
+     "size": 179,
+     "sketch": "0165d13905eeb3aa067fcd280807081210de9f9d10f670bd167d8351171f6bd6174a2ed51b4ef3571e0bea8d1f18802b20a8eb8d236b61cd24d71360277d62b42805779d2a6c1dcf2b3943072d5c7a602d7d005d2e057c6633bc34e235632c273a8f5c093afa41ed3c59f58b40f08ef443c6b037489dbb4b492f89394a3316f0"
+    },
+    {
+     "doc": "",
+     "line": 53,
+     "name": "test_a_new_commit_counts_as_a_change",
+     "shape": "55c20d450a664bad",
+     "signature": "test_a_new_commit_counts_as_a_change(repo)",
+     "size": 97,
+     "sketch": "05783c64063012570711fb0b0abfdd1f0dbf2add0ea773a113826cd91a415c061e709c0e1f23ea7c23aed7062516681b2591e2d32945c4b22b0ed69b331712f4343b50eb397e2b013c36979e3f7568de40f08ef441a545ee44d82be9474d94204b2362984e5914724f43464052d207ef553061f2568df4bb5841f6e35adf5549"
+    },
+    {
+     "doc": "",
+     "line": 64,
+     "name": "test_scheduled_runs_and_failures_do_not_stop_the_watcher",
+     "shape": "983d183bbc872026",
+     "signature": "test_scheduled_runs_and_failures_do_not_stop_the_watcher(repo, tmp_path)",
+     "size": 100,
+     "sketch": "0092b21b03e18383056a6855075d99e40abfdd1f0c33da5d0d53b8430ea773a1140a2c6a16cdce0e19d392521b92932b1dca641f20a8eb8d236b61cd2805779d2828a61d2e45e64c2ea783413002d2bb33a22698349414103518eb5335632c2735638a4844d82be9470df5dc47f5f1bb4a3316f04c3127504c923eac503d13f6"
+    },
+    {
+     "doc": "",
+     "line": 80,
+     "name": "test_auto_maintenance_through_the_web_api",
+     "shape": "14b7f5fb40f3abe3",
+     "signature": "test_auto_maintenance_through_the_web_api(repo, tmp_path)",
+     "size": 140,
+     "sketch": "0217f42e026d117208a096f408d5d94a09db9f9709eaf84e0b8f43100e42e23d1321972216da060a1aaa89f51ce458091f9d52f51fccf8f41fd9ab62284c6a08293573612b32ceae2baf87072bf54f1d2bf9b03f31f0e7e8327779a1388cfe033cec954f414a338745d726a24790b28c49014fe849d75bc74c1a020a4cf9cc1d"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK_DIR",
+     "signature": "TASK_DIR"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TASK",
+     "signature": "TASK"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "repo",
+     "signature": "repo(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "touch_edit",
+     "signature": "touch_edit(repo, rel, old, new)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_runs_once_at_start_then_only_after_a_change_settles",
+     "signature": "test_runs_once_at_start_then_only_after_a_change_settles(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_a_new_commit_counts_as_a_change",
+     "signature": "test_a_new_commit_counts_as_a_change(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_scheduled_runs_and_failures_do_not_stop_the_watcher",
+     "signature": "test_scheduled_runs_and_failures_do_not_stop_the_watcher(repo, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_auto_maintenance_through_the_web_api",
+     "signature": "test_auto_maintenance_through_the_web_api(repo, tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 98,
+   "name": "tests.test_vibe_watch",
+   "path": "tests/test_vibe_watch.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for automatic maintenance. Time is passed in, so nothing here sleeps for real.",
+   "responsibility_source": "docstring",
+   "sha": "074ffcf2d8b78c88",
+   "summary": "Offline tests for automatic maintenance. Time is passed in, so nothing here sleeps for real."
+  },
   "tests.test_vibe_web": {
    "depends_on": {
     "vibeagent.evalkit": [
@@ -2413,10 +2570,10 @@
      "doc": "",
      "line": 62,
      "name": "test_point_at_a_repo_generate_and_browse",
-     "shape": "44aebb2a138459aa",
+     "shape": "8ceb9cb2d3b48a37",
      "signature": "test_point_at_a_repo_generate_and_browse(server, tmp_path)",
-     "size": 344,
-     "sketch": "0092b21b022a5df703823d9104377396051ba8620923b0ce098b300d0fe6e05511261df7134e978d1591e9f21729d273174a2ed51825c7d618370b3c18465337196ecf371cc40ded1e0bea8d1e728df32158ee74219f1ee622cd82df2313c6e4236b61cd2567da322712642327d8bb5e28493e3d28a497a629829c662a5a318c"
+     "size": 348,
+     "sketch": "0092b21b022a5df703823d9104377396051ba8620923b0ce098b300d0fe6e05511261df7134e978d1591e9f21729d273174a2ed51825c7d618370b3c18465337196c42c0196ecf371cc40ded1e0bea8d1e728df3219f1ee622cd82df2313c6e4236b61cd2567da322712642327d8bb5e28493e3d28a497a629829c662a5a318c"
     },
     {
      "doc": "",
@@ -2523,7 +2680,7 @@
    },
    "responsibility": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib.",
    "responsibility_source": "docstring",
-   "sha": "07f4ceb203713943",
+   "sha": "88767746a15b1e3d",
    "summary": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib."
   },
   "vibeagent": {
@@ -2600,6 +2757,9 @@
      "check",
      "load_state"
     ],
+    "vibeagent.watch": [
+     "main"
+    ],
     "vibeagent.web": [
      "main"
     ]
@@ -2624,10 +2784,10 @@
      "doc": "",
      "line": 31,
      "name": "main",
-     "shape": "33017827d9e78b38",
+     "shape": "bbdab21f4d9ad899",
      "signature": "main(argv=None) -> int",
-     "size": 412,
-     "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee5207836ddc08c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e410322cba11ebbc531217fdac1699cdfb17ec00da18589ccb"
+     "size": 471,
+     "sketch": "00224b190026ff7c0076717d00b7d67801da66710223a86502d304a002dda1f0030402a7038ad643043595f805f1ad6706138bfa0659ee520746315607836ddc08c8235b08f8626e0969f08f09b3a75a0a7e002a0a992ddb0dbdbdb20dd9afb80e2dfd480efd21330fd4d0e41018ac3f10322cba11ebbc531217fdac14967d94"
     }
    ],
    "interface": [
@@ -2639,7 +2799,7 @@
     }
    ],
    "kind": "source",
-   "lines": 90,
+   "lines": 98,
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
@@ -2668,7 +2828,7 @@
    },
    "responsibility": "vibe \u2014 generate, maintain and evaluate a repository's architecture map.",
    "responsibility_source": "docstring",
-   "sha": "e67d80fc233902f2",
+   "sha": "7ee1aebc79c399c0",
    "summary": "vibe \u2014 generate, maintain and evaluate a repository's architecture map."
   },
   "vibeagent.evalkit": {
@@ -3858,6 +4018,164 @@
    "sha": "536cddb999d95343",
    "summary": "Find a repository's Python modules and extract architecture facts from each with `ast`."
   },
+  "vibeagent.watch": {
+   "depends_on": {
+    "vibeagent.history": [
+     "head"
+    ],
+    "vibeagent.layer": [
+     "_exclude",
+     "build",
+     "check"
+    ],
+    "vibeagent.scan": [
+     "list_sources"
+    ]
+   },
+   "external": [
+    "__future__",
+    "pathlib",
+    "threading",
+    "time"
+   ],
+   "functions": [
+    {
+     "doc": "`interval`: seconds between polls. `settle`: seconds a change must stay unchanged before maintenance runs, so a file is not read half-saved. `every`: also run this often, in seconds, even if no change was seen (0 turns that off).",
+     "line": 25,
+     "name": "Watcher.__init__",
+     "shape": "a37b46678a09282f",
+     "signature": "__init__(self, repo, interval: float=5.0, settle: float=2.0, every: float=0.0, say=None)",
+     "size": 64,
+     "sketch": "0d81db1b1a1f879a1b2e6a7c21a8629b2c3356d435b156e239b1677e438586ba479b90b84a05f0e14be6daf34e66f94a557ade7a5823ebcc64b776cf6c9b5b366d146d747796eb8b8252be6a843ed3738f3e22ef911b0f919413c3d89458e8c097cfd0df986ff1a0999bcc879df39e7f9e7b702da07b34a0a719138bad2154ed"
+    },
+    {
+     "doc": "",
+     "line": 37,
+     "name": "Watcher.snapshot",
+     "shape": "1b3948991ff58d64",
+     "signature": "snapshot(self) -> tuple",
+     "size": 50,
+     "sketch": "102a984d22d1499c2561877b27f5de8028a6d9df3660bf9f373ad8643789661242af1bf044d6dace480e7dc7499ca8224e2402b04fde3abe5047f0c45c56c50861a634cf649816c868d0b37a697296956a0d872c6c5597166e29befe6e953caf6fe3d6bc75c327877b9eabe5825f0c1084e3631f85daefda8df76f3591baa181"
+    },
+    {
+     "doc": "Run one incremental update and record what it did.",
+     "line": 47,
+     "name": "Watcher.maintain",
+     "shape": "226ffc45aea1ce63",
+     "signature": "maintain(self, reason: str) -> dict",
+     "size": 142,
+     "sketch": "007891fa0092b21b08271ace09eea48e0ba563da0c94c1c90ce596b00e003c1a0ef19f2b102bbfdf1175e31611df759d147a2d761a0682441a962ea31b3f49c71b7351171c16613d1f0f274420b7f51d23c7df8724b02c6c24e541812a14b2c22c7d1f972ca0920d2ca0d8a62ea53e4d2eb61e192f245d312fae213f2ff43d64"
+    },
+    {
+     "doc": "One polling step. Returns the run record if maintenance ran.",
+     "line": 66,
+     "name": "Watcher.tick",
+     "shape": "26b826de951954e1",
+     "signature": "tick(self, now: float | None=None) -> dict | None",
+     "size": 102,
+     "sketch": "001bb65901ff8f920225959e05a154fe0a2072a30c1b96380e29f22f14500ee1155a89811563f84519b4694219f53b3c1c119a091f4388f120099f7c244e2ce8323ed31635fcd75938d145833a35d3263a3a2cb83f1a24a5415a0e2842cb9c1d46d23e9b47ffcbb54a17c4314b4033d24c0151124c8d5bd54deef5604f8a61f6"
+    },
+    {
+     "doc": "",
+     "line": 82,
+     "name": "Watcher.run",
+     "shape": "7beb521251541ece",
+     "signature": "run(self, stop: threading.Event) -> None",
+     "size": 19,
+     "sketch": "0b55396c0e98c9951da366363422171d3767063b573909ab5acdb8945adbea2471766e0c82f210a891fd7068a376bb6ca49338d4d3805b70d8da9dc4"
+    },
+    {
+     "doc": "One readable log entry for a maintenance run.",
+     "line": 88,
+     "name": "describe",
+     "shape": "d6c6d9f39c11d40b",
+     "signature": "describe(repo: Path, run: dict) -> str",
+     "size": 111,
+     "sketch": "0092b21b00b7d67800bbe84408c8235b0d3cd3e611a1c0d4195cead11a0e0c081b81abfd1d70d5e91ed21e1c23762102264cf66e3077370031c4cb1f33f3472c381321ad39ae5df639f9194e428efeaf436625b44a442d994aefb3d84c45a67e4c5715424d72d6f259d1fe5a5a86f0095be7943d5ddaabc668259e596eaca765"
+    },
+    {
+     "doc": "",
+     "line": 102,
+     "name": "main",
+     "shape": "6bc3dd0957afea74",
+     "signature": "main(repos: list[str], interval: float, every_minutes: float) -> int",
+     "size": 144,
+     "sketch": "01ab9eaa01ce876a046b8058098541330a7e002a0ad4e27b1217fdac1457ed46146bc48215467e43155ace981590ffed1aa1ee4c1b2e6a7c1c188eaa20a8f07326a20c8527c4ea3e289340092a1938762b62b5b72e4c5cfa300974d6304b27da36c09afc38a266e23b5146f53cbd2d014530460d4767883b487e8a764cf04cfe"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "LOCK",
+     "signature": "LOCK"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "HISTORY",
+     "signature": "HISTORY"
+    },
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "`interval`: seconds between polls. `settle`: seconds a change must stay unchanged before maintenance runs, so a file is not read half-saved. `every`: also run this often, in seconds, even if no change was seen (0 turns that off).",
+       "name": "__init__",
+       "signature": "__init__(self, repo, interval: float=5.0, settle: float=2.0, every: float=0.0, say=None)"
+      },
+      {
+       "doc": "",
+       "name": "snapshot",
+       "signature": "snapshot(self) -> tuple"
+      },
+      {
+       "doc": "Run one incremental update and record what it did.",
+       "name": "maintain",
+       "signature": "maintain(self, reason: str) -> dict"
+      },
+      {
+       "doc": "One polling step. Returns the run record if maintenance ran.",
+       "name": "tick",
+       "signature": "tick(self, now: float | None=None) -> dict | None"
+      },
+      {
+       "doc": "",
+       "name": "run",
+       "signature": "run(self, stop: threading.Event) -> None"
+      }
+     ],
+     "name": "Watcher",
+     "signature": "class Watcher"
+    },
+    {
+     "doc": "One readable log entry for a maintenance run.",
+     "kind": "function",
+     "name": "describe",
+     "signature": "describe(repo: Path, run: dict) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(repos: list[str], interval: float, every_minutes: float) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 122,
+   "name": "vibeagent.watch",
+   "path": "vibeagent/watch.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Automatic maintenance: watch a repository and refresh its map when the code changes.",
+   "responsibility_source": "docstring",
+   "sha": "589cb85a207b1cf2",
+   "summary": "Automatic maintenance: watch a repository and refresh its map when the code changes."
+  },
   "vibeagent.web": {
    "depends_on": {
     "vibeagent": [
@@ -3886,6 +4204,10 @@
     "vibeagent.scan": [
      "SKIP_DIRS",
      "list_sources"
+    ],
+    "vibeagent.watch": [
+     "LOCK",
+     "Watcher"
     ]
    },
    "external": [
@@ -3930,23 +4252,41 @@
      "doc": "What the page needs to describe a repository: is it mapped, and does the map still hold.",
      "line": 53,
      "name": "status",
-     "shape": "798ebd879aea7989",
+     "shape": "57c3c64bf2d95951",
      "signature": "status(path: str) -> dict",
-     "size": 184,
-     "sketch": "00263b72004f906200d3329804d018bd04ed3eae0bc505750c83d1680d03a3ea0dbdbdb20e41c7a40e6cb72d10030c6a1699cdfb16c068c7188cb235196ecf371ab233031adb33cc1be7e1c71ecb121121e85c0b23f5041628a9ebf22b2e14612dde34152f245d312fae213f2fdc348430216dc53360fc76337546b533991cae"
+     "size": 216,
+     "sketch": "00263b72004f906200d3329802ffe91204d018bd04ed3eae0bc505750be2c2ed0c83d1680d03a3ea0dbdbdb20e41c7a40e6cb72d10030c6a13f57a481699cdfb16c068c7188cb235196ecf371ab233031adb33cc1be7e1c71cb77e411ecb121121e85c0b2575c1eb272a5dc228a9ebf2293d640b2b2e14612dde34152f245d31"
     },
     {
      "doc": "Generate (or update) the map and return the build report.",
-     "line": 74,
+     "line": 77,
      "name": "build",
-     "shape": "dcf9ffb38d04a638",
+     "shape": "cc6e139243fb14c2",
      "signature": "build(path: str, incremental: bool) -> dict",
-     "size": 32,
-     "sketch": "0092b21b041187dc0e499fd221d0e19c289ccba734072da744bfb10b4c16077d50a2d7d352012dc359933f7259c0cba560d4bc617488876987a36a8b88933ed093ff84069aa8816ca209a095aea848fabb456128ca33ac61cae5b93be688e3a6e8e0c89aeb64f031ed80c607f2953b9b"
+     "size": 33,
+     "sketch": "0092b21b041187dc0e499fd2189b5bf621d0e19c289ccba734072da7342dd4fe3872d53a44bfb10b4c16077d50a2d7d359933f7259c0cba560d4bc617488876984f6a72d88933ed093ff8406a209a095b15c23d8bb456128ca33ac61cae5b93bdec3731be688e3a6e8e0c89aeb64f031f2953b9b"
+    },
+    {
+     "doc": "Switch background auto-maintenance for a repository on or off.",
+     "line": 88,
+     "name": "set_watching",
+     "shape": "78f6d011c4b826cc",
+     "signature": "set_watching(path: str, on: bool) -> dict",
+     "size": 83,
+     "sketch": "0092b21b0a36865e0a8126160c9070340db5fd7d0f36b72512bf4cbf13fdac3f14500ee116afaf761add6baf1affd47020688dc924f6219e25be902b26a20c8531164a3d354b8a063b35d37c3b9ff53c3d38f2283fb590674477fa8b46bc0ea64767883b4800246449315eeb496ea3d54ef440f459c0cba55af7fa675d2d173c"
     },
     {
      "doc": "",
-     "line": 85,
+     "line": 103,
+     "name": "stop_watchers",
+     "shape": "f115ac10db130973",
+     "signature": "stop_watchers() -> None",
+     "size": 15,
+     "sketch": "1add6baf354b8a06359fea044ef440f47efc3915a4b1190dae840a3ebf4a6647d10fe06ddfd13e66ede689e3"
+    },
+    {
+     "doc": "",
+     "line": 108,
      "name": "modules",
      "shape": "134853a062540589",
      "signature": "modules(path: str) -> dict",
@@ -3955,7 +4295,7 @@
     },
     {
      "doc": "",
-     "line": 97,
+     "line": 120,
      "name": "module",
      "shape": "bd387e02315143cd",
      "signature": "module(path: str, name: str) -> dict",
@@ -3964,7 +4304,7 @@
     },
     {
      "doc": "",
-     "line": 119,
+     "line": 142,
      "name": "find",
      "shape": "e795f7c5e447fdb0",
      "signature": "find(path: str, query: str) -> dict",
@@ -3973,7 +4313,7 @@
     },
     {
      "doc": "",
-     "line": 126,
+     "line": 149,
      "name": "duplicates",
      "shape": "74b93ada3e7f032c",
      "signature": "duplicates(path: str) -> dict",
@@ -3982,7 +4322,7 @@
     },
     {
      "doc": "Sub-folders of `path` (the home folder when empty), marking git repos and mapped repos.",
-     "line": 139,
+     "line": 162,
      "name": "browse",
      "shape": "aed7d700619c2b5b",
      "signature": "browse(path: str) -> dict",
@@ -3991,7 +4331,7 @@
     },
     {
      "doc": "",
-     "line": 171,
+     "line": 195,
      "name": "make_server",
      "shape": "f256eba47d68cfbe",
      "signature": "make_server(port: int=0, token: str | None=None) -> ThreadingHTTPServer",
@@ -4000,12 +4340,12 @@
     },
     {
      "doc": "",
-     "line": 242,
+     "line": 266,
      "name": "main",
-     "shape": "4877665fdf85b068",
+     "shape": "cf7fb210c658a120",
      "signature": "main(repo: str='', port: int=8765, open_browser: bool=True) -> int",
-     "size": 89,
-     "sketch": "026e01f708d638af0d1fb90611c61cd61acf8f881dd86b171ec5fbfd27c4ea3e28f96c142997d36b2b27e6f02ecaacb5324dc5f033ab601a3b38246e3c46028a3ef870b140694e9240d0fdf343b20ba6470f917847bbb9de4aefb3d84c329f784de567d84f60b28052307bb5527ee4885ddaabc66097af8f6795e6e368a1fa86"
+     "size": 92,
+     "sketch": "0022d34b026e01f708d638af0d1fb90611c61cd61acf8f881dd86b171ec5fbfd2578ac0a27c4ea3e28f96c142997d36b2b27e6f02ecaacb5324dc5f033ab601a3b38246e3c46028a3ef870b13f6dbb3040694e9240d0fdf343b20ba6470f917847bbb9de4aefb3d84c329f784de567d84f60b28052307bb5527ee4885ddaabc6"
     }
    ],
    "interface": [
@@ -4045,6 +4385,18 @@
      "kind": "function",
      "name": "build",
      "signature": "build(path: str, incremental: bool) -> dict"
+    },
+    {
+     "doc": "Switch background auto-maintenance for a repository on or off.",
+     "kind": "function",
+     "name": "set_watching",
+     "signature": "set_watching(path: str, on: bool) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "stop_watchers",
+     "signature": "stop_watchers() -> None"
     },
     {
      "doc": "",
@@ -4102,7 +4454,7 @@
     }
    ],
    "kind": "source",
-   "lines": 259,
+   "lines": 284,
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
@@ -4119,7 +4471,7 @@
    },
    "responsibility": "Local web interface: point vibe at a repository, build its map, and browse the result.",
    "responsibility_source": "docstring",
-   "sha": "009aaadd6bac852c",
+   "sha": "6b6786a6fccf5a24",
    "summary": "Local web interface: point vibe at a repository, build its map, and browse the result."
   }
  },

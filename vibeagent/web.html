@@ -118,6 +118,11 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; } a.link:
       </div>
     </div>
     <div class="cards" id="cards"></div>
+    <label class="row" id="auto-row" hidden style="gap:8px; margin-bottom:6px">
+      <input type="checkbox" id="auto"> <span><strong>Auto-maintenance</strong>
+      <span class="muted">— refresh the map whenever Python files or commits change, while this server is running</span></span>
+    </label>
+    <div class="hint" id="auto-last" hidden></div>
     <div class="hint" id="repo-hint"></div>
     <div class="log" id="log" hidden></div>
     <div class="error" id="repo-error" hidden role="alert"></div>
@@ -236,9 +241,37 @@ async function draw() {
   $("update-btn").className = info.has_map && info.drift.length ? "primary" : "";
   $("update-btn").hidden = !info.has_map;
   $("map-panel").hidden = !info.has_map;
+  $("auto-row").hidden = !info.has_map; $("auto").checked = Boolean(info.watching);
+  drawAuto();
   if (info.has_map) { await loadModules(); drawCheck(); await loadDuplicates(); }
 }
 
+let lastRunSeen = "", autoTimer = null;
+function drawAuto() {
+  const last = (info.runs || []).slice(-1)[0];
+  const line = $("auto-last");
+  line.hidden = !(info.watching && last);
+  if (last) line.textContent = "Last automatic run " + last.time.slice(11) + " (" + last.reason + "): " +
+    (!last.ok ? "failed: " + last.error : !last.written ? "map already up to date."
+      : last.reanalysed + " file(s) re-analysed" + (last.changes.length ? "; " + last.changes.slice(0, 3).join("; ").replaceAll("`", "") : "") + ".");
+  if (info.watching && !autoTimer) autoTimer = setInterval(pollAuto, 4000);
+  if (!info.watching && autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+}
+async function pollAuto() {
+  let fresh;
+  try { fresh = await api("/api/status", { repo }); } catch { return; }
+  const last = (fresh.runs || []).slice(-1)[0];
+  const stamp = last ? last.time + last.reason : "";
+  info = fresh;
+  if (stamp !== lastRunSeen && last && last.written) { lastRunSeen = stamp; await draw(); if (selected) showModule(selected); }
+  else { lastRunSeen = stamp; drawAuto(); }
+}
+async function toggleAuto() {
+  show("repo-error", "");
+  try { info.watching = (await api("/api/watch", null, { repo, on: $("auto").checked })).watching; }
+  catch (e) { show("repo-error", e.message); info.watching = false; }
+  $("auto").checked = info.watching; drawAuto();
+}
 async function act(kind) {
   show("repo-error", "");
   const buttons = ["init-btn", "update-btn", "check-btn"].map($);
@@ -405,6 +438,7 @@ $("browse-close").addEventListener("click", () => ($("browser").hidden = true));
 $("init-btn").addEventListener("click", () => act("init"));
 $("update-btn").addEventListener("click", () => act("update"));
 $("check-btn").addEventListener("click", () => act("check"));
+$("auto").addEventListener("change", toggleAuto);
 $("mod-filter").addEventListener("input", drawModules);
 $("view-tree").addEventListener("click", () => setView("tree"));
 $("view-list").addEventListener("click", () => setView("list"));

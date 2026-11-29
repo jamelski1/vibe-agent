@@ -40,12 +40,14 @@ The `.vibe/` architecture map: build it, update it incrementally, check it again
 
 - `vibeagent.cli` — uses `SCHEMA`, `VIBE`, `build`, `check`, `load_state`
 - `vibeagent.evalkit` — uses `AI_README`, `_sections`, `build`, `check`
+- `vibeagent.watch` — uses `_exclude`, `build`, `check`
 - `vibeagent.web` — uses `NOTES_PLACEHOLDER`, `NO_DOC`, `SCHEMA`, `VIBE`, `_exclude`, `_read`, `_sections`, `build`, `check`, `cross_refs`, `load_state`
 
 ## Tested by
 
 - `tests.test_vibe_functions` — uses `POINTER`, `_sections`, `build`, `check`, `load_state`
 - `tests.test_vibe_map` — uses `NOTES_PLACEHOLDER`, `POINTER`, `_sections`, `build`, `check`
+- `tests.test_vibe_watch` — uses `build`, `check`, `load_state`
 
 ## Change history
 

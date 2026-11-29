@@ -17,11 +17,20 @@ vibe init  path/to/repo     # scan the repo and write the map to path/to/repo/.v
 vibe update path/to/repo    # after code changes: refresh only what changed
 vibe check path/to/repo     # report where map and code disagree (exit 1 on drift)
 vibe find  path/to/repo discount percent   # is there already a function for this?
+vibe watch path/to/repo    # stay running and refresh the map whenever the code changes
 vibe web                   # the same things in a browser, on this computer only
 vibe eval  evals/tinyshop   # run one task with and without the map and compare
 ```
 
 Without installing, use `python -m vibeagent` in place of `vibe`.
+
+## Automatic maintenance
+
+`vibe watch path/to/repo` keeps running and refreshes the map when Python files or commits change
+(checked every 5 seconds; `--interval` changes that, and `--every 30` also runs it every 30 minutes
+regardless). Several repositories can be given at once. It works by polling, needs a map to exist
+already, and stops when you close it; it is not installed as a system service. The web page has
+the same thing as an Auto-maintenance switch.
 
 ## Web interface
 

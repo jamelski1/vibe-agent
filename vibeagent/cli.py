@@ -39,6 +39,11 @@ def main(argv=None) -> int:
     p = sub.add_parser("find", help="search the function index for existing code")
     p.add_argument("repo")
     p.add_argument("words", nargs="+", help="words describing what the function does")
+    p = sub.add_parser("watch", help="keep the map current: run maintenance when files change")
+    p.add_argument("repos", nargs="+", help="one or more repositories that already have a map")
+    p.add_argument("--interval", type=float, default=5.0, help="seconds between checks for changes (default 5)")
+    p.add_argument("--every", type=float, default=0.0, metavar="MINUTES",
+                   help="also run maintenance this often even if no change was seen")
     p = sub.add_parser("web", help="open the local web interface")
     p.add_argument("repo", nargs="?", default="", help="repository to open straight away")
     p.add_argument("--port", type=int, default=8765)
@@ -49,6 +54,9 @@ def main(argv=None) -> int:
     p.add_argument("--agent-cmd", default="", help="shell command to use as the agent instead of the scripted stand-in")
     a = ap.parse_args(argv)
 
+    if a.cmd == "watch":
+        from . import watch
+        return watch.main(a.repos, a.interval, a.every)
     if a.cmd == "web":
         from . import web
         return web.main(a.repo, a.port, not a.no_open)
