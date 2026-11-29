@@ -127,3 +127,22 @@ def test_map_from_an_older_version_asks_for_init(repo):
     assert "older version" in layer.check(repo)["drift"][0][1]
     rep = layer.build(repo, incremental=True)      # update re-analyses everything rather than trusting it
     assert rep["reused"] == 0 and layer.check(repo) == {"drift": [], "notes": []}
+
+
+def test_demo_repo_script_builds_a_repo_worth_mapping(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_demo_repo
+
+    demo = make_demo_repo.make(tmp_path / "demo")
+    with pytest.raises(SystemExit):
+        make_demo_repo.make(demo)                       # never overwrites an existing folder
+    assert evalkit._run(TASK["test_cmd"], demo)[0]      # its own unit tests pass
+    assert not (demo / ".vibe").exists()                # the map is left for the user to generate
+
+    rep = layer.build(demo, incremental=False)
+    state = layer.load_state(demo)
+    assert rep["modules"] == 16 and rep["new_commits"] == 7
+    assert state["modules"]["tinyshop.reports"]["responsibility_source"] == "none"
+    assert state["duplicates"]["identical"] == [["tinyshop.analytics:big_spenders", "tinyshop.reports:summarise"]]
+    assert len(state["duplicates"]["similar"]) == 2
+    assert layer.POINTER in (demo / "README.md").read_text(encoding="utf-8")

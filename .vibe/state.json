@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "59e4b22c35465deb4df839cb42228beb7661e7f3",
+ "head": "3dec23336aff746464073f844ad2e7cb47b0781d",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1306,6 +1306,76 @@
    "sha": "9607859e70902dd9",
    "summary": "Runs ONE harness on ONE split in its own process and writes scores + traces."
   },
+  "scripts.make_demo_repo": {
+   "depends_on": {
+    "vibeagent.evalkit": [
+     "build_workspace"
+    ]
+   },
+   "external": [
+    "json",
+    "pathlib",
+    "shutil",
+    "sys",
+    "tempfile"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 150,
+     "name": "make",
+     "shape": "a3588386182ed8c2",
+     "signature": "make(dest: Path) -> Path",
+     "size": 118,
+     "sketch": "024b47e60551d45f07b7f55508a7967108bfe8d40d53b8430e77e9cb12bccae112e03f5918a4774e19a7df181b2e6a7c2077a083245123fd293180d12ac574982b3751042b5df79f2ba460a72c200f122e37bde42e3d092530773700313b9dce3158ab70324b61db3251a6bf3646416e367cdf1a36e66d7a376c98623839412e"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "FIXTURE",
+     "signature": "FIXTURE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EXTRA",
+     "signature": "EXTRA"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "LATER",
+     "signature": "LATER"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "make",
+     "signature": "make(dest: Path) -> Path"
+    }
+   ],
+   "kind": "source",
+   "lines": 169,
+   "name": "scripts.make_demo_repo",
+   "path": "scripts/make_demo_repo.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Create a small git repository to try vibe on: `python scripts/make_demo_repo.py <new folder>`.",
+   "responsibility_source": "docstring",
+   "sha": "1c08f961e38f012b",
+   "summary": "Create a small git repository to try vibe on: `python scripts/make_demo_repo.py <new folder>`."
+  },
   "scripts.make_toy_data": {
    "depends_on": {},
    "external": [
@@ -1796,6 +1866,7 @@
   "tests.test_vibe_functions": {
    "depends_on": {
     "vibeagent.evalkit": [
+     "_run",
      "build_workspace"
     ],
     "vibeagent.functions": [
@@ -1806,6 +1877,7 @@
      "similarity"
     ],
     "vibeagent.layer": [
+     "POINTER",
      "_sections",
      "build",
      "check",
@@ -1815,6 +1887,7 @@
    "external": [
     "ast",
     "json",
+    "make_demo_repo",
     "pathlib",
     "pytest",
     "subprocess",
@@ -1892,6 +1965,15 @@
      "signature": "test_map_from_an_older_version_asks_for_init(repo)",
      "size": 78,
      "sketch": "019ed07c01a896ac04d8f4c5071ba5cb091e4638174a2ed51ede205f2313c6e4236b61cd26f925aa27736c7a28b727a4293180d12a5a318c2ba460a72d9259a82e292c582f48274531c070013585019435b8a949369fa9e43785188739a06b6739edbf7a3ae699043c6c7da73d1459d53d4256a74850a5744a3316f04c2bcef8"
+    },
+    {
+     "doc": "",
+     "line": 132,
+     "name": "test_demo_repo_script_builds_a_repo_worth_mapping",
+     "shape": "72de112059a34d79",
+     "signature": "test_demo_repo_script_builds_a_repo_worth_mapping(tmp_path)",
+     "size": 131,
+     "sketch": "00f3acd9027e449b03823d9105354f0d0b204a0d0ce6ae870e70bdc70f8e2bf913cee2a015b7f67d168a3eb71699cdfb174a2ed51a3fc45e1a575dc31a962ea31b5a60e51beab0991bebf38b1c9713cf20af8058236b61cd249d3a8425b79e2c264b164827a5c53b28b727a428e753492ade65c52d9259a82e13eac32e44e3a7"
     }
    ],
    "interface": [
@@ -1990,10 +2072,16 @@
      "kind": "function",
      "name": "test_map_from_an_older_version_asks_for_init",
      "signature": "test_map_from_an_older_version_asks_for_init(repo)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_demo_repo_script_builds_a_repo_worth_mapping",
+     "signature": "test_demo_repo_script_builds_a_repo_worth_mapping(tmp_path)"
     }
    ],
    "kind": "test",
-   "lines": 129,
+   "lines": 148,
    "name": "tests.test_vibe_functions",
    "path": "tests/test_vibe_functions.py",
    "provenance": {
@@ -2010,7 +2098,7 @@
    },
    "responsibility": "Offline tests for the function index, the search over it, and structural duplicate detection.",
    "responsibility_source": "docstring",
-   "sha": "1d2861fe5ccfa1c7",
+   "sha": "db21b23b8f2f2521",
    "summary": "Offline tests for the function index, the search over it, and structural duplicate detection."
   },
   "tests.test_vibe_map": {
