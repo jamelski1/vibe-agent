@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "6f8f2373adeab583332e56818925ad56fd57586d",
+ "head": "98a10ba8ae64aeba1039938a889049d88e6acd3e",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2498,9 +2498,15 @@
    "name": "tests.test_vibe_web",
    "path": "tests/test_vibe_web.py",
    "provenance": {
-    "commits": 2,
+    "commits": 3,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "98a10ba",
+      "what": "Web: show modules as a collapsible folder tree",
+      "why": "The Modules tab now groups modules under their directories, with a Tree/List switch; filtering opens every folder that still has a match."
+     },
      {
       "date": "2026-11-29",
       "hash": "180c505",
