@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "ed48c79bd1f3ef120bc50e4ce864cbbabd982e9e",
+ "head": "5fc302614adf4edb04c290eb4e40cbb139ec3495",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1980,9 +1980,16 @@
    "name": "tests.test_vibe_api",
    "path": "tests/test_vibe_api.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "5fc3026",
+      "what": "Hosted: API keys, a versioned REST API and an MCP endpoint",
+      "why": "Personal API keys (created in the account panel, shown once, stored as a hash, revocable, rate-limited) authenticate /api/v1, a REST API for listing, adding, refreshing, removing and reading repositories, and /mcp, a stateless tools-only MCP server with eight tools. The MCP endpoint serves clients t"
+     }
+    ]
    },
    "responsibility": "Offline tests for programmatic access to the hosted site: API keys, /api/v1 and the MCP endpoint.",
    "responsibility_source": "docstring",
@@ -4239,9 +4246,16 @@
    "name": "vibeagent.api",
    "path": "vibeagent/api.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "5fc3026",
+      "what": "Hosted: API keys, a versioned REST API and an MCP endpoint",
+      "why": "Personal API keys (created in the account panel, shown once, stored as a hash, revocable, rate-limited) authenticate /api/v1, a REST API for listing, adding, refreshing, removing and reading repositories, and /mcp, a stateless tools-only MCP server with eight tools. The MCP endpoint serves clients t"
+     }
+    ]
    },
    "responsibility": "Programmatic access to the hosted site: API keys, the versioned REST API, and an MCP endpoint.",
    "responsibility_source": "docstring",
@@ -6295,9 +6309,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 5,
+    "commits": 6,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "5fc3026",
+      "what": "Hosted: API keys, a versioned REST API and an MCP endpoint",
+      "why": "Personal API keys (created in the account panel, shown once, stored as a hash, revocable, rate-limited) authenticate /api/v1, a REST API for listing, adding, refreshing, removing and reading repositories, and /mcp, a stateless tools-only MCP server with eight tools. The MCP endpoint serves clients t"
+     },
      {
       "date": "2026-11-29",
       "hash": "abc3352",

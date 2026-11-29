@@ -42,7 +42,9 @@ _No test module imports this module._
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `5fc3026` Hosted: API keys, a versioned REST API and an MCP endpoint — Personal API keys (created in the account panel, shown once, stored as a hash, revocable, rate-limited) authenticate /api/v1, a REST API for listing, adding, refreshing, removing and reading repositories, and /mcp, a stateless tools-only MCP server with eight tools. The MCP endpoint serves clients t
 
 ## Notes
 

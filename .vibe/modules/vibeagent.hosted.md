@@ -78,8 +78,9 @@ Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for publi
 
 ## Change history
 
-5 commit(s) since 2026-11-29. Most recent first:
+6 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `5fc3026` Hosted: API keys, a versioned REST API and an MCP endpoint — Personal API keys (created in the account panel, shown once, stored as a hash, revocable, rate-limited) authenticate /api/v1, a REST API for listing, adding, refreshing, removing and reading repositories, and /mcp, a stateless tools-only MCP server with eight tools. The MCP endpoint serves clients t
 - 2026-11-29 `abc3352` Hosted: allow-list GitHub sign-in by login — VIBE_HOSTED_ALLOWED_GITHUB_LOGINS, when set, alone decides who may sign in with GitHub; when empty, GitHub sign-in falls back to the allowed-emails rule using the account's verified primary email. Google sign-in is unchanged. Adds the variable to render.yaml and tests for config parsing, the allow-l
 - 2026-11-29 `d6c7a29` Hosted: GitHub sign-in with repo and branch pickers, account panel — Sign in with GitHub (identity and email only) or Google; the buttons carry each provider's mark. A GitHub user picks a repository and branch from dropdowns of their public repositories. An account panel shows the profile, preferences and a delete-account control that removes the account, its reposit
 - 2026-11-29 `64aae74` Web: dark/light mode button and a photo background — The theme is now an attribute set before first paint (saved choice, else the system setting) with a button to switch it. The page sits on a stock photo behind a veil of the page colour so text keeps its contrast in both themes. The photo is bundled, not fetched from a third party, and credited in th
