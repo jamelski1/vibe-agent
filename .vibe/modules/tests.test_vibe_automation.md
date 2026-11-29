@@ -42,8 +42,9 @@ _No test module imports this module._
 
 ## Change history
 
-1 commit(s) since 2026-11-29. Most recent first:
+2 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `6f5b092` Add vibe ci: GitHub Actions workflow that keeps the map current — vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com
 - 2026-11-29 `081ce39` Add always-on maintenance: commit hook, background watcher, Settings panel — vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett
 
 ## Notes

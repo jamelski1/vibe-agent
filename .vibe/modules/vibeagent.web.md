@@ -56,8 +56,9 @@ Local web interface: point vibe at a repository, build its map, and browse the r
 
 ## Change history
 
-3 commit(s) since 2026-11-29. Most recent first:
+4 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `6f5b092` Add vibe ci: GitHub Actions workflow that keeps the map current — vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com
 - 2026-11-29 `081ce39` Add always-on maintenance: commit hook, background watcher, Settings panel — vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett
 - 2026-11-29 `72d0d47` Add automatic maintenance: vibe watch and a web auto-maintenance switch — A Watcher polls a repository's mapped files and git HEAD, and runs the incremental update once a change has settled, or on a timer. vibe watch runs it in the foreground for one or more repositories; vibe web runs it in the background per repository when switched on. Standard library only, so it poll
 - 2026-11-29 `59e4b22` Add vibe web: local web interface for pointing vibe at a repository — One page served on 127.0.0.1 to choose a repository (typed or browsed), generate or update its map, and inspect modules, function search, duplicates and map-versus-code drift. Standard library only. The server binds to loopback, checks the Host header and requires a per-run token, because it writes 

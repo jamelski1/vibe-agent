@@ -55,8 +55,9 @@ The `.vibe/` architecture map: build it, update it incrementally, check it again
 
 ## Change history
 
-3 commit(s) since 2026-11-19. Most recent first:
+4 commit(s) since 2026-11-19. Most recent first:
 
+- 2026-11-29 `6f5b092` Add vibe ci: GitHub Actions workflow that keeps the map current — vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com
 - 2026-11-29 `1986b7b` Add function index, search and structural duplicate detection — Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP
 - 2026-11-19 `bd97878` Rename agent instructions to README-AI.md and point readers at it — The AI-facing instructions now live at the target repo's root as README-AI.md, beside the human README.md. vibe init adds a marked pointer block under the title of README.md, and of CLAUDE.md and AGENTS.md where they already exist, so an agent opening any of them is directed there. vibe check report
 - 2026-11-19 `1e09909` Add vibeagent: architecture metadata layer for repositories — Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one 

@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "f36f3005b0e9c886214b9f8a17113ee6ac2a6973",
+ "head": "6f5b09254ec926be03fb913661fd09ae12f6ff89",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1970,9 +1970,15 @@
    "name": "tests.test_vibe_automation",
    "path": "tests/test_vibe_automation.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "6f5b092",
+      "what": "Add vibe ci: GitHub Actions workflow that keeps the map current",
+      "why": "vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com"
+     },
      {
       "date": "2026-11-29",
       "hash": "081ce39",
@@ -2126,9 +2132,16 @@
    "name": "tests.test_vibe_ci",
    "path": "tests/test_vibe_ci.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "6f5b092",
+      "what": "Add vibe ci: GitHub Actions workflow that keeps the map current",
+      "why": "vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com"
+     }
+    ]
    },
    "responsibility": "Offline tests for the GitHub Actions workflow generator.",
    "responsibility_source": "docstring",
@@ -2878,9 +2891,15 @@
    "name": "tests.test_vibe_watch",
    "path": "tests/test_vibe_watch.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "6f5b092",
+      "what": "Add vibe ci: GitHub Actions workflow that keeps the map current",
+      "why": "vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com"
+     },
      {
       "date": "2026-11-29",
       "hash": "72d0d47",
@@ -3656,9 +3675,16 @@
    "name": "vibeagent.ci",
    "path": "vibeagent/ci.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "6f5b092",
+      "what": "Add vibe ci: GitHub Actions workflow that keeps the map current",
+      "why": "vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com"
+     }
+    ]
    },
    "responsibility": "Server-side maintenance: a GitHub Actions workflow that keeps a repository's map current.",
    "responsibility_source": "docstring",
@@ -3733,9 +3759,15 @@
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
-    "commits": 5,
+    "commits": 6,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "6f5b092",
+      "what": "Add vibe ci: GitHub Actions workflow that keeps the map current",
+      "why": "vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com"
+     },
      {
       "date": "2026-11-29",
       "hash": "081ce39",
@@ -4757,9 +4789,15 @@
    "name": "vibeagent.layer",
    "path": "vibeagent/layer.py",
    "provenance": {
-    "commits": 3,
+    "commits": 4,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "6f5b092",
+      "what": "Add vibe ci: GitHub Actions workflow that keeps the map current",
+      "why": "vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com"
+     },
      {
       "date": "2026-11-29",
       "hash": "1986b7b",
@@ -5455,9 +5493,15 @@
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
-    "commits": 3,
+    "commits": 4,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "6f5b092",
+      "what": "Add vibe ci: GitHub Actions workflow that keeps the map current",
+      "why": "vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com"
+     },
      {
       "date": "2026-11-29",
       "hash": "081ce39",
