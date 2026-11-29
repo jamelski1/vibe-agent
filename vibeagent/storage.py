@@ -217,7 +217,13 @@ class Store:
         return self.db.run(lambda tx: tx.one(
             "INSERT INTO users (google_sub, email, name, created, provider, login) VALUES (?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name, "
-            "login = excluded.login RETURNING id", (sub, email, name, time.time(), provider, login))["id"])
+            # a sign-in that carries no GitHub login (Google) must not wipe one the person connected earlier
+            "login = CASE WHEN excluded.login <> '' THEN excluded.login ELSE users.login END RETURNING id",
+            (sub, email, name, time.time(), provider, login))["id"])
+
+    def set_login(self, user_id: int, login: str) -> None:
+        """Record (or with '', forget) the GitHub login connected to an account."""
+        self.db.run(lambda tx: tx.query("UPDATE users SET login = ? WHERE id = ?", (login, user_id)))
 
     def user(self, user_id: int) -> dict | None:
         return self.db.run(lambda tx: tx.one(

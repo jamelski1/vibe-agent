@@ -32,6 +32,8 @@ signature has to be checked here and nothing beyond the standard library is need
 GitHub sign-in works the same way and asks only for the person's identity and email
 (`read:user user:email`): no access to private repositories and no write access. The GitHub token
 is kept in memory only, to list that person's public repositories and branches for the pickers.
+Someone signed in with Google can connect a GitHub account for the same pickers: that records
+their GitHub login on the Google account. It does not merge accounts or change who may sign in.
 It expects to sit behind a proxy that terminates HTTPS, as hosting platforms provide.
 
 Programs and AI agents use the site through `/api/v1` and `/mcp`, authenticated with a personal API
@@ -304,8 +306,12 @@ def _github_get(cfg: Config, path: str, token: str = ""):
         return json.loads(r.read())
 
 
-def github_identity(cfg: Config, code: str) -> dict:
-    """Exchange an authorisation code for the signed-in person's GitHub identity and access token."""
+def github_identity(cfg: Config, code: str, connecting: bool = False) -> dict:
+    """Exchange an authorisation code for a person's GitHub identity and access token.
+
+    For a sign-in, the account must have a verified primary email and pass the access rule.
+    `connecting` is for someone already signed in who is linking GitHub to their account: they have
+    passed the access rule already, so only the login and token are needed."""
     form = urllib.parse.urlencode({"client_id": cfg.gh_client_id, "client_secret": cfg.gh_client_secret, "code": code,
                                    "redirect_uri": cfg.base_url + "/auth/github/callback"}).encode()
     try:
@@ -318,6 +324,8 @@ def github_identity(cfg: Config, code: str) -> dict:
         uid, login = user["id"], user["login"]
     except (urllib.error.URLError, ValueError, KeyError, TypeError, TimeoutError):
         raise web.ApiError("GitHub sign-in did not complete. Please try again.", 502) from None
+    if connecting:
+        return {"sub": f"github:{uid}", "email": email, "name": user.get("name") or login, "login": login, "token": token}
     if not email:
         raise web.ApiError("GitHub did not confirm a verified primary email address for this account.", 403)
     # Who may use the site: the login list when there is one, otherwise the same email rule as Google.
@@ -523,7 +531,17 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                     return
                 state = secrets.token_urlsafe(24)
                 to = github_login_url(cfg, state) if provider == "github" else google_login_url(cfg, state)
-                self._redirect(to, [("Set-Cookie", cookie("vibe_oauth", state, 600))])
+                self._redirect(to, [("Set-Cookie", cookie("vibe_oauth", state, 600)),
+                                    ("Set-Cookie", cookie("vibe_intent", "", 0))])
+            elif url.path == "/connect/github":   # someone already signed in links GitHub to their account
+                if "github" not in cfg.providers():
+                    self._send(404, b"GitHub is not set up on this site.", "text/plain")
+                elif self._user() is None:
+                    self._redirect("/")
+                else:
+                    state = secrets.token_urlsafe(24)
+                    self._redirect(github_login_url(cfg, state), [("Set-Cookie", cookie("vibe_oauth", state, 600)),
+                                                                  ("Set-Cookie", cookie("vibe_intent", "connect", 600))])
             elif url.path in ("/auth/callback", "/auth/github/callback"):
                 provider = "github" if "github" in url.path else "google"
                 expected = self._cookies().get("vibe_oauth", "")
@@ -531,11 +549,22 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                         or not q("code"):
                     self._send(400, b"Sign-in could not be verified. Go back and try again.", "text/plain")
                     return
+                done = [("Set-Cookie", cookie("vibe_oauth", "", 0)), ("Set-Cookie", cookie("vibe_intent", "", 0))]
+                connecting = provider == "github" and self._cookies().get("vibe_intent") == "connect"
+                current = self._user() if connecting else None
+                if connecting and current is None:
+                    self._send(400, b"Sign in first, then connect GitHub from your account panel.", "text/plain", done)
+                    return
                 try:
-                    who = github_identity(cfg, q("code")) if provider == "github" else google_identity(cfg, q("code"))
+                    who = (github_identity(cfg, q("code"), connecting) if provider == "github"
+                           else google_identity(cfg, q("code")))
                 except web.ApiError as e:
-                    self._send(e.status, str(e).encode("utf-8"), "text/plain; charset=utf-8",
-                               [("Set-Cookie", cookie("vibe_oauth", "", 0))])
+                    self._send(e.status, str(e).encode("utf-8"), "text/plain; charset=utf-8", done)
+                    return
+                if connecting:   # same account, same session: it now knows which GitHub user to list for
+                    store.set_login(current["id"], who["login"])
+                    gh_tokens[current["id"]] = who["token"]
+                    self._redirect("/", done)
                     return
                 uid = store.upsert_user(who["sub"], who["email"], who["name"], provider, who.get("login", ""))
                 if who.get("token"):
@@ -547,13 +576,14 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                 if user:
                     self._json(200, {"name": user["name"], "email": user["email"], "provider": user["provider"],
                                      "login": user["login"], "created": user["created"],
+                                     "can_connect_github": user["provider"] != "github" and "github" in cfg.providers(),
                                      "repos": len(store.repos(user["id"])), "max_repos": MAX_REPOS_PER_USER})
             elif url.path in ("/api/github/repos", "/api/github/branches"):
                 user = self._api_user()
                 if user:
                     def pick():
-                        if user["provider"] != "github":
-                            raise web.ApiError("Sign in with GitHub to pick from your repositories.", 409)
+                        if not user["login"]:
+                            raise web.ApiError("Connect your GitHub account to pick from your repositories.", 409)
                         token = gh_tokens.get(user["id"], "")
                         if url.path.endswith("repos"):
                             return {"repos": github_repos(cfg, user["login"], token)}
@@ -593,7 +623,7 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                 self._mcp()
                 return
             if path not in ("/logout", "/api/repos", "/api/repos/refresh", "/api/repos/remove", "/api/account/delete",
-                            "/api/keys", "/api/keys/revoke"):
+                            "/api/keys", "/api/keys/revoke", "/api/github/disconnect"):
                 self._json(404, {"error": "Not found."})
                 return
             user = self._api_user()
@@ -604,6 +634,14 @@ def make_server(cfg: Config, port: int | None = None) -> ThreadingHTTPServer:
                 return
             if not isinstance(body, dict):
                 self._json(400, {"error": "Request body must be a JSON object."})
+                return
+            if path == "/api/github/disconnect":
+                if user["provider"] == "github":
+                    self._json(400, {"error": "This account signs in with GitHub, so GitHub cannot be disconnected from it."})
+                    return
+                store.set_login(user["id"], "")
+                gh_tokens.pop(user["id"], None)
+                self._json(200, {"login": ""})
                 return
             if path in ("/api/keys", "/api/keys/revoke"):
                 def keys():

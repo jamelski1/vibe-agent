@@ -95,6 +95,11 @@ Sign-in only identifies the person. GitHub sign-in asks for identity and email o
 map back; use `vibe ci install` for that. A GitHub account and a Google account with the same
 email are separate accounts.
 
+Someone who signs in with Google can connect a GitHub account from the account panel ("Connect
+GitHub") to get the same repository and branch dropdowns. That records their GitHub login on the
+Google account and nothing else: they still sign in with Google, the two accounts are not merged,
+and it can be disconnected at any time. It needs the GitHub OAuth App to be configured.
+
 Configure at least one sign-in provider. For GitHub, create an OAuth App under Settings >
 Developer settings > OAuth Apps, with `<your site address>/auth/github/callback` as its
 authorization callback URL. For Google you need an OAuth client:

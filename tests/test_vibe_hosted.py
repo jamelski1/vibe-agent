@@ -396,7 +396,7 @@ def test_sign_in_with_github_and_pick_repositories(site, tmp_path):
     g.sign_in("code-ada")
     assert g.go("/api/me")[2]["provider"] == "google"
     status, _, out = g.go("/api/github/repos")
-    assert status == 409 and "Sign in with GitHub" in out["error"]
+    assert status == 409 and "Connect your GitHub account" in out["error"]
 
     status, text = Browser(base).sign_in("gh-noemail", "github")
     assert status == 403 and "verified primary email" in text
@@ -491,3 +491,78 @@ def test_github_and_google_accounts_stay_separate(site, tmp_path):
     again = Browser(base)                                                 # signing in again reuses the same account
     again.sign_in("gh-ada", "github")
     assert len(again.go("/api/repos")[2]["repos"]) == 1
+
+
+def test_google_account_can_connect_github_for_the_pickers(site):
+    base, cfg = site
+    b = Browser(base)
+    assert b.go("/connect/github")[0] == 302 and b.go("/connect/github")[1]["Location"] == "/"   # not signed in: back to the start
+    b.sign_in("code-ada")
+    me = b.go("/api/me")[2]
+    assert (me["provider"], me["login"], me["can_connect_github"]) == ("google", "", True)
+    assert b.go("/api/github/repos")[0] == 409
+
+    # the site's access lists do not apply to connecting: this person is already in
+    cfg.allowed_logins = {"someone-else"}
+    status, headers, _ = b.go("/connect/github")
+    sent = urllib.parse.parse_qs(urllib.parse.urlparse(headers["Location"]).query)
+    assert status == 302 and headers["Location"].startswith(cfg.gh_auth_url + "?")
+    assert sent["redirect_uri"] == ["http://vibe.test/auth/github/callback"] and sent["scope"] == ["read:user user:email"]
+    assert b.cookies["vibe_intent"] == "connect"
+    assert b.go("/auth/github/callback", code="gh-ada", state="forged")[0] == 400
+    status, headers, _ = b.go("/auth/github/callback", code="gh-ada", state=sent["state"][0])
+    assert status == 302 and headers["Location"] == "/" and "vibe_intent" not in b.cookies and "vibe_oauth" not in b.cookies
+
+    me = b.go("/api/me")[2]
+    assert (me["provider"], me["email"], me["login"]) == ("google", "ada@example.com", "ada-dev")   # same account, now linked
+    assert [r["full_name"] for r in b.go("/api/github/repos")[2]["repos"]] == ["ada-dev/shop", "ada-dev/tools"]
+    assert b.go("/api/github/branches", repo="ada-dev/shop")[2] == {"branches": ["feature/x", "main"]}
+
+    import sqlite3
+    db = sqlite3.connect(cfg.data / "vibe.sqlite3")
+    rows = db.execute("SELECT google_sub, provider, login FROM users").fetchall()
+    db.close()
+    assert rows == [("1001", "google", "ada-dev")]                          # one account; no GitHub account was created
+
+    # signing in with Google again keeps the link; a restart falls back to GitHub's public listing
+    again = Browser(base)
+    again.sign_in("code-ada")
+    assert again.go("/api/me")[2]["login"] == "ada-dev"
+    assert any(p == "/user/repos?per_page=100&sort=pushed&visibility=public" for p in FakeGitHub.seen if isinstance(p, str))
+
+    # a GitHub account with no verified email can still be connected; it could not sign in
+    bob = Browser(base)
+    bob.sign_in("code-bob")
+    state = urllib.parse.parse_qs(urllib.parse.urlparse(bob.go("/connect/github")[1]["Location"]).query)["state"][0]
+    assert bob.go("/auth/github/callback", code="gh-noemail", state=state)[0] == 302
+    assert bob.go("/api/me")[2]["login"] == "ghost"
+
+    # an intent cookie without a session connects nothing
+    stray = Browser(base)
+    stray.go("/login/github")
+    stray.cookies["vibe_intent"] = "connect"
+    assert stray.go("/auth/github/callback", code="gh-ada", state=stray.cookies["vibe_oauth"])[0] == 400
+
+    # disconnect
+    assert b.go("/api/github/disconnect", body={}, token=False)[0] == 403
+    assert b.go("/api/github/disconnect", body={})[2] == {"login": ""}
+    assert b.go("/api/me")[2]["login"] == "" and b.go("/api/github/repos")[0] == 409
+    cfg.allowed_logins = set()
+    gh = Browser(base)
+    gh.sign_in("gh-ada", "github")
+    me = gh.go("/api/me")[2]
+    assert me["can_connect_github"] is False and gh.go("/api/github/disconnect", body={})[0] == 400
+    assert gh.go("/api/me")[2]["login"] == "ada-dev"
+
+
+def test_connected_login_lists_public_repositories_after_a_restart(site):
+    """With no token in memory, the pickers use GitHub's public listing for the stored login."""
+    base, cfg = site
+    store = hosted.Store(cfg.data)
+    uid = store.upsert_user("1001", "ada@example.com", "Ada")
+    store.set_login(uid, "ada-dev")
+    b = Browser(base)
+    b.sign_in("code-ada")                                                   # Google sign-in: no GitHub token is held
+    FakeGitHub.seen.clear()
+    assert [r["full_name"] for r in b.go("/api/github/repos")[2]["repos"]] == ["ada-dev/shop", "ada-dev/tools"]
+    assert FakeGitHub.seen == ["/users/ada-dev/repos?per_page=100&sort=pushed"]

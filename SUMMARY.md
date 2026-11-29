@@ -33,10 +33,10 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 62 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
-Meta-Harness tests and 60 new ones
+`python -m pytest -q` runs 64 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
+Meta-Harness tests and 62 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 11 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 13 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -161,7 +161,10 @@ State of it:
   repositories, no writing. The GitHub token is held in memory, so after a restart the dropdowns
   fall back to GitHub's public listing, which is rate-limited. Lists show the first 100 entries.
 - **Accounts are per provider.** The same person signing in with GitHub and with Google gets two
-  accounts; they are not linked.
+  accounts, which are never merged. A Google account can connect a GitHub login for the
+  repository and branch dropdowns; that link is stored on the Google account only.
+- **A connected GitHub login is taken on trust for listing only.** It decides whose public
+  repositories the dropdowns show and grants nothing else.
 - **Public repositories only, read-only.** Google sign-in gives no GitHub access, so private
   repositories and committing a map back are out of scope until a GitHub connection is added.
 - **Refresh is by timer, not by push.** Each tracked branch is checked for new commits every

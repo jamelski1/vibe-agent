@@ -254,6 +254,13 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; font-weig
       <button type="button" id="signout-btn">Sign out</button>
     </div>
     <div class="cards" id="acct-cards"></div>
+    <div id="gh-link" hidden>
+      <h3>GitHub</h3>
+      <div class="row" style="justify-content:space-between">
+        <span id="gh-link-text"></span>
+        <span id="gh-link-action"></span>
+      </div>
+    </div>
     <h3>Preferences</h3>
     <label class="opt"><input type="checkbox" id="pref-dark"><span><strong>Dark mode</strong><div class="why">Saved in this browser.</div></span></label>
     <label class="opt"><input type="checkbox" id="pref-list"><span><strong>Show modules as a flat list</strong><div class="why">Instead of the folder tree. Saved in this browser.</div></span></label>
@@ -287,6 +294,7 @@ a.link { color: var(--accent); cursor: pointer; text-decoration: none; font-weig
       </form>
       <div class="field-label">Or paste any public repository address</div>
     </div>
+    <p class="hint" id="connect-hint" hidden>Signed in with Google? <a class="link" href="/connect/github">Connect your GitHub account</a> to pick repositories and branches from a list.</p>
     <form class="row" id="add-form" style="margin-top:8px">
       <input type="text" class="path" id="add-url" placeholder="https://github.com/owner/name" aria-label="GitHub repository address" autocomplete="off" spellcheck="false">
       <input type="text" class="path" id="add-branch" placeholder="Branch (optional)" aria-label="Branch" autocomplete="off" spellcheck="false" style="flex:0 1 200px">
@@ -802,6 +810,20 @@ function drawAccount() {
     card("Member since", new Date(me.created * 1000).toLocaleDateString()));
   $("pref-dark").checked = document.documentElement.getAttribute("data-theme") === "dark";
   $("pref-list").checked = modView === "list";
+  // Accounts that sign in with Google can connect (and disconnect) a GitHub account for the repository pickers.
+  $("gh-link").hidden = !(me.can_connect_github || (me.provider !== "github" && me.login));
+  if (!$("gh-link").hidden) {
+    if (me.login) {
+      fill($("gh-link-text"), "Connected as ", el("span", { class: "mono" }, me.login), el("div", { class: "muted", style: "font-size:13px" }, "Used only to list your public repositories and branches."));
+      fill($("gh-link-action"), confirmButton("Disconnect", async () => {
+        try { await api("/api/github/disconnect", null, {}); location.reload(); } catch (e) { show("account-error", e.message); } }));
+    } else {
+      fill($("gh-link-text"), "Not connected.", el("div", { class: "muted", style: "font-size:13px" }, "Connect GitHub to pick repositories and branches from a list. It does not change how you sign in."));
+      const link = el("a", { class: "btn provider github", href: "/connect/github", style: "height:38px; font-size:14.5px" }, "Connect GitHub");
+      link.prepend($("signin-github").querySelector("svg").cloneNode(true));
+      fill($("gh-link-action"), link);
+    }
+  }
 }
 async function startHosted() {
   $("local-panel").hidden = true; $("settings-btn").hidden = true;
@@ -828,7 +850,8 @@ async function startHosted() {
   loadRepos();
   try { me = await api("/api/me"); } catch (e) { show("hosted-error", e.message); return; }
   $("account-btn").hidden = false; drawAccount();
-  if (me.provider === "github") { $("picker").hidden = false; loadPicker(); }
+  if (me.login) { $("picker").hidden = false; loadPicker(); }
+  else $("connect-hint").hidden = !me.can_connect_github;
 }
 async function browseTo(path) {
   show("open-error", "");

@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "e9a521881164d5cf25ce340a929806450eb70369",
+ "head": "d4946f33c33cb07365f6d6ee0e8d3effc7d54da6",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2945,7 +2945,7 @@
      "doc": "",
      "line": 366,
      "name": "test_sign_in_with_github_and_pick_repositories",
-     "shape": "8e6574cdeaadc560",
+     "shape": "90ad4218a0792e85",
      "signature": "test_sign_in_with_github_and_pick_repositories(site, tmp_path)",
      "size": 366,
      "sketch": "014ae6ca0210f99e03823d910807081208c2833908d041a9093658a1094be4650a38bb8e0bf73fa90ca707f30cadfa2f0cbe7be70ce169b60d3a122a0f1c4cc30f233a660fe6e05510688d85111541811333048e15776f75164ca1ed1699c027174a2ed51a1a2ffe1da156471df81d2a1f1b0fbe2116f93121729ee6224dfa17"
@@ -2985,6 +2985,24 @@
      "signature": "test_github_and_google_accounts_stay_separate(site, tmp_path)",
      "size": 161,
      "sketch": "00faea65025731d603823d9107a3d6d7089ddbb108b23e1f093658a10a38bb8e0d53b8430d910893107336ab12c87de012d982e513214d5e140a2c6a1a1a2ffe1a575dc31da156472735981e28b727a42943f8cf29797e5c2e13eac32e96c466308e71c331a6554f33ba4806342f16dc36e796ba37bc592a3ee0ee56407462d8"
+    },
+    {
+     "doc": "",
+     "line": 496,
+     "name": "test_google_account_can_connect_github_for_the_pickers",
+     "shape": "b812a8fa1e2e5574",
+     "signature": "test_google_account_can_connect_github_for_the_pickers(site)",
+     "size": 530,
+     "sketch": "00faea65014ae6ca0294574003823d91038ad64305471597072ff42907b6340907ee1ba1089ddbb108b23e1f08d041a9093658a10a38bb8e0abcd82d0ca707f30cbe7be70ce169b60d9108930f233a660f68217b0fe6e05510688d851085424e12d982e51333048e164ca1ed1701ab691729d273174a2ed51877877818e27629"
+    },
+    {
+     "doc": "With no token in memory, the pickers use GitHub's public listing for the stored login.",
+     "line": 558,
+     "name": "test_connected_login_lists_public_repositories_after_a_restart",
+     "shape": "af454d41e1802c52",
+     "signature": "test_connected_login_lists_public_repositories_after_a_restart(site)",
+     "size": 70,
+     "sketch": "01f6637404d23ee9143bac90151cba0418e276291a1a2ffe1cff0b4d1d601ffa1da1564721d920ad23bd662024e97889264ed4da2b8f65782fb0e77630698d283f6ffc3940477719498866454a6f9f684c78c418563a48d85f3bc18c62da3bb0688e3ef46999f3a36d52e7c071c8d99872ea125d75538d8d7707babc87abea72"
     }
    ],
    "interface": [
@@ -3189,10 +3207,22 @@
      "kind": "function",
      "name": "test_github_and_google_accounts_stay_separate",
      "signature": "test_github_and_google_accounts_stay_separate(site, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_google_account_can_connect_github_for_the_pickers",
+     "signature": "test_google_account_can_connect_github_for_the_pickers(site)"
+    },
+    {
+     "doc": "With no token in memory, the pickers use GitHub's public listing for the stored login.",
+     "kind": "function",
+     "name": "test_connected_login_lists_public_repositories_after_a_restart",
+     "signature": "test_connected_login_lists_public_repositories_after_a_restart(site)"
     }
    ],
    "kind": "test",
-   "lines": 493,
+   "lines": 568,
    "name": "tests.test_vibe_hosted",
    "path": "tests/test_vibe_hosted.py",
    "provenance": {
@@ -3227,7 +3257,7 @@
    },
    "responsibility": "Offline tests for the hosted site. A small local server stands in for Google's OAuth endpoints, and local git repositories stand in for GitHub (allowed only by a test-only setting).",
    "responsibility_source": "docstring",
-   "sha": "2941549900841454",
+   "sha": "442379cb606ae83f",
    "summary": "Offline tests for the hosted site. A small local server stands in for Google's OAuth endpoints, and local git repositories stand in for GitHub (allowed only by a test-only setting)."
   },
   "tests.test_vibe_map": {
@@ -3559,14 +3589,14 @@
      "doc": "",
      "line": 117,
      "name": "test_store_contract",
-     "shape": "a0326bf5840163b6",
+     "shape": "26495ff02c42ae14",
      "signature": "test_store_contract(database_url, tmp_path)",
-     "size": 765,
-     "sketch": "008a3c650092b21b011950300165d1390166a7b001aff4680223c7cd03b9096803f6046204457ebe057665a3076d04d607aeae9c07b4722f07b5b0260865473809dd81780a5e3d6c0b3a2c690b5db2300bc505750cbe7be70ce169b60ce6ae870d53b8430d6919d90d75ff110e7f878d0eba89b40ec71b940f1a8d560f939aac"
+     "size": 819,
+     "sketch": "008a3c650092b21b011950300165d1390166a7b001aff46801f663740223c7cd038ad64303b9096803f6046204457ebe057665a3076d04d607aeae9c07b4722f07b5b02609dd81780a5e3d6c0b3a2c690b5db2300bc505750cbe7be70ce169b60ce6ae870d53b8430d6919d90d75ff110e7f878d0eba89b40ec71b940f1a8d56"
     },
     {
      "doc": "",
-     "line": 188,
+     "line": 192,
      "name": "test_postgres_backend_translates_reconnects_and_stays_quiet",
      "shape": "d91c912de5425ac0",
      "signature": "test_postgres_backend_translates_reconnects_and_stays_quiet(tmp_path, monkeypatch)",
@@ -3575,7 +3605,7 @@
     },
     {
      "doc": "",
-     "line": 210,
+     "line": 214,
      "name": "test_backend_is_chosen_by_environment",
      "shape": "e6baed6538cd7f4c",
      "signature": "test_backend_is_chosen_by_environment(tmp_path, monkeypatch)",
@@ -3584,7 +3614,7 @@
     },
     {
      "doc": "",
-     "line": 239,
+     "line": 243,
      "name": "test_startup_names_the_backend_and_never_the_connection_string",
      "shape": "f70dd53d6e40ae89",
      "signature": "test_startup_names_the_backend_and_never_the_connection_string(tmp_path)",
@@ -3593,7 +3623,7 @@
     },
     {
      "doc": "",
-     "line": 267,
+     "line": 271,
      "name": "start_site",
      "shape": "ddea339dabbc30c4",
      "signature": "start_site(tmp_path, database_url)",
@@ -3602,7 +3632,7 @@
     },
     {
      "doc": "",
-     "line": 280,
+     "line": 284,
      "name": "boot",
      "shape": "2c7b0279667ddb81",
      "signature": "boot(cfg)",
@@ -3611,7 +3641,7 @@
     },
     {
      "doc": "",
-     "line": 286,
+     "line": 290,
      "name": "test_everything_survives_a_restart_with_an_empty_disk",
      "shape": "e8e3dc808fdeb8d0",
      "signature": "test_everything_survives_a_restart_with_an_empty_disk(database_url, tmp_path)",
@@ -3694,7 +3724,7 @@
     }
    ],
    "kind": "test",
-   "lines": 367,
+   "lines": 371,
    "name": "tests.test_vibe_storage",
    "path": "tests/test_vibe_storage.py",
    "provenance": {
@@ -3711,7 +3741,7 @@
    },
    "responsibility": "Tests for the hosted site's storage layer and for surviving a restart.",
    "responsibility_source": "docstring",
-   "sha": "9f3025ed1bfabc8d",
+   "sha": "85d5699e0af32c48",
    "summary": "Tests for the hosted site's storage layer and for surviving a restart."
   },
   "tests.test_vibe_watch": {
@@ -5943,7 +5973,7 @@
    "functions": [
     {
      "doc": "",
-     "line": 72,
+     "line": 74,
      "name": "Config.__init__",
      "shape": "8b9503635b6ed2fa",
      "signature": "__init__(self, env=None)",
@@ -5952,7 +5982,7 @@
     },
     {
      "doc": "Sign-in providers that are fully configured.",
-     "line": 99,
+     "line": 101,
      "name": "Config.providers",
      "shape": "0b19ef04b240a7cd",
      "signature": "providers(self) -> list[str]",
@@ -5961,7 +5991,7 @@
     },
     {
      "doc": "",
-     "line": 104,
+     "line": 106,
      "name": "Config.problems",
      "shape": "1f4ef9c0cc07f7ac",
      "signature": "problems(self) -> list[str]",
@@ -5970,7 +6000,7 @@
     },
     {
      "doc": "",
-     "line": 123,
+     "line": 125,
      "name": "_sign",
      "shape": "1c71b661c8607f4f",
      "signature": "_sign(secret: str, payload: str) -> str",
@@ -5979,7 +6009,7 @@
     },
     {
      "doc": "",
-     "line": 127,
+     "line": 129,
      "name": "make_session",
      "shape": "bdbb60dde5a57713",
      "signature": "make_session(secret: str, user_id: int, now: float | None=None) -> str",
@@ -5988,7 +6018,7 @@
     },
     {
      "doc": "The user id in a session cookie, or None if it is forged, damaged or expired.",
-     "line": 133,
+     "line": 135,
      "name": "read_session",
      "shape": "58211fca361a8d47",
      "signature": "read_session(secret: str, cookie: str, now: float | None=None) -> int | None",
@@ -5997,7 +6027,7 @@
     },
     {
      "doc": "",
-     "line": 145,
+     "line": 147,
      "name": "csrf_token",
      "shape": "bd8862fd8e60496f",
      "signature": "csrf_token(secret: str, user_id: int) -> str",
@@ -6006,7 +6036,7 @@
     },
     {
      "doc": "Validate what the user typed. Returns (clone address, branch, display name).",
-     "line": 156,
+     "line": 158,
      "name": "parse_repo",
      "shape": "dd96b3a4ad91df3d",
      "signature": "parse_repo(cfg: Config, url: str, branch: str='') -> tuple[str, str, str]",
@@ -6015,7 +6045,7 @@
     },
     {
      "doc": "",
-     "line": 177,
+     "line": 179,
      "name": "_git",
      "shape": "98e4b054d7132e3d",
      "signature": "_git(args: list[str], cwd: Path | None=None) -> tuple[bool, str]",
@@ -6024,7 +6054,7 @@
     },
     {
      "doc": "Delete a clone, including the read-only files git creates on Windows.",
-     "line": 187,
+     "line": 189,
      "name": "_rmtree",
      "shape": "b9e70364d4cd0060",
      "signature": "_rmtree(path: Path) -> None",
@@ -6033,7 +6063,7 @@
     },
     {
      "doc": "",
-     "line": 193,
+     "line": 195,
      "name": "_size",
      "shape": "9170f0abdfd06c9f",
      "signature": "_size(path: Path) -> int",
@@ -6042,7 +6072,7 @@
     },
     {
      "doc": "Clone (or re-fetch) one repository branch and build its map. Runs in a background thread.",
-     "line": 201,
+     "line": 203,
      "name": "sync_repo",
      "shape": "cefea39bc9eef8b1",
      "signature": "sync_repo(store: Store, repo_id: int, url: str, branch: str='') -> None",
@@ -6051,7 +6081,7 @@
     },
     {
      "doc": "Re-fetch every ready repository whose tracked branch has new commits. Returns the ids refreshed.",
-     "line": 240,
+     "line": 242,
      "name": "refresh_changed",
      "shape": "4e1f662fb899b2ca",
      "signature": "refresh_changed(store: Store) -> list[int]",
@@ -6060,7 +6090,7 @@
     },
     {
      "doc": "",
-     "line": 261,
+     "line": 263,
      "name": "google_login_url",
      "shape": "86cc8e9d48707b6b",
      "signature": "google_login_url(cfg: Config, state: str) -> str",
@@ -6069,7 +6099,7 @@
     },
     {
      "doc": "Exchange an authorisation code for the signed-in person's Google identity.",
-     "line": 267,
+     "line": 269,
      "name": "google_identity",
      "shape": "50377102ec751fd1",
      "signature": "google_identity(cfg: Config, code: str) -> dict",
@@ -6078,7 +6108,7 @@
     },
     {
      "doc": "",
-     "line": 293,
+     "line": 295,
      "name": "github_login_url",
      "shape": "460b1e56f3d1d0ef",
      "signature": "github_login_url(cfg: Config, state: str) -> str",
@@ -6087,7 +6117,7 @@
     },
     {
      "doc": "",
-     "line": 299,
+     "line": 301,
      "name": "_github_get",
      "shape": "d49dd53b6e2e878a",
      "signature": "_github_get(cfg: Config, path: str, token: str='')",
@@ -6095,17 +6125,17 @@
      "sketch": "08c8235b0bfd0a87153490c718c6e77a23d1cf5024ba05c92599f15629d27e352fae213f35ecf3f23b8b6150453038804de8f38a5fdf38516a7ef4756d5431f26ee5db1d7707babc7c31c2137f51f4879667ec039807b5629e623f19b090031bb6f3144db7be2efdbe5302a6c1b2003ac452243fc64cc254ca110c85cb437647"
     },
     {
-     "doc": "Exchange an authorisation code for the signed-in person's GitHub identity and access token.",
-     "line": 307,
+     "doc": "Exchange an authorisation code for a person's GitHub identity and access token.",
+     "line": 309,
      "name": "github_identity",
-     "shape": "a58ab446cd0acc2a",
-     "signature": "github_identity(cfg: Config, code: str) -> dict",
-     "size": 192,
-     "sketch": "0092b21b0130f53501f1ee7704903b6804e1f01405e27682083ee8d908490707094f6c6e0a972af20ab3429e0bfd0a870ce169b60d3f196b10169853108ed61e14b5867f18622c031881ccf01897009d18ad990518c6e77a193130fc1982a0de1aa2453b1e8ddf2a1ee128551f470ef71f76a06a1f8d24812037924c2256cd2d"
+     "shape": "e214bed9e448de8c",
+     "signature": "github_identity(cfg: Config, code: str, connecting: bool=False) -> dict",
+     "size": 217,
+     "sketch": "0130f53501f1ee7704903b6804e1f01405e27682083ee8d90849070709489380094f6c6e0a972af20ab3429e0bfd0a870ca4b42a0ce169b60d3f196b10169853108ed61e14b5867f18622c031881ccf01897009d18ad990518c6e77a193130fc1982a0de1aa2453b1e8ddf2a1ee128551f470ef71f8d24812037924c2256cd2d"
     },
     {
      "doc": "The person's public repositories, most recently pushed first (the first 100).",
-     "line": 331,
+     "line": 339,
      "name": "github_repos",
      "shape": "fa005d99fdd62948",
      "signature": "github_repos(cfg: Config, login: str, token: str='') -> list[dict]",
@@ -6114,7 +6144,7 @@
     },
     {
      "doc": "Branch names of one public repository (the first 100).",
-     "line": 343,
+     "line": 351,
      "name": "github_branches",
      "shape": "87c60a7127c23b82",
      "signature": "github_branches(cfg: Config, full_name: str, token: str='') -> list[str]",
@@ -6123,16 +6153,16 @@
     },
     {
      "doc": "",
-     "line": 361,
+     "line": 369,
      "name": "make_server",
-     "shape": "1faaf96ae303b3c8",
+     "shape": "fc67a20d1eadcaa4",
      "signature": "make_server(cfg: Config, port: int | None=None) -> ThreadingHTTPServer",
-     "size": 1948,
-     "sketch": "0007685900975ff400983ecd00c1235400c3c35b00f91db60111a36401222ec10130f5350154d78a01853c430185a96701ff8f9202277259024b47e6025b80d60328679503671933036ee82903727875038ad64303af1ac503b9096803c977c503e831500422473e04569bf10473e0ea0475d5a704903b6804c3e3b704e1e9ce"
+     "size": 2158,
+     "sketch": "0007685900975ff400983ecd00c1235400c3c35b00f91db60111a36401222ec10130f5350154d78a01853c430185a96701ff8f9202277259023c21d4024b47e6025b80d6026df6ee0328679503671933036ee82903727875038ad64303af1ac503b9096803c977c503e831500422473e04569bf10473e0ea0475d5a704903b68"
     },
     {
      "doc": "",
-     "line": 662,
+     "line": 700,
      "name": "main",
      "shape": "2ac881f9788e8550",
      "signature": "main() -> int",
@@ -6273,10 +6303,10 @@
      "signature": "github_login_url(cfg: Config, state: str) -> str"
     },
     {
-     "doc": "Exchange an authorisation code for the signed-in person's GitHub identity and access token.",
+     "doc": "Exchange an authorisation code for a person's GitHub identity and access token.",
      "kind": "function",
      "name": "github_identity",
-     "signature": "github_identity(cfg: Config, code: str) -> dict"
+     "signature": "github_identity(cfg: Config, code: str, connecting: bool=False) -> dict"
     },
     {
      "doc": "The person's public repositories, most recently pushed first (the first 100).",
@@ -6310,7 +6340,7 @@
     }
    ],
    "kind": "source",
-   "lines": 681,
+   "lines": 719,
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
@@ -6363,7 +6393,7 @@
    },
    "responsibility": "Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for public GitHub repositories.",
    "responsibility_source": "docstring",
-   "sha": "c4586c347b222c3b",
+   "sha": "fe53bf4aa79fdbcc",
    "summary": "Hosted Vibe Agent: a multi-user website with Google or GitHub sign-in, for public GitHub repositories."
   },
   "vibeagent.layer": {
@@ -7021,14 +7051,23 @@
      "doc": "Create or refresh an account. `sub` is the provider's stable id for the person (the column is named for Google, the first provider; GitHub accounts are stored as \"github:<id>\").",
      "line": 214,
      "name": "Store.upsert_user",
-     "shape": "8d3877dcde80ac87",
+     "shape": "d8c6c951265e7c02",
      "signature": "upsert_user(self, sub: str, email: str, name: str, provider: str='google', login: str='') -> int",
      "size": 32,
      "sketch": "00d3f2ae0851d3a20c6649a50d81db1b0e0188d310e202211260f2282381d1f72e352abf2f5b5a932fa26e1938925eb144af615d50bcb4b760311aee6a42347794b80d689b5573d4a05bb4faaf514c8cc130b291cb72f9ccccb79509ccf267e8ce18de02d7cbeab4e9ed8cbb"
     },
     {
+     "doc": "Record (or with '', forget) the GitHub login connected to an account.",
+     "line": 224,
+     "name": "Store.set_login",
+     "shape": "0d046829f965c07a",
+     "signature": "set_login(self, user_id: int, login: str) -> None",
+     "size": 19,
+     "sketch": "10e202211f7da5a52792e63a2f5b5a933662458849de69974e7609cf60311aeea7733049c462dd61d2cdcf29d5ea7169e0844c9ee9ed8cbbf4bb1262"
+    },
+    {
      "doc": "",
-     "line": 222,
+     "line": 228,
      "name": "Store.user",
      "shape": "b6292aeaee291fe3",
      "signature": "user(self, user_id: int) -> dict | None",
@@ -7037,7 +7076,7 @@
     },
     {
      "doc": "Remove an account with its repository records, stored maps and keys. Returns the repository ids, so their clones can be deleted too.",
-     "line": 226,
+     "line": 232,
      "name": "Store.delete_user",
      "shape": "6d396a813a2440d4",
      "signature": "delete_user(self, user_id: int) -> list[int]",
@@ -7046,7 +7085,7 @@
     },
     {
      "doc": "A user's API keys, without anything that could be used to authenticate.",
-     "line": 240,
+     "line": 246,
      "name": "Store.keys",
      "shape": "bd3ae5f20f17d19a",
      "signature": "keys(self, user_id: int) -> list[dict]",
@@ -7055,7 +7094,7 @@
     },
     {
      "doc": "",
-     "line": 245,
+     "line": 251,
      "name": "Store.create_key",
      "shape": "436d227683ebb854",
      "signature": "create_key(self, user_id: int, name: str, prefix: str, digest: str) -> int",
@@ -7064,7 +7103,7 @@
     },
     {
      "doc": "",
-     "line": 253,
+     "line": 259,
      "name": "Store.revoke_key",
      "shape": "cb697370493c6e5e",
      "signature": "revoke_key(self, user_id: int, key_id) -> None",
@@ -7073,7 +7112,7 @@
     },
     {
      "doc": "(key id, user) for the hash of a presented key, recording that it was used.",
-     "line": 262,
+     "line": 268,
      "name": "Store.key_owner",
      "shape": "cb9450097e2c4b94",
      "signature": "key_owner(self, digest: str) -> tuple[int, dict] | None",
@@ -7082,7 +7121,7 @@
     },
     {
      "doc": "",
-     "line": 274,
+     "line": 280,
      "name": "Store.repos",
      "shape": "2f1dfabcc4b916cd",
      "signature": "repos(self, user_id: int) -> list[dict]",
@@ -7091,7 +7130,7 @@
     },
     {
      "doc": "One repository, only if it belongs to this user.",
-     "line": 279,
+     "line": 285,
      "name": "Store.repo",
      "shape": "13e9702485c4881b",
      "signature": "repo(self, user_id: int, repo_id) -> dict | None",
@@ -7100,7 +7139,7 @@
     },
     {
      "doc": "Every repository that currently has a map, across all users (for the refresh timer).",
-     "line": 288,
+     "line": 294,
      "name": "Store.ready",
      "shape": "3babf123a627191a",
      "signature": "ready(self) -> list[dict]",
@@ -7109,7 +7148,7 @@
     },
     {
      "doc": "",
-     "line": 292,
+     "line": 298,
      "name": "Store.set_head",
      "shape": "e85f2e4710517a2f",
      "signature": "set_head(self, repo_id: int, head: str) -> None",
@@ -7118,7 +7157,7 @@
     },
     {
      "doc": "",
-     "line": 295,
+     "line": 301,
      "name": "Store.add_repo",
      "shape": "97d3d7a94479b263",
      "signature": "add_repo(self, user_id: int, url: str, name: str, branch: str='') -> int",
@@ -7127,7 +7166,7 @@
     },
     {
      "doc": "",
-     "line": 306,
+     "line": 312,
      "name": "Store.set_status",
      "shape": "018275deb414fc78",
      "signature": "set_status(self, repo_id: int, status: str, error: str='') -> None",
@@ -7136,7 +7175,7 @@
     },
     {
      "doc": "",
-     "line": 310,
+     "line": 316,
      "name": "Store.remove_repo",
      "shape": "f78fc2b04f4b9ae9",
      "signature": "remove_repo(self, repo_id: int) -> None",
@@ -7145,7 +7184,7 @@
     },
     {
      "doc": "Called once at start-up. A fetch that was running when the server stopped will never finish, so such a repository goes back to its stored map if it has one, and is marked failed if not.",
-     "line": 316,
+     "line": 322,
      "name": "Store.recover_interrupted",
      "shape": "dcd76c77554f5407",
      "signature": "recover_interrupted(self) -> int",
@@ -7154,7 +7193,7 @@
     },
     {
      "doc": "Where a repository's clone lives while there is one. Throwaway.",
-     "line": 329,
+     "line": 335,
      "name": "Store.clone_dir",
      "shape": "e7f2889a6c1b8a8c",
      "signature": "clone_dir(self, repo_id: int) -> Path",
@@ -7163,7 +7202,7 @@
     },
     {
      "doc": "Store the map just built in the repository's clone, replacing any earlier one.",
-     "line": 334,
+     "line": 340,
      "name": "Store.save_map",
      "shape": "c25b41c82990cf6f",
      "signature": "save_map(self, repo_id: int, commit_sha: str, summary: dict) -> None",
@@ -7172,7 +7211,7 @@
     },
     {
      "doc": "Full commit id the stored map was built from, or ''.",
-     "line": 348,
+     "line": 354,
      "name": "Store.map_commit",
      "shape": "e466942eccbd2f7a",
      "signature": "map_commit(self, repo_id: int) -> str",
@@ -7181,7 +7220,7 @@
     },
     {
      "doc": "The status summary recorded when the map was built (module counts, duplicates and so on).",
-     "line": 353,
+     "line": 359,
      "name": "Store.map_summary",
      "shape": "42b829a4acdb7cf5",
      "signature": "map_summary(self, repo_id: int) -> dict",
@@ -7190,7 +7229,7 @@
     },
     {
      "doc": "A folder holding the repository's `.vibe/` map files, ready to be read.",
-     "line": 358,
+     "line": 364,
      "name": "Store.map_dir",
      "shape": "01a4ffbfbe278040",
      "signature": "map_dir(self, repo_id: int) -> Path",
@@ -7297,6 +7336,11 @@
        "signature": "upsert_user(self, sub: str, email: str, name: str, provider: str='google', login: str='') -> int"
       },
       {
+       "doc": "Record (or with '', forget) the GitHub login connected to an account.",
+       "name": "set_login",
+       "signature": "set_login(self, user_id: int, login: str) -> None"
+      },
+      {
        "doc": "",
        "name": "user",
        "signature": "user(self, user_id: int) -> dict | None"
@@ -7397,7 +7441,7 @@
     }
    ],
    "kind": "source",
-   "lines": 377,
+   "lines": 383,
    "name": "vibeagent.storage",
    "path": "vibeagent/storage.py",
    "provenance": {
@@ -7414,7 +7458,7 @@
    },
    "responsibility": "Persistence for the hosted site: one `Store`, two interchangeable database backends.",
    "responsibility_source": "docstring",
-   "sha": "e7ab3213ba5545bb",
+   "sha": "203b6197604fcd42",
    "summary": "Persistence for the hosted site: one `Store`, two interchangeable database backends."
   },
   "vibeagent.watch": {

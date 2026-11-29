@@ -126,6 +126,10 @@ def test_store_contract(database_url, tmp_path):
     assert (user["email"], user["name"], user["provider"], user["login"]) == ("ada@new.example", "Ada L", "google", "")
     assert isinstance(user["created"], float) and user["created"] > 1.7e9  # timestamps keep full precision
     assert store.user(bob)["login"] == "bob-dev" and store.user(999) is None
+    store.set_login(ada, "ada-dev")                                        # a Google account connects GitHub
+    assert store.upsert_user("1001", "ada@new.example", "Ada L") == ada and store.user(ada)["login"] == "ada-dev"
+    store.set_login(ada, "")
+    assert store.user(ada)["login"] == "" and store.user(bob)["login"] == "bob-dev"
 
     rid = store.add_repo(ada, "https://github.com/a/b", "a/b")
     feat = store.add_repo(ada, "https://github.com/a/b", "a/b", "feature/x")
