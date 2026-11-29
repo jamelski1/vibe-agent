@@ -59,8 +59,9 @@ Local web interface: point vibe at a repository, build its map, and browse the r
 
 ## Change history
 
-5 commit(s) since 2026-11-29. Most recent first:
+6 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `64aae74` Web: dark/light mode button and a photo background — The theme is now an attribute set before first paint (saved choice, else the system setting) with a button to switch it. The page sits on a stock photo behind a veil of the page colour so text keeps its contrast in both themes. The photo is bundled, not fetched from a third party, and credited in th
 - 2026-11-29 `c308cf7` Add vibe serve: hosted multi-user site with Google sign-in — A signed-in developer adds a public GitHub repository by address; the server clones it, builds its map and shows it in the existing viewer, which gains a hosted mode. Users and repositories are in SQLite, sessions in signed cookies, and every data call needs a per-session page token. Standard librar
 - 2026-11-29 `6f5b092` Add vibe ci: GitHub Actions workflow that keeps the map current — vibe ci install writes a workflow that refreshes the map on every push and commits it back (or, in check mode, fails the run when the map is stale). Installed on this repository. A map whose only change would be the recorded HEAD no longer rewrites its state file, so an unchanged map produces no com
 - 2026-11-29 `081ce39` Add always-on maintenance: commit hook, background watcher, Settings panel — vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett

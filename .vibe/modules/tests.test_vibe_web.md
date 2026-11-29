@@ -37,8 +37,9 @@ _No test module imports this module._
 
 ## Change history
 
-4 commit(s) since 2026-11-29. Most recent first:
+5 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `64aae74` Web: dark/light mode button and a photo background — The theme is now an attribute set before first paint (saved choice, else the system setting) with a button to switch it. The page sits on a stock photo behind a veil of the page colour so text keeps its contrast in both themes. The photo is bundled, not fetched from a third party, and credited in th
 - 2026-11-29 `72d0d47` Add automatic maintenance: vibe watch and a web auto-maintenance switch — A Watcher polls a repository's mapped files and git HEAD, and runs the incremental update once a change has settled, or on a timer. vibe watch runs it in the foreground for one or more repositories; vibe web runs it in the background per repository when switched on. Standard library only, so it poll
 - 2026-11-29 `98a10ba` Web: show modules as a collapsible folder tree — The Modules tab now groups modules under their directories, with a Tree/List switch; filtering opens every folder that still has a match.
 - 2026-11-29 `180c505` Web: label the manual refresh as Maintenance and report its outcome

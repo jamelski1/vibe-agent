@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "da06ad186ee29dcae4ea0f71e9a1eb4005f8d660",
+ "head": "64aae7489a170a781c0a23889e9faa9459798917",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -3397,9 +3397,15 @@
    "name": "tests.test_vibe_web",
    "path": "tests/test_vibe_web.py",
    "provenance": {
-    "commits": 4,
+    "commits": 5,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "64aae74",
+      "what": "Web: dark/light mode button and a photo background",
+      "why": "The theme is now an attribute set before first paint (saved choice, else the system setting) with a button to switch it. The page sits on a stock photo behind a veil of the page colour so text keeps its contrast in both themes. The photo is bundled, not fetched from a third party, and credited in th"
+     },
      {
       "date": "2026-11-29",
       "hash": "72d0d47",
@@ -5360,9 +5366,15 @@
    "name": "vibeagent.hosted",
    "path": "vibeagent/hosted.py",
    "provenance": {
-    "commits": 2,
+    "commits": 3,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "64aae74",
+      "what": "Web: dark/light mode button and a photo background",
+      "why": "The theme is now an attribute set before first paint (saved choice, else the system setting) with a button to switch it. The page sits on a stock photo behind a veil of the page colour so text keeps its contrast in both themes. The photo is bundled, not fetched from a third party, and credited in th"
+     },
      {
       "date": "2026-11-29",
       "hash": "96bbed1",
@@ -6388,9 +6400,15 @@
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
-    "commits": 5,
+    "commits": 6,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "64aae74",
+      "what": "Web: dark/light mode button and a photo background",
+      "why": "The theme is now an attribute set before first paint (saved choice, else the system setting) with a button to switch it. The page sits on a stock photo behind a veil of the page colour so text keeps its contrast in both themes. The photo is bundled, not fetched from a third party, and credited in th"
+     },
      {
       "date": "2026-11-29",
       "hash": "c308cf7",
