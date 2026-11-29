@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "d5de05b0e63b2a1aefa2e08dd1db3e2e9e9ab70e",
+ "head": "081ce39785e4c301777daccc2a739d3d79f7e2b2",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1970,9 +1970,16 @@
    "name": "tests.test_vibe_automation",
    "path": "tests/test_vibe_automation.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "081ce39",
+      "what": "Add always-on maintenance: commit hook, background watcher, Settings panel",
+      "why": "vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett"
+     }
+    ]
    },
    "responsibility": "Offline tests for always-on maintenance: git hook, background watcher, and their settings API.",
    "responsibility_source": "docstring",
@@ -3305,9 +3312,16 @@
    "name": "vibeagent.automation",
    "path": "vibeagent/automation.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "081ce39",
+      "what": "Add always-on maintenance: commit hook, background watcher, Settings panel",
+      "why": "vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett"
+     }
+    ]
    },
    "responsibility": "Always-on maintenance: a background watcher that starts at login, and a git hook per repository.",
    "responsibility_source": "docstring",
@@ -3379,9 +3393,15 @@
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
-    "commits": 4,
+    "commits": 5,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "081ce39",
+      "what": "Add always-on maintenance: commit hook, background watcher, Settings panel",
+      "why": "vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett"
+     },
      {
       "date": "2026-11-29",
       "hash": "72d0d47",
@@ -5089,9 +5109,15 @@
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
-    "commits": 2,
+    "commits": 3,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "081ce39",
+      "what": "Add always-on maintenance: commit hook, background watcher, Settings panel",
+      "why": "vibe hook installs a pre-commit hook that refreshes and stages the map so it is committed with the code; it never blocks a commit or replaces a foreign hook. vibe background runs a hidden watcher over a per-user watch list and registers it to start at login (Windows, HKCU Run key); it follows a sett"
+     },
      {
       "date": "2026-11-29",
       "hash": "72d0d47",
