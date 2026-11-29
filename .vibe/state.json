@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "b65b363c580daee6b82aa17a095ecc78a7946086",
+ "head": "59e4b22c35465deb4df839cb42228beb7661e7f3",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -2397,9 +2397,16 @@
    "name": "tests.test_vibe_web",
    "path": "tests/test_vibe_web.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "59e4b22",
+      "what": "Add vibe web: local web interface for pointing vibe at a repository",
+      "why": "One page served on 127.0.0.1 to choose a repository (typed or browsed), generate or update its map, and inspect modules, function search, duplicates and map-versus-code drift. Standard library only. The server binds to loopback, checks the Host header and requires a per-run token, because it writes "
+     }
+    ]
    },
    "responsibility": "Offline tests for the local web interface: a real server on a loopback port, driven with urllib.",
    "responsibility_source": "docstring",
@@ -2523,9 +2530,15 @@
    "name": "vibeagent.cli",
    "path": "vibeagent/cli.py",
    "provenance": {
-    "commits": 2,
+    "commits": 3,
     "first": "2026-11-19",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "59e4b22",
+      "what": "Add vibe web: local web interface for pointing vibe at a repository",
+      "why": "One page served on 127.0.0.1 to choose a repository (typed or browsed), generate or update its map, and inspect modules, function search, duplicates and map-versus-code drift. Standard library only. The server binds to loopback, checks the Host header and requires a per-run token, because it writes "
+     },
      {
       "date": "2026-11-29",
       "hash": "1986b7b",
@@ -3980,9 +3993,16 @@
    "name": "vibeagent.web",
    "path": "vibeagent/web.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "59e4b22",
+      "what": "Add vibe web: local web interface for pointing vibe at a repository",
+      "why": "One page served on 127.0.0.1 to choose a repository (typed or browsed), generate or update its map, and inspect modules, function search, duplicates and map-versus-code drift. Standard library only. The server binds to loopback, checks the Host header and requires a per-run token, because it writes "
+     }
+    ]
    },
    "responsibility": "Local web interface: point vibe at a repository, build its map, and browse the result.",
    "responsibility_source": "docstring",

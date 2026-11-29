@@ -31,8 +31,9 @@ _No test module imports this module._
 
 ## Change history
 
-2 commit(s) since 2026-11-19. Most recent first:
+3 commit(s) since 2026-11-19. Most recent first:
 
+- 2026-11-29 `59e4b22` Add vibe web: local web interface for pointing vibe at a repository — One page served on 127.0.0.1 to choose a repository (typed or browsed), generate or update its map, and inspect modules, function search, duplicates and map-versus-code drift. Standard library only. The server binds to loopback, checks the Host header and requires a per-run token, because it writes 
 - 2026-11-29 `1986b7b` Add function index, search and structural duplicate detection — Every function and method is now listed in .vibe/FUNCTIONS.md and searchable with vibe find, so an agent can check for existing code before writing more. Functions get a structural fingerprint (body with local names replaced by placeholders); identical and near-identical ones are listed in .vibe/DUP
 - 2026-11-19 `1e09909` Add vibeagent: architecture metadata layer for repositories — Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one 
 
