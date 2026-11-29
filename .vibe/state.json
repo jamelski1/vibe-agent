@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "3dec23336aff746464073f844ad2e7cb47b0781d",
+ "head": "a917dad7a2ed601c57965386bc1d2dc56e813346",
  "modules": {
   "evals.tinyshop.acceptance": {
    "depends_on": {},
@@ -1367,9 +1367,16 @@
    "name": "scripts.make_demo_repo",
    "path": "scripts/make_demo_repo.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "a917dad",
+      "what": "Add a script that builds a demo repository to try vibe on",
+      "why": ""
+     }
+    ]
    },
    "responsibility": "Create a small git repository to try vibe on: `python scripts/make_demo_repo.py <new folder>`.",
    "responsibility_source": "docstring",
@@ -2085,9 +2092,15 @@
    "name": "tests.test_vibe_functions",
    "path": "tests/test_vibe_functions.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "a917dad",
+      "what": "Add a script that builds a demo repository to try vibe on",
+      "why": ""
+     },
      {
       "date": "2026-11-29",
       "hash": "1986b7b",

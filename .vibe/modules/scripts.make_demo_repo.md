@@ -32,7 +32,9 @@ _No test module imports this module._
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `a917dad` Add a script that builds a demo repository to try vibe on
 
 ## Notes
 
