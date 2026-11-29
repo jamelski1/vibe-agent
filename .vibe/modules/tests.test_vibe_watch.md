@@ -39,7 +39,9 @@ _No test module imports this module._
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `72d0d47` Add automatic maintenance: vibe watch and a web auto-maintenance switch — A Watcher polls a repository's mapped files and git HEAD, and runs the incremental update once a change has settled, or on a timer. vibe watch runs it in the foreground for one or more repositories; vibe web runs it in the background per repository when switched on. Standard library only, so it poll
 
 ## Notes
 
