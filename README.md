@@ -109,8 +109,9 @@ python -m vibeagent serve        # or: docker build -t vibe . && docker run -p 8
 ```
 
 It serves plain HTTP and expects the host to put HTTPS in front of it, as hosting platforms do.
-`render.yaml` describes the service for Render (Docker, a health check at `/healthz`, a 1 GB disk at
-`/data`); neither it nor the Dockerfile has been deployed yet.
+`render.yaml` describes the service for Render's free plan (Docker, a health check at `/healthz`).
+The free plan has no persistent disk, so accounts and repository lists are lost whenever the
+service restarts; a paid plan with a disk mounted at `/data` keeps them.
 Session cookies are marked Secure when `VIBE_HOSTED_URL` starts with `https://`.
 
 `SUMMARY.md` describes what is built, what is still a stub, and how to run the evaluation.

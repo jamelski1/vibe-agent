@@ -5,7 +5,7 @@ services:
     name: vibe-agent
     runtime: docker
     branch: metadata-layer
-    plan: starter            # a persistent disk needs a paid plan; see README
+    plan: free               # no persistent disk: accounts and repository lists reset on every restart
     healthCheckPath: /healthz
     envVars:
       - key: GOOGLE_CLIENT_ID
@@ -18,7 +18,3 @@ services:
         sync: false
       - key: VIBE_HOSTED_SECRET
         generateValue: true
-    disk:
-      name: vibe-data
-      mountPath: /data
-      sizeGB: 1
