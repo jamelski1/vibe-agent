@@ -60,8 +60,9 @@ _No test module imports this module._
 
 ## Change history
 
-1 commit(s) since 2026-11-29. Most recent first:
+2 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `a0cb80c` Add synthetic seed repositories to the evaluation suite — eval/gen_synth.py generates Harborline, a fictional marina back-office package, deterministically from one seed at three sizes (16, 62 and 200 source modules) with a shared core, per-area rules/service/reports and, at larger sizes, exports, alerts, history and audit modules, plus its own passing uni
 - 2026-11-29 `e9f0a26` Add the evaluation suite: harness, tinyshop tasks and a smoke run — eval/ measures whether the map helps a real coding agent. The runner builds three conditions (none, map-only, full) from one pinned commit, calls Claude Code headlessly with a fresh context per run, scores code tasks with held-out tests and orientation questions against recorded facts, and appends o
 
 ## Notes

@@ -39,7 +39,9 @@ _No test module imports this module._
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `a0cb80c` Add synthetic seed repositories to the evaluation suite — eval/gen_synth.py generates Harborline, a fictional marina back-office package, deterministically from one seed at three sizes (16, 62 and 200 source modules) with a shared core, per-area rules/service/reports and, at larger sizes, exports, alerts, history and audit modules, plus its own passing uni
 
 ## Notes
 
