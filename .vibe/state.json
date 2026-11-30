@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "31094700fd4b10d75a9a400f862f02ac378fa76c",
+ "head": "78a86e51de024e14e9466504091e277816965590",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -110,8 +110,17 @@
      "sketch": "38a7660e6e993b26712556537160260580533cace0bbed0f"
     },
     {
+     "doc": "Run a command, and on timeout kill its whole process tree. `opencode` on the path is an npm shim that starts the real `opencode.exe`; killing only the shim left the real process running and the pipes open, so a timed-out run never returned. Returns (stdout, stderr, timed_out).",
+     "line": 229,
+     "name": "_run_with_tree_kill",
+     "shape": "063b4bfc91cb4fac",
+     "signature": "_run_with_tree_kill(cmd: list[str], cwd: Path, env: dict, timeout: int) -> tuple[str, str, bool]",
+     "size": 106,
+     "sketch": "019ad0570b3583980c4d81e2131e7862167b25ce18b83e9a196ecf371b0d8aa6240052ba2591e2d327017c7f27ad4f012b7f3fc82db19fcf30c09e90312682a032b9a50532f08c6f3382cf0b34205ed936b9758c37bc592a37c5559a38affcc938d6333d38e7b6ee3ac42ac443bf73494d9358214ddf7b47595bc4195b9e937f"
+    },
+    {
      "doc": "",
-     "line": 255,
+     "line": 276,
      "name": "OpenCodeAgent.available",
      "shape": "4110058bd9a7f089",
      "signature": "available(self) -> bool",
@@ -120,7 +129,7 @@
     },
     {
      "doc": "",
-     "line": 258,
+     "line": 279,
      "name": "OpenCodeAgent.version",
      "shape": "89b32fad4653a8d4",
      "signature": "version(self) -> str",
@@ -129,7 +138,7 @@
     },
     {
      "doc": "The OpenCode config written for one run: one provider, one model, fixed permissions.",
-     "line": 265,
+     "line": 286,
      "name": "OpenCodeAgent.config_for",
      "shape": "8468ed3943c740c2",
      "signature": "config_for(self, provider: str, model: str, extra_bash: list[str]=()) -> dict",
@@ -138,16 +147,16 @@
     },
     {
      "doc": "",
-     "line": 281,
+     "line": 302,
      "name": "OpenCodeAgent.run",
-     "shape": "80b50aa06c51c99b",
+     "shape": "54f7d7c9b5c342f5",
      "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]",
-     "size": 466,
-     "sketch": "01195030016f3a8401bc1afb023822f2035359920397064e03dd219b03e12b5c06378c6e0735b54007f6b74408acc0b908e6d09d090f42e4093c445f0d1fb9060d53b8430d663b840d81db1b0e7f878d0fe7d5301049ee4f104ffa891102e58911684ee71253899a12b93ba5139f772413cedfc71427828816f14622187c891e"
+     "size": 401,
+     "sketch": "01195030016f3a8401bc1afb0735b54008acc0b908e6d09d090f42e4093c445f0d53b8430d663b840d81db1b0e7f878d104ffa891102e58911684ee71253899a12b93ba5139f772413cedfc71427828816f14622187c891e196ecf371b1566f21b68e0d61bac66d01c3a31cf1cc121dc1ce31cc91da156471f429b44203dcdab"
     },
     {
      "doc": "The session as OpenCode stores it, for the model id it reports and per-message token counts.",
-     "line": 339,
+     "line": 352,
      "name": "OpenCodeAgent._export",
      "shape": "12b6a5982aa5222d",
      "signature": "_export(self, session_id: str, env: dict, dest: Path) -> dict | None",
@@ -156,7 +165,7 @@
     },
     {
      "doc": "",
-     "line": 350,
+     "line": 363,
      "name": "OpenCodeAgent.parse",
      "shape": "f13ca7c0334b8bd3",
      "signature": "parse(self, events: list[dict], dest: Path) -> dict",
@@ -165,7 +174,7 @@
     },
     {
      "doc": "",
-     "line": 425,
+     "line": 438,
      "name": "load_registry",
      "shape": "fc384211bb50f16d",
      "signature": "load_registry(path: Path=REGISTRY) -> dict",
@@ -174,7 +183,7 @@
     },
     {
      "doc": "The adapter for an agent listed in agents.json. Anything not implemented fails here, by name.",
-     "line": 429,
+     "line": 442,
      "name": "get_agent",
      "shape": "e4b6fc6ed14ce125",
      "signature": "get_agent(name: str, registry: dict | None=None) -> Agent",
@@ -383,7 +392,7 @@
     }
    ],
    "kind": "source",
-   "lines": 444,
+   "lines": 457,
    "name": "eval.agents",
    "path": "eval/agents.py",
    "provenance": {
@@ -412,7 +421,7 @@
    },
    "responsibility": "Agent adapters for the evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
-   "sha": "25c95d9a1d70c52f",
+   "sha": "0c7434eb6e4148ca",
    "summary": "Agent adapters for the evaluation runner. Standard library only."
   },
   "eval.gen_synth": {

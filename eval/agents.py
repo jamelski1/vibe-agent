@@ -226,6 +226,27 @@ PROVIDER_KEYS = {"openai": ("OPENAI_API_KEY",), "google": ("GEMINI_API_KEY", "GO
                  "gemini": ("GEMINI_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"), "ollama": ()}
 
 
+def _run_with_tree_kill(cmd: list[str], cwd: Path, env: dict, timeout: int) -> tuple[str, str, bool]:
+    """Run a command, and on timeout kill its whole process tree. `opencode` on the path is an npm shim that
+    starts the real `opencode.exe`; killing only the shim left the real process running and the pipes open,
+    so a timed-out run never returned. Returns (stdout, stderr, timed_out)."""
+    proc = subprocess.Popen(cmd, cwd=str(cwd), env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        return out, err, False
+    except subprocess.TimeoutExpired:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            proc.kill()
+        try:
+            out, err = proc.communicate(timeout=30)
+        except subprocess.TimeoutExpired:
+            out, err = "", ""
+        return out or "", err or "", True
+
+
 class OpenCodeAgent(Agent):
     """Headless OpenCode (`opencode run --format json`): one harness for every non-Claude provider, so a
     comparison between a local model, OpenAI and Gemini is between models, not tools.
@@ -313,15 +334,7 @@ class OpenCodeAgent(Agent):
         cmd = [shutil.which(self.command) or self.command, "run", "--format", "json", "--print-logs", "--log-level", "DEBUG",
                "--dir", str(dest), "--model", model, "--title", "vibe-eval", prompt]
         start = time.perf_counter()
-        timed_out = False
-        try:
-            p = subprocess.run(cmd, cwd=str(dest), capture_output=True, text=True, encoding="utf-8", errors="replace",
-                               timeout=timeout, env=env, stdin=subprocess.DEVNULL)
-            out, err = p.stdout, p.stderr
-        except subprocess.TimeoutExpired as e:
-            timed_out = True
-            dec = lambda b: (b.decode("utf-8", "replace") if isinstance(b, bytes) else (b or ""))
-            out, err = dec(e.stdout), dec(e.stderr)
+        out, err, timed_out = _run_with_tree_kill(cmd, dest, env, timeout)
         wall = round(time.perf_counter() - start, 1)
         (home / "opencode.log").write_text(err, encoding="utf-8")
         events = []
