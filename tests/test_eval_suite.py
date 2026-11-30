@@ -233,10 +233,12 @@ def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):
     assert all(tiers[t]["agent"] == "claude-code" for t in ("frontier", "mid", "small"))
     assert tiers["local"]["agent"] == "opencode" and tiers["local"]["model"].startswith("ollama/")
     assert tiers["local"]["requested_but_not_usable"]["qwen2.5-coder:32b"]        # the deviation is on record
-    for pending in ("openai", "gemini"):                                       # no guessed ids, no keys
-        assert tiers[pending]["model"] is None and tiers[pending]["status"] == "needs_api_key"
-        with pytest.raises(run_eval.EvalError, match="no verified model yet"):
-            run_eval.resolve_model(tier=pending)
+    assert tiers["gemini"]["model"] is None and tiers["gemini"]["status"] == "needs_api_key"   # no guessed id, no key
+    with pytest.raises(run_eval.EvalError, match="no verified model yet"):
+        run_eval.resolve_model(tier="gemini")
+    assert tiers["openai"]["model"].startswith("openai/gpt-") and "status" not in tiers["openai"]
+    assert tiers["openai"]["verified_on"] and "export" in tiers["openai"]["verified_with"]
+    assert run_eval.resolve_model(tier="openai") == (tiers["openai"]["model"], "opencode")
     assert run_eval.resolve_model(tier="small") == (tiers["small"]["model"], "claude-code")
     assert run_eval.resolve_model(tier="local") == (tiers["local"]["model"], "opencode")
     assert run_eval.resolve_model(model="claude-x-1") == ("claude-x-1", "claude-code")
@@ -311,6 +313,15 @@ def test_opencode_adapter_config_and_parsing(tmp_path):
     assert (m["turns"], m["tool_calls"], m["finished"], m["model"], m["cost_usd"], m["answer"]) == (3, 6, True, "ollama/m", 0.0, "Done.")
     empty = agent.parse([{"type": "harness", "timed_out": True}], dest)
     assert empty["finished"] is False and empty["input_tokens"] == 0 and empty["cost_usd"] is None
+    # OpenAI models edit through apply_patch; its targets come from the patch envelope, and a zero cost from a
+    # provider OpenCode does not price is "not reported", not free
+    patch = "*** Begin Patch\n*** Update File: pkg/a.py\n@@\n-x = 1\n+x = 2\n*** Add File: pkg/c.py\n+y = 1\n*** End Patch\n"
+    events = [tool("read", filePath="pkg/b.py"), tool("apply_patch", patchText=patch), tool("read", filePath="pkg/a.py"),
+              step(100, 10), {"type": "harness", "model_requested": "openai/gpt-x", "timed_out": False,
+                              "export": {"messages": [{"info": {"role": "assistant", "providerID": "openai", "modelID": "gpt-x"}}]}}]
+    m = agent.parse(events, dest)
+    assert m["files_edited"] == ["pkg/a.py", "pkg/c.py"] and m["files_opened_before_first_edit"] == 1
+    assert m["model"] == "openai/gpt-x" and m["cost_usd"] is None
 
 
 def test_transcript_measurements(tmp_path):

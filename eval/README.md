@@ -157,24 +157,36 @@ app's model-location setting now names the real directory, and the user environm
 `OLLAMA_MODELS` was set to the same path. The server's context length is 16k (`OLLAMA_CONTEXT_LENGTH`),
 which bounds how much an agent can hold per step on this machine.
 
-#### Pending providers: OpenAI and Gemini
+#### The openai tier
 
-`models.json` lists `openai` and `gemini` tiers with `status: needs_api_key` and no model id. No id is
-guessed and no key is asked for, accepted or stored by anything here; the adapter removes provider
-keys from OpenCode's environment, so even a key present on the machine is not used until a tier is
-completed on purpose. To complete one later:
+`openai` is `openai/gpt-5.4-mini-2026-03-17` through the opencode adapter: the current mini-tier
+chat model on the account (`gpt-5.4-mini` was the newest `-mini` id the key could access when the
+account's 103 models were listed on 2026-11-30), pinned to its dated snapshot. It was verified with
+the key already present in the user environment (length 164; the key itself is never displayed,
+logged or written into this repository), by listing the account's models and then one headless
+`opencode run` through the adapter that executed the read tool and whose session export names
+provider `openai` and that exact id. The adapter passes only `OPENAI_API_KEY` through to OpenCode
+for this provider and strips every other provider's key. One gap: OpenCode prices only the models in
+its own catalogue, so it reports no cost for this id; opencode rows for the tier carry `null` cost in
+`summary.json` (there is no cost column in `results.csv`), and tokens are the provider's own counts.
+
+#### Pending provider: Gemini
+
+`models.json` lists the `gemini` tier with `status: needs_api_key` and no model id. No id is guessed
+and no key is asked for, accepted or stored by anything here; the adapter removes provider keys from
+OpenCode's environment, so even a key present on the machine is not used until the tier is
+completed on purpose. To complete it later, as was done for `openai`:
 
 1. Create the key with the provider and make it available to the shell that runs the harness
-   (`OPENAI_API_KEY` or `GEMINI_API_KEY`), for that session only or in the user environment; it is
-   never written into this repository.
-2. Verify one exact model id with one call, as the Claude tiers were: a one-turn headless run such as
-   `opencode run --format json -m openai/<id> "Reply with exactly the word ok"` in a scratch folder,
-   with the adapter's isolation (`XDG_CONFIG_HOME` pointing at a config that names that provider and
-   model), accepted only when a `step_finish` arrives and `opencode export` reports the same id.
+   (`GEMINI_API_KEY`), for that session only or in the user environment; it is never written into
+   this repository.
+2. List the models the key can access, choose the id, and verify it with one minimal run through the
+   adapter (`OpenCodeAgent().run(<scratch folder>, "...", "google/<id>")`), accepted only when a
+   `step_finish` arrives, a tool executes, and `opencode export` reports the same id.
 3. Fill in `model` for the tier in `models.json`, remove `status`, and record the date, the OpenCode
-   version and how it was verified in `verified_with`; then `--tier openai` or `--tier gemini` runs
-   through the opencode adapter, which passes through only the key variable that provider needs
-   (`PROVIDER_KEYS` in `agents.py`) and still strips every other provider's key.
+   version and how it was verified in `verified_with`; then `--tier gemini` runs through the opencode
+   adapter, which passes through only the key variable that provider needs (`PROVIDER_KEYS` in
+   `agents.py`) and still strips every other provider's key.
 
 #### Adding an agent adapter
 
@@ -488,6 +500,20 @@ so the two rows differ mainly by the map's presence in the listing it searched. 
 not comparable with the Claude rows: OpenCode's system prompt is a few thousand tokens where Claude
 Code's is tens of thousands, and the counts come from different tokenizers. Within the opencode rows
 they are comparable with each other, which is what the cross-provider design needs.
+
+And with the `openai` tier (`openai/gpt-5.4-mini-2026-03-17` through the opencode adapter):
+
+| Condition | Tests | Input tokens | Output tokens | Files opened before first edit | Visible suite | Peak context | Wall | Cost |
+|---|---|---|---|---|---|---|---|---|
+| `none` | 5 / 5 | 39,540 | 1,476 | 4 | 13 / 13 | 8,124 | 32.4 s | not reported (see the openai tier) |
+| `full` | 5 / 5 | 65,344 | 2,094 | 8 | 13 / 13 | 11,905 | 42.7 s | not reported |
+
+Both runs fixed the bug and added a regression test to `tests/test_orders.py` (hence 13 visible
+tests), editing through OpenCode's `apply_patch` tool. Without the map the model searched twice and
+read four source files; with it, it read `README-AI.md`, `MAP.md` and two module map files before the
+same four source files, then ran `vibe update` and `vibe check` as `README-AI.md` asks. So the map
+was read and followed here, at the price of about two thirds more input tokens on an eleven-module
+repository. Same caveat as everywhere on this page: one run each.
 
 Two earlier attempts are kept in `results/discarded/` because they exposed harness faults that
 would have biased the comparison, both now fixed:

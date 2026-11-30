@@ -209,8 +209,14 @@ class ClaudeCodeAgent(Agent):
 
 # --------------------------------------------------------------------- opencode
 
-OPENCODE_EDIT_TOOLS = {"write", "edit", "patch", "multiedit"}
+OPENCODE_EDIT_TOOLS = {"write", "edit", "patch", "multiedit", "apply_patch"}
 OPENCODE_SEARCH_TOOLS = {"grep", "glob", "list"}
+_PATCH_FILE = re.compile(r"^\*\*\* (?:Update|Add|Delete) File: (.+?)\s*$", re.M)   # apply_patch's envelope format
+
+
+def patch_targets(patch_text: str) -> list[str]:
+    """The files an `apply_patch` call touches, from the `*** Update File:` lines of its patch text."""
+    return _PATCH_FILE.findall(patch_text or "")
 # Keys that could point OpenCode at a paid provider. They are removed from its environment, except the one(s)
 # the provider named for the run needs, so the only model it can reach is the one named explicitly.
 PROVIDER_KEY_ENV = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY",
@@ -379,8 +385,10 @@ class OpenCodeAgent(Agent):
             target = call["input"].get("filePath") or call["input"].get("path") or ""
             if call["tool"] in OPENCODE_EDIT_TOOLS:
                 first_edit = n if first_edit is None else first_edit
-                if target and rel(target) not in edited:
-                    edited.append(rel(target))
+                targets = patch_targets(call["input"].get("patchText", "")) if call["tool"] == "apply_patch" else [target]
+                for t in targets:
+                    if t and rel(t) not in edited:
+                        edited.append(rel(t))
             elif call["tool"] == "read" and target:
                 opened.append((n, rel(target)))
             elif call["tool"] == "bash":
@@ -393,7 +401,10 @@ class OpenCodeAgent(Agent):
         infos = [m.get("info", m) for m in export.get("messages", []) or [] if isinstance(m, dict)]
         models = sorted({f"{i.get('providerID')}/{i.get('modelID')}" for i in infos
                          if i.get("role") == "assistant" and i.get("modelID")})
-        # with no cost reported for a local model, cost stays 0.0; None means "not reported at all"
+        # OpenCode prices only models in its own catalogue. A local model really costs 0; for any other provider a
+        # zero means "not priced", recorded as None rather than as a free run.
+        requested = harness.get("model_requested", "") or (models[0] if models else "")
+        cost_value = (cost if steps else None) if requested.startswith("ollama/") else (cost if steps and cost > 0 else None)
         return {
             "answer": "\n".join(t for t in texts if t),
             "input_tokens": input_tokens, "output_tokens": output_tokens, "peak_context_tokens": peak,
@@ -401,7 +412,7 @@ class OpenCodeAgent(Agent):
             "files_opened": sorted({path for _, path in opened}), "files_edited": edited,
             "files_opened_before_first_edit": len(before),
             "tool_calls": len(calls), "searches_before_first_edit": searches,
-            "cost_usd": cost if steps else None,
+            "cost_usd": cost_value,
             "permission_denials": denied, "turns": steps,
             "finished": steps > 0 and not harness.get("timed_out", False),
             "read_targets": [rel(c["input"]["filePath"]) for c in calls if c["tool"] == "read" and c["input"].get("filePath")],

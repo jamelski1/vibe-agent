@@ -101,8 +101,17 @@
      "sketch": "015d638e01e0220801e293210209587303c1bc7e0472637b04903b6805a154fe0632e0a406a3ffa80775b63a0848e71b0864a88a08e6d09d094f6c6e0badab7e0c31fc5e0c8705e80da021b20dbdbdb20e28ddd10ed85d361032251410b8da421299b01e14500ee11619414016cd15ae174a2ed51795c88c199dd2e61ac5f8c4"
     },
     {
+     "doc": "The files an `apply_patch` call touches, from the `*** Update File:` lines of its patch text.",
+     "line": 217,
+     "name": "patch_targets",
+     "shape": "51b84f286a702333",
+     "signature": "patch_targets(patch_text: str) -> list[str]",
+     "size": 10,
+     "sketch": "38a7660e6e993b26712556537160260580533cace0bbed0f"
+    },
+    {
      "doc": "",
-     "line": 249,
+     "line": 255,
      "name": "OpenCodeAgent.available",
      "shape": "4110058bd9a7f089",
      "signature": "available(self) -> bool",
@@ -111,7 +120,7 @@
     },
     {
      "doc": "",
-     "line": 252,
+     "line": 258,
      "name": "OpenCodeAgent.version",
      "shape": "89b32fad4653a8d4",
      "signature": "version(self) -> str",
@@ -120,7 +129,7 @@
     },
     {
      "doc": "The OpenCode config written for one run: one provider, one model, fixed permissions.",
-     "line": 259,
+     "line": 265,
      "name": "OpenCodeAgent.config_for",
      "shape": "8468ed3943c740c2",
      "signature": "config_for(self, provider: str, model: str, extra_bash: list[str]=()) -> dict",
@@ -129,7 +138,7 @@
     },
     {
      "doc": "",
-     "line": 275,
+     "line": 281,
      "name": "OpenCodeAgent.run",
      "shape": "80b50aa06c51c99b",
      "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]",
@@ -138,7 +147,7 @@
     },
     {
      "doc": "The session as OpenCode stores it, for the model id it reports and per-message token counts.",
-     "line": 333,
+     "line": 339,
      "name": "OpenCodeAgent._export",
      "shape": "12b6a5982aa5222d",
      "signature": "_export(self, session_id: str, env: dict, dest: Path) -> dict | None",
@@ -147,16 +156,16 @@
     },
     {
      "doc": "",
-     "line": 344,
+     "line": 350,
      "name": "OpenCodeAgent.parse",
-     "shape": "d00ab900f8155bfd",
+     "shape": "f13ca7c0334b8bd3",
      "signature": "parse(self, events: list[dict], dest: Path) -> dict",
-     "size": 643,
-     "sketch": "015d638e01e2932102054009020958730297009102e30db302f8467003b186cc042ebe480471292a04903b6804e381b205a154fe05cd436b05d8d4ee0629ae830632e0a406cafe2a0775b63a07cc707c07eca5400848e71b08e6d09d094f6c6e097b03b20981610c0b074a540c31fc5e0c83d1680c8705e80d81db1b0dbdbdb2"
+     "size": 699,
+     "sketch": "000d4322015d638e01e29321020540090209587302180a51027bc8c90297009102c8a60602e30db302f8467003a130db03b186cc042ebe480471292a04903b6804e381b205a154fe05cd436b05d8d4ee0632e0a406cafe2a0775b63a07eca5400848e71b08b7ac9208e6d09d094f6c6e097b03b20981610c0b074a540b1cc608"
     },
     {
      "doc": "",
-     "line": 414,
+     "line": 425,
      "name": "load_registry",
      "shape": "fc384211bb50f16d",
      "signature": "load_registry(path: Path=REGISTRY) -> dict",
@@ -165,7 +174,7 @@
     },
     {
      "doc": "The adapter for an agent listed in agents.json. Anything not implemented fails here, by name.",
-     "line": 418,
+     "line": 429,
      "name": "get_agent",
      "shape": "e4b6fc6ed14ce125",
      "signature": "get_agent(name: str, registry: dict | None=None) -> Agent",
@@ -304,6 +313,12 @@
      "signature": "OPENCODE_SEARCH_TOOLS"
     },
     {
+     "doc": "The files an `apply_patch` call touches, from the `*** Update File:` lines of its patch text.",
+     "kind": "function",
+     "name": "patch_targets",
+     "signature": "patch_targets(patch_text: str) -> list[str]"
+    },
+    {
      "doc": "",
      "kind": "constant",
      "name": "PROVIDER_KEY_ENV",
@@ -368,7 +383,7 @@
     }
    ],
    "kind": "source",
-   "lines": 433,
+   "lines": 444,
    "name": "eval.agents",
    "path": "eval/agents.py",
    "provenance": {
@@ -391,7 +406,7 @@
    },
    "responsibility": "Agent adapters for the evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
-   "sha": "975258671b9b7c16",
+   "sha": "25c95d9a1d70c52f",
    "summary": "Agent adapters for the evaluation runner. Standard library only."
   },
   "eval.gen_synth": {
@@ -3738,23 +3753,23 @@
      "doc": "The adapter registry fails by name for anything not implemented, tiers resolve to exact ids, and a real run refuses to start without a model while a dry run does not need one.",
      "line": 212,
      "name": "test_agent_adapters_and_model_pinning",
-     "shape": "525252b056bc1b50",
+     "shape": "ee124861b39dd8f7",
      "signature": "test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch)",
-     "size": 526,
-     "sketch": "001c11db01954a2e038ad6430485cc6804871f2d04a0caeb0634ecdb064ed10908acc0b908f03b030d663b840d84a73d0f65ca8e0fb406351181e3c112d8c4111315c5ba131afe1c13ae2c6814e9305615bab81e173678c2174a2ed517923fa517fa3a0a18370b3c183cd0191a15de4b1a3fc45e1a7968221ae95b911b3d880a"
+     "size": 569,
+     "sketch": "001c11db01954a2e038ad6430485cc6804871f2d04a0caeb0634ecdb064ed10908acc0b908f03b030d84a73d0f65ca8e0fb406350fe6e0551181e3c112d8c4111315c5ba131afe1c14e9305615bab81e16cd9b8f173678c2174a2ed517923fa517fa3a0a18370b3c183cd0191a15de4b1a3fc45e1a7968221b3d880a1b92932b"
     },
     {
      "doc": "The opencode adapter without OpenCode or a model: its per-run config carries one provider, one model and the same tool rules as the Claude adapter; its parser turns the JSON event stream into the runner's metrics.",
-     "line": 267,
+     "line": 269,
      "name": "test_opencode_adapter_config_and_parsing",
-     "shape": "b78a769287b427c9",
+     "shape": "1c5db627d195be7a",
      "signature": "test_opencode_adapter_config_and_parsing(tmp_path)",
-     "size": 508,
-     "sketch": "01195030014ae6ca02d5536c03800ddb05ae71cd05d0e6ba0657534808a5fd2a08f03b030ba563da0bbf137a0c1422180c958e420cbe7be70ce169b60ce6ae870d53b8430e41c7a40e4490210e829e250f9e7c8411a49bd21403e0bd140a2c6a1585998d1646300f171f6bd6174a2ed51a15de4b1a75f7e11ab21dac1b5f6a95"
+     "size": 592,
+     "sketch": "01195030014ae6ca017e32f102d5536c03800ddb049c960205ae71cd05d0e6ba0657534807bddd8a08a5fd2a08f03b030ba563da0bbf137a0c1422180c958e420cbe7be70ce169b60ce6ae870d53b8430e41c7a40e4490210e829e250f9e7c84117a587711a49bd21403e0bd140a2c6a1585998d1646300f171f6bd6174a2ed5"
     },
     {
      "doc": "",
-     "line": 316,
+     "line": 327,
      "name": "test_transcript_measurements",
      "shape": "04926d88460d5a29",
      "signature": "test_transcript_measurements(tmp_path)",
@@ -3763,7 +3778,7 @@
     },
     {
      "doc": "",
-     "line": 356,
+     "line": 367,
      "name": "test_hallucinated_references_and_key_facts",
      "shape": "79b79933c8d45f8b",
      "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
@@ -3852,7 +3867,7 @@
     }
    ],
    "kind": "test",
-   "lines": 374,
+   "lines": 385,
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
@@ -3905,7 +3920,7 @@
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",
-   "sha": "cab18109709bc9df",
+   "sha": "ebf1a5dba585f650",
    "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
   },
   "tests.test_synth_repo": {
