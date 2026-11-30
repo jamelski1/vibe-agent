@@ -505,15 +505,15 @@ And with the `openai` tier (`openai/gpt-5.4-mini-2026-03-17` through the opencod
 
 | Condition | Tests | Input tokens | Output tokens | Files opened before first edit | Visible suite | Peak context | Wall | Cost |
 |---|---|---|---|---|---|---|---|---|
-| `none` | 5 / 5 | 39,540 | 1,476 | 4 | 13 / 13 | 8,124 | 32.4 s | not reported (see the openai tier) |
-| `full` | 5 / 5 | 65,344 | 2,094 | 8 | 13 / 13 | 11,905 | 42.7 s | not reported |
+| `none` | 5 / 5 | 31,354 | 796 | 3 | 12 / 12 | 7,298 | 22.7 s | not reported (see the openai tier) |
+| `full` | 5 / 5 | 82,657 | 1,796 | 9 | 13 / 13 | 12,727 | 42.4 s | not reported |
 
-Both runs fixed the bug and added a regression test to `tests/test_orders.py` (hence 13 visible
-tests), editing through OpenCode's `apply_patch` tool. Without the map the model searched twice and
-read four source files; with it, it read `README-AI.md`, `MAP.md` and two module map files before the
-same four source files, then ran `vibe update` and `vibe check` as `README-AI.md` asks. So the map
-was read and followed here, at the price of about two thirds more input tokens on an eleven-module
-repository. Same caveat as everywhere on this page: one run each.
+Both runs fixed the bug, editing through OpenCode's `apply_patch` tool. Without the map the model
+read three source files and changed only `tinyshop/inventory.py`; with it, it read `README-AI.md`,
+`MAP.md`, `FUNCTIONS.md` and three module map files before the source, added a regression test to
+`tests/test_orders.py` (hence 13 visible tests), and ran the vibe commands as `README-AI.md` asks. So
+the map was read and followed here, at the price of about two and a half times the input tokens on
+an eleven-module repository. Same caveat as everywhere on this page: one run each.
 
 Two earlier attempts are kept in `results/discarded/` because they exposed harness faults that
 would have biased the comparison, both now fixed:
@@ -532,6 +532,13 @@ refused: 6 and 7 denials. The sandbox is now on the module path in every conditi
 PowerShell spellings of the allowed commands are allowed too. The held-out test file the agent
 correctly reported as missing was also being counted as a hallucinated reference; held-out paths
 are now excluded from that count.
+
+A fourth, `results/discarded/openai-first-pair.csv`, is the first OpenAI pair through the opencode
+adapter. Both runs fixed the bug, but the adapter did not yet recognise `apply_patch`, the tool
+OpenAI models edit with in OpenCode, so their run summaries recorded no edited files. The parser was
+taught the tool and the pair was re-run end to end rather than patched; the CSV columns of the
+discarded rows were in fact unaffected (the edit was the last tool call in both), which is why they
+are kept rather than deleted.
 
 ## Known limits of the harness
 
