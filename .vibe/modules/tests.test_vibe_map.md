@@ -46,7 +46,7 @@ _No test module imports this module._
 
 3 commit(s) since 2026-11-19. Most recent first:
 
-- 2026-11-29 `5ebb194` Keep the parse-error line out of a module's authored Responsibility — For a file that does not parse, the module map file carries a generated "Could not be parsed" line right after the Responsibility text. Reading the file back treated that line as authored text, so every `vibe update` appended a second copy and `vibe check` always reported the file as edited by hand.
+- 2026-11-29 `c024c3f` Keep the parse-error line out of a module's authored Responsibility — For a file that does not parse, the module map file carries a generated "Could not be parsed" line right after the Responsibility text. Reading the file back treated that line as authored text, so every `vibe update` appended a second copy and `vibe check` always reported the file as edited by hand.
 - 2026-11-19 `bd97878` Rename agent instructions to README-AI.md and point readers at it — The AI-facing instructions now live at the target repo's root as README-AI.md, beside the human README.md. vibe init adds a marked pointer block under the title of README.md, and of CLAUDE.md and AGENTS.md where they already exist, so an agent opening any of them is directed there. vibe check report
 - 2026-11-19 `1e09909` Add vibeagent: architecture metadata layer for repositories — Generates a map of a repository under .vibe/ (index plus one file per module: responsibility, public interface, dependencies, users, tests, change history), updates it incrementally, and reports drift between map and code. Includes agent instructions and an offline evaluation scaffold that runs one 
 
