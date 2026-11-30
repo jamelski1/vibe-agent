@@ -40,8 +40,9 @@ _No test module imports this module._
 
 ## Change history
 
-10 commit(s) since 2026-11-29. Most recent first:
+11 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-30 `bd2f2cc` Register four more local model candidates with their tool-verification outcomes — Each was pulled with Ollama where not already present and probed through the opencode adapter for an executed read or glob tool, since a model can chat and still return its tool calls as text. llama3.1:8b and gpt-oss:20b verified (the latter loads 72% GPU / 28% CPU on the 12 GB card at about 47 toke
 - 2026-11-30 `a41d4bd` Score new duplicate groups per run and sum several held-out Django modules — Every code task on a repository small enough to scan twice now records new_duplicate_groups: vibe's structural duplicate groups present after the run that were not present before it, from fresh scans of the sandbox; the groups are listed in the run's summary. Django skips it (skip_duplicate_scoring)
 - 2026-11-30 `e10514a` Complete the gemini tier with the verified model — The gemini tier is google/gemini-3.6-flash through the opencode adapter: verified with a newly stored user-level key by listing the account's models, direct calls per Flash id, and one headless OpenCode run whose export names the same id. gemini-3.8-flash is the intended current Flash model but answ
 - 2026-11-30 `3109470` Verify and record the openai tier, and its tinyshop smoke pair — The openai tier is openai/gpt-5.4-mini-2026-03-17 through the opencode adapter: the current mini-tier chat model on the account, verified with the key already in the user environment by listing the account's models and one headless OpenCode run whose export names the same id. The adapter now reads a
@@ -49,7 +50,6 @@ _No test module imports this module._
 - 2026-11-29 `cf2d57b` Add the opencode adapter and the local model tier — OpenCodeAgent runs headless OpenCode (`opencode run --format json`) in the sandbox as the one harness for every non-Claude provider: an isolated XDG config, data and state home per run, a config of its own naming one provider and one model with the same tool rules as the Claude adapter, provider key
 - 2026-11-29 `5ab134e` Pin the model per run, record agent provenance, factor an agent adapter — Every real run now names its model exactly (--model <id> or --tier from models.json) and the id is passed to the agent explicitly; a run with no model is refused, dry runs excepted. Two provenance columns are appended to results.csv: agent (the harness) and agent_version (its own version string); mo
 - 2026-11-29 `862e3cb` Record visible-suite regression and peak context for every run — After a code task the runner now runs the repository's own test suite in the sandbox (its test_cmd, or for Django the labels the task names) and records how many pass, and it takes the largest single-turn context from the transcript (fresh input plus cache reads and writes for that turn). Three colu
-- 2026-11-29 `000c2c7` Add the extreme-scale tier: Django 5.2, two subsystem tasks, a smoke pair — Django is pinned as a full clone at tag 5.2 (2,818 Python files, about 4.5 million code tokens, 33,380 commits) to ask what happens past any context window, a different question from the controlled size effect; the README states the purpose and the training-data caveat. Sandboxes for heavy repositor
 
 ## Notes
 
