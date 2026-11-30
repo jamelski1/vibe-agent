@@ -233,12 +233,17 @@ def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):
     assert all(tiers[t]["agent"] == "claude-code" for t in ("frontier", "mid", "small"))
     assert tiers["local"]["agent"] == "opencode" and tiers["local"]["model"].startswith("ollama/")
     assert tiers["local"]["requested_but_not_usable"]["qwen2.5-coder:32b"]        # the deviation is on record
-    assert tiers["gemini"]["model"] is None and tiers["gemini"]["status"] == "needs_api_key"   # no guessed id, no key
+    for name, prefix in (("openai", "openai/gpt-"), ("gemini", "google/gemini-")):       # verified, exact ids, no pending status
+        assert tiers[name]["model"].startswith(prefix) and "status" not in tiers[name]
+        assert tiers[name]["verified_on"] and "export" in tiers[name]["verified_with"]
+        assert run_eval.resolve_model(tier=name) == (tiers[name]["model"], "opencode")
+    assert "503" in tiers["gemini"]["tier_meaning"]                                   # the 3.8 situation is on record
+    # a pending tier is refused by name, never guessed
+    pending = {"tiers": {"x": {"agent": "opencode", "model": None, "status": "needs_api_key"}}}
+    monkeypatch.setattr(run_eval, "load_models", lambda: pending)
     with pytest.raises(run_eval.EvalError, match="no verified model yet"):
-        run_eval.resolve_model(tier="gemini")
-    assert tiers["openai"]["model"].startswith("openai/gpt-") and "status" not in tiers["openai"]
-    assert tiers["openai"]["verified_on"] and "export" in tiers["openai"]["verified_with"]
-    assert run_eval.resolve_model(tier="openai") == (tiers["openai"]["model"], "opencode")
+        run_eval.resolve_model(tier="x")
+    monkeypatch.undo()
     assert run_eval.resolve_model(tier="small") == (tiers["small"]["model"], "claude-code")
     assert run_eval.resolve_model(tier="local") == (tiers["local"]["model"], "opencode")
     assert run_eval.resolve_model(model="claude-x-1") == ("claude-x-1", "claude-code")

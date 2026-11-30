@@ -41,9 +41,11 @@
     "gemini": {
       "agent": "opencode",
       "provider": "google",
-      "model": null,
-      "status": "needs_api_key",
-      "notes": "Same as openai. OpenCode's provider id for Gemini is `google`."
+      "model": "google/gemini-3.6-flash",
+      "tier_meaning": "the Flash tier of Gemini. `gemini-3.8-flash` is the intended current Flash model (the newest fixed-id Flash on the account; Google's own message for the retired 2.5 Flash points at it), but it returned HTTP 503 'high demand' on every attempt at verification time, directly and through OpenCode, as did `gemini-3.7-flash`; `gemini-3.6-flash` is the newest Flash model that answered, so it is the verified pin",
+      "verified_on": "2026-11-30",
+      "verified_with": "OpenCode 1.17.18 through the harness's own adapter: a newly stored user-level GOOGLE_GENERATIVE_AI_API_KEY (length 53, never displayed), the Gemini API's model list (65 models) and direct generateContent calls per Flash id, then one headless `opencode run` with google/gemini-3.6-flash that executed the read tool and whose session export names provider google and this exact model id",
+      "notes": "OpenCode prices this id from its catalogue, so opencode rows for the tier carry a cost in summary.json. Re-verify gemini-3.8-flash when Google's capacity recovers if the tier should move to it. The key is read from the environment at run time and is never written anywhere in this repository."
     }
   },
   "also_verified": ["claude-opus-5-5"]

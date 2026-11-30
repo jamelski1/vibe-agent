@@ -170,23 +170,36 @@ for this provider and strips every other provider's key. One gap: OpenCode price
 its own catalogue, so it reports no cost for this id; opencode rows for the tier carry `null` cost in
 `summary.json` (there is no cost column in `results.csv`), and tokens are the provider's own counts.
 
-#### Pending provider: Gemini
+#### The gemini tier
 
-`models.json` lists the `gemini` tier with `status: needs_api_key` and no model id. No id is guessed
-and no key is asked for, accepted or stored by anything here; the adapter removes provider keys from
-OpenCode's environment, so even a key present on the machine is not used until the tier is
-completed on purpose. To complete it later, as was done for `openai`:
+`gemini` is `google/gemini-3.6-flash` through the opencode adapter. The intended current Flash model
+is `gemini-3.8-flash`, the newest fixed-id Flash on the account (Google's own error for the retired
+2.5 Flash points callers at it), but at verification time on 2026-11-30 it returned HTTP 503 "high
+demand" on every attempt, directly and through OpenCode, and so did `gemini-3.7-flash`; `3.6-flash`
+is the newest Flash model that answered and is therefore the verified pin, with a note in
+`models.json` to re-verify 3.8 when capacity recovers. The key is a newly stored user-level
+`GOOGLE_GENERATIVE_AI_API_KEY` (length 53; never displayed, logged or written into this repository),
+verified by listing the 65 models it can access, direct `generateContent` calls per Flash id, and one
+headless `opencode run` through the adapter that executed the read tool and whose session export
+names provider `google` and that exact id. OpenCode prices this id from its catalogue, so rows for
+the tier carry a cost in `summary.json`. The adapter passes through only the Google key variables
+for this provider.
 
-1. Create the key with the provider and make it available to the shell that runs the harness
-   (`GEMINI_API_KEY`), for that session only or in the user environment; it is never written into
-   this repository.
-2. List the models the key can access, choose the id, and verify it with one minimal run through the
-   adapter (`OpenCodeAgent().run(<scratch folder>, "...", "google/<id>")`), accepted only when a
-   `step_finish` arrives, a tool executes, and `opencode export` reports the same id.
-3. Fill in `model` for the tier in `models.json`, remove `status`, and record the date, the OpenCode
-   version and how it was verified in `verified_with`; then `--tier gemini` runs through the opencode
-   adapter, which passes through only the key variable that provider needs (`PROVIDER_KEYS` in
-   `agents.py`) and still strips every other provider's key.
+**No smoke rows yet.** The key is on Google's Free Tier: 20 requests per day and 5 per minute per
+model. The verification used some of the day's 20, and the first attempt at the tinyshop pair hit
+the per-minute limit, which OpenCode answered by retrying with backoff until the per-day limit was
+gone too (`RESOURCE_EXHAUSTED`, quota id `GenerateRequestsPerDayPerProjectPerModel-FreeTier`). The
+run was stopped before it could append a quota failure as if it were a result. An agent run is
+several model calls, so on this tier a pair fits in a day only if nothing else uses the key and
+nothing retries; running it needs either a fresh day's quota or a key with billing enabled, which is
+the user's call. Until then the gemini tier is verified but has no rows.
+
+To add another provider later, the same three steps apply: make the key available to the shell
+that runs the harness (never to the repository); list the models it can access and verify one exact
+id with a minimal run through the adapter, accepted only when a `step_finish` arrives, a tool
+executes and `opencode export` reports the same id; then fill in `model`, remove `status` and record
+the verification in `models.json`, and add the provider's key variable to `PROVIDER_KEYS` in
+`agents.py` so it is passed through for that provider alone.
 
 #### Adding an agent adapter
 
