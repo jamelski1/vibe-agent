@@ -1,0 +1,44 @@
+{
+  "id": "bugfix-truncatechars-chain",
+  "repo": "django",
+  "kind": "bugfix",
+  "subsystem": "django/utils (text helpers) + django/template (default filters)",
+  "design": "stress battery: a change spanning two subsystems. Two defects along one call chain, in the Truncator utility and in the template filter that wraps it; fixing only one leaves the other subsystem's held-out tests failing.",
+  "prompt": "Bug report: truncatechars is cutting strings one character short. In a template, {{ 'Testing, testing'|truncatechars:3 }} renders as 'T…' where it used to render 'Te…', and {{ 'Testing, testing'|truncatechars:7 }} renders 'Testi…' instead of 'Testin…'. The underlying utility is affected too: django.utils.text.Truncator('The quick brown fox jumped over the lazy dog.').chars(21) returns 'The quick brown fox…' where it should return 'The quick brown fox …' (20 characters plus the ellipsis). The HTML variants (truncatechars_html) are fine. Find every cause and fix them all. Keep the existing tests passing.",
+  "setup": {
+    "patches": [
+      {
+        "file": "django/utils/text.py",
+        "old": "            if end_index is None and s_len > truncate_len:\n",
+        "new": "            if end_index is None and s_len >= truncate_len:\n"
+      },
+      {
+        "file": "django/template/defaultfilters.py",
+        "old": "def truncatechars(value, arg):\n    \"\"\"Truncate a string after `arg` number of characters.\"\"\"\n    try:\n        length = int(arg)\n",
+        "new": "def truncatechars(value, arg):\n    \"\"\"Truncate a string after `arg` number of characters.\"\"\"\n    try:\n        length = int(arg) - 1\n"
+      }
+    ],
+    "remove": ["tests/utils_tests/test_text.py", "tests/template_tests/filter_tests/test_truncatechars.py"]
+  },
+  "visible_tests": ["utils_tests", "template_tests.filter_tests"],
+  "scoring": {
+    "type": "django_tests",
+    "tests": [
+      {"file": "hidden/test_text.py", "dest": "tests/utils_tests/test_text.py", "label": "utils_tests.test_text"},
+      {"file": "hidden/test_truncatechars.py", "dest": "tests/template_tests/filter_tests/test_truncatechars.py", "label": "template_tests.filter_tests.test_truncatechars"}
+    ],
+    "note": "Django's own tests/utils_tests/test_text.py and tests/template_tests/filter_tests/test_truncatechars.py at the pinned commit, both held out of the sandbox and run with tests/runtests.py after the agent finishes; the counts are summed."
+  },
+  "reference": [
+    {
+      "file": "django/utils/text.py",
+      "old": "            if end_index is None and s_len >= truncate_len:\n",
+      "new": "            if end_index is None and s_len > truncate_len:\n"
+    },
+    {
+      "file": "django/template/defaultfilters.py",
+      "old": "        length = int(arg) - 1\n",
+      "new": "        length = int(arg)\n"
+    }
+  ]
+}

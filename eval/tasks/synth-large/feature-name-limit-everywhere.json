@@ -1,0 +1,285 @@
+{
+  "id": "feature-name-limit-everywhere",
+  "repo": "synth-large",
+  "kind": "feature",
+  "design": "stress battery: cross-cutting change. The same rule must be added at every area's registration entry point, with a message that names that area's record, so a central change alone cannot satisfy the tests; the held-out tests enumerate every area and missing one site fails.",
+  "files_expected": [
+    "harborline/anchorage/service.py",
+    "harborline/crew/service.py",
+    "harborline/berths/service.py",
+    "harborline/cargo/service.py",
+    "harborline/insurance/service.py",
+    "harborline/towage/service.py",
+    "harborline/permits/service.py",
+    "harborline/buoys/service.py",
+    "harborline/vessels/service.py",
+    "harborline/tides/service.py",
+    "harborline/security/service.py",
+    "harborline/waste/service.py",
+    "harborline/moorings/service.py",
+    "harborline/fuel/service.py",
+    "harborline/charters/service.py",
+    "harborline/storage/service.py",
+    "harborline/dredging/service.py",
+    "harborline/provisioning/service.py",
+    "harborline/slipway/service.py",
+    "harborline/pilotage/service.py",
+    "harborline/lighting/service.py",
+    "harborline/inspections/service.py",
+    "harborline/maintenance/service.py",
+    "harborline/ledger/service.py",
+    "harborline/core/validation.py"
+  ],
+  "prompt": "Names of records are being entered far too long. Add a shared limit `NAME_LIMIT = 40` to harborline/core/validation.py and enforce it at every registration entry point in the package: every area's `Service.register` (all 24 areas under harborline/) must raise `Invalid` when the stripped name is longer than NAME_LIMIT characters, with a message that names the kind of record, e.g. 'berth name is longer than 40 characters' for berths, 'tow job name is longer than 40 characters' for towage, and so on using the wording each service already uses for its records (see its docstrings and the status check's label). While you are there, make the existing empty-name check name the record too (`require_nonempty(name, '<record> name')`). Names of exactly 40 characters stay valid. Keep the existing tests passing.",
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_feature_name_limit_everywhere.py"
+  },
+  "reference": [
+    {
+      "file": "harborline/anchorage/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"anchorage name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"anchorage name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/anchorage/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/crew/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"crew member name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"crew member name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/crew/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/berths/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"berth name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"berth name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/berths/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/cargo/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"cargo lot name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"cargo lot name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/cargo/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/insurance/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"policy name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"policy name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/insurance/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/towage/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"tow job name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"tow job name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/towage/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/permits/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"permit name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"permit name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/permits/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/buoys/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"buoy name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"buoy name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/buoys/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/vessels/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"vessel name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"vessel name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/vessels/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/tides/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"tide window name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"tide window name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/tides/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/security/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"patrol name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"patrol name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/security/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/waste/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"waste collection name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"waste collection name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/waste/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/moorings/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"mooring name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"mooring name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/moorings/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/fuel/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"fuel lot name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"fuel lot name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/fuel/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/charters/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"charter name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"charter name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/charters/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/storage/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"storage slot name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"storage slot name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/storage/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/dredging/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"dredge lot name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"dredge lot name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/dredging/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/provisioning/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"provision order name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"provision order name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/provisioning/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/slipway/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"haul-out name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"haul-out name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/slipway/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/pilotage/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"pilot job name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"pilot job name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/pilotage/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/lighting/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"light fixture name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"light fixture name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/lighting/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/inspections/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"inspection name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"inspection name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/inspections/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/maintenance/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"work order name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"work order name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/maintenance/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/ledger/service.py",
+      "old": "        require_nonempty(name, \"name\")\n",
+      "new": "        require_nonempty(name, \"ledger entry name\")\n        if len(name.strip()) > NAME_LIMIT:\n            raise Invalid(f\"ledger entry name is longer than {NAME_LIMIT} characters\")\n"
+    },
+    {
+      "file": "harborline/ledger/service.py",
+      "old": "from harborline.core.registry import Registry\n",
+      "new": "from harborline.core.registry import Registry\nfrom harborline.core.validation import NAME_LIMIT\n"
+    },
+    {
+      "file": "harborline/core/validation.py",
+      "old": "\"\"\"Argument checks shared by every area; each raises Invalid with a message naming the field.\"\"\"\n",
+      "new": "\"\"\"Argument checks shared by every area; each raises Invalid with a message naming the field.\"\"\"\n\nNAME_LIMIT = 40\n"
+    }
+  ]
+}

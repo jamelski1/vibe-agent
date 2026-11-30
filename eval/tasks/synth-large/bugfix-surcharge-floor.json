@@ -1,0 +1,30 @@
+{
+  "id": "bugfix-surcharge-floor",
+  "repo": "synth-large",
+  "kind": "bugfix",
+  "design": "stress battery: deep-chain bug. The defect is a floor of 1 instead of 0 in the surcharge's extra-days calculation, four calls below the morning sheet's grand total (grand_total -> summary -> Service.charge_for -> quote -> surcharge). The report describes only the sheet totals; the visible tests exercise the surcharge only beyond the threshold, so they stay green.",
+  "files_expected": [
+    "harborline/slipway/rules.py"
+  ],
+  "prompt": "Bug report from the harbour office: the haul-outs morning sheet is over-charging. On the demo data the sheet's grand total for a 2-day pricing is higher than the sum of two days of each haul-out's daily charge plus its handling fee, and the excess sits entirely on the haul-out that is currently on hard. A haul-out that is on hard for fewer days than the long-stay threshold (SLIPWAY_LONG_STAY_DAYS days) should pay no long-stay surcharge at all; at the moment it is charged as if it had stayed one day past the threshold. Find the cause and fix it. Keep the existing tests passing.",
+  "setup": {
+    "patches": [
+      {
+        "file": "harborline/slipway/rules.py",
+        "old": "    extra_days = max(days - SLIPWAY_LONG_STAY_DAYS, 0)\n",
+        "new": "    extra_days = max(days - SLIPWAY_LONG_STAY_DAYS, 1)\n"
+      }
+    ]
+  },
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_bugfix_surcharge_floor.py"
+  },
+  "reference": [
+    {
+      "file": "harborline/slipway/rules.py",
+      "old": "    extra_days = max(days - SLIPWAY_LONG_STAY_DAYS, 1)\n",
+      "new": "    extra_days = max(days - SLIPWAY_LONG_STAY_DAYS, 0)\n"
+    }
+  ]
+}

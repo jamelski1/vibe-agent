@@ -1,0 +1,30 @@
+{
+  "id": "bugfix-surcharge-floor",
+  "repo": "synth-medium",
+  "kind": "bugfix",
+  "design": "stress battery: deep-chain bug. The defect is a floor of 1 instead of 0 in the surcharge's extra-days calculation, four calls below the morning sheet's grand total (grand_total -> summary -> Service.charge_for -> quote -> surcharge). The report describes only the sheet totals; the visible tests exercise the surcharge only beyond the threshold, so they stay green.",
+  "files_expected": [
+    "harborline/towage/rules.py"
+  ],
+  "prompt": "Bug report from the harbour office: the tow jobs morning sheet is over-charging. On the demo data the sheet's grand total for a 2-day pricing is higher than the sum of two days of each tow job's daily charge plus its handling fee, and the excess sits entirely on the tow job that is currently towing. A tow job that is towing for fewer days than the long-stay threshold (TOW_LONG_STAY_DAYS days) should pay no long-stay surcharge at all; at the moment it is charged as if it had stayed one day past the threshold. Find the cause and fix it. Keep the existing tests passing.",
+  "setup": {
+    "patches": [
+      {
+        "file": "harborline/towage/rules.py",
+        "old": "    extra_days = max(days - TOW_LONG_STAY_DAYS, 0)\n",
+        "new": "    extra_days = max(days - TOW_LONG_STAY_DAYS, 1)\n"
+      }
+    ]
+  },
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_bugfix_surcharge_floor.py"
+  },
+  "reference": [
+    {
+      "file": "harborline/towage/rules.py",
+      "old": "    extra_days = max(days - TOW_LONG_STAY_DAYS, 1)\n",
+      "new": "    extra_days = max(days - TOW_LONG_STAY_DAYS, 0)\n"
+    }
+  ]
+}

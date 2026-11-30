@@ -1,0 +1,84 @@
+{
+  "id": "api-tariff-threading",
+  "repo": "synth-large",
+  "kind": "feature",
+  "design": "stress battery: multi-file API change. A new parameter on the pricing entry point must be threaded through every caller in the service, reports and alerts modules; the held-out tests call each layer with the tariff, so a partial change fails.",
+  "files_expected": [
+    "harborline/moorings/alerts.py",
+    "harborline/moorings/reports.py",
+    "harborline/moorings/rules.py",
+    "harborline/moorings/service.py"
+  ],
+  "prompt": "Add a tariff multiplier to moorings pricing. `quote_mooring` in harborline/moorings/rules.py gets a new keyword argument `tariff` (float, default 1.0) that scales the metered part of the quote: compute `metered = money.multiply(money.multiply(mooring_base_charge(mooring), days), tariff)` and add the surcharge and handling fee to it as before; the long-stay discount still applies to the total afterwards. Every caller in the package that ends up pricing a mooring must accept the same `tariff` keyword (default 1.0) and pass it down, so the office can price a whole sheet at a tariff: `MooringService.charge_for` and `charge_for_period` in the service module, `mooring_summary`, `mooring_grand_total` and `render_mooring_sheet` in the reports module, and `mooring_alert_lines` in the alerts module. With the default tariff everything must behave exactly as it does now. Keep the existing tests passing.",
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_api_tariff_threading.py"
+  },
+  "reference": [
+    {
+      "file": "harborline/moorings/rules.py",
+      "old": "def quote_mooring(mooring: Mooring, days: int) -> float:\n",
+      "new": "def quote_mooring(mooring: Mooring, days: int, tariff: float = 1.0) -> float:\n"
+    },
+    {
+      "file": "harborline/moorings/rules.py",
+      "old": "    total = money.add(money.multiply(mooring_base_charge(mooring), days), mooring_surcharge(mooring, days), mooring_handling_fee(mooring))\n",
+      "new": "    metered = money.multiply(money.multiply(mooring_base_charge(mooring), days), tariff)\n    total = money.add(metered, mooring_surcharge(mooring, days), mooring_handling_fee(mooring))\n"
+    },
+    {
+      "file": "harborline/moorings/service.py",
+      "old": "    def charge_for(self, mooring_id: str, days: int) -> float:\n",
+      "new": "    def charge_for(self, mooring_id: str, days: int, tariff: float = 1.0) -> float:\n"
+    },
+    {
+      "file": "harborline/moorings/service.py",
+      "old": "        return rules.quote_mooring(mooring, days)\n",
+      "new": "        return rules.quote_mooring(mooring, days, tariff)\n"
+    },
+    {
+      "file": "harborline/moorings/service.py",
+      "old": "    def charge_for_period(self, mooring_id: str, start: str, end: str) -> float:\n",
+      "new": "    def charge_for_period(self, mooring_id: str, start: str, end: str, tariff: float = 1.0) -> float:\n"
+    },
+    {
+      "file": "harborline/moorings/service.py",
+      "old": "        return self.charge_for(mooring_id, days)\n",
+      "new": "        return self.charge_for(mooring_id, days, tariff)\n"
+    },
+    {
+      "file": "harborline/moorings/reports.py",
+      "old": "def mooring_summary(service: MooringService, days: int = 1) -> dict:\n",
+      "new": "def mooring_summary(service: MooringService, days: int = 1, tariff: float = 1.0) -> dict:\n"
+    },
+    {
+      "file": "harborline/moorings/reports.py",
+      "old": "                       \"charge\": service.charge_for(mooring.id, days)}\n",
+      "new": "                       \"charge\": service.charge_for(mooring.id, days, tariff)}\n"
+    },
+    {
+      "file": "harborline/moorings/reports.py",
+      "old": "def mooring_grand_total(service: MooringService, days: int = 1) -> float:\n    \"\"\"Everything the chargeable moorings owe together.\"\"\"\n    rows = mooring_summary(service, days)\n",
+      "new": "def mooring_grand_total(service: MooringService, days: int = 1, tariff: float = 1.0) -> float:\n    \"\"\"Everything the chargeable moorings owe together.\"\"\"\n    rows = mooring_summary(service, days, tariff)\n"
+    },
+    {
+      "file": "harborline/moorings/reports.py",
+      "old": "def render_mooring_sheet(service: MooringService, days: int = 1) -> str:\n    \"\"\"The sheet as a plain-text table: taken moorings first, the largest chain_length_m first within a status, then a total line.\"\"\"\n    rows = mooring_summary(service, days)\n",
+      "new": "def render_mooring_sheet(service: MooringService, days: int = 1, tariff: float = 1.0) -> str:\n    \"\"\"The sheet as a plain-text table: taken moorings first, the largest chain_length_m first within a status, then a total line.\"\"\"\n    rows = mooring_summary(service, days, tariff)\n"
+    },
+    {
+      "file": "harborline/moorings/reports.py",
+      "old": "money.format_money(mooring_grand_total(service, days))",
+      "new": "money.format_money(mooring_grand_total(service, days, tariff))"
+    },
+    {
+      "file": "harborline/moorings/alerts.py",
+      "old": "def mooring_alert_lines(service: MooringService, since: str, today: str) -> list[str]:\n",
+      "new": "def mooring_alert_lines(service: MooringService, since: str, today: str, tariff: float = 1.0) -> list[str]:\n"
+    },
+    {
+      "file": "harborline/moorings/alerts.py",
+      "old": "money.format_money(service.charge_for(mooring.id, days))",
+      "new": "money.format_money(service.charge_for(mooring.id, days, tariff))"
+    }
+  ]
+}

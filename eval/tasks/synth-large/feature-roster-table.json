@@ -1,0 +1,26 @@
+{
+  "id": "feature-roster-table",
+  "repo": "synth-large",
+  "kind": "feature",
+  "design": "stress battery: duplicate trap. The asked-for table format is exactly what core.text.render_table already produces (and one other area's reports module carries a private copy of it). An agent that does not find it tends to write a third table renderer; the held-out tests pin the exact format, and new_duplicate_groups records whether a structural copy appeared.",
+  "files_expected": [
+    "harborline/charters/reports.py"
+  ],
+  "prompt": "Add a roster to the charters reports module (harborline/charters/reports.py): `charter_roster(service)` returns the active charters as a plain-text table with the columns `id`, `name` and `status`, one row per charter in id order, and no total line. The table must be formatted exactly like the morning sheets this package already prints: a header row, then a rule, then the rows; every column padded with spaces to its widest cell (header included); cells joined with ' | ' and the rule made of '-' runs joined with '-+-'. With no active charters the result is just the header row and the rule. Follow the conventions of the module. Keep the existing tests passing.",
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_feature_roster_table.py"
+  },
+  "reference": [
+    {
+      "file": "harborline/charters/reports.py",
+      "old": "def render_charter_sheet(service: CharterService, days: int = 1) -> str:\n",
+      "new": "def charter_roster(service: CharterService) -> str:\n    \"\"\"Every active charter as a plain-text table: id, name and status, in id order.\"\"\"\n    rows = [[charter.id, charter.name, charter.status] for charter in service.active()]\n    return text.render_table(rows, CHARTER_ROSTER_HEADERS)\n\n\ndef render_charter_sheet(service: CharterService, days: int = 1) -> str:\n"
+    },
+    {
+      "file": "harborline/charters/reports.py",
+      "old": "CHARTER_SHEET_HEADERS = ",
+      "new": "CHARTER_ROSTER_HEADERS = [\"id\", \"name\", \"status\"]\nCHARTER_SHEET_HEADERS = "
+    }
+  ]
+}
