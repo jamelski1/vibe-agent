@@ -27,7 +27,32 @@
         "qwen2.5-coder:32b": "not attempted: the machine's GPU is a 12 GB RTX 5070 with 16 GB of system RAM, not the 32 GB card assumed, so a 19 GB model cannot be held on the GPU",
         "qwen2.5-coder:14b": "pulled (Q4_K_M, 8.99 GB, digest 9ec8897f747e) and answers through Ollama's API and through OpenCode, but it cannot drive tools: Ollama 0.40.16 returns its tool calls as plain text because the model omits the <tool_call> tags its chat template expects, and a retemplated copy accepting bare JSON still failed under OpenCode's prompt because the model wraps the call in a ```json fence. Zero tools executed in every attempt, so no agent run is possible with it."
       },
-      "notes": "qwen3:14b is the same size and speed on this GPU, was already on the machine, and returns native tool calls both directly through Ollama and through OpenCode (a headless run read a file with the read tool). It is a different model family from the one asked for; recorded here as what was actually verified."
+      "notes": "qwen3:14b is the same size and speed on this GPU, was already on the machine, and returns native tool calls both directly through Ollama and through OpenCode (a headless run read a file with the read tool). It is a different model family from the one asked for; recorded here as what was actually verified.",
+      "candidates": {
+        "verification": "2026-11-30, Ollama 0.40.16 and OpenCode 1.17.18, through the harness's opencode adapter: a headless run asked to read a file with the read tool and list *.txt with the glob tool counts as verified only if at least one tool call actually executed (a model that narrates tool use as text, or whose calls come back as text, does not). Run with `--agent opencode --model ollama/<id>`.",
+        "ollama/llama3.1:8b": {
+          "status": "verified",
+          "weights": "Llama 3.1 8B instruct, Q4_K_M, 4.9 GB, Ollama digest 46e0c10c039e; already on the machine; 100% GPU (6.0 GB with the 16k context)",
+          "tool_probe": "read and glob both executed (each called twice); the model also emitted a stray pseudo tool call as text",
+          "rows": "tinyshop bugfix-last-unit none and full appended; both failed the task (2/5, the unfixed baseline): its edit calls used invented argument names (`file path`, `new text`, `action`) and were rejected by OpenCode's schema check, and in the full run it tried git and npm shell commands instead, which the harness denies. Tools execute, but the model cannot drive OpenCode's edit tool reliably."
+        },
+        "ollama/deepseek-r1:14b": {
+          "status": "failed",
+          "weights": "DeepSeek-R1 distill 14B, Q4_K_M, 9.0 GB, Ollama digest c333b7232bdb; pulled; 100% GPU (10 GB)",
+          "reason": "Ollama lists the tools capability, but through OpenCode the model answers with prose that narrates tool use ('[Using read tool to read hello.txt] ...') and never makes a tool call; two probes, zero tools executed. Not run."
+        },
+        "ollama/gpt-oss:20b": {
+          "status": "verified",
+          "weights": "gpt-oss 20B, MXFP4, 13 GB on disk, Ollama digest f38aa0c53da5; pulled. Does not fit the 12 GB GPU: Ollama loads it 72% GPU / 28% CPU (14 GB resident), 97.6 s cold load, about 47 tokens/s generation once warm, so it is usable but at the edge the task description anticipated",
+          "tool_probe": "glob executed; the read call errored because the model passed '/hello.txt' as an absolute path. Verified on the strength of the executed glob",
+          "rows": "tinyshop bugfix-last-unit none and full appended; both fixed the bug (5/5) with a glob, two or three reads and one edit; the none run's 119.8 s wall includes the 98 s cold load"
+        },
+        "ollama/deepseek-coder-v2:16b": {
+          "status": "failed",
+          "weights": "DeepSeek-Coder-V2 Lite 16B, Q4_0, 8.9 GB, Ollama digest 63fb193b3a9b; pulled",
+          "reason": "Ollama reports the model's capabilities as completion and insert only, and refuses tool requests: `registry.ollama.ai/library/deepseek-coder-v2:16b does not support tools` (AI_APICallError in OpenCode). Zero tools executed. Not run."
+        }
+      }
     },
     "openai": {
       "agent": "opencode",

@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "925807efaec0513b1b3061d33dac68c37197577c",
+ "head": "8ce323496f7df576689b24211a4d980b9655b9db",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -3823,14 +3823,14 @@
      "doc": "The adapter registry fails by name for anything not implemented, tiers resolve to exact ids, and a real run refuses to start without a model while a dry run does not need one.",
      "line": 262,
      "name": "test_agent_adapters_and_model_pinning",
-     "shape": "74d9fcffed1202ea",
+     "shape": "347dbb50fedddb0e",
      "signature": "test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch)",
-     "size": 596,
-     "sketch": "001c11db01954a2e024b47e6038ad6430485cc6804871f2d0497fdd004a0caeb0508cc530634ecdb064409c0064ed10908acc0b90a7f38fe0d5a36750d84a73d0f65ca8e0fb406351181e3c112d8c4111315c5ba131afe1c14cdcd7214e9305615bab81e16cd9b8f173678c2174a2ed517923fa517fa3a0a18370b3c183cd019"
+     "size": 673,
+     "sketch": "001c11db01954a2e024b47e6038ad6430485cc6804871f2d0497fdd004a0caeb0508cc530634ecdb064409c0064ed10906e46bdc08acc0b90a7f38fe0d5a36750d84a73d0f65ca8e0fb406350fe6e0551181e3c112d8c4111315c5ba131afe1c14cdcd7214e9305615bab81e1686970416cd9b8f173678c2174a2ed517923fa5"
     },
     {
      "doc": "The opencode adapter without OpenCode or a model: its per-run config carries one provider, one model and the same tool rules as the Claude adapter; its parser turns the JSON event stream into the runner's metrics.",
-     "line": 324,
+     "line": 331,
      "name": "test_opencode_adapter_config_and_parsing",
      "shape": "1c5db627d195be7a",
      "signature": "test_opencode_adapter_config_and_parsing(tmp_path)",
@@ -3839,7 +3839,7 @@
     },
     {
      "doc": "",
-     "line": 382,
+     "line": 389,
      "name": "test_transcript_measurements",
      "shape": "04926d88460d5a29",
      "signature": "test_transcript_measurements(tmp_path)",
@@ -3848,7 +3848,7 @@
     },
     {
      "doc": "",
-     "line": 422,
+     "line": 429,
      "name": "test_hallucinated_references_and_key_facts",
      "shape": "79b79933c8d45f8b",
      "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
@@ -3943,7 +3943,7 @@
     }
    ],
    "kind": "test",
-   "lines": 440,
+   "lines": 447,
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
@@ -4002,7 +4002,7 @@
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",
-   "sha": "af3882bd12d8dbc6",
+   "sha": "20faefdda9926f60",
    "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
   },
   "tests.test_synth_repo": {

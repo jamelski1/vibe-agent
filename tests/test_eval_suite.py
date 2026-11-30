@@ -283,6 +283,13 @@ def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):
     assert all(tiers[t]["agent"] == "claude-code" for t in ("frontier", "mid", "small"))
     assert tiers["local"]["agent"] == "opencode" and tiers["local"]["model"].startswith("ollama/")
     assert tiers["local"]["requested_but_not_usable"]["qwen2.5-coder:32b"]        # the deviation is on record
+    candidates = tiers["local"]["candidates"]                                      # every other local model tried, with its outcome
+    assert {k for k in candidates if k.startswith("ollama/")} == {"ollama/llama3.1:8b", "ollama/deepseek-r1:14b",
+                                                                   "ollama/gpt-oss:20b", "ollama/deepseek-coder-v2:16b"}
+    for mid, c in candidates.items():
+        if mid.startswith("ollama/"):
+            assert c["status"] in ("verified", "failed") and c["weights"]
+            assert ("reason" in c) == (c["status"] == "failed") and ("tool_probe" in c) == (c["status"] == "verified")
     for name, prefix in (("openai", "openai/gpt-"), ("gemini", "google/gemini-")):       # verified, exact ids, no pending status
         assert tiers[name]["model"].startswith(prefix) and "status" not in tiers[name]
         assert tiers[name]["verified_on"] and "export" in tiers[name]["verified_with"]

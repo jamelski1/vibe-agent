@@ -151,6 +151,37 @@ for this). What was asked for, and what happened:
 | `qwen2.5-coder:14b` (Q4_K_M, 8.99 GB) | Pulled and verified answering through Ollama's API and selectable from OpenCode as `ollama/qwen2.5-coder:14b`. But it cannot drive tools: Ollama returns its tool calls as plain text because the model omits the `<tool_call>` tags its template expects; a retemplated copy accepting bare JSON still failed under OpenCode's prompt because the model wraps the call in a ```` ```json ```` fence. Zero tools executed in every attempt |
 | `qwen3:14b` (Q4_K_M, 8.6 GB) | Already on the machine. Same size and speed as the 14b coder on this GPU (100% GPU at a 16k context, about 57 tokens/s generation, about 250 tokens/s prompt processing when warm), returns native tool calls directly and through OpenCode, and executed read and glob tools in a headless probe. **This is the local tier**, recorded in `models.json` with the deviation and the reason |
 
+**Other local candidates.** Four more models were tried the same way (pulled with Ollama where not
+already present, then a headless probe through the adapter asking for a `read` and a `glob`; only an
+executed tool counts, since a model can chat fine and still return its tool calls as text, as
+`qwen2.5-coder:14b` does). Recorded under `candidates` in the `local` tier of `models.json`:
+
+| Model | Weights | Tool probe | Outcome |
+|---|---|---|---|
+| `ollama/llama3.1:8b` | 8B, Q4_K_M, 4.9 GB, already present, 100% GPU | read and glob executed | **Verified.** Pair run; both runs failed the task (2/5): its edit calls used invented argument names and were rejected by OpenCode's schema, and with the map it reached for git and npm commands instead, which the harness denies |
+| `ollama/deepseek-r1:14b` | 14B distill, Q4_K_M, 9.0 GB, pulled, 100% GPU | none executed in two probes: the model narrates tool use as prose | **Failed.** Not run |
+| `ollama/gpt-oss:20b` | 20B, MXFP4, 13 GB, pulled; does not fit 12 GB: loaded 72% GPU / 28% CPU, 98 s cold load, about 47 tokens/s warm | glob executed; read errored on an absolute path the model invented | **Verified, at the edge.** Pair run; see the rows below |
+| `ollama/deepseek-coder-v2:16b` | 16B lite, Q4_0, 8.9 GB, pulled | none: Ollama refuses tool requests for it (`does not support tools`; capabilities are completion and insert) | **Failed.** Not run |
+
+Run a candidate with `--agent opencode --model ollama/<id>`; the `local` tier itself stays `qwen3:14b`.
+
+The two verified candidates' pairs on tinyshop `bugfix-last-unit` (one run each, appended to
+`results/results.csv`; local models have no cost):
+
+| Model | Condition | Tests | Input tokens | Output tokens | Files opened before first edit | Visible suite | Peak context | Wall |
+|---|---|---|---|---|---|---|---|---|
+| `ollama/llama3.1:8b` | `none` | 2 / 5 | 14,905 | 455 | 0 | 12 / 12 | 4,901 | 50.5 s |
+| `ollama/llama3.1:8b` | `full` | 2 / 5 | 10,734 | 295 | 0 | 12 / 12 | 5,776 | 16.3 s |
+| `ollama/gpt-oss:20b` | `none` | 5 / 5 | 33,382 | 705 | 2 | 12 / 12 | 6,106 | 119.8 s |
+| `ollama/gpt-oss:20b` | `full` | 5 / 5 | 41,368 | 825 | 3 | 12 / 12 | 6,816 | 40.3 s |
+
+`gpt-oss:20b` read the inventory and orders modules, made one edit and ran the tests, in both
+conditions (the `none` wall time includes its 98 s cold load; with the map it also opened `cart.py` but
+did not open the map files). `llama3.1:8b` never produced a valid edit in either condition. So of the
+five local models tried, three drive OpenCode's tools well enough to attempt a task (qwen3:14b,
+gpt-oss:20b, and llama3.1:8b in form only), and the first two fix this bug; that is the local field
+the experiment has to work with on this machine.
+
 Repairing Ollama was also needed: its model store is reached through a symlink (`~/.ollama` to
 `D:\AI\Ollama`) that the server could not read manifests through, so it listed no models at all. The
 app's model-location setting now names the real directory, and the user environment variable
