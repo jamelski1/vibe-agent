@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "2099797a9338f13d4d858e9df556853424e8a0c8",
+ "head": "126828590a7fea3b4a4ee92a9fd680a334b6a5dc",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -261,9 +261,16 @@
    "name": "eval.agents",
    "path": "eval/agents.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "5ab134e",
+      "what": "Pin the model per run, record agent provenance, factor an agent adapter",
+      "why": "Every real run now names its model exactly (--model <id> or --tier from models.json) and the id is passed to the agent explicitly; a run with no model is refused, dry runs excepted. Two provenance columns are appended to results.csv: agent (the harness) and agent_version (its own version string); mo"
+     }
+    ]
    },
    "responsibility": "Agent adapters for the evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
@@ -1715,9 +1722,15 @@
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
-    "commits": 4,
+    "commits": 5,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "5ab134e",
+      "what": "Pin the model per run, record agent provenance, factor an agent adapter",
+      "why": "Every real run now names its model exactly (--model <id> or --tier from models.json) and the id is passed to the agent explicitly; a run with no model is refused, dry runs excepted. Two provenance columns are appended to results.csv: agent (the harness) and agent_version (its own version string); mo"
+     },
      {
       "date": "2026-11-29",
       "hash": "862e3cb",
@@ -3705,9 +3718,15 @@
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
-    "commits": 4,
+    "commits": 5,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "5ab134e",
+      "what": "Pin the model per run, record agent provenance, factor an agent adapter",
+      "why": "Every real run now names its model exactly (--model <id> or --tier from models.json) and the id is passed to the agent explicitly; a run with no model is refused, dry runs excepted. Two provenance columns are appended to results.csv: agent (the harness) and agent_version (its own version string); mo"
+     },
      {
       "date": "2026-11-29",
       "hash": "862e3cb",
