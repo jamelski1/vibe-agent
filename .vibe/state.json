@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "72deb58eb0c2c3f68be38a1d39fa47e02f548258",
+ "head": "2099797a9338f13d4d858e9df556853424e8a0c8",
  "modules": {
   "eval.gen_synth": {
    "depends_on": {},
@@ -1474,9 +1474,15 @@
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
-    "commits": 3,
+    "commits": 4,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "862e3cb",
+      "what": "Record visible-suite regression and peak context for every run",
+      "why": "After a code task the runner now runs the repository's own test suite in the sandbox (its test_cmd, or for Django the labels the task names) and records how many pass, and it takes the largest single-turn context from the transcript (fresh input plus cache reads and writes for that turn). Three colu"
+     },
      {
       "date": "2026-11-29",
       "hash": "000c2c7",
@@ -3442,9 +3448,15 @@
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
-    "commits": 3,
+    "commits": 4,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "862e3cb",
+      "what": "Record visible-suite regression and peak context for every run",
+      "why": "After a code task the runner now runs the repository's own test suite in the sandbox (its test_cmd, or for Django the labels the task names) and records how many pass, and it takes the largest single-turn context from the transcript (fresh input plus cache reads and writes for that turn). Three colu"
+     },
      {
       "date": "2026-11-29",
       "hash": "000c2c7",

@@ -37,8 +37,9 @@ _No test module imports this module._
 
 ## Change history
 
-3 commit(s) since 2026-11-29. Most recent first:
+4 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `862e3cb` Record visible-suite regression and peak context for every run — After a code task the runner now runs the repository's own test suite in the sandbox (its test_cmd, or for Django the labels the task names) and records how many pass, and it takes the largest single-turn context from the transcript (fresh input plus cache reads and writes for that turn). Three colu
 - 2026-11-29 `000c2c7` Add the extreme-scale tier: Django 5.2, two subsystem tasks, a smoke pair — Django is pinned as a full clone at tag 5.2 (2,818 Python files, about 4.5 million code tokens, 33,380 commits) to ask what happens past any context window, a different question from the controlled size effect; the README states the purpose and the training-data caveat. Sandboxes for heavy repositor
 - 2026-11-29 `a0cb80c` Add synthetic seed repositories to the evaluation suite — eval/gen_synth.py generates Harborline, a fictional marina back-office package, deterministically from one seed at three sizes (16, 62 and 200 source modules) with a shared core, per-area rules/service/reports and, at larger sizes, exports, alerts, history and audit modules, plus its own passing uni
 - 2026-11-29 `e9f0a26` Add the evaluation suite: harness, tinyshop tasks and a smoke run — eval/ measures whether the map helps a real coding agent. The runner builds three conditions (none, map-only, full) from one pinned commit, calls Claude Code headlessly with a fresh context per run, scores code tasks with held-out tests and orientation questions against recorded facts, and appends o
