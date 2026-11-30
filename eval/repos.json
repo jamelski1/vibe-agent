@@ -103,5 +103,37 @@
       "-q"
     ],
     "agent_notes": "# harborline\n\nThe back office of a small marina and port: one subpackage per area of work, shared helpers in `harborline/core/`. Run the tests with `python -m unittest discover -s tests -t . -q`\n"
+  },
+  "django": {
+    "size": "extreme",
+    "tier": "extreme",
+    "url": "https://github.com/django/django",
+    "tag": "5.2",
+    "shallow": false,
+    "commit": "9e7cc2b628fe8fd3895986af9b7fc9525034c1b0",
+    "sandbox_name": "django",
+    "copy": "clone-shared",
+    "conditions": [
+      "none",
+      "full"
+    ],
+    "agent_tools_extra": [
+      "Bash(python tests/runtests.py:*)",
+      "PowerShell(python tests/runtests.py:*)"
+    ],
+    "agent_notes": "# Django\n\nThis is the Django web framework's own source tree (release 5.2). Python package in `django/`, test suite in `tests/`. Run a test module with `python tests/runtests.py <label>` from this folder, for example `python tests/runtests.py utils_tests.test_html`; the whole suite takes too long to run here.\n",
+    "scale": {
+      "clone_seconds": 327.5,
+      "commits": 33380,
+      "working_tree_mib": 43,
+      "git_dir_mib": 296,
+      "python_files": 2818,
+      "python_files_django": 883,
+      "python_files_tests": 1931,
+      "code_tokens_total": 4483449,
+      "code_tokens_django": 1410499,
+      "code_tokens_tests": 3061258,
+      "measured_on": "2026-11-29"
+    }
   }
 }

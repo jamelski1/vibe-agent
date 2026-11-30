@@ -263,6 +263,11 @@ planted duplicates, dead code and a camelCase pocket, and a manifest of every mo
 call edge that is verified against an AST walk of the output. Six orientation tasks per size are
 derived from that manifest, and synth-medium has a hand-written bug fix and feature task.
 `python eval/run_eval.py selfcheck <repo>` validates a battery against its reference solutions.
+An extreme-scale tier pins Django 5.2 as a full clone (2,818 Python files, about 4.5 million code
+tokens, 33,380 commits) with two subsystem-scoped tasks scored by Django's own test runner; it asks
+what happens past any context window rather than measuring a clean size effect, and the README
+states the training-data caveat. `vibe init` maps Django in about 90 s into a 2.1 million-token
+layer; `vibe update` after one change takes about 30 s.
 
 A smoke run of one bug-fix task under `none` and `full` completed with a real agent. It is one
 run per condition and supports no conclusion. The experiment (5 or more runs per cell, across

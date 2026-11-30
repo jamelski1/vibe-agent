@@ -22,6 +22,22 @@ is not committed.
 | Medium | `synth-medium` | `python eval/gen_synth.py generate --size medium`, seed 7 | `6a95a6306b4cb0d430af41495cbfcd792699cd74cf40a85f0ae85a11424745a8` | 6 orientation + 1 bug fix + 1 feature, in `tasks/synth-medium/` |
 | Large | `synth-large` | `python eval/gen_synth.py generate --size large`, seed 7 | `290ddf204a0bf9bb982f8e5215bc52a11603b68ea2058c4f8f58a85a959e6951` | 6 orientation, in `tasks/synth-large/` |
 
+## Extreme tier
+
+| Slot | Name | Source | Pinned at | Tasks |
+|---|---|---|---|---|
+| Extreme | `django` | https://github.com/django/django, tag `5.2` (annotated), **full clone** | `9e7cc2b628fe8fd3895986af9b7fc9525034c1b0` | 1 bug fix + 1 feature, in `tasks/django/` |
+
+Scale at the pin, measured 2026-11-29 on the development laptop (Windows, Python 3.11):
+
+| Measure | Value |
+|---|---|
+| Clone (full history, over the network) | 327.5 s |
+| Commits in history | 33,380 |
+| Working tree / `.git` on disk | 43 MiB / 296 MiB (pack 293.8 MiB, 570,657 objects) |
+| Python files | 2,818 (883 in `django/`, 1,931 in `tests/`, 4 elsewhere) |
+| Code tokens, `len(text) // 4` over `.py` files | 4,483,449 total: 1,410,499 in `django/`, 3,061,258 in `tests/` |
+
 Fetch and verify any of them with `python eval/run_eval.py prepare <name>`. For a synthetic
 repository that means: generate it if the cache copy is missing or its tree hash differs from the
 pin, check the fresh tree hash against the pin, and commit it once with a fixed author and date so
@@ -54,6 +70,19 @@ the entry here and in `repos.json`.
 commit it points to is the one pinned above. It is cloned with `--depth 1 --branch 3.1.0`, so its
 change history in the map will be a single commit. That is a limitation of the shallow clone to
 keep in mind when writing tasks for it.
+
+**django.** The only full clone: a shallow clone would leave the map's change history empty, and
+the cost of history at this scale is part of what the tier measures. Running Django's own tests
+needs its runtime dependencies on the Python that runs the harness (`asgiref`, `sqlparse`, and
+`tzdata` on Windows); nothing else in this repository needs them. Sandboxes are not exported with
+`git archive` like the other tiers: a sandbox is `git clone --shared` of the cache, which borrows
+the cache's object store without copying it (about 10 s), checks out the pinned commit detached,
+and keeps the whole history so the map's change history is real. The cache is only ever read; the
+sandbox has its own index, working tree and refs, and the condition's baseline commit is made in
+the sandbox on top of Django's history. Only the `none` and `full` conditions are run for this
+tier. Held-out tests are removed from the sandbox at set-up (`setup.remove`) and scored with
+Django's `tests/runtests.py` after the agent finishes, by copying the held-out module in, running
+its label, and taking it out again. See `README.md`, "Extreme tier".
 
 **synth-small, synth-medium, synth-large.** One invented domain at three sizes, so size is the
 only thing that changes between them: same code style, same shared core, same kinds of module, more

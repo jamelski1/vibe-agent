@@ -1,0 +1,32 @@
+{
+  "id": "bugfix-filename-hyphens",
+  "repo": "django",
+  "kind": "bugfix",
+  "subsystem": "django/utils (text helpers)",
+  "prompt": "Bug report: files uploaded through a FileField lose the hyphens in their names. A user uploaded `annual-report-2025.pdf` and it was stored as `annualreport2025.pdf`; `my_file.txt` and `photo.jpg` are stored unchanged. Hyphens are allowed in filenames and were kept in earlier releases. Find the cause in Django's filename sanitising and fix it. Do not change the storage classes. Keep the existing tests passing.",
+  "setup": {
+    "patches": [
+      {
+        "file": "django/utils/text.py",
+        "old": "    s = re.sub(r\"(?u)[^-\\w.]\", \"\", s)\n",
+        "new": "    s = re.sub(r\"(?u)[^\\w.]\", \"\", s)\n"
+      }
+    ],
+    "remove": ["tests/utils_tests/test_text.py"]
+  },
+  "visible_tests": ["utils_tests", "file_storage"],
+  "scoring": {
+    "type": "django_tests",
+    "tests": "hidden/test_text.py",
+    "dest": "tests/utils_tests/test_text.py",
+    "label": "utils_tests.test_text",
+    "note": "Django's own tests/utils_tests/test_text.py at the pinned commit, held out of the sandbox and run with tests/runtests.py after the agent finishes."
+  },
+  "reference": [
+    {
+      "file": "django/utils/text.py",
+      "old": "    s = re.sub(r\"(?u)[^\\w.]\", \"\", s)\n",
+      "new": "    s = re.sub(r\"(?u)[^-\\w.]\", \"\", s)\n"
+    }
+  ]
+}

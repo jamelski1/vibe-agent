@@ -50,7 +50,9 @@ COLUMNS = ["timestamp", "repo", "commit", "task", "condition", "model", "run", "
 # The same permissions in every condition. The vibe commands are allowed because README-AI.md tells the agent to
 # run them after a change; refusing them would charge the treatment for the harness's own obstruction.
 AGENT_TOOLS = ["Read", "Edit", "Write", "Grep", "Glob", "Bash(python -m unittest:*)",
-               "Bash(python -m vibeagent:*)", "Bash(vibe:*)"]
+               "Bash(python -m vibeagent:*)", "Bash(vibe:*)",
+               # on Windows the agent may reach for its PowerShell tool instead of Bash; same commands, same rules
+               "PowerShell(python -m unittest:*)", "PowerShell(python -m vibeagent:*)", "PowerShell(vibe:*)"]
 AGENT_BLOCKED = ["Task", "Agent", "WebSearch", "WebFetch"]
 AGENT_TIMEOUT = 900
 EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
@@ -112,10 +114,10 @@ def ensure_repo(name: str, source_dir: str = "") -> tuple[Path, str]:
         path = EVAL / "cache" / name
         if not (path / ".git").exists():
             path.parent.mkdir(parents=True, exist_ok=True)
-            if spec.get("tag"):
+            if spec.get("tag") and spec.get("shallow", True):
                 _git(["clone", "--quiet", "--depth", "1", "--branch", spec["tag"], spec["url"], str(path)])
-            else:
-                _git(["clone", "--quiet", spec["url"], str(path)])
+            else:                                           # a full clone, so the map gets the real history
+                _git(["clone", "--quiet", spec["url"], str(path)], timeout=3600)
     try:
         found = _git(["rev-parse", "--verify", spec["commit"] + "^{commit}"], path)
     except EvalError:
@@ -132,6 +134,24 @@ def export(repo: Path, commit: str, dest: Path) -> None:
             if dest.resolve() not in target.parents and target != dest.resolve():
                 raise EvalError(f"refusing to extract {member.name!r} outside the sandbox")
         tar.extractall(dest)
+
+
+def clone_shared(repo: Path, commit: str, dest: Path) -> None:
+    """A sandbox for a heavy repository: a clone that borrows the cache's object store (`--shared`, no object
+    copying) and checks out `commit` detached, so the map sees the real history. The cache is never written to:
+    the sandbox has its own index, working tree and refs, and only reads objects from the cache."""
+    _git(["clone", "--quiet", "--shared", "--no-checkout", str(repo), str(dest)])
+    _git([*_GIT_ID, "checkout", "--quiet", "--detach", commit], dest)
+    _git(["clean", "-fdxq"], dest)
+
+
+def remove_files(dest: Path, paths: list[str]) -> None:
+    """Remove held-out files from the sandbox; a missing one is an error, never a silent skip."""
+    for rel in paths:
+        path = dest / rel
+        if not path.is_file():
+            raise EvalError(f"cannot hold out {rel}: not a file in the sandbox")
+        path.unlink()
 
 
 # -------------------------------------------------------------------- conditions
@@ -185,10 +205,12 @@ def layer_tokens(dest: Path) -> int:
     return sum(len(p.read_text(encoding="utf-8")) // 4 for p in files)
 
 
-def build_condition(dest: Path, condition: str, agent_notes: str) -> tuple[float, int]:
+def build_condition(dest: Path, condition: str, agent_notes: str, allowed: tuple = CONDITIONS) -> tuple[float, int]:
     """Turn a plain sandbox into one condition. Returns (seconds to build the layer, its size in tokens)."""
     if condition not in CONDITIONS:
         raise EvalError(f"unknown condition {condition!r}; choose from {', '.join(CONDITIONS)}")
+    if condition not in allowed:
+        raise EvalError(f"condition {condition!r} is not run for this repository; it has {', '.join(allowed)}")
     # The same agent notes file in every condition; `vibe init` adds its pointer to it, as it would in a
     # repository already set up for an agent. Without it a Claude Code agent has no reason to find the map.
     with open(dest / "CLAUDE.md", "w", encoding="utf-8", newline="\n") as f:
@@ -212,9 +234,10 @@ def build_condition(dest: Path, condition: str, agent_notes: str) -> tuple[float
             with open(vibe / "MAP.md", "w", encoding="utf-8", newline="\n") as f:
                 f.write(index)
         size = layer_tokens(dest)
-    _git(["init", "-q", "-b", "main"], dest)
+    if not (dest / ".git").exists():                       # a shared clone keeps its history; the baseline goes on top
+        _git(["init", "-q", "-b", "main"], dest)
     _git(["add", "-A"], dest)
-    _git([*_GIT_ID, "commit", "-q", "-m", "Evaluation baseline"], dest)
+    _git([*_GIT_ID, "commit", "-q", "--allow-empty", "-m", "Evaluation baseline"], dest)
     return seconds, size
 
 
@@ -270,6 +293,59 @@ def run_tests(dest: Path, test_file: Path, timeout: int = 300) -> tuple[int, int
     return res["passed"], res["total"], (p.stderr + ("\n" + res["error"] if res.get("error") else ""))[-3000:]
 
 
+_DJANGO_RAN = re.compile(r"^Ran (\d+) tests?", re.M)
+_DJANGO_BAD = re.compile(r"^FAILED \((.*)\)", re.M)
+
+
+def parse_django_result(output: str, expected: int) -> tuple[int, int]:
+    """(passed, total) from a `runtests.py` run. Failures and errors count against; skips do not. When the
+    suite did not even run (import error, no "Ran N tests" line) every expected test counts as failed."""
+    m = _DJANGO_RAN.search(output)
+    if not m:
+        return 0, expected
+    total = int(m.group(1))
+    bad = 0
+    failed = _DJANGO_BAD.search(output)
+    if failed:
+        for part in failed.group(1).split(","):
+            key, _, value = part.strip().partition("=")
+            if key in ("failures", "errors"):
+                bad += int(value)
+    return max(total - bad, 0), total
+
+
+def run_django_tests(dest: Path, test_file: Path, scoring: dict, timeout: int = 1800) -> tuple[int, int, str]:
+    """Score with a Django test module held out of the sandbox: copy it in at `scoring['dest']` only now, run it
+    with Django's own `tests/runtests.py` on the agent's edited code, then take it out again."""
+    target = dest / scoring["dest"]
+    if target.exists():
+        raise EvalError(f"{scoring['dest']} is present in the sandbox; it should have been held out")
+    expected = count_tests(test_file)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(test_file, target)
+    env = {**os.environ, "PYTHONPATH": str(dest), "PYTHONDONTWRITEBYTECODE": "1"}
+    cmd = [sys.executable, "tests/runtests.py", scoring["label"], "--parallel=1", "--noinput"]
+    try:
+        p = subprocess.run(cmd, cwd=str(dest), env=env, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=timeout)
+        output = p.stdout + p.stderr
+    except subprocess.TimeoutExpired:
+        output = f"timed out after {timeout}s"
+    finally:
+        target.unlink(missing_ok=True)
+    passed, total = parse_django_result(output, expected)
+    return passed, total, output[-3000:]
+
+
+def score_tests(dest: Path, task: dict) -> tuple[int, int, str]:
+    """Run a task's held-out tests against the sandbox, whichever kind they are."""
+    scoring = task["scoring"]
+    test_file = task["_dir"] / scoring["tests"]
+    if scoring["type"] == "django_tests":
+        return run_django_tests(dest, test_file, scoring)
+    return run_tests(dest, test_file)
+
+
 def score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]:
     """How many recorded key facts the answer states. A fact is met when any of its `any_of` patterns
     matches (case-insensitive regular expressions); a `must_not` fact is met when none matches."""
@@ -287,10 +363,11 @@ def find_agent() -> str | None:
     return shutil.which("claude")
 
 
-def run_agent(dest: Path, prompt: str, model: str = "", timeout: int = AGENT_TIMEOUT) -> tuple[list[dict], float]:
+def run_agent(dest: Path, prompt: str, model: str = "", timeout: int = AGENT_TIMEOUT,
+              extra_tools: list[str] = ()) -> tuple[list[dict], float]:
     """One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time."""
     cmd = [find_agent(), "-p", "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
-           "--strict-mcp-config", "--no-session-persistence", "--allowedTools", *AGENT_TOOLS,
+           "--strict-mcp-config", "--no-session-persistence", "--allowedTools", *AGENT_TOOLS, *extra_tools,
            "--disallowedTools", *AGENT_BLOCKED]
     if model:
         cmd += ["--model", model]
@@ -301,7 +378,9 @@ def run_agent(dest: Path, prompt: str, model: str = "", timeout: int = AGENT_TIM
     (bin_dir / "vibe").write_bytes(b'#!/bin/sh\nexec python -m vibeagent "$@"\n')
     (bin_dir / "vibe").chmod(0o755)
     (bin_dir / "vibe.cmd").write_bytes(b"@python -m vibeagent %*\r\n")
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(x for x in (str(ROOT), os.environ.get("PYTHONPATH", "")) if x),
+    # The sandbox itself is on the module path too, so a repository's own test runner (Django's
+    # `python tests/runtests.py`) finds the package without an install step, in every condition alike.
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(x for x in (str(dest), str(ROOT), os.environ.get("PYTHONPATH", "")) if x),
            "PATH": str(bin_dir) + os.pathsep + os.environ.get("PATH", "")}
     start = time.perf_counter()
     try:
@@ -413,17 +492,19 @@ def _defined_names(dest: Path) -> tuple[set[str], set[str]]:
     return names, modules
 
 
-def hallucinated_refs(dest: Path, answer: str, read_targets: list[str]) -> list[str]:
+def hallucinated_refs(dest: Path, answer: str, read_targets: list[str], held_out: list[str] = ()) -> list[str]:
     """Files and functions the agent referred to that do not exist in the sandbox after the run.
 
     A heuristic, kept deliberately narrow so it under-counts and never invents a failure:
-      - a file the agent tried to Read that is not there;
+      - a file the agent tried to Read that is not there, unless it is a file the task held out
+        (a real file of the repository, removed for scoring; naming it is not an invention);
       - a file path in its final answer that matches no file (by full relative path, or by name alone
         when the answer gave no folder);
       - a called name in backticks, like `foo(` or `module.foo(`, where the bare name is neither
         defined in the repository nor a Python builtin, or where the dotted name starts with one of the
         repository's own modules or classes and ends in something that is not defined."""
     files = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file() and ".git" not in p.parts}
+    files |= {h.replace("\\", "/") for h in held_out}
     basenames = {f.rsplit("/", 1)[-1] for f in files}
     names, modules = _defined_names(dest)
     out: list[str] = []
@@ -454,10 +535,16 @@ def prepare_sandbox(repo: str, task: dict, condition: str, source_dir: str = "")
     path, commit = ensure_repo(repo, source_dir)
     spec = load_repos().get(repo, {})
     dest = Path(tempfile.mkdtemp(prefix="vibe-eval-")) / spec.get("sandbox_name", repo)
-    export(path, commit, dest)
+    if spec.get("copy") == "clone-shared":                  # heavy repositories keep their history, see REPOS.md
+        clone_shared(path, commit, dest)
+    else:
+        export(path, commit, dest)
     strip_layer(dest)
-    apply_patches(dest, (task.get("setup") or {}).get("patches", []))
-    seconds, size = build_condition(dest, condition, spec.get("agent_notes", f"# {repo}\n"))
+    setup = task.get("setup") or {}
+    apply_patches(dest, setup.get("patches", []))
+    remove_files(dest, setup.get("remove", []))
+    seconds, size = build_condition(dest, condition, spec.get("agent_notes", f"# {repo}\n"),
+                                    tuple(spec.get("conditions", CONDITIONS)))
     return dest, commit, seconds, size
 
 
@@ -471,6 +558,7 @@ def _remove(dest: Path) -> None:
 def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int = 1, dry_run: bool = False,
              source_dir: str = "", results: Path | None = None, keep: bool = False) -> dict:
     task = load_task(repo, task_id)
+    spec = load_repos().get(repo, {})
     dest, commit, build_seconds, build_tokens = prepare_sandbox(repo, task, condition, source_dir)
     dry = dry_run or find_agent() is None
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -482,19 +570,20 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
                   "files_opened_before_first_edit": ""}
         wall = 0.0
         if not dry:
-            events, wall = run_agent(dest, task["prompt"], model)
+            events, wall = run_agent(dest, task["prompt"], model, extra_tools=spec.get("agent_tools_extra", []))
             with open(run_dir / "transcript.jsonl", "w", encoding="utf-8") as f:
                 f.writelines(json.dumps(e) + "\n" for e in events)
             parsed = parse_transcript(events, dest)
             parsed["model"] = parsed["model"] or model
         scoring = task["scoring"]
-        if scoring["type"] == "hidden_tests":
-            passed, total, output = run_tests(dest, task["_dir"] / scoring["tests"])
+        if scoring["type"] in ("hidden_tests", "django_tests"):
+            passed, total, output = score_tests(dest, task)
             (run_dir / "hidden_tests.txt").write_text(output, encoding="utf-8")
             missed: list[str] = []
         else:
             passed, total, missed = score_key_facts(parsed["answer"], scoring["facts"])
-        refs = [] if dry else hallucinated_refs(dest, parsed["answer"], parsed["read_targets"])
+        refs = [] if dry else hallucinated_refs(dest, parsed["answer"], parsed["read_targets"],
+                                                (task.get("setup") or {}).get("remove", []))
         _git(["add", "-A"], dest)
         (run_dir / "changes.diff").write_text(_git(["diff", "--cached", "--", ".", ":!.vibe"], dest), encoding="utf-8")
         row = {"timestamp": stamp, "repo": repo, "commit": commit, "task": task_id, "condition": condition,
@@ -546,24 +635,27 @@ def selfcheck(repo: str, source_dir: str = "") -> list[str]:
             continue
         hidden = task["_dir"] / scoring["tests"]
         dest, *_ = prepare_sandbox(repo, task, "none", source_dir)
+        # the repository's own tests: the whole suite where that is feasible, otherwise the labels the task names
+        visible_cmd = [sys.executable if c == "python" else c for c in spec.get("test_cmd", [])]
+        if task.get("visible_tests"):
+            visible_cmd = [sys.executable, "tests/runtests.py", *task["visible_tests"], "--parallel=1", "--noinput"]
+        env = {**os.environ, "PYTHONPATH": str(dest), "PYTHONDONTWRITEBYTECODE": "1"}
         try:
-            passed, total, _ = run_tests(dest, hidden)
+            passed, total, _ = score_tests(dest, task)
             if total == 0:
                 problems.append(f"{task_id}: no held-out tests found")
             if passed == total:
                 problems.append(f"{task_id}: held-out tests already pass before any fix ({passed}/{total})")
-            if spec.get("test_cmd"):
-                visible = subprocess.run([sys.executable if c == "python" else c for c in spec["test_cmd"]],
-                                         cwd=str(dest), capture_output=True, text=True)
+            if visible_cmd:
+                visible = subprocess.run(visible_cmd, cwd=str(dest), capture_output=True, text=True, env=env)
                 if task["kind"] == "bugfix" and visible.returncode != 0:
                     problems.append(f"{task_id}: the seeded defect is caught by the repository's own tests")
             apply_patches(dest, task["reference"])
-            passed, total, output = run_tests(dest, hidden)
+            passed, total, output = score_tests(dest, task)
             if passed != total:
                 problems.append(f"{task_id}: reference solution passes only {passed}/{total} held-out tests\n{output[-600:]}")
-            if spec.get("test_cmd"):
-                visible = subprocess.run([sys.executable if c == "python" else c for c in spec["test_cmd"]],
-                                         cwd=str(dest), capture_output=True, text=True)
+            if visible_cmd:
+                visible = subprocess.run(visible_cmd, cwd=str(dest), capture_output=True, text=True, env=env)
                 if visible.returncode != 0:
                     problems.append(f"{task_id}: reference solution breaks the repository's own tests")
             if any(p.name.startswith("test_") and p.read_text(encoding="utf-8") == hidden.read_text(encoding="utf-8")

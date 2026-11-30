@@ -1,0 +1,21 @@
+{
+  "id": "feature-hex-color-validator",
+  "repo": "django",
+  "kind": "feature",
+  "subsystem": "django/core/validators",
+  "prompt": "Add a hexadecimal colour validator to django.core.validators, next to the other validators there. `HexColorValidator` is a RegexValidator subclass that accepts a leading `#` followed by exactly three or exactly six hexadecimal digits in either case (`#fff`, `#A1B2C3`), and rejects everything else (no `#`, four or five digits, eight digits, spaces, non-hex letters). Its message is `Enter a valid hexadecimal color code.` (translatable, like the other messages in that module) and its code is `invalid`. Also provide a ready-made module-level instance `validate_hex_color = HexColorValidator()`. Follow the conventions of the existing validators in that module. Keep the existing tests passing.",
+  "visible_tests": ["validators"],
+  "scoring": {
+    "type": "django_tests",
+    "tests": "hidden/test_hexcolor.py",
+    "dest": "tests/validators/test_hexcolor.py",
+    "label": "validators.test_hexcolor"
+  },
+  "reference": [
+    {
+      "file": "django/core/validators.py",
+      "old": "validate_slug = RegexValidator(\n",
+      "new": "class HexColorValidator(RegexValidator):\n    regex = _lazy_re_compile(r\"\\A#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\\Z\")\n    message = _(\"Enter a valid hexadecimal color code.\")\n    code = \"invalid\"\n\n\nvalidate_hex_color = HexColorValidator()\n\nvalidate_slug = RegexValidator(\n"
+    }
+  ]
+}

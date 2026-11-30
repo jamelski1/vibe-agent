@@ -14,8 +14,8 @@ A factorial experiment. Each cell is run several times, because one agent run is
 
 | Factor | Levels |
 |---|---|
-| Condition | `none`, `map-only`, `full` |
-| Repository size | small, medium, large, in two tiers: real (`tinyshop`, `photo-albums-app`, `flask`) and synthetic (`synth-small`, `synth-medium`, `synth-large`) |
+| Condition | `none`, `map-only`, `full` (`none` and `full` only for the extreme tier) |
+| Repository size | small, medium, large, in two tiers: real (`tinyshop`, `photo-albums-app`, `flask`) and synthetic (`synth-small`, `synth-medium`, `synth-large`); plus one extreme-scale repository (`django`), which answers a different question, see below |
 | Model tier | whatever tiers are being compared, passed with `--model` |
 | Task | the task battery for that repository |
 | Runs per cell | 5 or more for the real experiment |
@@ -107,7 +107,8 @@ agent; the same happens automatically when no `claude` command is found.
 
 **Cost.** In the smoke run each run cost roughly $0.30 to $0.40 on the default model. The tinyshop
 battery is 6 tasks x 3 conditions x 5 runs = 90 runs, so expect on the order of $30 per model tier
-at that rate. Larger repositories will cost more per run.
+at that rate. Larger repositories will cost more per run; the Django smoke runs cost $0.53 to $0.63
+each (see "Extreme tier").
 
 ## Tasks for tinyshop
 
@@ -190,6 +191,98 @@ Two hand-written code tasks for `synth-medium`, with held-out tests in `tasks/sy
 | `bugfix-long-stay-boundary` | Bug fix | A stay of exactly the long-stay threshold gets no discount and no overdue alert; the defect is seeded in two modules of the berths area |
 | `feature-fleet-quote` | Feature | A fleet quote over several berths with a 5% discount from three chargeable berths |
 
+## Extreme tier: Django
+
+**Purpose.** The real and synthetic tiers measure a clean effect of the map at sizes where a model
+could, in principle, read the whole repository. The extreme tier asks a different question: what
+happens past any model's context window. Django 5.2 is 2,818 Python files and about 4.5 million code
+tokens (1.4 million in the `django/` package alone), so no condition can read it all; the question
+is whether a map helps an agent find and fix the right place in something it cannot hold, and what
+the map costs at that scale. Results from this tier are reported on their own and are not part of
+the size factor of the controlled experiment.
+
+**Caveats, stated up front.**
+
+- *The models have seen Django in training.* Django is one of the most widely copied Python codebases
+  on the public internet, so an agent may know where `get_valid_filename` lives without reading
+  anything. That is why no orientation tasks are set here, and why both tasks are scoped to one
+  subsystem and verified by tests rather than by what the agent says. Scoping to a subsystem also
+  keeps the task feasible without reading the whole tree; it does not remove the training-data
+  advantage, it only blunts it, and any result must be read with that in mind.
+- *The code tasks are small.* A bug fix in `django/utils/text.py` and a new validator in
+  `django/core/validators.py`. They test locating and changing one place in a huge tree, not
+  cross-cutting changes.
+- *No `map-only` condition.* With 2,818 modules `MAP.md` alone is about 120,000 tokens, which is not
+  a lighter treatment in any useful sense, so the tier runs `none` and `full` only.
+- *Heavy and slow.* Each sandbox is a shared clone with 33,380 commits of history, and the `full`
+  condition builds the complete layer (about 90 s and 2.1 million tokens of Markdown) every run.
+
+**Scale and the map.** Measured on the development laptop at the pin (also in `REPOS.md`):
+
+| Measure | Value |
+|---|---|
+| Clone, full history | 327.5 s; 296 MiB in `.git`, 43 MiB working tree |
+| Python files / code tokens | 2,818 / 4,483,449 (`django/` 883 files, 1,410,499 tokens) |
+| `vibe init` wall time | 90.8 s (one `git log --name-only` over the history: 9.5 s, 6.0 MB) |
+| Modules / functions indexed | 2,818 modules (685 source, 1,939 test, 194 package); 28,547 functions and methods |
+| Layer size | 2,823 files, 2,093,441 tokens, 31.2 MB (`MAP.md` 121,612 tokens, `FUNCTIONS.md` 208,774) |
+| `vibe duplicates` | Completes: 20 identical groups, 45 similar pairs |
+| `vibe update` after touching one file | 29.4 s (1 module re-analysed, 2,817 reused) |
+| `vibe check` | 78.6 s |
+| Shared clone of the cache into a sandbox | 10.6 s |
+
+No performance change to `vibe` was needed to map Django. Mapping it did expose one correctness
+bug: for `tests/test_runner_apps/tagged/tests_syntax_error.py`, a file Django keeps deliberately
+unparsable, every `vibe update` appended another copy of the generated "could not be parsed" line to
+the module file and `vibe check` always reported it as edited by hand. That is fixed in `vibe` in
+its own commit, with a regression test.
+
+**Design.** A sandbox is `git clone --shared` from the cache (objects borrowed, not copied, cache
+never written), checked out at the pin, with the layer stripped, the task's defect seeded, and the
+held-out test module removed. The `full` condition then runs `vibe init` on top of the real history
+and commits the result; `map_build_seconds` and `map_build_tokens` in `results.csv` are the Django
+map's real numbers for that run. The agent is allowed `python tests/runtests.py <label>` in addition
+to the usual tools, and is told so in `CLAUDE.md`. Scoring copies the held-out module into the
+sandbox at its Django path, runs that one label with Django's own `tests/runtests.py` against the
+agent's edited code, and removes it again; failures and errors count against, skips do not. Running
+Django's tests needs `asgiref`, `sqlparse` and (on Windows) `tzdata` installed for the harness's
+Python.
+
+| Task | Subsystem | What it asks | Scored by |
+|---|---|---|---|
+| `bugfix-filename-hyphens` | `django/utils` | Uploaded filenames lose their hyphens; the defect is a dropped `-` in the sanitising regex of `get_valid_filename` | Django's own `tests/utils_tests/test_text.py` (20 tests), held out of the sandbox |
+| `feature-hex-color-validator` | `django/core/validators` | A `HexColorValidator` (RegexValidator subclass) and a `validate_hex_color` instance | 5 held-out tests written for the suite, run as `validators.test_hexcolor` |
+
+`selfcheck django` applies the usual pattern: the scoring tests fail before any fix and pass with the
+reference solution; and for the repository's own tests, which cannot all be run, each task names the
+labels to run (`utils_tests` and `file_storage` for the bug fix, which exercise every caller of the
+patched function; `validators` for the feature).
+
+**Smoke run, not the experiment.** `bugfix-filename-hyphens`, one run each under `none` and `full`
+with the CLI's default model (reported as `claude-fable-5-2`), as recorded in `results/results.csv`:
+
+| Condition | Tests | Input tokens | Output tokens | Files opened before first edit | Hallucinated refs | Map build | Wall | Cost |
+|---|---|---|---|---|---|---|---|---|
+| `none` | 20 / 20 | 364,130 | 2,677 | 0 | 1 | none | 87.8 s | $0.56 |
+| `full` | 20 / 20 | 321,368 | 3,566 | 1 | 0 | 71.2 s, 2,092,561 tokens | 282.2 s | $0.53 |
+
+The pair cost $1.09 in model use. Both runs went straight to `django/utils/text.py` and fixed the
+regex; the `none` run opened no file at all before editing, which is the training-data caveat made
+visible, and both then added a regression test of their own in `tests/file_storage/`. The `full`
+run opened `README-AI.md`, used the map's module file for `django.utils.text`, and ran `vibe update`
+after its change, as that file asks. The one "hallucinated" reference in the `none` run is
+`my_file.txt`, a filename quoted from the bug report, so the heuristic over-counted there. The 2.1
+million-token layer is delivered as files; the agent reads only the parts it opens, so it does not
+show up in the input-token column except through what was opened. One run per condition supports no
+conclusion.
+
+**Projected cost of the planned cells**, from the smoke numbers and not run: 2 tasks x 2 conditions
+x 3 runs = 12 runs. At $0.53 to $0.63 per run (the range over the four Django runs made so far,
+including the discarded pair) that is about $6.50, between $6.40 and $7.60, in model use. Wall time
+is roughly 1.5 min per `none` run and 5 min per `full` run (71 s of which is the map build), so about
+40 min for the twelve plus a few minutes of sandbox set-up, on this laptop. The feature task may run
+longer per run than the bug fix, since it asks for new code rather than a one-character change.
+
 ### Adding a task
 
 A task is a JSON file in `tasks/<repo>/`; the runner reads it and needs no code change.
@@ -238,6 +331,15 @@ would have biased the comparison, both now fixed:
    the sandbox, in every condition.
 2. "Files opened" counted only the Read tool, but the agent in the `none` condition read files with
    `cat`, so its count was zero. Shell readers are now counted.
+
+A third discarded pair, `results/discarded/django-first-attempt.csv`, is the first Django smoke run.
+Both runs fixed the bug, but the sandbox was not on the agent's `PYTHONPATH`, so every
+`python tests/runtests.py` call failed with "Django module not found", and the agent's attempts to
+work around that (its PowerShell tool, `PYTHONPATH=.` prefixes, `python -m tests.runtests`) were
+refused: 6 and 7 denials. The sandbox is now on the module path in every condition, and the
+PowerShell spellings of the allowed commands are allowed too. The held-out test file the agent
+correctly reported as missing was also being counted as a hallucinated reference; held-out paths
+are now excluded from that count.
 
 ## Known limits of the harness
 

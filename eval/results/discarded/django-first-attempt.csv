@@ -1,0 +1,3 @@
+timestamp,repo,commit,task,condition,model,run,tests_passed,tests_total,input_tokens,output_tokens,files_opened_before_first_edit,hallucinated_refs,map_build_seconds,map_build_tokens,wall_seconds,dry_run
+2026-11-30T02:16:32Z,django,9e7cc2b628fe8fd3895986af9b7fc9525034c1b0,bugfix-filename-hyphens,none,claude-fable-5-2,1,20,20,283910,2228,0,1,0.0,0,44.4,false
+2026-11-30T02:19:29Z,django,9e7cc2b628fe8fd3895986af9b7fc9525034c1b0,bugfix-filename-hyphens,full,claude-fable-5-2,1,20,20,420675,4498,1,2,71.611,2092561,221.5,false

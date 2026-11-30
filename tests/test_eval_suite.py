@@ -22,7 +22,7 @@ def source(tmp_path_factory):
 def test_pinned_repos_are_recorded_consistently():
     repos = run_eval.load_repos()
     record = (ROOT / "eval" / "REPOS.md").read_text(encoding="utf-8")
-    assert {r["size"] for r in repos.values()} == {"small", "medium", "large"}
+    assert {r["size"] for r in repos.values()} == {"small", "medium", "large", "extreme"}
     pins = json.loads((ROOT / "eval" / "synth.json").read_text(encoding="utf-8"))
     for name, spec in repos.items():
         assert f"`{name}`" in record
@@ -35,9 +35,33 @@ def test_pinned_repos_are_recorded_consistently():
             assert len(spec["commit"]) == 40 and spec["commit"] in record
     assert {n for n, s in repos.items() if s.get("generated")} == {"synth-small", "synth-medium", "synth-large"}
     assert repos["tinyshop"]["commit"] == "290c19de239d83c41892e5edc65b15f6173f635b"
+    django = repos["django"]                                                  # the extreme tier: full clone, two conditions
+    assert django["tag"] == "5.2" and django["shallow"] is False and django["copy"] == "clone-shared"
+    assert django["conditions"] == ["none", "full"] and django["scale"]["python_files"] == 2818
+    assert django["commit"] == "9e7cc2b628fe8fd3895986af9b7fc9525034c1b0" and "327.5" in record
     assert repos["flask"]["tag"] == "3.1.0"
     ignored = (ROOT / "eval" / ".gitignore").read_text(encoding="utf-8")
     assert "cache/" in ignored and "results/runs/" in ignored            # fetched repos are never vendored
+
+
+def test_django_tasks_are_well_formed():
+    """The extreme tier's tasks, checked without Django: format, held-out files, and that the harness hooks they
+    use exist. Their selfcheck needs the real clone and is run by hand (see REPOS.md)."""
+    tasks = [run_eval.load_task("django", t) for t in run_eval.tasks_for("django")]
+    assert sorted(t["kind"] for t in tasks) == ["bugfix", "feature"]
+    for task in tasks:
+        assert task["repo"] == "django" and task["subsystem"] and task["visible_tests"]
+        scoring = task["scoring"]
+        assert scoring["type"] == "django_tests" and scoring["label"] and scoring["dest"].startswith("tests/")
+        hidden = task["_dir"] / scoring["tests"]
+        assert hidden.parent.name == "hidden" and run_eval.count_tests(hidden) >= 3 and task["reference"]
+        if task["kind"] == "bugfix":
+            assert task["setup"]["patches"] and task["setup"]["remove"] == [scoring["dest"]]
+            assert hidden.name == Path(scoring["dest"]).name                   # Django's own module, held out
+        else:
+            assert "setup" not in task
+    subsystems = {t["subsystem"].split()[0] for t in tasks}
+    assert len(subsystems) == 2
 
 
 def test_task_battery_is_complete_and_sound(source):
@@ -116,6 +140,36 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
     with pytest.raises(SystemExit, match="no task 'nope'"):
         run_eval.main(["run", "--repo", "tinyshop", "--task", "nope", "--condition", "none", "--dry-run",
                        "--source-dir", source, "--results", str(results)])
+
+
+def test_heavy_repo_support(source, tmp_path):
+    """The pieces the extreme tier relies on, exercised offline on the small fixture: a shared clone that keeps
+    history and never writes to the cache, held-out file removal, per-repository conditions, and the parsing of
+    Django's test runner output."""
+    cache = Path(source)
+    before = {p: p.stat().st_mtime for p in (cache / ".git").rglob("*") if p.is_file()}
+    head = run_eval._git(["rev-parse", "HEAD"], cache)
+    dest = tmp_path / "sandbox"
+    run_eval.clone_shared(cache, head, dest)
+    assert (dest / "tinyshop" / "cart.py").exists() and run_eval._git(["rev-parse", "HEAD"], dest) == head
+    assert int(run_eval._git(["rev-list", "--count", "HEAD"], dest)) > 1          # the history came along
+    assert (dest / ".git" / "objects" / "info" / "alternates").exists()            # ...without copying objects
+    assert {p: p.stat().st_mtime for p in (cache / ".git").rglob("*") if p.is_file()} == before
+    run_eval.remove_files(dest, ["tests/test_cart.py"])
+    assert not (dest / "tests" / "test_cart.py").exists()
+    with pytest.raises(run_eval.EvalError, match="not a file"):
+        run_eval.remove_files(dest, ["tests/test_cart.py"])
+    with pytest.raises(run_eval.EvalError, match="not run for this repository"):
+        run_eval.build_condition(dest, "map-only", "# x\n", allowed=("none", "full"))
+    seconds, size = run_eval.build_condition(dest, "full", "# x\n", allowed=("none", "full"))
+    assert size > 0 and int(run_eval._git(["rev-list", "--count", "HEAD"], dest)) > 2   # baseline on top of history
+    assert run_eval._git(["rev-parse", "HEAD"], cache) == head                          # the cache is untouched
+
+    ran_ok = "Found 12 test(s).\n...\nRan 12 tests in 0.1s\n\nOK (skipped=1)\n"
+    assert run_eval.parse_django_result(ran_ok, 12) == (12, 12)
+    failed = "Ran 12 tests in 0.1s\n\nFAILED (failures=2, errors=1, skipped=1)\n"
+    assert run_eval.parse_django_result(failed, 12) == (9, 12)
+    assert run_eval.parse_django_result("ImportError: cannot import name 'x'", 12) == (0, 12)
 
 
 def test_transcript_measurements(tmp_path):
