@@ -11,3 +11,7 @@ timestamp,repo,commit,task,condition,model,run,tests_passed,tests_total,input_to
 2026-11-30T05:29:22Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,full,openai/gpt-5.4-mini-2026-03-17,1,5,5,82657,1796,9,0,0.152,5994,42.4,false,13,13,12727,opencode,opencode 1.17.18,
 2026-11-30T07:11:41Z,synth-medium,8be51bbe4d167f5df5c5b66c3ce36306f590082c,feature-roster-table,none,claude-fable-5-2,1,4,4,398583,3439,6,0,0.0,0,37.5,false,289,289,40246,claude-code,2.1.332 (Claude Code),0
 2026-11-30T07:12:24Z,synth-medium,8be51bbe4d167f5df5c5b66c3ce36306f590082c,feature-roster-table,full,claude-fable-5-2,1,4,4,317447,5163,8,0,0.894,53477,49.0,false,291,291,48728,claude-code,2.1.332 (Claude Code),0
+2026-11-30T08:07:41Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,none,ollama/llama3.1:8b,1,2,5,14905,455,0,0,0.0,0,50.5,false,12,12,4901,opencode,opencode 1.17.18,0
+2026-11-30T08:08:48Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,full,ollama/llama3.1:8b,1,2,5,10734,295,0,0,0.24,5994,16.3,false,12,12,5776,opencode,opencode 1.17.18,0
+2026-11-30T09:19:12Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,none,ollama/gpt-oss:20b,1,5,5,33382,705,2,0,0.0,0,119.8,false,12,12,6106,opencode,opencode 1.17.18,0
+2026-11-30T09:21:29Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,full,ollama/gpt-oss:20b,1,5,5,41368,825,3,0,0.202,5994,40.3,false,12,12,6816,opencode,opencode 1.17.18,0
