@@ -133,6 +133,28 @@ def test_authored_sections_survive_and_generated_edits_are_flagged(repo):
     assert ("tinyshop.inventory", "a generated section of the map file was edited by hand") in layer.check(repo)["drift"]
 
 
+def test_unparsable_module_stays_stable_across_updates(repo):
+    """A file with a syntax error gets a parse-error line in its map file. That line is generated, so it must
+    not be read back as authored text (which doubled it on every update) and `check` must not call it drift."""
+    (repo / "tinyshop" / "broken.py").write_text("def ok():\n    pass\n\n1broken  # NOQA\n", encoding="utf-8")
+    commit(repo, "Add a module that does not parse")
+    layer.build(repo, incremental=True)
+    md = module_md(repo, "tinyshop.broken")
+    assert md.count(layer.PARSE_ERROR_MARK) == 1 and "invalid decimal literal" in md
+    assert layer.check(repo)["drift"] == []
+    layer.build(repo, incremental=True)
+    layer.build(repo, incremental=False)
+    assert module_md(repo, "tinyshop.broken").count(layer.PARSE_ERROR_MARK) == 1
+    assert layer.check(repo)["drift"] == []
+    # an authored responsibility on such a module survives too
+    p = repo / ".vibe" / "modules" / "tinyshop.broken.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(layer.NO_DOC, "Deliberately broken fixture."), encoding="utf-8", newline="\n")
+    layer.build(repo, incremental=True)
+    md = module_md(repo, "tinyshop.broken")
+    assert "Deliberately broken fixture." in md and md.count(layer.PARSE_ERROR_MARK) == 1
+    assert layer.check(repo)["drift"] == []
+
+
 def test_new_commits_extend_history_without_counting_as_drift(repo):
     edit(repo, "tinyshop/catalog.py", '"pen": {"name": "Ballpoint pen", "price": 1.20},',
          '"pen": {"name": "Ballpoint pen", "price": 1.20},\n    "bag": {"name": "Tote bag", "price": 6.00},')

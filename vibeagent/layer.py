@@ -72,15 +72,19 @@ def _exclude(repo: Path) -> list[str]:
 
 # -------------------------------------------------------------------- rendering
 
+PARSE_ERROR_MARK = "**Could not be parsed**"
+
+
 def _sections(md: str | None) -> dict[str, str]:
-    """Body text of each `## ` section of a module file."""
+    """Body text of each `## ` section of a module file. The generated parse-error line that follows the
+    Responsibility text is not part of what the author wrote, so it is left out of that section."""
     out, name, buf = {}, None, []
     for line in (md or "").splitlines():
         if line.startswith("## "):
             if name:
                 out[name] = "\n".join(buf).strip()
             name, buf = line[3:].strip(), []
-        elif name:
+        elif name and not (name == "Responsibility" and line.startswith(PARSE_ERROR_MARK)):
             buf.append(line)
     if name:
         out[name] = "\n".join(buf).strip()
@@ -107,7 +111,7 @@ def render_module(rec: dict, modules: dict, used_by: dict, notes: str) -> str:
          "", f"- **Path:** `{rec['path']}`", f"- **Kind:** {rec['kind']}, {rec['lines']} lines", "",
          "## Responsibility", "", rec["responsibility"], ""]
     if rec.get("parse_error"):
-        L += [f"**Could not be parsed** ({rec['parse_error']}); interface and dependencies are unknown.", ""]
+        L += [f"{PARSE_ERROR_MARK} ({rec['parse_error']}); interface and dependencies are unknown.", ""]
 
     L += ["## Public interface", ""]
     for it in rec["interface"]:
