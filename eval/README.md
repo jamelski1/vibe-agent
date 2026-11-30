@@ -390,6 +390,20 @@ This shows the pipeline works. It is one run per condition on an eleven-module r
 supports no conclusion about the map. For what it is worth, both runs fixed the bug, and the run
 with the map read more and took longer.
 
+The same task was run again with the `small` tier (`claude-haiku-5-5`, pinned through `--tier
+small`) once the model became an explicit choice, to exercise the tier machinery:
+
+| Condition | Tests | Input tokens | Output tokens | Files opened before first edit | Visible suite | Peak context | Wall | Cost |
+|---|---|---|---|---|---|---|---|---|
+| `none` | 5 / 5 | 137,280 | 2,391 | 4 | 13 / 13 | 30,061 | 18.6 s | $0.008 |
+| `full` | 5 / 5 | 180,457 | 3,627 | 5 | 13 / 13 | 33,702 | 29.7 s | $0.007 |
+
+Against the frontier pair above: the small model also fixed the bug under both conditions, opened the
+same four files without the map and, with it, read `README-AI.md` and the inventory module's map file
+before editing; it wrote two to three times as many output tokens, mostly a regression test it added
+to `tests/test_orders.py` in both runs, and read about a quarter more input in the `none` condition.
+One run each, no conclusion; the point is that the tier runs end to end and records its provenance.
+
 Two earlier attempts are kept in `results/discarded/` because they exposed harness faults that
 would have biased the comparison, both now fixed:
 
