@@ -125,7 +125,8 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
         assert reader.fieldnames == run_eval.COLUMNS == [
             "timestamp", "repo", "commit", "task", "condition", "model", "run", "tests_passed", "tests_total",
             "input_tokens", "output_tokens", "files_opened_before_first_edit", "hallucinated_refs",
-            "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run"]
+            "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run",
+            "visible_tests_passed", "visible_tests_total", "peak_context_tokens"]
         written = list(reader)
     assert [(r["condition"], r["run"], r["dry_run"]) for r in written] == [("none", "1", "true"), ("full", "2", "true"), ("none", "1", "true")]
     first, second, question = written
@@ -133,6 +134,11 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
     assert first["input_tokens"] == first["hallucinated_refs"] == "" and first["wall_seconds"] == "0.0"
     assert first["map_build_tokens"] == "0" and int(second["map_build_tokens"]) > 1000
     assert (question["tests_passed"], question["tests_total"]) == ("0", "4")      # no answer, no facts
+    # the repository's own suite still passes after a code task (nothing was changed here); orientation leaves it empty
+    assert first["visible_tests_passed"] == first["visible_tests_total"] and int(first["visible_tests_total"]) >= 9
+    assert (question["visible_tests_passed"], question["visible_tests_total"]) == ("", "")
+    assert first["peak_context_tokens"] == question["peak_context_tokens"] == ""  # no agent, no context
+    assert (Path(rows[0]["_run_dir"]) / "visible_tests.txt").exists()
     for row in rows:
         detail = json.loads((Path(row["_run_dir"]) / "summary.json").read_text(encoding="utf-8"))
         assert detail["dry_run"] == "true" and (Path(row["_run_dir"]) / "hidden_tests.txt").exists()
@@ -140,6 +146,33 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
     with pytest.raises(SystemExit, match="no task 'nope'"):
         run_eval.main(["run", "--repo", "tinyshop", "--task", "nope", "--condition", "none", "--dry-run",
                        "--source-dir", source, "--results", str(results)])
+
+
+def test_results_csv_migrates_from_the_older_header(tmp_path):
+    """A results file from before the appended columns gets the new header and padded rows, values untouched."""
+    old_header = run_eval.COLUMNS[:17]
+    old_rows = [["2026-11-30T00:09:12Z", "tinyshop", "c" * 40, "bugfix-last-unit", "none", "m", "1", "5", "5",
+                 "111484", "964", "4", "0", "0.0", "0", "14.8", "false"]]
+    path = tmp_path / "results.csv"
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow(old_header)
+        csv.writer(f).writerows(old_rows)
+    assert run_eval.migrate_results(path) is True
+    assert run_eval.migrate_results(path) is False                                # idempotent
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = list(csv.reader(f))
+    assert rows[0] == run_eval.COLUMNS and rows[1] == old_rows[0] + ["", "", ""]
+    run_eval.append_row(path, {**dict(zip(run_eval.COLUMNS, old_rows[0])), "run": "2",
+                               "visible_tests_passed": 12, "visible_tests_total": 12, "peak_context_tokens": 54321})
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert [r["run"] for r in rows] == ["1", "2"] and rows[1]["peak_context_tokens"] == "54321"
+    assert rows[0]["visible_tests_total"] == "" and rows[0]["input_tokens"] == "111484"
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow(["timestamp", "something_else"])
+    with pytest.raises(run_eval.EvalError, match="cannot extend"):
+        run_eval.migrate_results(path)
+    assert run_eval.main(["migrate", "--results", str(tmp_path / "missing.csv")]) == 0
 
 
 def test_heavy_repo_support(source, tmp_path):
@@ -178,8 +211,14 @@ def test_transcript_measurements(tmp_path):
     for name in ("a.py", "b.py", "c.py"):
         (dest / "pkg" / name).write_text("x = 1\n", encoding="utf-8")
     use = lambda tool, **inp: {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": tool, "input": inp}]}}
+    usage = lambda fresh, write, read: {"type": "assistant", "message": {"content": [{"type": "text", "text": "..."}],
+                                        "usage": {"input_tokens": fresh, "cache_creation_input_tokens": write,
+                                                  "cache_read_input_tokens": read, "output_tokens": 5}}}
     events = [
         {"type": "system"},
+        usage(2, 10796, 15588),
+        usage(3, 635, 35613),                                                       # the largest turn: 36,251
+        usage(2, 0, 30000),
         use("Grep", pattern="reserve"),
         use("Read", file_path=str(dest / "pkg" / "a.py")),
         use("Bash", command="git ls-files; cat pkg/b.py pkg/missing.py | head -20"),
@@ -193,14 +232,15 @@ def test_transcript_measurements(tmp_path):
     ]
     m = run_eval.parse_transcript(events, dest)
     assert m["input_tokens"] == 32010 and m["output_tokens"] == 400 and m["model"] == "model-x"
+    assert m["peak_context_tokens"] == 36251                                       # input + cache writes + cache reads, one turn
     assert m["files_opened_before_first_edit"] == 2                              # a.py by Read, b.py by cat
     assert m["files_opened"] == ["pkg/a.py", "pkg/b.py", "pkg/c.py"] and m["files_edited"] == ["pkg/a.py"]
     assert (m["searches_before_first_edit"], m["permission_denials"], m["cost_usd"], m["finished"]) == (1, 1, 0.25, True)
     assert m["answer"] == "Fixed `pkg/a.py`."
 
-    reading_only = run_eval.parse_transcript(events[:4], dest)                    # no edit at all: every file counts
+    reading_only = run_eval.parse_transcript(events[:7], dest)                    # no edit at all: every file counts
     assert reading_only["files_opened_before_first_edit"] == 2 and reading_only["finished"] is False
-    assert run_eval.parse_transcript([], dest)["input_tokens"] == 0
+    assert run_eval.parse_transcript([], dest)["input_tokens"] == 0 == run_eval.parse_transcript([], dest)["peak_context_tokens"]
 
     assert run_eval.shell_reads("sed -i s/a/b/ pkg/a.py; grep x pkg/a.py; sed -n 1,3p pkg/c.py", dest) == ["pkg/c.py"]
 

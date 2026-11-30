@@ -1,5 +1,5 @@
-timestamp,repo,commit,task,condition,model,run,tests_passed,tests_total,input_tokens,output_tokens,files_opened_before_first_edit,hallucinated_refs,map_build_seconds,map_build_tokens,wall_seconds,dry_run
-2026-11-30T00:09:12Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,none,claude-fable-5-2,1,5,5,111484,964,4,0,0.0,0,14.8,false
-2026-11-30T00:10:53Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,full,claude-fable-5-2,1,5,5,184865,1662,7,0,0.152,5994,22.0,false
-2026-11-30T02:25:08Z,django,9e7cc2b628fe8fd3895986af9b7fc9525034c1b0,bugfix-filename-hyphens,none,claude-fable-5-2,1,20,20,364130,2677,0,1,0.0,0,87.8,false
-2026-11-30T02:28:55Z,django,9e7cc2b628fe8fd3895986af9b7fc9525034c1b0,bugfix-filename-hyphens,full,claude-fable-5-2,1,20,20,321368,3566,1,0,71.211,2092561,282.2,false
+timestamp,repo,commit,task,condition,model,run,tests_passed,tests_total,input_tokens,output_tokens,files_opened_before_first_edit,hallucinated_refs,map_build_seconds,map_build_tokens,wall_seconds,dry_run,visible_tests_passed,visible_tests_total,peak_context_tokens
+2026-11-30T00:09:12Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,none,claude-fable-5-2,1,5,5,111484,964,4,0,0.0,0,14.8,false,,,
+2026-11-30T00:10:53Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,full,claude-fable-5-2,1,5,5,184865,1662,7,0,0.152,5994,22.0,false,,,
+2026-11-30T02:25:08Z,django,9e7cc2b628fe8fd3895986af9b7fc9525034c1b0,bugfix-filename-hyphens,none,claude-fable-5-2,1,20,20,364130,2677,0,1,0.0,0,87.8,false,,,
+2026-11-30T02:28:55Z,django,9e7cc2b628fe8fd3895986af9b7fc9525034c1b0,bugfix-filename-hyphens,full,claude-fable-5-2,1,20,20,321368,3566,1,0,71.211,2092561,282.2,false,,,

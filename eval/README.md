@@ -61,6 +61,12 @@ no saved session and no MCP servers. Nothing carries over between runs.
 | `map_build_seconds`, `map_build_tokens` | Time to generate the layer, and its size at `len(text) // 4` | The treatment's own cost, charged to that condition. Building the map uses no model, so the token figure is the size of what is delivered, not a model bill |
 | `wall_seconds` | Duration of the agent call | Latency |
 | `dry_run` | `true` when the agent was not called | So such rows can never be mistaken for results |
+| `visible_tests_passed`, `visible_tests_total` | The repository's own test suite, run in the sandbox after a code task: the whole suite where feasible, otherwise the labels the task names | Regression: did the change break what already worked. Empty for orientation tasks |
+| `peak_context_tokens` | The largest single turn in the transcript: fresh input plus cache reads plus cache writes for that turn | How much the model had to hold at once, which `input_tokens` (a sum over turns) hides |
+
+The last three columns were appended later. Rows recorded before then carry empty values for them
+(`python eval/run_eval.py migrate` rewrites an older file's header and pads its rows; it never
+changes existing values). Files under `results/discarded/` keep their original columns.
 
 Per-run detail (transcript, the diff the agent made, held-out test output, files opened and edited,
 refused commands, cost in dollars) is written to `results/runs/`, which is not committed.

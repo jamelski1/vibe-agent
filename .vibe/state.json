@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "000c2c7daa8bcdea29d0e09a3f8be28dbf5d7ea0",
+ "head": "72deb58eb0c2c3f68be38a1d39fa47e02f548258",
  "modules": {
   "eval.gen_synth": {
    "depends_on": {},
@@ -915,7 +915,7 @@
    "functions": [
     {
      "doc": "",
-     "line": 69,
+     "line": 71,
      "name": "_git",
      "shape": "def62e2a223cba48",
      "signature": "_git(args: list[str], cwd: Path | None=None, binary: bool=False, timeout: int=600)",
@@ -924,7 +924,7 @@
     },
     {
      "doc": "",
-     "line": 78,
+     "line": 80,
      "name": "load_repos",
      "shape": "4525c25788980fbb",
      "signature": "load_repos() -> dict",
@@ -933,7 +933,7 @@
     },
     {
      "doc": "A local git checkout that contains the pinned commit, and that commit's id.",
-     "line": 82,
+     "line": 84,
      "name": "ensure_repo",
      "shape": "98830eb2a13d009d",
      "signature": "ensure_repo(name: str, source_dir: str='') -> tuple[Path, str]",
@@ -942,7 +942,7 @@
     },
     {
      "doc": "Write the tree of `commit` into `dest`, with no .git folder and nothing uncommitted.",
-     "line": 128,
+     "line": 130,
      "name": "export",
      "shape": "f3706da8f77bd8af",
      "signature": "export(repo: Path, commit: str, dest: Path) -> None",
@@ -951,7 +951,7 @@
     },
     {
      "doc": "A sandbox for a heavy repository: a clone that borrows the cache's object store (`--shared`, no object copying) and checks out `commit` detached, so the map sees the real history. The cache is never written to: the sandbox has its own index, working tree and refs, and only reads objects from the cache.",
-     "line": 139,
+     "line": 141,
      "name": "clone_shared",
      "shape": "7f5b3666091bea26",
      "signature": "clone_shared(repo: Path, commit: str, dest: Path) -> None",
@@ -960,7 +960,7 @@
     },
     {
      "doc": "Remove held-out files from the sandbox; a missing one is an error, never a silent skip.",
-     "line": 148,
+     "line": 150,
      "name": "remove_files",
      "shape": "26fb0bc98ae84f2f",
      "signature": "remove_files(dest: Path, paths: list[str]) -> None",
@@ -969,7 +969,7 @@
     },
     {
      "doc": "",
-     "line": 159,
+     "line": 161,
      "name": "_strip_pointer",
      "shape": "c2614380347732de",
      "signature": "_strip_pointer(path: Path, replacement: str='') -> None",
@@ -978,7 +978,7 @@
     },
     {
      "doc": "Remove every trace of the metadata layer, so all conditions start from the same plain repo.",
-     "line": 174,
+     "line": 176,
      "name": "strip_layer",
      "shape": "d79e9c79cfdbdb66",
      "signature": "strip_layer(dest: Path) -> None",
@@ -987,7 +987,7 @@
     },
     {
      "doc": "Apply exact-text replacements. A patch whose text is not found is an error, never a silent skip.",
-     "line": 183,
+     "line": 185,
      "name": "apply_patches",
      "shape": "ce165f2af7856242",
      "signature": "apply_patches(dest: Path, patches: list[dict]) -> None",
@@ -996,7 +996,7 @@
     },
     {
      "doc": "Size of the delivered metadata, at len(text) // 4: the .vibe Markdown files and README-AI.md.",
-     "line": 201,
+     "line": 203,
      "name": "layer_tokens",
      "shape": "b5d7ba3eda7c9d81",
      "signature": "layer_tokens(dest: Path) -> int",
@@ -1005,7 +1005,7 @@
     },
     {
      "doc": "Turn a plain sandbox into one condition. Returns (seconds to build the layer, its size in tokens).",
-     "line": 208,
+     "line": 210,
      "name": "build_condition",
      "shape": "26010690455fc607",
      "signature": "build_condition(dest: Path, condition: str, agent_notes: str, allowed: tuple=CONDITIONS) -> tuple[float, int]",
@@ -1014,7 +1014,7 @@
     },
     {
      "doc": "",
-     "line": 246,
+     "line": 248,
      "name": "load_task",
      "shape": "ac0660c31c2521a6",
      "signature": "load_task(repo: str, task: str) -> dict",
@@ -1023,7 +1023,7 @@
     },
     {
      "doc": "",
-     "line": 255,
+     "line": 257,
      "name": "tasks_for",
      "shape": "db86ef198fb411c4",
      "signature": "tasks_for(repo: str) -> list[str]",
@@ -1032,7 +1032,7 @@
     },
     {
      "doc": "",
-     "line": 275,
+     "line": 277,
      "name": "count_tests",
      "shape": "5e26592c1e4ce0ea",
      "signature": "count_tests(test_file: Path) -> int",
@@ -1041,7 +1041,7 @@
     },
     {
      "doc": "Run a unittest file against the sandbox. Returns (passed, total, output). The file is read from where it lives, outside the sandbox, and never copied in.",
-     "line": 279,
+     "line": 281,
      "name": "run_tests",
      "shape": "845f356dd41559e3",
      "signature": "run_tests(dest: Path, test_file: Path, timeout: int=300) -> tuple[int, int, str]",
@@ -1049,8 +1049,8 @@
      "sketch": "014d90df04e37442050c480f058b3e0305c6252c0ce169b60ef2129c11be006b12333d6013d6b44b1457ed461760ef7f1898d0551c541ce71c5dd6381dd86b171e7747821f73bfc3227fac842360bc2225ca829f282d48e3283e79fe293180d12da1b3902fae213f2fd91b0d30e3c254337546b53382cf0b33abf1b038d6333d"
     },
     {
-     "doc": "(passed, total) from a `runtests.py` run. Failures and errors count against; skips do not. When the suite did not even run (import error, no \"Ran N tests\" line) every expected test counts as failed.",
-     "line": 300,
+     "doc": "(passed, total) from a unittest-style run (`python -m unittest`, Django's `runtests.py`). Failures and errors count against; skips do not. When the suite did not even run (import error, no \"Ran N tests\" line) every expected test counts as failed.",
+     "line": 302,
      "name": "parse_django_result",
      "shape": "a21c4486f28a2930",
      "signature": "parse_django_result(output: str, expected: int) -> tuple[int, int]",
@@ -1059,7 +1059,7 @@
     },
     {
      "doc": "Score with a Django test module held out of the sandbox: copy it in at `scoring['dest']` only now, run it with Django's own `tests/runtests.py` on the agent's edited code, then take it out again.",
-     "line": 317,
+     "line": 320,
      "name": "run_django_tests",
      "shape": "3e8e53075a48492c",
      "signature": "run_django_tests(dest: Path, test_file: Path, scoring: dict, timeout: int=1800) -> tuple[int, int, str]",
@@ -1067,8 +1067,26 @@
      "sketch": "00b7d67808cae0740e653b4c0ecbbcd0138edadd13a778c61457ed461476342215a17fe51672d300196f2d7a199a791b1a77f3a21b4a464c1c5dd6381dd86b171df457241f73bfc3227fac84228336a225ca829f26dd160c27eb0726283e79fe2aa2719f2ba8a6392f9054942fae213f2fd91b0d337546b53382cf0b3440b90c"
     },
     {
+     "doc": "The repository's own test suite: its `test_cmd`, or for a repository whose whole suite is too large the labels the task names (`visible_tests`, run with Django's `tests/runtests.py`). Empty when neither.",
+     "line": 343,
+     "name": "visible_test_cmd",
+     "shape": "7669f3ff7af35004",
+     "signature": "visible_test_cmd(spec: dict, task: dict) -> list[str]",
+     "size": 36,
+     "sketch": "04c15fef081fac3a0969f08f0b6b4609111de91b1848405a241af51f24a6415024ced9263a7f76285115b27251533962569ae4cc636a6e5963aaca6c6eace04582783d03883575138ca625a0925dd964939fd587949149f4be80934bbf895b6ec32bc3bac8ee7f09ca08664bcaf3cce5cb13e882e0862cd1f625569afd963ed3"
+    },
+    {
+     "doc": "Run the repository's own tests in the sandbox after the agent is done: (passed, total, output). This is the regression check: the same suite passes in the fresh sandbox. Empty values when the repository has no visible suite the harness knows how to run.",
+     "line": 351,
+     "name": "run_visible_tests",
+     "shape": "bd7e629bf501877d",
+     "signature": "run_visible_tests(dest: Path, spec: dict, task: dict, timeout: int=1800) -> tuple[int | str, int | str, str]",
+     "size": 91,
+     "sketch": "076a789b13a778c613d6b44b1457ed46147634221672d3001c541ce71c5dd6381dd86b171df457241ef7a5631f73bfc3227fac84234a58b325b3db3a25bc672a25ca829f283e79fe2ba8a6392fae213f2fd91b0d3382cf0b38d6333d4536b45648e8cc1e4c1c0d0a4e65df944ee5ae664f0ed6664f9be99950d3e2eb51e946f6"
+    },
+    {
      "doc": "Run a task's held-out tests against the sandbox, whichever kind they are.",
-     "line": 340,
+     "line": 369,
      "name": "score_tests",
      "shape": "f419b2b45673f220",
      "signature": "score_tests(dest: Path, task: dict) -> tuple[int, int, str]",
@@ -1077,7 +1095,7 @@
     },
     {
      "doc": "How many recorded key facts the answer states. A fact is met when any of its `any_of` patterns matches (case-insensitive regular expressions); a `must_not` fact is met when none matches.",
-     "line": 349,
+     "line": 378,
      "name": "score_key_facts",
      "shape": "ebaa7108c2818171",
      "signature": "score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]",
@@ -1086,7 +1104,7 @@
     },
     {
      "doc": "",
-     "line": 362,
+     "line": 391,
      "name": "find_agent",
      "shape": "831d8cd4cade9375",
      "signature": "find_agent() -> str | None",
@@ -1095,7 +1113,7 @@
     },
     {
      "doc": "One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time.",
-     "line": 366,
+     "line": 395,
      "name": "run_agent",
      "shape": "dae9c5488230fe95",
      "signature": "run_agent(dest: Path, prompt: str, model: str='', timeout: int=AGENT_TIMEOUT, extra_tools: list[str]=()) -> tuple[list[dict], float]",
@@ -1104,7 +1122,7 @@
     },
     {
      "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
-     "line": 402,
+     "line": 431,
      "name": "shell_reads",
      "shape": "5e3206fe3287f165",
      "signature": "shell_reads(command: str, dest: Path) -> list[str]",
@@ -1113,16 +1131,16 @@
     },
     {
      "doc": "Pull the measurements out of a stream-json transcript.",
-     "line": 419,
+     "line": 448,
      "name": "parse_transcript",
-     "shape": "08f84365c9243f4b",
+     "shape": "70b2a13aae83e485",
      "signature": "parse_transcript(events: list[dict], dest: Path) -> dict",
-     "size": 435,
+     "size": 477,
      "sketch": "015d638e01e0220801e293210209587303c1bc7e0472637b04903b6805a154fe0632e0a406a3ffa80775b63a0848e71b0864a88a08e6d09d094f6c6e0badab7e0c31fc5e0c8705e80da021b20dbdbdb20e28ddd10ed85d361032251410b8da421299b01e14500ee11619414016cd15ae174a2ed51795c88c199dd2e61ac5f8c4"
     },
     {
      "doc": "Every function, method and class name defined in the sandbox, and the names of its modules.",
-     "line": 478,
+     "line": 512,
      "name": "_defined_names",
      "shape": "dd977ff510a1668d",
      "signature": "_defined_names(dest: Path) -> tuple[set[str], set[str]]",
@@ -1131,7 +1149,7 @@
     },
     {
      "doc": "Files and functions the agent referred to that do not exist in the sandbox after the run.",
-     "line": 495,
+     "line": 529,
      "name": "hallucinated_refs",
      "shape": "9a3243c36447c2b2",
      "signature": "hallucinated_refs(dest: Path, answer: str, read_targets: list[str], held_out: list[str]=()) -> list[str]",
@@ -1140,7 +1158,7 @@
     },
     {
      "doc": "",
-     "line": 534,
+     "line": 568,
      "name": "prepare_sandbox",
      "shape": "3166c5f278fa376d",
      "signature": "prepare_sandbox(repo: str, task: dict, condition: str, source_dir: str='') -> tuple[Path, str, float, int]",
@@ -1149,7 +1167,7 @@
     },
     {
      "doc": "",
-     "line": 551,
+     "line": 585,
      "name": "_remove",
      "shape": "34a5167e73c525c9",
      "signature": "_remove(dest: Path) -> None",
@@ -1158,39 +1176,48 @@
     },
     {
      "doc": "",
-     "line": 558,
+     "line": 592,
      "name": "run_once",
-     "shape": "f4ace126893973c8",
+     "shape": "17a5b9fd7298d90a",
      "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False) -> dict",
-     "size": 439,
-     "sketch": "0042353500bbe84402d9418505b99c9e06921f3007c6916d08f00458092a77e5094f6c6e0a2f549e0a66d38d0a824eb70b0dcdf80bc5fce70c2c9bd80ce169b60d81db1b0df30dd50e7f878d101143971024f232105a03191097261a115dd4961368965513e6acea1551307d15edb22a16f241581741467c17659b8417d0f030"
+     "size": 488,
+     "sketch": "004235350071c7e300bbe84401621c0502d9418505b99c9e06921f3007c6916d08f00458092a77e5094f6c6e09dfb2000a2f549e0a66d38d0a824eb70b0dcdf80bc5fce70c2c9bd80ce169b60d81db1b0df30dd50e7f878d0ffa3094101143971024f232105a03191097261a115dd4961368965513e6acea1551307d15edb22a"
+    },
+    {
+     "doc": "Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad every existing row with empty values for the new columns. Existing values are not touched. Returns whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error.",
+     "line": 648,
+     "name": "migrate_results",
+     "shape": "d6a183280e8a9fd4",
+     "signature": "migrate_results(path: Path) -> bool",
+     "size": 119,
+     "sketch": "097cc7350dce3d8a0ec0362a0fb0181b1869e98218fb10d4199cbf441c76f8211d27279022becf35233d5873247dc44e26bad9ce2a0da7fc2ac869d62c39fb202e3d092530cb7d3e3556ca1735b433ba37f4cf8e4286d5a1493af4084b1551754fbe210b4fe39fa652ae1f1557d5bad0590103f65b3dd3c060231bde6134ba16"
     },
     {
      "doc": "",
-     "line": 608,
+     "line": 670,
      "name": "append_row",
-     "shape": "a648b3a3189d93e2",
+     "shape": "34a6bc46e1c995d2",
      "signature": "append_row(path: Path, row: dict) -> None",
-     "size": 65,
-     "sketch": "04e1f01405b72bfc184b0cd01a56aebe22becf3523885d5626bad9ce299ca5cf2c39fb202e3d092534d8ef1b38e519f04624391548ce209b4a15f26050985d2f52ae1f155886e61d5cb4134a5e39c49a60231bde6134ba16679afbf26ad8d2a56cbb2d2579a00dbe7aa744ba7eacb13782b3ed4e84a43d8385849e098763bb21"
+     "size": 69,
+     "sketch": "04e1f01405b72bfc184b0cd01a56aebe22becf3523885d5626bad9ce299ca5cf2c39fb202e3d092534d8ef1b38e519f03f4d254942ebd6f748ce209b4a15f26050985d2f52ae1f155554bb245886e61d5b07f6575cb4134a5e39c49a60231bde6134ba16679afbf26ad8d2a56cbb2d2579a00dbe7aa744ba84a43d8385849e09"
     },
     {
      "doc": "Check the tasks, not an agent. For every code task: on the untouched sandbox the held-out tests must fail (the defect is live, or the feature is missing), and with the task's reference solution applied they must all pass and the repository's own tests must still pass. Returns the problems.",
-     "line": 620,
+     "line": 683,
      "name": "selfcheck",
-     "shape": "cc5282f587e428a0",
+     "shape": "d60c60da556fdc00",
      "signature": "selfcheck(repo: str, source_dir: str='') -> list[str]",
-     "size": 353,
-     "sketch": "01a76c1f023822f203ccc72003e12b5c04d018bd0636a17306b12f0a06fb5b8c081fac3a096ffff00b6b46090ce169b60d3a122a0d6843190df30dd50ffd76d710d1a3d3111de91b124dc27c132917431385915214755cae16b7a7ef16fca8b5174a2ed518b17e5f1acf8f881b914bef1c157f561d5647d21da156471ddde23a"
+     "size": 324,
+     "sketch": "01a76c1f023822f203ccc72003e12b5c04d018bd0636a17306b12f0a06fb5b8c092b7503096ffff00ce169b60d3a122a0d6843190df30dd50df50e360ffd76d710d1a3d3124dc27c1329174314755cae16b7a7ef16fca8b5174a2ed518b17e5f1acf8f881b914bef1c157f561d5647d21da156471ddde23a1ed21e1c1f73bfc3"
     },
     {
      "doc": "",
-     "line": 669,
+     "line": 730,
      "name": "main",
-     "shape": "d64c3348804742d3",
+     "shape": "1e0227a75d4c95a1",
      "signature": "main(argv=None) -> int",
-     "size": 461,
-     "sketch": "0076717d00b7d67801da66710209b195024b47e602d304a0038ad643043595f804903b680519fb58058b3e0305904e6c05d8d4ee05f1ad670686f4840853bc3c08c8235b08d39f1c092a77e5094f6c6e0985413309a35b3a09f58e5a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0d3cd3e60efd213311ebbc5312450ee9"
+     "size": 515,
+     "sketch": "0076717d00b7d67801da66710209b195024b47e602d304a0038ad643043595f804903b680519fb58058b3e0305904e6c05d8d4ee05f1ad670686f4840853bc3c08c8235b08d39f1c092a77e5094f6c6e0985413309a35b3a09f58e5a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0d3cd3e60efd2133100c894511ebbc53"
     }
    ],
    "interface": [
@@ -1340,7 +1367,7 @@
      "signature": "run_tests(dest: Path, test_file: Path, timeout: int=300) -> tuple[int, int, str]"
     },
     {
-     "doc": "(passed, total) from a `runtests.py` run. Failures and errors count against; skips do not. When the suite did not even run (import error, no \"Ran N tests\" line) every expected test counts as failed.",
+     "doc": "(passed, total) from a unittest-style run (`python -m unittest`, Django's `runtests.py`). Failures and errors count against; skips do not. When the suite did not even run (import error, no \"Ran N tests\" line) every expected test counts as failed.",
      "kind": "function",
      "name": "parse_django_result",
      "signature": "parse_django_result(output: str, expected: int) -> tuple[int, int]"
@@ -1350,6 +1377,18 @@
      "kind": "function",
      "name": "run_django_tests",
      "signature": "run_django_tests(dest: Path, test_file: Path, scoring: dict, timeout: int=1800) -> tuple[int, int, str]"
+    },
+    {
+     "doc": "The repository's own test suite: its `test_cmd`, or for a repository whose whole suite is too large the labels the task names (`visible_tests`, run with Django's `tests/runtests.py`). Empty when neither.",
+     "kind": "function",
+     "name": "visible_test_cmd",
+     "signature": "visible_test_cmd(spec: dict, task: dict) -> list[str]"
+    },
+    {
+     "doc": "Run the repository's own tests in the sandbox after the agent is done: (passed, total, output). This is the regression check: the same suite passes in the fresh sandbox. Empty values when the repository has no visible suite the harness knows how to run.",
+     "kind": "function",
+     "name": "run_visible_tests",
+     "signature": "run_visible_tests(dest: Path, spec: dict, task: dict, timeout: int=1800) -> tuple[int | str, int | str, str]"
     },
     {
      "doc": "Run a task's held-out tests against the sandbox, whichever kind they are.",
@@ -1406,6 +1445,12 @@
      "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False) -> dict"
     },
     {
+     "doc": "Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad every existing row with empty values for the new columns. Existing values are not touched. Returns whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error.",
+     "kind": "function",
+     "name": "migrate_results",
+     "signature": "migrate_results(path: Path) -> bool"
+    },
+    {
      "doc": "",
      "kind": "function",
      "name": "append_row",
@@ -1425,7 +1470,7 @@
     }
    ],
    "kind": "source",
-   "lines": 725,
+   "lines": 792,
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
@@ -1454,7 +1499,7 @@
    },
    "responsibility": "Vibe Agent evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
-   "sha": "266b14a7303222f0",
+   "sha": "6731ab7f6b98259b",
    "summary": "Vibe Agent evaluation runner. Standard library only."
   },
   "evals.tinyshop.acceptance": {
@@ -3282,14 +3327,23 @@
      "doc": "",
      "line": 118,
      "name": "test_dry_run_writes_one_marked_row_and_cleans_up",
-     "shape": "d63ae2580c164e0b",
+     "shape": "c285e7553bab5ac2",
      "signature": "test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path)",
-     "size": 270,
-     "sketch": "0092b21b016beac30343255a0593dbe805c18ecc08f03b030a0541c50a5758ea0cbe7be70ce169b60ecbddce174a2ed5180265a11830872e1b2e15b11c9764b01da156471ede205f20deb9ae212e938421729ee6223f5c00228336a22313c6e4236b61cd259256af265033c72836fc93293180d129727e442a5a318c2b4583d6"
+     "size": 329,
+     "sketch": "0092b21b016beac302de44460343255a0593dbe805c18ecc067ce33107d0d27308f03b030a0541c50a5758ea0cbe7be70ce169b60ecbddce10eb95b2174a2ed5180265a11830872e1b2e15b11c9764b01ca40dc01da156471ede205f212e938421729ee62239c15f223f5c00228336a22313c6e4236b61cd259256af265033c7"
+    },
+    {
+     "doc": "A results file from before the appended columns gets the new header and padded rows, values untouched.",
+     "line": 151,
+     "name": "test_results_csv_migrates_from_the_older_header",
+     "shape": "00d661ddc673d8d3",
+     "signature": "test_results_csv_migrates_from_the_older_header(tmp_path)",
+     "size": 258,
+     "sketch": "0192e703077138b808acc0b908f03b030c3db0350ec0362a0f3863bc0f65ca8e1251dc3a128380af13dbb5ed1563f269170932491715571417f1f6bb1b33f9011d79188d1e7f08c91ea0d39e20add6b0220fe35e22becf35233d5873233f7894236b61cd24b1ed6b28493e3d28cd4d9c2b32ceae2c39fb202d3e992c2e3d0925"
     },
     {
      "doc": "The pieces the extreme tier relies on, exercised offline on the small fixture: a shared clone that keeps history and never writes to the cache, held-out file removal, per-repository conditions, and the parsing of Django's test runner output.",
-     "line": 145,
+     "line": 178,
      "name": "test_heavy_repo_support",
      "shape": "d997f13f4e5faad5",
      "signature": "test_heavy_repo_support(source, tmp_path)",
@@ -3298,16 +3352,16 @@
     },
     {
      "doc": "",
-     "line": 175,
+     "line": 208,
      "name": "test_transcript_measurements",
-     "shape": "606b2ec8ab391287",
+     "shape": "04926d88460d5a29",
      "signature": "test_transcript_measurements(tmp_path)",
-     "size": 298,
-     "sketch": "0119503002d5536c038ad64305a8c0870657534808f5c5060a4c7f360a8d1a3b0c958e420cbe7be70ce169b60d53b8430e4490210f5f21f10ff0cd98107336ab1293d8ea140a2c6a174a2ed5175979e21a23fee51b92932b1ba36b241bac66d01e662ca921729ee6228336a22313c6e4236b61cd27b7f1b528006537289f8495"
+     "size": 357,
+     "sketch": "0119503002d5536c02efb3e1038ad64305a8c08705ae71cd065753480665b4ae08f5c5060a4c7f360a8d1a3b0c1422180c958e420cbe7be70ce169b60d53b8430e41c7a40e4490210f5f21f10ff0cd98107336ab1243c8181293d8ea140a2c6a172e2db4174a2ed5175979e2177744101b92932b1ba36b241bac66d01e662ca9"
     },
     {
      "doc": "",
-     "line": 208,
+     "line": 248,
      "name": "test_hallucinated_references_and_key_facts",
      "shape": "79b79933c8d45f8b",
      "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
@@ -3359,6 +3413,12 @@
      "signature": "test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path)"
     },
     {
+     "doc": "A results file from before the appended columns gets the new header and padded rows, values untouched.",
+     "kind": "function",
+     "name": "test_results_csv_migrates_from_the_older_header",
+     "signature": "test_results_csv_migrates_from_the_older_header(tmp_path)"
+    },
+    {
      "doc": "The pieces the extreme tier relies on, exercised offline on the small fixture: a shared clone that keeps history and never writes to the cache, held-out file removal, per-repository conditions, and the parsing of Django's test runner output.",
      "kind": "function",
      "name": "test_heavy_repo_support",
@@ -3378,7 +3438,7 @@
     }
    ],
    "kind": "test",
-   "lines": 226,
+   "lines": 266,
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
@@ -3407,7 +3467,7 @@
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",
-   "sha": "d6b7f0caa5b6a55a",
+   "sha": "2f13ff8e23198195",
    "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
   },
   "tests.test_synth_repo": {

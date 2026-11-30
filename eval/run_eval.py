@@ -46,7 +46,9 @@ from vibeagent import layer  # noqa: E402
 CONDITIONS = ("none", "map-only", "full")
 COLUMNS = ["timestamp", "repo", "commit", "task", "condition", "model", "run", "tests_passed", "tests_total",
            "input_tokens", "output_tokens", "files_opened_before_first_edit", "hallucinated_refs",
-           "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run"]
+           "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run",
+           # appended later; older rows carry empty values for them (see append_row)
+           "visible_tests_passed", "visible_tests_total", "peak_context_tokens"]
 # The same permissions in every condition. The vibe commands are allowed because README-AI.md tells the agent to
 # run them after a change; refusing them would charge the treatment for the harness's own obstruction.
 AGENT_TOOLS = ["Read", "Edit", "Write", "Grep", "Glob", "Bash(python -m unittest:*)",
@@ -298,8 +300,9 @@ _DJANGO_BAD = re.compile(r"^FAILED \((.*)\)", re.M)
 
 
 def parse_django_result(output: str, expected: int) -> tuple[int, int]:
-    """(passed, total) from a `runtests.py` run. Failures and errors count against; skips do not. When the
-    suite did not even run (import error, no "Ran N tests" line) every expected test counts as failed."""
+    """(passed, total) from a unittest-style run (`python -m unittest`, Django's `runtests.py`). Failures and
+    errors count against; skips do not. When the suite did not even run (import error, no "Ran N tests" line)
+    every expected test counts as failed."""
     m = _DJANGO_RAN.search(output)
     if not m:
         return 0, expected
@@ -334,6 +337,32 @@ def run_django_tests(dest: Path, test_file: Path, scoring: dict, timeout: int = 
     finally:
         target.unlink(missing_ok=True)
     passed, total = parse_django_result(output, expected)
+    return passed, total, output[-3000:]
+
+
+def visible_test_cmd(spec: dict, task: dict) -> list[str]:
+    """The repository's own test suite: its `test_cmd`, or for a repository whose whole suite is too large
+    the labels the task names (`visible_tests`, run with Django's `tests/runtests.py`). Empty when neither."""
+    if task.get("visible_tests"):
+        return [sys.executable, "tests/runtests.py", *task["visible_tests"], "--parallel=1", "--noinput"]
+    return [sys.executable if c == "python" else c for c in spec.get("test_cmd", [])]
+
+
+def run_visible_tests(dest: Path, spec: dict, task: dict, timeout: int = 1800) -> tuple[int | str, int | str, str]:
+    """Run the repository's own tests in the sandbox after the agent is done: (passed, total, output). This is
+    the regression check: the same suite passes in the fresh sandbox. Empty values when the repository has no
+    visible suite the harness knows how to run."""
+    cmd = visible_test_cmd(spec, task)
+    if not cmd:
+        return "", "", ""
+    env = {**os.environ, "PYTHONPATH": str(dest), "PYTHONDONTWRITEBYTECODE": "1"}
+    try:
+        p = subprocess.run(cmd, cwd=str(dest), env=env, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=timeout)
+        output = p.stdout + p.stderr
+    except subprocess.TimeoutExpired:
+        output = f"timed out after {timeout}s"
+    passed, total = parse_django_result(output, 0)
     return passed, total, output[-3000:]
 
 
@@ -418,9 +447,13 @@ def shell_reads(command: str, dest: Path) -> list[str]:
 
 def parse_transcript(events: list[dict], dest: Path) -> dict:
     """Pull the measurements out of a stream-json transcript."""
-    calls, texts, result = [], [], {}
+    calls, texts, result, peak = [], [], {}, 0
     for ev in events:
         if ev.get("type") == "assistant":
+            # one turn's context is everything the model read for it: fresh input plus cache reads and writes
+            u = (ev.get("message") or {}).get("usage") or {}
+            peak = max(peak, sum(int(u.get(k) or 0) for k in
+                                 ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")))
             for block in (ev.get("message") or {}).get("content") or []:
                 if block.get("type") == "tool_use":
                     calls.append({"tool": block.get("name", ""), "input": block.get("input") or {}})
@@ -455,6 +488,7 @@ def parse_transcript(events: list[dict], dest: Path) -> dict:
         "input_tokens": sum(int(usage.get(k) or 0) for k in
                             ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
         "output_tokens": int(usage.get("output_tokens") or 0),
+        "peak_context_tokens": peak,
         "model": ", ".join(models),
         "files_opened": sorted({path for _, path in opened}),
         "files_edited": edited,
@@ -567,7 +601,7 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
     run_dir.mkdir(parents=True, exist_ok=True)
     try:
         parsed = {"answer": "", "input_tokens": "", "output_tokens": "", "model": model or "", "read_targets": [],
-                  "files_opened_before_first_edit": ""}
+                  "files_opened_before_first_edit": "", "peak_context_tokens": ""}
         wall = 0.0
         if not dry:
             events, wall = run_agent(dest, task["prompt"], model, extra_tools=spec.get("agent_tools_extra", []))
@@ -576,10 +610,14 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
             parsed = parse_transcript(events, dest)
             parsed["model"] = parsed["model"] or model
         scoring = task["scoring"]
+        visible: tuple = ("", "", "")
         if scoring["type"] in ("hidden_tests", "django_tests"):
             passed, total, output = score_tests(dest, task)
             (run_dir / "hidden_tests.txt").write_text(output, encoding="utf-8")
             missed: list[str] = []
+            visible = run_visible_tests(dest, spec, task)        # did the change break the repository's own tests?
+            if visible[2]:
+                (run_dir / "visible_tests.txt").write_text(visible[2], encoding="utf-8")
         else:
             passed, total, missed = score_key_facts(parsed["answer"], scoring["facts"])
         refs = [] if dry else hallucinated_refs(dest, parsed["answer"], parsed["read_targets"],
@@ -593,7 +631,9 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
                "files_opened_before_first_edit": parsed["files_opened_before_first_edit"],
                "hallucinated_refs": "" if dry else len(refs),
                "map_build_seconds": build_seconds, "map_build_tokens": build_tokens,
-               "wall_seconds": wall, "dry_run": "true" if dry else "false"}
+               "wall_seconds": wall, "dry_run": "true" if dry else "false",
+               "visible_tests_passed": visible[0], "visible_tests_total": visible[1],
+               "peak_context_tokens": parsed["peak_context_tokens"] if not dry else ""}
         detail = {**row, "kind": task["kind"], "missed_facts": missed, "hallucinated": refs,
                   **{k: parsed.get(k) for k in ("files_opened", "files_edited", "tool_calls", "searches_before_first_edit",
                                          "permission_denials", "cost_usd", "turns", "finished", "answer")}}
@@ -605,8 +645,31 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
             _remove(dest)
 
 
+def migrate_results(path: Path) -> bool:
+    """Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad
+    every existing row with empty values for the new columns. Existing values are not touched. Returns
+    whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error."""
+    if not path.exists() or path.stat().st_size == 0:
+        return False
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader, [])
+        rows = list(reader)
+    if header == COLUMNS:
+        return False
+    if header != COLUMNS[:len(header)]:
+        raise EvalError(f"{path} has columns {header}, which this version of the runner cannot extend")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(COLUMNS)
+        for row in rows:
+            writer.writerow(row + [""] * (len(COLUMNS) - len(row)))
+    return True
+
+
 def append_row(path: Path, row: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    migrate_results(path)
     new = not path.exists() or path.stat().st_size == 0
     with open(path, "a", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
@@ -636,9 +699,7 @@ def selfcheck(repo: str, source_dir: str = "") -> list[str]:
         hidden = task["_dir"] / scoring["tests"]
         dest, *_ = prepare_sandbox(repo, task, "none", source_dir)
         # the repository's own tests: the whole suite where that is feasible, otherwise the labels the task names
-        visible_cmd = [sys.executable if c == "python" else c for c in spec.get("test_cmd", [])]
-        if task.get("visible_tests"):
-            visible_cmd = [sys.executable, "tests/runtests.py", *task["visible_tests"], "--parallel=1", "--noinput"]
+        visible_cmd = visible_test_cmd(spec, task)
         env = {**os.environ, "PYTHONPATH": str(dest), "PYTHONDONTWRITEBYTECODE": "1"}
         try:
             passed, total, _ = score_tests(dest, task)
@@ -685,8 +746,14 @@ def main(argv=None) -> int:
         p.add_argument("repo")
         p.add_argument("--source-dir", default="")
     sub.add_parser("list", help="show pinned repos, their tasks and whether an agent is available")
+    p = sub.add_parser("migrate", help="bring a results CSV written by an older runner up to the current columns")
+    p.add_argument("--results", default="")
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "migrate":
+            path = Path(a.results) if a.results else EVAL / "results" / "results.csv"
+            print(f"{path}: " + ("header rewritten and rows padded" if migrate_results(path) else "already current"))
+            return 0
         if a.cmd == "run":
             row = run_once(a.repo, a.task, a.condition, a.model, a.run, a.dry_run, a.source_dir,
                            Path(a.results) if a.results else None, a.keep_sandbox)
