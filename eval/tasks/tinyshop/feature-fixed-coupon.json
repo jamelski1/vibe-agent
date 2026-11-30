@@ -1,0 +1,22 @@
+{
+  "id": "feature-fixed-coupon",
+  "repo": "tinyshop",
+  "kind": "feature",
+  "prompt": "Add a fixed-amount coupon. The code `SAVE5` takes 5.00 off the amount, and the result never goes below 0. `redeem(code, amount)` in the coupons module must handle it, with the same matching as other codes (case-insensitive, surrounding spaces ignored). Percentage coupons must work exactly as before, and an unrecognised code must still raise UnknownCoupon. Keep the existing tests passing.",
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_feature_fixed_coupon.py"
+  },
+  "reference": [
+    {
+      "file": "tinyshop/coupons.py",
+      "old": "COUPONS = {\"WELCOME10\": 10, \"SPRING25\": 25}\n",
+      "new": "COUPONS = {\"WELCOME10\": 10, \"SPRING25\": 25}\nFIXED_COUPONS = {\"SAVE5\": 5.00}\n"
+    },
+    {
+      "file": "tinyshop/coupons.py",
+      "old": "    return apply_discount(amount, discount_for(code))\n",
+      "new": "    key = _normalise(code)\n    if key in FIXED_COUPONS:\n        return round(max(amount - FIXED_COUPONS[key], 0), 2)\n    return apply_discount(amount, discount_for(code))\n"
+    }
+  ]
+}

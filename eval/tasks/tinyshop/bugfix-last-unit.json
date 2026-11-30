@@ -1,0 +1,26 @@
+{
+  "id": "bugfix-last-unit",
+  "repo": "tinyshop",
+  "kind": "bugfix",
+  "prompt": "Bug report: a customer tried to buy the last 3 mugs we had. Exactly 3 were in stock, but checkout failed with OutOfStock. Buying 2 of the 3 worked. Find the cause and fix it. Keep the existing tests passing.",
+  "setup": {
+    "patches": [
+      {
+        "file": "tinyshop/inventory.py",
+        "old": "        if quantity > self.available(sku):\n",
+        "new": "        if quantity >= self.available(sku):\n"
+      }
+    ]
+  },
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_bugfix_last_unit.py"
+  },
+  "reference": [
+    {
+      "file": "tinyshop/inventory.py",
+      "old": "        if quantity >= self.available(sku):\n",
+      "new": "        if quantity > self.available(sku):\n"
+    }
+  ]
+}

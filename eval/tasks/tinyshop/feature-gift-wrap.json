@@ -1,0 +1,37 @@
+{
+  "id": "feature-gift-wrap",
+  "repo": "tinyshop",
+  "kind": "feature",
+  "prompt": "Add optional gift wrap to checkout. `checkout(cart, inventory, gift_wrap=False)`: when `gift_wrap` is true, a flat fee of 2.50 is added to the order total, after tax. `Order` gains a boolean field `gift_wrap`. In that case the receipt has one extra line that starts with `Gift wrap` and shows `$2.50`, placed immediately before the `Total` line, and the Total line shows the amount including the fee. Without gift wrap, totals and receipts must be exactly as they are now. Keep the existing tests passing.",
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_feature_gift_wrap.py"
+  },
+  "reference": [
+    {
+      "file": "tinyshop/orders.py",
+      "old": "    total: float\n    receipt: str\n",
+      "new": "    total: float\n    receipt: str\n    gift_wrap: bool = False\n"
+    },
+    {
+      "file": "tinyshop/orders.py",
+      "old": "def checkout(cart, inventory: Inventory):\n",
+      "new": "GIFT_WRAP_FEE = 2.50\n\n\ndef checkout(cart, inventory: Inventory, gift_wrap=False):\n"
+    },
+    {
+      "file": "tinyshop/orders.py",
+      "old": "    return Order(items=dict(cart.items), total=cart.total(), receipt=receipts.render(cart))\n",
+      "new": "    fee = GIFT_WRAP_FEE if gift_wrap else 0\n    return Order(items=dict(cart.items), total=round(cart.total() + fee, 2),\n                 receipt=receipts.render(cart, gift_wrap_fee=fee), gift_wrap=bool(gift_wrap))\n"
+    },
+    {
+      "file": "tinyshop/receipts.py",
+      "old": "def render(cart):\n",
+      "new": "def render(cart, gift_wrap_fee=0):\n"
+    },
+    {
+      "file": "tinyshop/receipts.py",
+      "old": "    lines.append(f\"{'Total':<20}{format_money(total_with_tax(subtotal)):>10}\")\n",
+      "new": "    if gift_wrap_fee:\n        lines.append(f\"{'Gift wrap':<20}{format_money(gift_wrap_fee):>10}\")\n    lines.append(f\"{'Total':<20}{format_money(round(total_with_tax(subtotal) + gift_wrap_fee, 2)):>10}\")\n"
+    }
+  ]
+}

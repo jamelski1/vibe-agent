@@ -1,3 +1,8 @@
 {
-  "exclude": ["evals/tinyshop/repo"]
+  "exclude": [
+    "eval/cache",
+    "eval/results",
+    "eval/tasks",
+    "evals/tinyshop/repo"
+  ]
 }

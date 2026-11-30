@@ -33,10 +33,10 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 
 ## Tests
 
-`python -m pytest -q` runs 69 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
-Meta-Harness tests and 67 new ones
+`python -m pytest -q` runs 75 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
+Meta-Harness tests and 73 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 13 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 5 for the documentation, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 13 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 5 for the documentation, 6 for the evaluation suite's harness, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -248,6 +248,21 @@ Tests check that every listed page exists and renders, that internal links resol
 pages agree with the code on tool names, endpoints, limits, environment variables and commands.
 The prose itself is only as accurate as its author: behaviour described in words is not tested.
 The layout was checked in desktop screenshots in both themes and at one narrow width.
+
+## Evaluation suite (setup phase)
+
+`eval/` is the harness for the real question: does the map help an agent, and at what cost. It
+builds three conditions from one pinned commit (`none`, `map-only`, `full`), runs a real agent
+headlessly with a fresh context per run, scores code tasks with held-out tests and orientation
+questions against recorded facts, and appends one row per run to `eval/results/results.csv`.
+Three repositories are pinned (tinyshop, photo-albums-app, flask 3.1.0); only tinyshop has tasks,
+six of them. `python eval/run_eval.py selfcheck tinyshop` validates the tasks against reference
+solutions.
+
+A smoke run of one bug-fix task under `none` and `full` completed with a real agent. It is one
+run per condition and supports no conclusion. The experiment (5 or more runs per cell, across
+repositories and model tiers) and its analysis have not been done. Details, known limits of the
+harness and the Phase 2 slots are in `eval/README.md`.
 
 ## What is still a stub
 

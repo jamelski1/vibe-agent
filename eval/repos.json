@@ -1,0 +1,25 @@
+{
+  "tinyshop": {
+    "size": "small",
+    "url": "https://github.com/jamelski1/vibe-test-repo",
+    "commit": "290c19de239d83c41892e5edc65b15f6173f635b",
+    "sandbox_name": "tinyshop",
+    "test_cmd": ["python", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-q"],
+    "agent_notes": "# tinyshop\n\nA small in-memory shop. Run the tests with `python -m unittest discover -s tests -t .`\n"
+  },
+  "photo-albums-app": {
+    "size": "medium",
+    "url": "https://github.com/jamelski1/photo-albums-app",
+    "commit": "65d3012cd9a3f11040d519057be7be86fc7d2024",
+    "sandbox_name": "photo-albums-app",
+    "agent_notes": "# photo-albums-app\n"
+  },
+  "flask": {
+    "size": "large",
+    "url": "https://github.com/pallets/flask",
+    "tag": "3.1.0",
+    "commit": "ab8149664182b662453a563161aa89013c806dc9",
+    "sandbox_name": "flask",
+    "agent_notes": "# flask\n"
+  }
+}

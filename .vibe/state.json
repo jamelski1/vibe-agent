@@ -3,8 +3,490 @@
   "identical": [],
   "similar": []
  },
- "head": "79cb615a9db5525aff73e6d7ed881f96712cb8ed",
+ "head": "24815d149f07c04556fc064b0d978ff53c99dddd",
  "modules": {
+  "eval.run_eval": {
+   "depends_on": {
+    "vibeagent.layer": [
+     "AI_README",
+     "POINTER_CLOSE",
+     "POINTER_FILES",
+     "POINTER_OPEN",
+     "VIBE",
+     "build"
+    ]
+   },
+   "external": [
+    "__future__",
+    "argparse",
+    "ast",
+    "builtins",
+    "csv",
+    "datetime",
+    "io",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "shlex",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tarfile",
+    "tempfile",
+    "time"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 65,
+     "name": "_git",
+     "shape": "def62e2a223cba48",
+     "signature": "_git(args: list[str], cwd: Path | None=None, binary: bool=False, timeout: int=600)",
+     "size": 75,
+     "sketch": "02b15f6805132be1053ab67006910bab0cdeb94d129f0a951699ec861ca0cbfc1e7747821f73bfc31f7b535a2591e2d3285675e92943b10b2f4447512f4c28c430923f4c3442d28a38f54b273bbf27df3f7fecfa44cbef1149df8d234c43c3694cc42c0150043c19523189cf56205a2158dc3dc25d9d3d915ed0b3bc6027f76a"
+    },
+    {
+     "doc": "",
+     "line": 74,
+     "name": "load_repos",
+     "shape": "4525c25788980fbb",
+     "signature": "load_repos() -> dict",
+     "size": 13,
+     "sketch": "065e3e5e2b5df79f63990e838d06855a93599c36b7be2efdbbb7b407e2813a5afd0fad2f"
+    },
+    {
+     "doc": "A local git checkout that contains the pinned commit, and that commit's id.",
+     "line": 78,
+     "name": "ensure_repo",
+     "shape": "8e03a179f4e6514d",
+     "signature": "ensure_repo(name: str, source_dir: str='') -> tuple[Path, str]",
+     "size": 197,
+     "sketch": "00944b2000b7d67800bbe844025446ea0305ec5204903b6805d8d4ee06921f30092a77e50a4ea8060a5758ea0ae94cf20cb32d390ce169b60d53b8430ef6249d0f0c3c2f0fc9401413689655140a2c6a18e7581619965d651bebf38b1d2ed3d61dd86b171e2762a71ed21e1c21162af328a9ebf2296688f92b4acb072b7f3fc8"
+    },
+    {
+     "doc": "Write the tree of `commit` into `dest`, with no .git folder and nothing uncommitted.",
+     "line": 110,
+     "name": "export",
+     "shape": "f3706da8f77bd8af",
+     "signature": "export(repo: Path, commit: str, dest: Path) -> None",
+     "size": 73,
+     "sketch": "095b033d1122f0a91372a71a1f7da5a5210e395c2b4acb072f4483e83298a5ad374d245238197d504088967141a7097d43111af347ab0cfe47f16f904d85a24f5130466551bf549d52f452065bcb52f65f8d53ab606a23926157a4b16291187866923de4707cfd4573f745aa8068432f84a43d83921a908b93a1a5c89a7a0316"
+    },
+    {
+     "doc": "",
+     "line": 123,
+     "name": "_strip_pointer",
+     "shape": "c2614380347732de",
+     "signature": "_strip_pointer(path: Path, replacement: str='') -> None",
+     "size": 99,
+     "sketch": "00bbe84401b2ded0028a239003d98d2f0655941e084e88990c5627f411db03cc11f811521594d3be17a60ce22150a53a22becf35232cc36f258d929529f412ca2c2bf6402e3d092531cb2dd2348a97ae37bc592a3a7d6bf43c53025b3ccf9f013cfe13db3f1191304139674642c07a754702f3f147b6571a4ee075305538f0a5"
+    },
+    {
+     "doc": "Remove every trace of the metadata layer, so all conditions start from the same plain repo.",
+     "line": 138,
+     "name": "strip_layer",
+     "shape": "d79e9c79cfdbdb66",
+     "signature": "strip_layer(dest: Path) -> None",
+     "size": 39,
+     "sketch": "05ec7b320b88e6b90d8a72750da531dc11ac22f011d9cd04132b7f092407cb5a2b7ebc672cf7bd4c39b56db13eedf3044f491547517122005f0d7b02629a195366923a27728fee837768d6f887cb502990c9d73f96e2b8559c2e155caef84b08b75199cfc15b7dbcc70fc420cab24b72cb09b202d075fd8cd478865ce0a76130"
+    },
+    {
+     "doc": "Apply exact-text replacements. A patch whose text is not found is an error, never a silent skip.",
+     "line": 147,
+     "name": "apply_patches",
+     "shape": "ce165f2af7856242",
+     "signature": "apply_patches(dest: Path, patches: list[dict]) -> None",
+     "size": 129,
+     "sketch": "00b7d678044df76104d018bd0589779f0c5627f40c83d1680ce169b60ec0362a0ecbbcd00f177cdd107336ab133d3fb21ecb1211215b62c1228336a222becf352518bfdf2baed1092e3d09252fa615e731cb2dd2356ff45c36bd751c37dbf0d23936c85839f26b7639f9194e3f29fe8e4083f5ee43a2dc90453038804702f3f1"
+    },
+    {
+     "doc": "Size of the delivered metadata, at len(text) // 4: the .vibe Markdown files and README-AI.md.",
+     "line": 165,
+     "name": "layer_tokens",
+     "shape": "b5d7ba3eda7c9d81",
+     "signature": "layer_tokens(dest: Path) -> int",
+     "size": 60,
+     "sketch": "045c81c104637a760ad26e1b0b14e0420e0065381001bf6312cccb76161baeae17cd04c618c7b31318f2972c2a5006322d993f0d315446c136b5769a427854ab42f08a974468fba244d4f2274540a12c4808053a49204e504c68fb655119f591588a77bf58d795a85f0d7b027d129e497dc5950f804958328627563e880dffda"
+    },
+    {
+     "doc": "Turn a plain sandbox into one condition. Returns (seconds to build the layer, its size in tokens).",
+     "line": 172,
+     "name": "build_condition",
+     "shape": "1bfe7de3bd23c4b0",
+     "signature": "build_condition(dest: Path, condition: str, agent_notes: str) -> tuple[float, int]",
+     "size": 208,
+     "sketch": "036aad3e03d98d2f060f6fa207eca5400912f3f60a1d48dc0c1618330f5db5fe132b7f0913d18b2b13ebb8741811c5d71a8b14bc1a962ea31c985ea71dd86b171e2762a71e45fa261f23ea7c2150a53a218e2c1f232cc36f23cbf2fa2407cb5a259256af268f6fb32828a61d2b4acb072b7f3fc82d9259a82de260452e3d0925"
+    },
+    {
+     "doc": "",
+     "line": 207,
+     "name": "load_task",
+     "shape": "ac0660c31c2521a6",
+     "signature": "load_task(repo: str, task: str) -> dict",
+     "size": 53,
+     "sketch": "0092b21b00bbe844092a77e51cdc88531d64545f1dd86b171ede205f27b6a614293180d12ba460a7348a97ae39ae5df63ae699043c3e3cc64ac4a64c4b96b1104ee0753053e787335538f0a55812ece95b3dd3c05e7361d6611f4bb964c3d09966923de471b83ef273d3194a7417059e7660c6477ecfcae293599c3696103857"
+    },
+    {
+     "doc": "",
+     "line": 216,
+     "name": "tasks_for",
+     "shape": "db86ef198fb411c4",
+     "signature": "tasks_for(repo: str) -> list[str]",
+     "size": 20,
+     "sketch": "0501a15b092a77e50df3d223209616302c32beed349a7f684b96b1105569814765df76fb6b5f0a817417059e74b44ca179286d5b90da8424963499c0f25b28ac"
+    },
+    {
+     "doc": "",
+     "line": 236,
+     "name": "count_tests",
+     "shape": "5e26592c1e4ce0ea",
+     "signature": "count_tests(test_file: Path) -> int",
+     "size": 16,
+     "sketch": "0ef380040f6ba0a710212cfb120e27282894238551320c816cf41ff770ba936f72d7cd67bdf425c5c91c8b27eaf52e2a"
+    },
+    {
+     "doc": "Run a unittest file against the sandbox. Returns (passed, total, output). The file is read from where it lives, outside the sandbox, and never copied in.",
+     "line": 240,
+     "name": "run_tests",
+     "shape": "845f356dd41559e3",
+     "signature": "run_tests(dest: Path, test_file: Path, timeout: int=300) -> tuple[int, int, str]",
+     "size": 131,
+     "sketch": "014d90df04e37442050c480f058b3e0305c6252c0ce169b60ef2129c11be006b12333d6013d6b44b1457ed461760ef7f1898d0551c541ce71c5dd6381dd86b171e7747821f73bfc3227fac842360bc2225ca829f282d48e3283e79fe293180d12da1b3902fae213f2fd91b0d30e3c254337546b53382cf0b33abf1b038d6333d"
+    },
+    {
+     "doc": "How many recorded key facts the answer states. A fact is met when any of its `any_of` patterns matches (case-insensitive regular expressions); a `must_not` fact is met when none matches.",
+     "line": 257,
+     "name": "score_key_facts",
+     "shape": "ebaa7108c2818171",
+     "signature": "score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]",
+     "size": 61,
+     "sketch": "0092b21b06c627670b6b46090f4f93d1108ed61e18dc2641208e65da2dcbb27a300974d631fd4d9b3b7d145842080fbb487b775a4e5ae7d156a50fd9584c465958578d395990e1315b60f838622e40ed62c046f06322271763aaca6c6608041e67f4e72768d0b37a6ce972506e953caf6ee0bd65711c147d762e4bef76f21c19"
+    },
+    {
+     "doc": "",
+     "line": 270,
+     "name": "find_agent",
+     "shape": "831d8cd4cade9375",
+     "signature": "find_agent() -> str | None",
+     "size": 6,
+     "sketch": "59de52d8bd1bbc67"
+    },
+    {
+     "doc": "One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time.",
+     "line": 274,
+     "name": "run_agent",
+     "shape": "a8c66c5121a2a0f5",
+     "signature": "run_agent(dest: Path, prompt: str, model: str='', timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]",
+     "size": 206,
+     "sketch": "016f3a84023822f20397064e03e12b5c086793fd0a1a51cf0d53b8431253899a139f7724158f771e193d972119b13d8a1a3908e61b1566f21b68e0d61c3a31cf1d009ff21e45fa261f73bfc32046b6be20d7fb3121d70620227fac84228336a22381d1f7245ee81925ca829f264bd74a26e4a9a62d5337032eb89b022fae213f"
+    },
+    {
+     "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
+     "line": 307,
+     "name": "shell_reads",
+     "shape": "5e3206fe3287f165",
+     "signature": "shell_reads(command: str, dest: Path) -> list[str]",
+     "size": 98,
+     "sketch": "0092b21b024ed80a03b16db90db5fd7d130b562d132c39dc13d6b44b1948bd6028a6d9df2a3ef8ce2b6a9b832d39265c30bcb18a31068c4a323da1de35c1fa1d3adcf0f63b1aaede3dcf110a3f3070ed40436fb74173b58842a821a242ec6d7143f3065644444c104524aa1c4848195448da4fc94a3316f04ecd07c84fbe210b"
+    },
+    {
+     "doc": "Pull the measurements out of a stream-json transcript.",
+     "line": 324,
+     "name": "parse_transcript",
+     "shape": "08f84365c9243f4b",
+     "signature": "parse_transcript(events: list[dict], dest: Path) -> dict",
+     "size": 435,
+     "sketch": "015d638e01e0220801e293210209587303c1bc7e0472637b04903b6805a154fe0632e0a406a3ffa80775b63a0848e71b0864a88a08e6d09d094f6c6e0badab7e0c31fc5e0c8705e80da021b20dbdbdb20e28ddd10ed85d361032251410b8da421299b01e14500ee11619414016cd15ae174a2ed51795c88c199dd2e61ac5f8c4"
+    },
+    {
+     "doc": "Every function, method and class name defined in the sandbox, and the names of its modules.",
+     "line": 383,
+     "name": "_defined_names",
+     "shape": "dd977ff510a1668d",
+     "signature": "_defined_names(dest: Path) -> tuple[set[str], set[str]]",
+     "size": 79,
+     "sketch": "0112ecd203279c01044df76104508f3b072a59df0df664da13d6b44b1cff0b4d203e55b9213999d3218345c9236371ce2363ec712518bfdf2ad6cfa72d8364b22e9e0e4a3097e27737bc592a384af2103ac42ac43c6baa3f3d0e16fc421bb0954221b78e44b0be71490315db4c78c41850a8623450c8ff7859b4a9555a51d148"
+    },
+    {
+     "doc": "Files and functions the agent referred to that do not exist in the sandbox after the run.",
+     "line": 400,
+     "name": "hallucinated_refs",
+     "shape": "641413c22bd757cd",
+     "signature": "hallucinated_refs(dest: Path, answer: str, read_targets: list[str]) -> list[str]",
+     "size": 222,
+     "sketch": "008460d703d9566605ac8ff60629c93507fdeeba0baba3010f13933a10210d691077c0231099274112f32f4313d8479a14500ee11457ed4615666ffe17a2792517caef54180de53d18e8bf7918f2972c199bcadf1bfdc6101e2ab11120452a9620c02269226821ac22e251b723156b40282559c32881074d2afb12cc2b440290"
+    },
+    {
+     "doc": "",
+     "line": 437,
+     "name": "prepare_sandbox",
+     "shape": "f20118eefcfd9a0f",
+     "signature": "prepare_sandbox(repo: str, task: dict, condition: str, source_dir: str='') -> tuple[Path, str, float, int]",
+     "size": 86,
+     "sketch": "00a6034e0320865108bfe8d4094f6c6e105a0319110df3561dd86b17202ca31e2333379e2381d1f724b051662bc177d82c03ed282e773c512f314f35300ea8fc309086343853b6033a53de333b65fc5f4383f57945cb97f4483316614b4da9aa51b741f853617aa554a49bc05b966eff5b9e937f61f17496644fe0b36980eee4"
+    },
+    {
+     "doc": "",
+     "line": 448,
+     "name": "_remove",
+     "shape": "34a5167e73c525c9",
+     "signature": "_remove(dest: Path) -> None",
+     "size": 25,
+     "sketch": "1313020c385d1d713b626d253ec7d7cc3ffe22504a9222c157e2300962e60a6a684e52107335fb65741649f083c10f119b563e8aa349801baffa25f5bed1c6b5c77e73f9dad0c9d8e9470bb1fd65e778fe5ab466"
+    },
+    {
+     "doc": "",
+     "line": 455,
+     "name": "run_once",
+     "shape": "bc2e3240bb685175",
+     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False) -> dict",
+     "size": 419,
+     "sketch": "0042353500bbe84402d9418505b99c9e06921f3007c6916d08f00458092a77e50930f6430a2f549e0a66d38d0b0dcdf80bc5fce70c2c9bd80ce169b60d3a122a0d81db1b0df30dd50e7f878d101143971024f2321097261a115dd4961368965513e6acea14baa6e51551307d15edb22a16f241581741467c174a2ed517659b84"
+    },
+    {
+     "doc": "",
+     "line": 503,
+     "name": "append_row",
+     "shape": "a648b3a3189d93e2",
+     "signature": "append_row(path: Path, row: dict) -> None",
+     "size": 65,
+     "sketch": "04e1f01405b72bfc184b0cd01a56aebe22becf3523885d5626bad9ce299ca5cf2c39fb202e3d092534d8ef1b38e519f04624391548ce209b4a15f26050985d2f52ae1f155886e61d5cb4134a5e39c49a60231bde6134ba16679afbf26ad8d2a56cbb2d2579a00dbe7aa744ba7eacb13782b3ed4e84a43d8385849e098763bb21"
+    },
+    {
+     "doc": "Check the tasks, not an agent. For every code task: on the untouched sandbox the held-out tests must fail (the defect is live, or the feature is missing), and with the task's reference solution applied they must all pass and the repository's own tests must still pass. Returns the problems.",
+     "line": 515,
+     "name": "selfcheck",
+     "shape": "6eb20c0640356a6f",
+     "signature": "selfcheck(repo: str, source_dir: str='') -> list[str]",
+     "size": 335,
+     "sketch": "01a76c1f023822f202b0c9ee03ccc72003e12b5c04d018bd0636a173081fac3a096ffff00ce169b60d3a122a0df30dd50ffd76d710d1a3d3124dc27c1329174314755cae16b7a7ef16fbf10316fca8b5174a2ed518b17e5f1c157f561d5647d21da156471ddde23a1ed21e1c1f73bfc3201ec18f20e9721d220af6d323bb3911"
+    },
+    {
+     "doc": "",
+     "line": 561,
+     "name": "main",
+     "shape": "7c71bcdc83e6d806",
+     "signature": "main(argv=None) -> int",
+     "size": 397,
+     "sketch": "0076717d00b7d67801da66710209b195024b47e602d304a0038ad643043595f804903b680519fb5805904e6c05d8d4ee05f1ad670853bc3c08c8235b08d39f1c092a77e50985413309a35b3a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0efd213311ebbc5312450ee9150f49ab1528a0e1174a2ed517ddd96a18589ccb"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EVAL",
+     "signature": "EVAL"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CONDITIONS",
+     "signature": "CONDITIONS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "COLUMNS",
+     "signature": "COLUMNS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AGENT_TOOLS",
+     "signature": "AGENT_TOOLS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AGENT_BLOCKED",
+     "signature": "AGENT_BLOCKED"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AGENT_TIMEOUT",
+     "signature": "AGENT_TIMEOUT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EDIT_TOOLS",
+     "signature": "EDIT_TOOLS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SHELL_READERS",
+     "signature": "SHELL_READERS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "MAP_ONLY_POINTER",
+     "signature": "MAP_ONLY_POINTER"
+    },
+    {
+     "doc": "Something about the set-up is wrong; the message says what.",
+     "kind": "class",
+     "methods": [],
+     "name": "EvalError",
+     "signature": "class EvalError(Exception)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_repos",
+     "signature": "load_repos() -> dict"
+    },
+    {
+     "doc": "A local git checkout that contains the pinned commit, and that commit's id.",
+     "kind": "function",
+     "name": "ensure_repo",
+     "signature": "ensure_repo(name: str, source_dir: str='') -> tuple[Path, str]"
+    },
+    {
+     "doc": "Write the tree of `commit` into `dest`, with no .git folder and nothing uncommitted.",
+     "kind": "function",
+     "name": "export",
+     "signature": "export(repo: Path, commit: str, dest: Path) -> None"
+    },
+    {
+     "doc": "Remove every trace of the metadata layer, so all conditions start from the same plain repo.",
+     "kind": "function",
+     "name": "strip_layer",
+     "signature": "strip_layer(dest: Path) -> None"
+    },
+    {
+     "doc": "Apply exact-text replacements. A patch whose text is not found is an error, never a silent skip.",
+     "kind": "function",
+     "name": "apply_patches",
+     "signature": "apply_patches(dest: Path, patches: list[dict]) -> None"
+    },
+    {
+     "doc": "Size of the delivered metadata, at len(text) // 4: the .vibe Markdown files and README-AI.md.",
+     "kind": "function",
+     "name": "layer_tokens",
+     "signature": "layer_tokens(dest: Path) -> int"
+    },
+    {
+     "doc": "Turn a plain sandbox into one condition. Returns (seconds to build the layer, its size in tokens).",
+     "kind": "function",
+     "name": "build_condition",
+     "signature": "build_condition(dest: Path, condition: str, agent_notes: str) -> tuple[float, int]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_task",
+     "signature": "load_task(repo: str, task: str) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "tasks_for",
+     "signature": "tasks_for(repo: str) -> list[str]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "count_tests",
+     "signature": "count_tests(test_file: Path) -> int"
+    },
+    {
+     "doc": "Run a unittest file against the sandbox. Returns (passed, total, output). The file is read from where it lives, outside the sandbox, and never copied in.",
+     "kind": "function",
+     "name": "run_tests",
+     "signature": "run_tests(dest: Path, test_file: Path, timeout: int=300) -> tuple[int, int, str]"
+    },
+    {
+     "doc": "How many recorded key facts the answer states. A fact is met when any of its `any_of` patterns matches (case-insensitive regular expressions); a `must_not` fact is met when none matches.",
+     "kind": "function",
+     "name": "score_key_facts",
+     "signature": "score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "find_agent",
+     "signature": "find_agent() -> str | None"
+    },
+    {
+     "doc": "One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time.",
+     "kind": "function",
+     "name": "run_agent",
+     "signature": "run_agent(dest: Path, prompt: str, model: str='', timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]"
+    },
+    {
+     "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
+     "kind": "function",
+     "name": "shell_reads",
+     "signature": "shell_reads(command: str, dest: Path) -> list[str]"
+    },
+    {
+     "doc": "Pull the measurements out of a stream-json transcript.",
+     "kind": "function",
+     "name": "parse_transcript",
+     "signature": "parse_transcript(events: list[dict], dest: Path) -> dict"
+    },
+    {
+     "doc": "Files and functions the agent referred to that do not exist in the sandbox after the run.",
+     "kind": "function",
+     "name": "hallucinated_refs",
+     "signature": "hallucinated_refs(dest: Path, answer: str, read_targets: list[str]) -> list[str]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "prepare_sandbox",
+     "signature": "prepare_sandbox(repo: str, task: dict, condition: str, source_dir: str='') -> tuple[Path, str, float, int]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "run_once",
+     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "append_row",
+     "signature": "append_row(path: Path, row: dict) -> None"
+    },
+    {
+     "doc": "Check the tasks, not an agent. For every code task: on the untouched sandbox the held-out tests must fail (the defect is live, or the feature is missing), and with the task's reference solution applied they must all pass and the repository's own tests must still pass. Returns the problems.",
+     "kind": "function",
+     "name": "selfcheck",
+     "signature": "selfcheck(repo: str, source_dir: str='') -> list[str]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(argv=None) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 610,
+   "name": "eval.run_eval",
+   "path": "eval/run_eval.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Vibe Agent evaluation runner. Standard library only.",
+   "responsibility_source": "docstring",
+   "sha": "e70226c56b7fa940",
+   "summary": "Vibe Agent evaluation runner. Standard library only."
+  },
   "evals.tinyshop.acceptance": {
    "depends_on": {},
    "external": [
@@ -1768,6 +2250,146 @@
    "responsibility_source": "docstring",
    "sha": "21581813ada235a7",
    "summary": "Offline end-to-end test: mock model + scripted proposer. Run: python -m pytest tests -q"
+  },
+  "tests.test_eval_suite": {
+   "depends_on": {},
+   "external": [
+    "csv",
+    "json",
+    "make_demo_repo",
+    "pathlib",
+    "pytest",
+    "run_eval",
+    "sys"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 18,
+     "name": "source",
+     "shape": "bcd8960c22a153c0",
+     "signature": "source(tmp_path_factory)",
+     "size": 15,
+     "sketch": "4083b7e9586e1c4662f1bb7a7562d7ee7c0f8e7a7c3e389189222adab3a44354b52f9719b554adc3be422101"
+    },
+    {
+     "doc": "",
+     "line": 22,
+     "name": "test_pinned_repos_are_recorded_consistently",
+     "shape": "24c5a3d983696301",
+     "signature": "test_pinned_repos_are_recorded_consistently()",
+     "size": 109,
+     "sketch": "024b47e60337855a03823d91038ad64303c239b00634ecdb09b412540cb5b98e14dcde30183cd0191b92932b1c0527501dd86b1724bdfaff2cf10c9e2f1d12752f245d312f432c7e317602aa34c48ad836f76c2c3a8f5c09468fc48f49fda9664a1a796c5077040251678544537d710158e31cb65d27669564f251f36612d1bd"
+    },
+    {
+     "doc": "",
+     "line": 34,
+     "name": "test_task_battery_is_complete_and_sound",
+     "shape": "0e207d21cdd02c34",
+     "signature": "test_task_battery_is_complete_and_sound(source)",
+     "size": 186,
+     "sketch": "03ad77180937be58094f6c6e10f670bd13c0628f16b920ee174a2ed518f2972c1969e3e61b2d8b951ba36b241d7925ee1e7f08c91ed89d3921abeb2f220af6d3222fd179236b61cd24802d2125ba726b2687e3e92727be1928493e3d2a34d9f12a70dfd32bf9b03f2d6841d1316fa464325e6e31349a7f6834ba98aa365d190c"
+    },
+    {
+     "doc": "",
+     "line": 52,
+     "name": "test_conditions_differ_only_in_the_metadata",
+     "shape": "63e4c77f7db0d69b",
+     "signature": "test_conditions_differ_only_in_the_metadata(source)",
+     "size": 329,
+     "sketch": "008d29df014ae6ca034a16df03fc00d0048a847205afc9a806814ecd079fda8d07ec6d890894bf110b82ede20bd1d2940d353a730ee0e4290fe6e05510210d6910f86b4f128380af174a2ed51757f3f7190f83611915a8fe198eddb019d2adbd1a4cf8e91bb4247c1bdee73a1da156471db781ee1e5b7b8120d0f08021729ee6"
+    },
+    {
+     "doc": "",
+     "line": 85,
+     "name": "test_dry_run_writes_one_marked_row_and_cleans_up",
+     "shape": "d63ae2580c164e0b",
+     "signature": "test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path)",
+     "size": 270,
+     "sketch": "0092b21b016beac30343255a0593dbe805c18ecc08f03b030a0541c50a5758ea0cbe7be70ce169b60ecbddce174a2ed5180265a11830872e1b2e15b11c9764b01da156471ede205f20deb9ae212e938421729ee6223f5c00228336a22313c6e4236b61cd259256af265033c72836fc93293180d129727e442a5a318c2b4583d6"
+    },
+    {
+     "doc": "",
+     "line": 112,
+     "name": "test_transcript_measurements",
+     "shape": "606b2ec8ab391287",
+     "signature": "test_transcript_measurements(tmp_path)",
+     "size": 298,
+     "sketch": "0119503002d5536c038ad64305a8c0870657534808f5c5060a4c7f360a8d1a3b0c958e420cbe7be70ce169b60d53b8430e4490210f5f21f10ff0cd98107336ab1293d8ea140a2c6a174a2ed5175979e21a23fee51b92932b1ba36b241bac66d01e662ca921729ee6228336a22313c6e4236b61cd27b7f1b528006537289f8495"
+    },
+    {
+     "doc": "",
+     "line": 145,
+     "name": "test_hallucinated_references_and_key_facts",
+     "shape": "79b79933c8d45f8b",
+     "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
+     "size": 135,
+     "sketch": "01195030049a9eea064303840742ab3c0a38bb8e0c00001a0d2990900d53b8430ee0e429107336ab140a2c6a147b13f71bac66d01bb5c2991f23ea7c1fe3abc12313c6e423452dcb280065372903b50e2a5a318c2b7f3fc82cd901dc30216dc53279187d331712f439edbf7a3c36979e4096e39844bd176045b585d3466db921"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "source",
+     "signature": "source(tmp_path_factory)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_pinned_repos_are_recorded_consistently",
+     "signature": "test_pinned_repos_are_recorded_consistently()"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_task_battery_is_complete_and_sound",
+     "signature": "test_task_battery_is_complete_and_sound(source)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_conditions_differ_only_in_the_metadata",
+     "signature": "test_conditions_differ_only_in_the_metadata(source)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_dry_run_writes_one_marked_row_and_cleans_up",
+     "signature": "test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_transcript_measurements",
+     "signature": "test_transcript_measurements(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_hallucinated_references_and_key_facts",
+     "signature": "test_hallucinated_references_and_key_facts(tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 163,
+   "name": "tests.test_eval_suite",
+   "path": "tests/test_eval_suite.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
+   "responsibility_source": "docstring",
+   "sha": "2b56c903a1786e31",
+   "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
   },
   "tests.test_vibe_api": {
    "depends_on": {

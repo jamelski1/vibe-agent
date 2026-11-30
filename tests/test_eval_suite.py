@@ -1,0 +1,163 @@
+"""Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched:
+the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."""
+import csv
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "eval"))
+sys.path.insert(0, str(ROOT / "scripts"))
+import make_demo_repo  # noqa: E402
+import run_eval  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def source(tmp_path_factory):
+    return str(make_demo_repo.make(tmp_path_factory.mktemp("src") / "tinyshop"))
+
+
+def test_pinned_repos_are_recorded_consistently():
+    repos = run_eval.load_repos()
+    record = (ROOT / "eval" / "REPOS.md").read_text(encoding="utf-8")
+    assert {r["size"] for r in repos.values()} == {"small", "medium", "large"}
+    for name, spec in repos.items():
+        assert len(spec["commit"]) == 40 and spec["commit"] in record and f"`{name}`" in record
+    assert repos["tinyshop"]["commit"] == "290c19de239d83c41892e5edc65b15f6173f635b"
+    assert repos["flask"]["tag"] == "3.1.0"
+    ignored = (ROOT / "eval" / ".gitignore").read_text(encoding="utf-8")
+    assert "cache/" in ignored and "results/runs/" in ignored            # fetched repos are never vendored
+
+
+def test_task_battery_is_complete_and_sound(source):
+    tasks = [run_eval.load_task("tinyshop", t) for t in run_eval.tasks_for("tinyshop")]
+    kinds = [t["kind"] for t in tasks]
+    assert kinds.count("orientation") >= 2 and kinds.count("bugfix") >= 2 and kinds.count("feature") >= 2
+    for task in tasks:
+        assert task["prompt"] and task["repo"] == "tinyshop"
+        if task["kind"] == "orientation":
+            assert task["scoring"]["type"] == "key_facts" and task["reference_answer"]
+        else:
+            hidden = task["_dir"] / task["scoring"]["tests"]
+            assert hidden.parent.name == "hidden" and run_eval.count_tests(hidden) >= 3 and task["reference"]
+        assert (task["kind"] == "bugfix") == bool((task.get("setup") or {}).get("patches"))
+    # the held-out tests are not in the repository the agent is given
+    visible = {p.name for p in Path(source).rglob("*.py")}
+    assert not visible & {p.name for p in (ROOT / "eval" / "tasks" / "tinyshop" / "hidden").glob("*.py")}
+    assert run_eval.selfcheck("tinyshop", source) == []
+
+
+def test_conditions_differ_only_in_the_metadata(source):
+    task = run_eval.load_task("tinyshop", "bugfix-last-unit")
+    trees, built = {}, {}
+    for condition in run_eval.CONDITIONS:
+        dest, commit, seconds, size = run_eval.prepare_sandbox("tinyshop", task, condition, source)
+        try:
+            assert dest.name == "tinyshop" and ROOT not in dest.parents           # outside this repository
+            trees[condition] = {p.relative_to(dest).as_posix(): p.read_text(encoding="utf-8")
+                                for p in dest.rglob("*") if p.is_file() and ".git" not in p.parts}
+            built[condition] = (seconds, size)
+        finally:
+            run_eval._remove(dest)
+    none, only, full = (trees[c] for c in run_eval.CONDITIONS)
+    meta = lambda path: path.startswith(".vibe/") or path in ("README-AI.md", "README.md", "CLAUDE.md")
+    code = lambda tree: {k: v for k, v in tree.items() if not meta(k)}
+    assert code(none) == code(only) == code(full)                                 # identical code everywhere
+    assert "if quantity >= self.available(sku):" in none["tinyshop/inventory.py"]  # the seeded defect is live
+
+    assert not any(k.startswith(".vibe/") for k in none) and "README-AI.md" not in none
+    assert "vibe" not in none["README.md"] and "vibe" not in none["CLAUDE.md"]
+    assert [k for k in only if k.startswith(".vibe/")] == [".vibe/MAP.md"] and "README-AI.md" not in only
+    assert ".vibe/MAP.md" in only["CLAUDE.md"] and "README-AI" not in only["CLAUDE.md"]
+    assert "modules/" not in only[".vibe/MAP.md"].split("## Source modules")[0]   # no pointers to files it lacks
+    for needed in (".vibe/MAP.md", ".vibe/FUNCTIONS.md", ".vibe/DUPLICATES.md", ".vibe/state.json",
+                   ".vibe/modules/tinyshop.inventory.md", "README-AI.md"):
+        assert needed in full
+    assert "README-AI.md" in full["CLAUDE.md"] and "README-AI.md" in full["README.md"]
+    assert none["CLAUDE.md"] in full["CLAUDE.md"].replace(full["CLAUDE.md"].split("\n\n")[1] + "\n\n", "")
+
+    assert built["none"] == (0.0, 0)                                              # the cost is charged to the treatment
+    assert 0 < built["map-only"][1] < built["full"][1] and built["full"][0] > 0
+
+
+def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
+    results = tmp_path / "out" / "results.csv"
+    rows = [run_eval.run_once("tinyshop", "bugfix-last-unit", c, run=n, dry_run=True, source_dir=source, results=results)
+            for n, c in enumerate(("none", "full"), 1)]
+    assert run_eval.run_once("tinyshop", "orient-tax-rate", "none", dry_run=True, source_dir=source, results=results)
+    with open(results, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        assert reader.fieldnames == run_eval.COLUMNS == [
+            "timestamp", "repo", "commit", "task", "condition", "model", "run", "tests_passed", "tests_total",
+            "input_tokens", "output_tokens", "files_opened_before_first_edit", "hallucinated_refs",
+            "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run"]
+        written = list(reader)
+    assert [(r["condition"], r["run"], r["dry_run"]) for r in written] == [("none", "1", "true"), ("full", "2", "true"), ("none", "1", "true")]
+    first, second, question = written
+    assert (first["tests_passed"], first["tests_total"]) == ("2", "5")            # the defect is unfixed, so most fail
+    assert first["input_tokens"] == first["hallucinated_refs"] == "" and first["wall_seconds"] == "0.0"
+    assert first["map_build_tokens"] == "0" and int(second["map_build_tokens"]) > 1000
+    assert (question["tests_passed"], question["tests_total"]) == ("0", "4")      # no answer, no facts
+    for row in rows:
+        detail = json.loads((Path(row["_run_dir"]) / "summary.json").read_text(encoding="utf-8"))
+        assert detail["dry_run"] == "true" and (Path(row["_run_dir"]) / "hidden_tests.txt").exists()
+        assert row["_sandbox"] == ""
+    with pytest.raises(SystemExit, match="no task 'nope'"):
+        run_eval.main(["run", "--repo", "tinyshop", "--task", "nope", "--condition", "none", "--dry-run",
+                       "--source-dir", source, "--results", str(results)])
+
+
+def test_transcript_measurements(tmp_path):
+    dest = tmp_path / "repo"
+    (dest / "pkg").mkdir(parents=True)
+    for name in ("a.py", "b.py", "c.py"):
+        (dest / "pkg" / name).write_text("x = 1\n", encoding="utf-8")
+    use = lambda tool, **inp: {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": tool, "input": inp}]}}
+    events = [
+        {"type": "system"},
+        use("Grep", pattern="reserve"),
+        use("Read", file_path=str(dest / "pkg" / "a.py")),
+        use("Bash", command="git ls-files; cat pkg/b.py pkg/missing.py | head -20"),
+        use("Read", file_path=str(dest / "pkg" / "a.py")),                        # the same file again counts once
+        use("Edit", file_path=str(dest / "pkg" / "a.py"), old_string="x", new_string="y"),
+        use("Read", file_path=str(dest / "pkg" / "c.py")),                        # after the first edit: not counted
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Done."}]}},
+        {"type": "result", "result": "Fixed `pkg/a.py`.", "is_error": False, "num_turns": 6, "total_cost_usd": 0.25,
+         "usage": {"input_tokens": 10, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 30000, "output_tokens": 400},
+         "modelUsage": {"model-x": {}}, "permission_denials": [{"tool_name": "Bash"}]},
+    ]
+    m = run_eval.parse_transcript(events, dest)
+    assert m["input_tokens"] == 32010 and m["output_tokens"] == 400 and m["model"] == "model-x"
+    assert m["files_opened_before_first_edit"] == 2                              # a.py by Read, b.py by cat
+    assert m["files_opened"] == ["pkg/a.py", "pkg/b.py", "pkg/c.py"] and m["files_edited"] == ["pkg/a.py"]
+    assert (m["searches_before_first_edit"], m["permission_denials"], m["cost_usd"], m["finished"]) == (1, 1, 0.25, True)
+    assert m["answer"] == "Fixed `pkg/a.py`."
+
+    reading_only = run_eval.parse_transcript(events[:4], dest)                    # no edit at all: every file counts
+    assert reading_only["files_opened_before_first_edit"] == 2 and reading_only["finished"] is False
+    assert run_eval.parse_transcript([], dest)["input_tokens"] == 0
+
+    assert run_eval.shell_reads("sed -i s/a/b/ pkg/a.py; grep x pkg/a.py; sed -n 1,3p pkg/c.py", dest) == ["pkg/c.py"]
+
+
+def test_hallucinated_references_and_key_facts(tmp_path):
+    dest = tmp_path / "repo"
+    (dest / "shop").mkdir(parents=True)
+    (dest / "shop" / "pricing.py").write_text("def tax_on(x):\n    return x\n\n\nclass Cart:\n    def total(self):\n        return 0\n",
+                                              encoding="utf-8")
+    (dest / "README.md").write_text("# shop\n", encoding="utf-8")
+    answer = ("I changed `tax_on(` in shop/pricing.py and pricing.py, and `shop.pricing.tax_on(` too. "
+              "See README.md. `round(` and `self.assertEqual(` and `os.path.join(` are fine. "
+              "I also updated shop/billing.py, helpers.py, `apply_tax(` and `shop.pricing.vat(` and `Cart.refund(`.")
+    found = run_eval.hallucinated_refs(dest, answer, ["shop/pricing.py", "shop/ghost.py"])
+    assert found == ["file: helpers.py", "file: shop/billing.py", "file: shop/ghost.py",
+                     "function: Cart.refund", "function: apply_tax", "function: shop.pricing.vat"]
+    assert run_eval.hallucinated_refs(dest, "", []) == []
+
+    facts = [{"name": "rate", "any_of": [r"\b0\.08\b", r"\b8\s*%"]}, {"name": "file", "any_of": [r"pricing\.py"]},
+             {"name": "not orders", "must_not": [r"orders\.py"]}]
+    assert run_eval.score_key_facts("It is 8% in shop/pricing.py", facts) == (3, 3, [])
+    assert run_eval.score_key_facts("0.08, see pricing.py and orders.py", facts) == (2, 3, ["not orders"])
+    assert run_eval.score_key_facts("", facts) == (1, 3, ["rate", "file"])

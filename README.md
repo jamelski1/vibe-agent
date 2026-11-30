@@ -175,6 +175,14 @@ Tools: `list_repositories`, `get_architecture_map`, `get_module`, `find_function
 `list_duplicates`, `add_repository`, `refresh_repository`, `remove_repository`. Read tools return
 the same Markdown that `vibe` writes into a repository's `.vibe/` folder.
 
+## Evaluation
+
+`eval/` holds the suite for measuring whether the map helps a real coding agent: three conditions
+(no map, map index only, full layer), three pinned repositories of different sizes, a task battery
+with held-out tests, and a runner that calls Claude Code headlessly and records one row per run.
+It is set up and smoke-tested; the experiment itself has not been run. See `eval/README.md`.
+(`evals/` is the older scripted scaffold used to test the tooling offline.)
+
 ## Documentation
 
 Both `vibe web` and the hosted site serve the user documentation at `/docs`: quickstarts, the map

@@ -1,0 +1,39 @@
+{
+  "id": "orient-tax-rate",
+  "repo": "tinyshop",
+  "kind": "orientation",
+  "prompt": "Do not change any files. What sales tax rate does this shop apply, what is the name of the constant that holds it, which file defines it, and which function reads that constant directly? Answer in four short lines: rate, constant, file, function.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "rate is 8%",
+        "any_of": [
+          "\\b0\\.08\\b",
+          "\\b8\\s*%",
+          "\\b8 percent"
+        ]
+      },
+      {
+        "name": "constant TAX_RATE",
+        "any_of": [
+          "\\bTAX_RATE\\b"
+        ]
+      },
+      {
+        "name": "defined in pricing.py",
+        "any_of": [
+          "tinyshop[/\\\\]pricing\\.py",
+          "\\bpricing\\.py\\b"
+        ]
+      },
+      {
+        "name": "read by tax_on",
+        "any_of": [
+          "\\btax_on\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "0.08 (8%)\nTAX_RATE\ntinyshop/pricing.py\ntax_on"
+}

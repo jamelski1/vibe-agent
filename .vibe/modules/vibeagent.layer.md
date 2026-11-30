@@ -38,6 +38,7 @@ The `.vibe/` architecture map: build it, update it incrementally, check it again
 
 ## Used by
 
+- `eval.run_eval` — uses `AI_README`, `POINTER_CLOSE`, `POINTER_FILES`, `POINTER_OPEN`, `VIBE`, `build`
 - `vibeagent.api` — uses `VIBE`, `_read`
 - `vibeagent.automation` — uses `AI_README`, `VIBE`
 - `vibeagent.ci` — uses `AI_README`, `VIBE`

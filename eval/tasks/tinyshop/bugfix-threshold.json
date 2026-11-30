@@ -1,0 +1,38 @@
+{
+  "id": "bugfix-threshold",
+  "repo": "tinyshop",
+  "kind": "bugfix",
+  "prompt": "Bug report from finance: our threshold reports leave out orders whose total is exactly equal to the threshold. They should be included. This affects the monthly finance report and the weekly dashboard figures. Fix it everywhere it occurs. Keep the existing tests passing.",
+  "setup": {
+    "patches": [
+      {
+        "file": "tinyshop/reports.py",
+        "old": "        if order.total >= minimum:\n",
+        "new": "        if order.total > minimum:\n"
+      },
+      {
+        "file": "tinyshop/analytics.py",
+        "count": "all",
+        "old": "        if purchase.total >= threshold:\n",
+        "new": "        if purchase.total > threshold:\n"
+      }
+    ]
+  },
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_bugfix_threshold.py"
+  },
+  "reference": [
+    {
+      "file": "tinyshop/reports.py",
+      "old": "        if order.total > minimum:\n",
+      "new": "        if order.total >= minimum:\n"
+    },
+    {
+      "file": "tinyshop/analytics.py",
+      "count": "all",
+      "old": "        if purchase.total > threshold:\n",
+      "new": "        if purchase.total >= threshold:\n"
+    }
+  ]
+}

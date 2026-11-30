@@ -1,0 +1,42 @@
+{
+  "id": "orient-tax-callers",
+  "repo": "tinyshop",
+  "kind": "orientation",
+  "prompt": "Do not change any files. In this repository, which source files call the function `total_with_tax` (not counting the file that defines it), and which test file imports the module that defines it? Answer with the file paths, one per line, and nothing else.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "cart.py calls it",
+        "any_of": [
+          "tinyshop[/\\\\]cart\\.py"
+        ]
+      },
+      {
+        "name": "receipts.py calls it",
+        "any_of": [
+          "tinyshop[/\\\\]receipts\\.py"
+        ]
+      },
+      {
+        "name": "test_pricing.py imports pricing",
+        "any_of": [
+          "tests[/\\\\]test_pricing\\.py"
+        ]
+      },
+      {
+        "name": "does not list orders.py",
+        "must_not": [
+          "tinyshop[/\\\\]orders\\.py"
+        ]
+      },
+      {
+        "name": "does not list inventory.py or catalog.py",
+        "must_not": [
+          "tinyshop[/\\\\](inventory|catalog)\\.py"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "tinyshop/cart.py\ntinyshop/receipts.py\ntests/test_pricing.py"
+}

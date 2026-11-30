@@ -1,0 +1,3 @@
+timestamp,repo,commit,task,condition,model,run,tests_passed,tests_total,input_tokens,output_tokens,files_opened_before_first_edit,hallucinated_refs,map_build_seconds,map_build_tokens,wall_seconds,dry_run
+2026-11-30T00:09:12Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,none,claude-fable-5-2,1,5,5,111484,964,4,0,0.0,0,14.8,false
+2026-11-30T00:10:53Z,tinyshop,290c19de239d83c41892e5edc65b15f6173f635b,bugfix-last-unit,full,claude-fable-5-2,1,5,5,184865,1662,7,0,0.152,5994,22.0,false
