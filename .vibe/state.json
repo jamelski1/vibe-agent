@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "78a86e51de024e14e9466504091e277816965590",
+ "head": "094541a813f2c63618594bb390e057c3d2165b1c",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -396,9 +396,15 @@
    "name": "eval.agents",
    "path": "eval/agents.py",
    "provenance": {
-    "commits": 3,
+    "commits": 4,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-30",
+      "hash": "094541a",
+      "what": "Kill the whole OpenCode process tree when a run times out",
+      "why": "`opencode` on the path is an npm shim that starts the real opencode.exe; on timeout subprocess.run killed only the shim, so the real process kept the pipes open and a timed-out run never returned. Found when a Gemini model answered 503 on every attempt and OpenCode retried past the limit. Runs now g"
+     },
      {
       "date": "2026-11-30",
       "hash": "3109470",
