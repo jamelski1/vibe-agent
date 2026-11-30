@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "2784ec2abb0a742f036bd87a2c688d476ea159f4",
+ "head": "31094700fd4b10d75a9a400f862f02ac378fa76c",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -387,9 +387,15 @@
    "name": "eval.agents",
    "path": "eval/agents.py",
    "provenance": {
-    "commits": 2,
+    "commits": 3,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-30",
+      "hash": "3109470",
+      "what": "Verify and record the openai tier, and its tinyshop smoke pair",
+      "why": "The openai tier is openai/gpt-5.4-mini-2026-03-17 through the opencode adapter: the current mini-tier chat model on the account, verified with the key already in the user environment by listing the account's models and one headless OpenCode run whose export names the same id. The adapter now reads a"
+     },
      {
       "date": "2026-11-29",
       "hash": "cf2d57b",
@@ -3871,9 +3877,15 @@
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
-    "commits": 7,
+    "commits": 8,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-30",
+      "hash": "3109470",
+      "what": "Verify and record the openai tier, and its tinyshop smoke pair",
+      "why": "The openai tier is openai/gpt-5.4-mini-2026-03-17 through the opencode adapter: the current mini-tier chat model on the account, verified with the key already in the user environment by listing the account's models and one headless OpenCode run whose export names the same id. The adapter now reads a"
+     },
      {
       "date": "2026-11-29",
       "hash": "2784ec2",
