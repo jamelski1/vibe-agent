@@ -134,6 +134,7 @@
       "code_tokens_django": 1410499,
       "code_tokens_tests": 3061258,
       "measured_on": "2026-11-29"
-    }
+    },
+    "skip_duplicate_scoring": true
   }
 }

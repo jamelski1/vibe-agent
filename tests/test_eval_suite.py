@@ -48,20 +48,48 @@ def test_django_tasks_are_well_formed():
     """The extreme tier's tasks, checked without Django: format, held-out files, and that the harness hooks they
     use exist. Their selfcheck needs the real clone and is run by hand (see REPOS.md)."""
     tasks = [run_eval.load_task("django", t) for t in run_eval.tasks_for("django")]
-    assert sorted(t["kind"] for t in tasks) == ["bugfix", "feature"]
+    assert sorted(t["kind"] for t in tasks) == ["bugfix", "bugfix", "feature"]
     for task in tasks:
         assert task["repo"] == "django" and task["subsystem"] and task["visible_tests"]
-        scoring = task["scoring"]
-        assert scoring["type"] == "django_tests" and scoring["label"] and scoring["dest"].startswith("tests/")
-        hidden = task["_dir"] / scoring["tests"]
-        assert hidden.parent.name == "hidden" and run_eval.count_tests(hidden) >= 3 and task["reference"]
+        assert task["scoring"]["type"] == "django_tests" and task["reference"]
+        entries = run_eval.django_test_entries(task)
+        for e in entries:
+            assert e["label"] and e["dest"].startswith("tests/") and e["file"].parent.name == "hidden"
+            assert run_eval.count_tests(e["file"]) >= 3
         if task["kind"] == "bugfix":
-            assert task["setup"]["patches"] and task["setup"]["remove"] == [scoring["dest"]]
-            assert hidden.name == Path(scoring["dest"]).name                   # Django's own module, held out
+            assert task["setup"]["patches"] and task["setup"]["remove"] == [e["dest"] for e in entries]
+            assert all(e["file"].name == Path(e["dest"]).name for e in entries)   # Django's own modules, held out
         else:
             assert "setup" not in task
+    chain = run_eval.load_task("django", "bugfix-truncatechars-chain")           # the two-subsystem task
+    assert len(run_eval.django_test_entries(chain)) == 2 and len({p["file"] for p in chain["setup"]["patches"]}) == 2
     subsystems = {t["subsystem"].split()[0] for t in tasks}
-    assert len(subsystems) == 2
+    assert len(subsystems) >= 2
+
+
+def test_stress_battery_tasks_are_well_formed():
+    """The stress battery on the synthetic repositories: every task states its design, the files it expects to
+    change, and has held-out tests; the cross-cutting task names every area; selfcheck is run by hand against
+    the generated repositories (it needs them in the cache)."""
+    expected = {"synth-medium": {"api-tariff-threading", "feature-roster-table", "bugfix-surcharge-floor"},
+                "synth-large": {"api-tariff-threading", "feature-roster-table", "bugfix-surcharge-floor",
+                                "feature-name-limit-everywhere"}}
+    for repo, ids in expected.items():
+        for task_id in ids:
+            task = run_eval.load_task(repo, task_id)
+            assert task["design"].startswith("stress battery") and task["files_expected"] and task["reference"]
+            hidden = task["_dir"] / task["scoring"]["tests"]
+            assert hidden.parent.name == "hidden" and run_eval.count_tests(hidden) >= 3
+            touched = {p["file"] for p in task["reference"]}
+            assert touched == set(task["files_expected"])
+            assert (task["kind"] == "bugfix") == bool((task.get("setup") or {}).get("patches"))
+    threading = run_eval.load_task("synth-large", "api-tariff-threading")
+    assert len(threading["files_expected"]) >= 4                                   # several modules must change
+    everywhere = run_eval.load_task("synth-large", "feature-name-limit-everywhere")
+    pins = json.loads((ROOT / "eval" / "synth.json").read_text(encoding="utf-8"))
+    areas = pins["sizes"]["large"]["areas"]
+    assert {f"harborline/{a}/service.py" for a in areas} <= set(everywhere["files_expected"])
+    assert run_eval.count_tests(everywhere["_dir"] / everywhere["scoring"]["tests"]) == len(areas) + 1
 
 
 def test_task_battery_is_complete_and_sound(source):
@@ -126,7 +154,8 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
             "timestamp", "repo", "commit", "task", "condition", "model", "run", "tests_passed", "tests_total",
             "input_tokens", "output_tokens", "files_opened_before_first_edit", "hallucinated_refs",
             "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run",
-            "visible_tests_passed", "visible_tests_total", "peak_context_tokens", "agent", "agent_version"]
+            "visible_tests_passed", "visible_tests_total", "peak_context_tokens", "agent", "agent_version",
+            "new_duplicate_groups"]
         written = list(reader)
     assert [(r["condition"], r["run"], r["dry_run"]) for r in written] == [("none", "1", "true"), ("full", "2", "true"), ("none", "1", "true")]
     first, second, question = written
@@ -140,6 +169,7 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
     assert first["peak_context_tokens"] == question["peak_context_tokens"] == ""  # no agent, no context
     assert (Path(rows[0]["_run_dir"]) / "visible_tests.txt").exists()
     assert first["agent"] == "claude-code" and first["agent_version"] == "" and first["model"] == ""  # dry: no model needed
+    assert first["new_duplicate_groups"] == "0" and question["new_duplicate_groups"] == ""   # scanned twice, nothing new
     for row in rows:
         detail = json.loads((Path(row["_run_dir"]) / "summary.json").read_text(encoding="utf-8"))
         assert detail["dry_run"] == "true" and (Path(row["_run_dir"]) / "hidden_tests.txt").exists()
@@ -163,10 +193,10 @@ def test_results_csv_migrates_from_the_older_header(tmp_path):
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f))
     # padding: empty for the metric columns, but an older row's agent is known to have been Claude Code
-    assert rows[0] == run_eval.COLUMNS and rows[1] == old_rows[0] + ["", "", "", "claude-code", ""]
+    assert rows[0] == run_eval.COLUMNS and rows[1] == old_rows[0] + ["", "", "", "claude-code", "", ""]
     run_eval.append_row(path, {**dict(zip(run_eval.COLUMNS, old_rows[0])), "run": "2",
                                "visible_tests_passed": 12, "visible_tests_total": 12, "peak_context_tokens": 54321,
-                               "agent": "claude-code", "agent_version": "2.1.332 (Claude Code)"})
+                               "agent": "claude-code", "agent_version": "2.1.332 (Claude Code)", "new_duplicate_groups": 0})
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     assert [r["run"] for r in rows] == ["1", "2"] and rows[1]["peak_context_tokens"] == "54321"
@@ -207,6 +237,26 @@ def test_heavy_repo_support(source, tmp_path):
     failed = "Ran 12 tests in 0.1s\n\nFAILED (failures=2, errors=1, skipped=1)\n"
     assert run_eval.parse_django_result(failed, 12) == (9, 12)
     assert run_eval.parse_django_result("ImportError: cannot import name 'x'", 12) == (0, 12)
+
+    # a task scored by two held-out Django modules lists them under scoring.tests; a single one keeps the old shape
+    two = run_eval.load_task("django", "bugfix-truncatechars-chain")
+    entries = run_eval.django_test_entries(two)
+    assert [e["label"] for e in entries] == ["utils_tests.test_text", "template_tests.filter_tests.test_truncatechars"]
+    assert all(e["file"].is_file() and e["dest"].startswith("tests/") for e in entries)
+    assert two["setup"]["remove"] == [e["dest"] for e in entries]
+    one = run_eval.load_task("django", "bugfix-filename-hyphens")
+    assert [e["label"] for e in run_eval.django_test_entries(one)] == ["utils_tests.test_text"]
+
+    # the duplicate-group scan: a function copied under a new name into another module is one new group
+    before = run_eval.duplicate_groups(dest)
+    body = ('def {name}(rows, width):\n    """Pad every cell of every row to `width` and join them with bars."""\n'
+            "    out = []\n    for row in rows:\n        cells = []\n        for cell in row:\n"
+            "            cells.append(str(cell).ljust(width))\n        out.append(' | '.join(cells))\n"
+            "    return '\\n'.join(out)\n")
+    (dest / "tinyshop" / "sheet_a.py").write_text(body.format(name="bars"), encoding="utf-8")
+    (dest / "tinyshop" / "sheet_b.py").write_text(body.format(name="pipes"), encoding="utf-8")
+    after = run_eval.duplicate_groups(dest)
+    assert after - before == {("tinyshop.sheet_a:bars", "tinyshop.sheet_b:pipes")}
 
 
 def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):

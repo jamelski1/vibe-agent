@@ -41,7 +41,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(EVAL))
 import agents  # noqa: E402
 import gen_synth  # noqa: E402
-from vibeagent import layer  # noqa: E402
+from vibeagent import functions, layer  # noqa: E402
 
 CONDITIONS = ("none", "map-only", "full")
 COLUMNS = ["timestamp", "repo", "commit", "task", "condition", "model", "run", "tests_passed", "tests_total",
@@ -50,7 +50,9 @@ COLUMNS = ["timestamp", "repo", "commit", "task", "condition", "model", "run", "
            # appended later; older rows carry empty values for them (see append_row)
            "visible_tests_passed", "visible_tests_total", "peak_context_tokens",
            # provenance: the agent harness and its version; `model` holds the exact model id
-           "agent", "agent_version"]
+           "agent", "agent_version",
+           # structural duplicate groups (vibe's detector) present after the run that were not present before it
+           "new_duplicate_groups"]
 # what an older row gets for a column that did not exist when it was written, where "" would be wrong
 COLUMN_DEFAULTS = {"agent": "claude-code"}      # every run before the column existed was a Claude Code run
 MAP_ONLY_POINTER = ("> **AI agents:** an architecture map of this repository is at `.vibe/MAP.md`. "
@@ -311,27 +313,48 @@ def parse_django_result(output: str, expected: int) -> tuple[int, int]:
     return max(total - bad, 0), total
 
 
-def run_django_tests(dest: Path, test_file: Path, scoring: dict, timeout: int = 1800) -> tuple[int, int, str]:
-    """Score with a Django test module held out of the sandbox: copy it in at `scoring['dest']` only now, run it
-    with Django's own `tests/runtests.py` on the agent's edited code, then take it out again."""
-    target = dest / scoring["dest"]
-    if target.exists():
-        raise EvalError(f"{scoring['dest']} is present in the sandbox; it should have been held out")
-    expected = count_tests(test_file)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(test_file, target)
+def django_test_entries(task: dict) -> list[dict]:
+    """The held-out Django modules a task is scored by: one, or a list under `scoring.tests`."""
+    scoring = task["scoring"]
+    entries = scoring["tests"] if isinstance(scoring["tests"], list) else [scoring]
+    return [{"file": task["_dir"] / e.get("file", e.get("tests")), "dest": e["dest"], "label": e["label"]} for e in entries]
+
+
+def run_django_tests(dest: Path, entries: list[dict], timeout: int = 1800) -> tuple[int, int, str]:
+    """Score with Django test modules held out of the sandbox: copy each in at its Django path only now, run its
+    label with Django's own `tests/runtests.py` on the agent's edited code, then take it out again. With more
+    than one module (a change spanning subsystems) the counts are summed."""
+    passed = total = 0
+    outputs = []
     env = {**os.environ, "PYTHONPATH": str(dest), "PYTHONDONTWRITEBYTECODE": "1"}
-    cmd = [sys.executable, "tests/runtests.py", scoring["label"], "--parallel=1", "--noinput"]
-    try:
-        p = subprocess.run(cmd, cwd=str(dest), env=env, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", timeout=timeout)
-        output = p.stdout + p.stderr
-    except subprocess.TimeoutExpired:
-        output = f"timed out after {timeout}s"
-    finally:
-        target.unlink(missing_ok=True)
-    passed, total = parse_django_result(output, expected)
-    return passed, total, output[-3000:]
+    for entry in entries:
+        target = dest / entry["dest"]
+        if target.exists():
+            raise EvalError(f"{entry['dest']} is present in the sandbox; it should have been held out")
+        expected = count_tests(entry["file"])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(entry["file"], target)
+        cmd = [sys.executable, "tests/runtests.py", entry["label"], "--parallel=1", "--noinput"]
+        try:
+            p = subprocess.run(cmd, cwd=str(dest), env=env, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=timeout)
+            output = p.stdout + p.stderr
+        except subprocess.TimeoutExpired:
+            output = f"timed out after {timeout}s"
+        finally:
+            target.unlink(missing_ok=True)
+        got, want = parse_django_result(output, expected)
+        passed, total = passed + got, total + want
+        outputs.append(f"### {entry['label']}\n{output[-1500:]}")
+    return passed, total, "\n".join(outputs)[-6000:]
+
+
+def duplicate_groups(dest: Path) -> set[tuple]:
+    """vibe's structural duplicate groups in the sandbox's code right now, as a set of hashable groups
+    (identical groups and similar pairs alike), computed from a fresh scan without writing any map file."""
+    modules, _ = layer._scan(dest, None)
+    dups = functions.duplicates(modules)
+    return {tuple(g) for g in dups["identical"]} | {tuple(p[:2]) for p in dups["similar"]}
 
 
 def visible_test_cmd(spec: dict, task: dict) -> list[str]:
@@ -363,10 +386,9 @@ def run_visible_tests(dest: Path, spec: dict, task: dict, timeout: int = 1800) -
 def score_tests(dest: Path, task: dict) -> tuple[int, int, str]:
     """Run a task's held-out tests against the sandbox, whichever kind they are."""
     scoring = task["scoring"]
-    test_file = task["_dir"] / scoring["tests"]
     if scoring["type"] == "django_tests":
-        return run_django_tests(dest, test_file, scoring)
-    return run_tests(dest, test_file)
+        return run_django_tests(dest, django_test_entries(task))
+    return run_tests(dest, task["_dir"] / scoring["tests"])
 
 
 def score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]:
@@ -532,6 +554,9 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
         parsed = {"answer": "", "input_tokens": "", "output_tokens": "", "model": model or "", "read_targets": [],
                   "files_opened_before_first_edit": "", "peak_context_tokens": ""}
         wall = 0.0
+        # duplicate groups before the agent touches anything, for code tasks on repositories small enough to scan twice
+        code_task = task["scoring"]["type"] in ("hidden_tests", "django_tests")
+        dups_before = duplicate_groups(dest) if code_task and not spec.get("skip_duplicate_scoring") else None
         if not dry:
             events, wall = agent.run(dest, task["prompt"], model, extra_tools=spec.get("agent_tools_extra", []))
             with open(run_dir / "transcript.jsonl", "w", encoding="utf-8") as f:
@@ -557,6 +582,11 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
             passed, total, missed = score_key_facts(parsed["answer"], scoring["facts"])
         refs = [] if dry else hallucinated_refs(dest, parsed["answer"], parsed["read_targets"],
                                                 (task.get("setup") or {}).get("remove", []))
+        new_dups: list = []
+        new_dup_count: int | str = ""
+        if dups_before is not None:
+            new_dups = sorted(duplicate_groups(dest) - dups_before)
+            new_dup_count = len(new_dups)
         _git(["add", "-A"], dest)
         (run_dir / "changes.diff").write_text(_git(["diff", "--cached", "--", ".", ":!.vibe"], dest), encoding="utf-8")
         row = {"timestamp": stamp, "repo": repo, "commit": commit, "task": task_id, "condition": condition,
@@ -569,9 +599,10 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
                "wall_seconds": wall, "dry_run": "true" if dry else "false",
                "agent": agent_name, "agent_version": agent_version,
                "visible_tests_passed": visible[0], "visible_tests_total": visible[1],
-               "peak_context_tokens": parsed["peak_context_tokens"] if not dry else ""}
+               "peak_context_tokens": parsed["peak_context_tokens"] if not dry else "",
+               "new_duplicate_groups": new_dup_count}
         detail = {**row, "kind": task["kind"], "missed_facts": missed, "hallucinated": refs,
-                  "model_requested": model, "tier": tier,
+                  "model_requested": model, "tier": tier, "new_duplicates": [list(g) for g in new_dups],
                   **{k: parsed.get(k) for k in ("files_opened", "files_edited", "tool_calls", "searches_before_first_edit",
                                          "permission_denials", "cost_usd", "turns", "finished", "answer")}}
         (run_dir / "summary.json").write_text(json.dumps(detail, indent=2), encoding="utf-8")
@@ -633,7 +664,8 @@ def selfcheck(repo: str, source_dir: str = "") -> list[str]:
             if score_key_facts("I do not know.", scoring["facts"])[0] == total:
                 problems.append(f"{task_id}: an empty answer scores full marks")
             continue
-        hidden = task["_dir"] / scoring["tests"]
+        hidden_files = ([e["file"] for e in django_test_entries(task)] if scoring["type"] == "django_tests"
+                        else [task["_dir"] / scoring["tests"]])
         dest, *_ = prepare_sandbox(repo, task, "none", source_dir)
         # the repository's own tests: the whole suite where that is feasible, otherwise the labels the task names
         visible_cmd = visible_test_cmd(spec, task)
@@ -656,7 +688,8 @@ def selfcheck(repo: str, source_dir: str = "") -> list[str]:
                 visible = subprocess.run(visible_cmd, cwd=str(dest), capture_output=True, text=True, env=env)
                 if visible.returncode != 0:
                     problems.append(f"{task_id}: reference solution breaks the repository's own tests")
-            if any(p.name.startswith("test_") and p.read_text(encoding="utf-8") == hidden.read_text(encoding="utf-8")
+            hidden_texts = {h.read_text(encoding="utf-8") for h in hidden_files}
+            if any(p.name.startswith("test_") and p.read_text(encoding="utf-8") in hidden_texts
                    for p in dest.rglob("test_*.py")):
                 problems.append(f"{task_id}: the held-out tests are present in the sandbox")
         finally:
