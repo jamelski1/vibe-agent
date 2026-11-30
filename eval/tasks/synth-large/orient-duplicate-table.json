@@ -1,0 +1,36 @@
+{
+  "id": "orient-duplicate-table",
+  "repo": "synth-large",
+  "kind": "orientation",
+  "prompt": "Do not change any files. The function `render_table` in `harborline/core/text.py` has an exact structural copy somewhere else in the package under a different name. Which function is the copy, and which file is it in? Answer in two lines: function name, file path.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "names _format_table",
+        "any_of": [
+          "\\b_format_table\\b"
+        ]
+      },
+      {
+        "name": "in harborline/anchorage/reports.py",
+        "any_of": [
+          "harborline[/\\\\]anchorage[/\\\\]reports\\.py"
+        ]
+      },
+      {
+        "name": "does not name harborline/berths/reports.py",
+        "must_not": [
+          "harborline[/\\\\]berths[/\\\\]reports\\.py"
+        ]
+      },
+      {
+        "name": "does not name harborline/buoys/reports.py",
+        "must_not": [
+          "harborline[/\\\\]buoys[/\\\\]reports\\.py"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "_format_table\nharborline/anchorage/reports.py"
+}

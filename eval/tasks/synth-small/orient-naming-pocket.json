@@ -1,0 +1,53 @@
+{
+  "id": "orient-naming-pocket",
+  "repo": "synth-small",
+  "kind": "orientation",
+  "prompt": "Do not change any files. The package is written in snake_case, but one area's subpackage does not follow that convention. Which subpackage is it (give its folder path), what convention does it use, and name one of its functions. Answer in three short lines.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "names harborline/crew",
+        "any_of": [
+          "harborline[/\\\\.]crew\\b"
+        ]
+      },
+      {
+        "name": "says camelCase",
+        "any_of": [
+          "camel\\s*-?\\s*case",
+          "\\bcamelCase\\b",
+          "\\bmixedCase\\b",
+          "lowerCamel"
+        ]
+      },
+      {
+        "name": "names one of its functions",
+        "any_of": [
+          "\\bmemberGrandTotal\\b",
+          "\\bmemberSummary\\b",
+          "\\bmemberTotalsByStatus\\b",
+          "\\brenderMemberSheet\\b",
+          "\\b_checkRange\\b",
+          "\\bmemberBaseCharge\\b",
+          "\\bmemberEligible\\b",
+          "\\bmemberHandlingFee\\b",
+          "\\bmemberSurcharge\\b",
+          "\\bmemberUnitRate\\b",
+          "\\bquoteMember\\b",
+          "\\b_setStatus\\b",
+          "\\bchargeFor\\b",
+          "\\bchargeForPeriod\\b",
+          "\\bdemoService\\b"
+        ]
+      },
+      {
+        "name": "does not blame anchorage",
+        "must_not": [
+          "harborline[/\\\\.]anchorage\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "harborline/crew\ncamelCase\nmemberGrandTotal"
+}

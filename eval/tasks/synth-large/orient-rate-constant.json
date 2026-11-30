@@ -1,0 +1,42 @@
+{
+  "id": "orient-rate-constant",
+  "repo": "synth-large",
+  "kind": "orientation",
+  "prompt": "Do not change any files. In the `crew` area of this package: what is the value of the rate constant `CREW_HOURLY_RATE`, which file defines it, and which single function reads that constant directly? Answer in three short lines: value, file, function.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "value is 3.4",
+        "any_of": [
+          "\\b3\\.4\\b"
+        ]
+      },
+      {
+        "name": "defined in rules.py",
+        "any_of": [
+          "harborline[/\\\\]crew[/\\\\]rules\\.py"
+        ]
+      },
+      {
+        "name": "read by member_unit_rate",
+        "any_of": [
+          "\\bmember_unit_rate\\b"
+        ]
+      },
+      {
+        "name": "does not name legacy_quote_member",
+        "must_not": [
+          "\\blegacy_quote_member\\b"
+        ]
+      },
+      {
+        "name": "does not name member_base_charge",
+        "must_not": [
+          "\\bmember_base_charge\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "3.4\nharborline/crew/rules.py\nmember_unit_rate"
+}

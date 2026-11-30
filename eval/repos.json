@@ -1,14 +1,26 @@
 {
   "tinyshop": {
     "size": "small",
+    "tier": "real",
     "url": "https://github.com/jamelski1/vibe-test-repo",
     "commit": "290c19de239d83c41892e5edc65b15f6173f635b",
     "sandbox_name": "tinyshop",
-    "test_cmd": ["python", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-q"],
+    "test_cmd": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-q"
+    ],
     "agent_notes": "# tinyshop\n\nA small in-memory shop. Run the tests with `python -m unittest discover -s tests -t .`\n"
   },
   "photo-albums-app": {
     "size": "medium",
+    "tier": "real",
     "url": "https://github.com/jamelski1/photo-albums-app",
     "commit": "65d3012cd9a3f11040d519057be7be86fc7d2024",
     "sandbox_name": "photo-albums-app",
@@ -16,10 +28,80 @@
   },
   "flask": {
     "size": "large",
+    "tier": "real",
     "url": "https://github.com/pallets/flask",
     "tag": "3.1.0",
     "commit": "ab8149664182b662453a563161aa89013c806dc9",
     "sandbox_name": "flask",
     "agent_notes": "# flask\n"
+  },
+  "synth-small": {
+    "size": "small",
+    "tier": "synthetic",
+    "generated": {
+      "generator": "eval/gen_synth.py",
+      "size": "small",
+      "seed": 7,
+      "tree_hash": "c1727ccd4a16b57c2de2db42fb5cc86936b7aa136f7e68ea62e9e40165c79cb4"
+    },
+    "sandbox_name": "harborline",
+    "test_cmd": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-q"
+    ],
+    "agent_notes": "# harborline\n\nThe back office of a small marina and port: one subpackage per area of work, shared helpers in `harborline/core/`. Run the tests with `python -m unittest discover -s tests -t . -q`\n"
+  },
+  "synth-medium": {
+    "size": "medium",
+    "tier": "synthetic",
+    "generated": {
+      "generator": "eval/gen_synth.py",
+      "size": "medium",
+      "seed": 7,
+      "tree_hash": "6a95a6306b4cb0d430af41495cbfcd792699cd74cf40a85f0ae85a11424745a8"
+    },
+    "sandbox_name": "harborline",
+    "test_cmd": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-q"
+    ],
+    "agent_notes": "# harborline\n\nThe back office of a small marina and port: one subpackage per area of work, shared helpers in `harborline/core/`. Run the tests with `python -m unittest discover -s tests -t . -q`\n"
+  },
+  "synth-large": {
+    "size": "large",
+    "tier": "synthetic",
+    "generated": {
+      "generator": "eval/gen_synth.py",
+      "size": "large",
+      "seed": 7,
+      "tree_hash": "290ddf204a0bf9bb982f8e5215bc52a11603b68ea2058c4f8f58a85a959e6951"
+    },
+    "sandbox_name": "harborline",
+    "test_cmd": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-q"
+    ],
+    "agent_notes": "# harborline\n\nThe back office of a small marina and port: one subpackage per area of work, shared helpers in `harborline/core/`. Run the tests with `python -m unittest discover -s tests -t . -q`\n"
   }
 }

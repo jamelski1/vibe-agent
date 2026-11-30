@@ -51,6 +51,7 @@ The `.vibe/` architecture map: build it, update it incrementally, check it again
 
 ## Tested by
 
+- `tests.test_synth_repo` — uses `build`
 - `tests.test_vibe_automation` — uses `build`, `check`
 - `tests.test_vibe_ci` — uses `build`, `check`
 - `tests.test_vibe_functions` — uses `POINTER`, `_sections`, `build`, `check`, `load_state`

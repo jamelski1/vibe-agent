@@ -40,6 +40,7 @@ Repo-wide function index and structural duplicate detection, from the same AST t
 
 ## Tested by
 
+- `tests.test_synth_repo`
 - `tests.test_vibe_functions` — uses `MIN_SIZE`, `NEAR`, `_sketch`, `collect`, `similarity`
 
 ## Change history

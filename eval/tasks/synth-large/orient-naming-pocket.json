@@ -1,0 +1,64 @@
+{
+  "id": "orient-naming-pocket",
+  "repo": "synth-large",
+  "kind": "orientation",
+  "prompt": "Do not change any files. The package is written in snake_case, but one area's subpackage does not follow that convention. Which subpackage is it (give its folder path), what convention does it use, and name one of its functions. Answer in three short lines.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "names harborline/provisioning",
+        "any_of": [
+          "harborline[/\\\\.]provisioning\\b"
+        ]
+      },
+      {
+        "name": "says camelCase",
+        "any_of": [
+          "camel\\s*-?\\s*case",
+          "\\bcamelCase\\b",
+          "\\bmixedCase\\b",
+          "lowerCamel"
+        ]
+      },
+      {
+        "name": "names one of its functions",
+        "any_of": [
+          "\\boverdueProvisionOrders\\b",
+          "\\bprovisionAlertLines\\b",
+          "\\bprovisionAttention\\b",
+          "\\bauditProvision\\b",
+          "\\bprovisionAuditReport\\b",
+          "\\bprovisionCsv\\b",
+          "\\bprovisionJson\\b",
+          "\\bprovisionRows\\b",
+          "\\bchangesFor\\b",
+          "\\blastChange\\b",
+          "\\bprovisionTransitions\\b",
+          "\\bprovisionGrandTotal\\b",
+          "\\bprovisionSummary\\b",
+          "\\bprovisionTotalsByStatus\\b",
+          "\\brenderProvisionSheet\\b",
+          "\\blegacyQuoteProvision\\b",
+          "\\bprovisionBaseCharge\\b",
+          "\\bprovisionEligible\\b",
+          "\\bprovisionHandlingFee\\b",
+          "\\bprovisionSurcharge\\b",
+          "\\bprovisionUnitRate\\b",
+          "\\bquoteProvision\\b",
+          "\\b_setStatus\\b",
+          "\\bchargeFor\\b",
+          "\\bchargeForPeriod\\b",
+          "\\bdemoService\\b"
+        ]
+      },
+      {
+        "name": "does not blame anchorage",
+        "must_not": [
+          "harborline[/\\\\.]anchorage\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "harborline/provisioning\ncamelCase\noverdueProvisionOrders"
+}

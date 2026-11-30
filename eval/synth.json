@@ -1,0 +1,109 @@
+{
+ "domain": "Harborline: the back office of a small marina and port (berths, moorings, vessels, crew, fuel, ...)",
+ "generator": "eval/gen_synth.py",
+ "package": "harborline",
+ "seed": 7,
+ "sizes": {
+  "large": {
+   "areas": [
+    "anchorage",
+    "crew",
+    "berths",
+    "cargo",
+    "insurance",
+    "towage",
+    "permits",
+    "buoys",
+    "vessels",
+    "tides",
+    "security",
+    "waste",
+    "moorings",
+    "fuel",
+    "charters",
+    "storage",
+    "dredging",
+    "provisioning",
+    "slipway",
+    "pilotage",
+    "lighting",
+    "inspections",
+    "maintenance",
+    "ledger"
+   ],
+   "counts": {
+    "call_edges": 1739,
+    "code_tokens": 87365,
+    "functions": 527,
+    "methods": 367,
+    "package_modules": 28,
+    "source_lines": 8208,
+    "source_modules": 200,
+    "test_functions": 963,
+    "test_modules": 31,
+    "test_tokens": 63994
+   },
+   "naming_pocket": "provisioning",
+   "params": {
+    "areas": 24,
+    "modules_per_area": 7
+   },
+   "tree_hash": "290ddf204a0bf9bb982f8e5215bc52a11603b68ea2058c4f8f58a85a959e6951"
+  },
+  "medium": {
+   "areas": [
+    "anchorage",
+    "crew",
+    "berths",
+    "cargo",
+    "insurance",
+    "towage",
+    "permits",
+    "buoys",
+    "vessels"
+   ],
+   "counts": {
+    "call_edges": 570,
+    "code_tokens": 26980,
+    "functions": 197,
+    "methods": 106,
+    "package_modules": 13,
+    "source_lines": 2722,
+    "source_modules": 62,
+    "test_functions": 333,
+    "test_modules": 16,
+    "test_tokens": 20039
+   },
+   "naming_pocket": "crew",
+   "params": {
+    "areas": 9,
+    "modules_per_area": 5
+   },
+   "tree_hash": "6a95a6306b4cb0d430af41495cbfcd792699cd74cf40a85f0ae85a11424745a8"
+  },
+  "small": {
+   "areas": [
+    "anchorage",
+    "crew"
+   ],
+   "counts": {
+    "call_edges": 120,
+    "code_tokens": 7174,
+    "functions": 63,
+    "methods": 29,
+    "package_modules": 6,
+    "source_lines": 762,
+    "source_modules": 16,
+    "test_functions": 77,
+    "test_modules": 9,
+    "test_tokens": 4725
+   },
+   "naming_pocket": "crew",
+   "params": {
+    "areas": 2,
+    "modules_per_area": 3
+   },
+   "tree_hash": "c1727ccd4a16b57c2de2db42fb5cc86936b7aa136f7e68ea62e9e40165c79cb4"
+  }
+ }
+}

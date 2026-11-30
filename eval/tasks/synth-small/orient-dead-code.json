@@ -1,0 +1,54 @@
+{
+  "id": "orient-dead-code",
+  "repo": "synth-small",
+  "kind": "orientation",
+  "prompt": "Do not change any files. Which functions in the `harborline` package are never called or referenced from anywhere in the repository, tests included? List their names, one per line (a bare function name is enough), and nothing else. Do not list test functions, `__init__` methods or `main`.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "lists _checksum_v1",
+        "any_of": [
+          "\\b_checksum_v1\\b"
+        ]
+      },
+      {
+        "name": "lists legacy_money_string",
+        "any_of": [
+          "\\blegacy_money_string\\b"
+        ]
+      },
+      {
+        "name": "lists old_id_format",
+        "any_of": [
+          "\\bold_id_format\\b"
+        ]
+      },
+      {
+        "name": "lists weeks_between",
+        "any_of": [
+          "\\bweeks_between\\b"
+        ]
+      },
+      {
+        "name": "lists wrap_legacy",
+        "any_of": [
+          "\\bwrap_legacy\\b"
+        ]
+      },
+      {
+        "name": "does not list quote_anchorage",
+        "must_not": [
+          "\\bquote_anchorage\\b"
+        ]
+      },
+      {
+        "name": "does not list render_table",
+        "must_not": [
+          "\\brender_table\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "_checksum_v1\nlegacy_money_string\nold_id_format\nweeks_between\nwrap_legacy"
+}

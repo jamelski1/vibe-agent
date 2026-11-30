@@ -23,8 +23,17 @@ def test_pinned_repos_are_recorded_consistently():
     repos = run_eval.load_repos()
     record = (ROOT / "eval" / "REPOS.md").read_text(encoding="utf-8")
     assert {r["size"] for r in repos.values()} == {"small", "medium", "large"}
+    pins = json.loads((ROOT / "eval" / "synth.json").read_text(encoding="utf-8"))
     for name, spec in repos.items():
-        assert len(spec["commit"]) == 40 and spec["commit"] in record and f"`{name}`" in record
+        assert f"`{name}`" in record
+        if spec.get("generated"):                                            # the synthetic tier is pinned by tree hash
+            gen = spec["generated"]
+            assert len(gen["tree_hash"]) == 64 and gen["tree_hash"] in record
+            assert gen["tree_hash"] == pins["sizes"][gen["size"]]["tree_hash"] and gen["seed"] == pins["seed"]
+            assert "commit" not in spec and "url" not in spec
+        else:                                                                # the real tier is pinned by commit
+            assert len(spec["commit"]) == 40 and spec["commit"] in record
+    assert {n for n, s in repos.items() if s.get("generated")} == {"synth-small", "synth-medium", "synth-large"}
     assert repos["tinyshop"]["commit"] == "290c19de239d83c41892e5edc65b15f6173f635b"
     assert repos["flask"]["tag"] == "3.1.0"
     ignored = (ROOT / "eval" / ".gitignore").read_text(encoding="utf-8")

@@ -1,0 +1,36 @@
+{
+  "id": "orient-quote-callers",
+  "repo": "synth-large",
+  "kind": "orientation",
+  "prompt": "Do not change any files. In this repository, which source files (not test files) contain a call to the function `quote_member`, not counting the file that defines it? Answer with the file paths, one per line, and nothing else.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "harborline/crew/service.py calls it",
+        "any_of": [
+          "harborline[/\\\\]crew[/\\\\]service\\.py"
+        ]
+      },
+      {
+        "name": "does not list harborline/crew/alerts.py",
+        "must_not": [
+          "harborline[/\\\\]crew[/\\\\]alerts\\.py"
+        ]
+      },
+      {
+        "name": "does not list harborline/crew/audit.py",
+        "must_not": [
+          "harborline[/\\\\]crew[/\\\\]audit\\.py"
+        ]
+      },
+      {
+        "name": "does not list cli.py",
+        "must_not": [
+          "harborline[/\\\\]cli\\.py"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "harborline/crew/service.py"
+}

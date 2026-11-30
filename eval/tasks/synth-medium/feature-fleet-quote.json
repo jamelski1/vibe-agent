@@ -1,0 +1,22 @@
+{
+  "id": "feature-fleet-quote",
+  "repo": "synth-medium",
+  "kind": "feature",
+  "prompt": "Add a fleet quote for berths. In the berths rules module add `fleet_quote_berths(berths, days)`: it takes a list of Berth records and a number of days and returns one total, as money rounded to cents. Each berth that can be charged (per the existing eligibility rule) contributes its normal quote for those days; berths that cannot be charged are skipped silently. When three or more berths contribute, the total gets a 5% fleet discount, held in a module constant BERTH_FLEET_DISCOUNT = 5.0 next to the other berth constants. An empty list, or one with no chargeable berth, gives 0.0. A non-positive number of days raises Invalid, like the other rules do. Use the existing money helpers rather than rounding by hand. Keep the existing tests passing.",
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_feature_fleet_quote.py"
+  },
+  "reference": [
+    {
+      "file": "harborline/berths/rules.py",
+      "old": "BERTH_HANDLING_SHARE = 0.08\n",
+      "new": "BERTH_HANDLING_SHARE = 0.08\nBERTH_FLEET_DISCOUNT = 5.0\nBERTH_FLEET_MIN_SIZE = 3\n"
+    },
+    {
+      "file": "harborline/berths/rules.py",
+      "old": "    return berth.status != STATUS_RETIRED and berth.length_m > 0\n",
+      "new": "    return berth.status != STATUS_RETIRED and berth.length_m > 0\n\n\ndef fleet_quote_berths(berths: list[Berth], days: int) -> float:\n    \"\"\"One total for several berths over `days` days; three or more chargeable berths earn the fleet discount.\"\"\"\n    require_positive(days, \"days\")\n    quotes = [quote_berth(berth, days) for berth in berths if berth_eligible(berth)]\n    total = money.add(*quotes)\n    if len(quotes) >= BERTH_FLEET_MIN_SIZE:\n        total = money.apply_percent(total, -BERTH_FLEET_DISCOUNT)\n    return total\n"
+    }
+  ]
+}

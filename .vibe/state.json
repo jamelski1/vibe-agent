@@ -3,8 +3,876 @@
   "identical": [],
   "similar": []
  },
- "head": "e9f0a26c74e6edbcf600ed48a8d3375b95c02711",
+ "head": "62049005aa80714c42ea67bc2b2da77da5f539d4",
  "modules": {
+  "eval.gen_synth": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "argparse",
+    "ast",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "random",
+    "re",
+    "shutil",
+    "string",
+    "sys",
+    "tempfile"
+   ],
+   "functions": [
+    {
+     "doc": "snake_case to camelCase, keeping a leading underscore: `_set_status` -> `_setStatus`.",
+     "line": 116,
+     "name": "camel",
+     "shape": "77a4a30db3ae4f5f",
+     "signature": "camel(name: str) -> str",
+     "size": 49,
+     "sketch": "06778d7b1822ad1618c7b3131c74a6b61d5212e9247cf65525a1d1e82fca553d367868804009e6ad41b4159242fe387946db7f5f4adb8cce4fceef6c55ac55c85647b78c5653b8d9591d1cbd61cbab2f6439a2986f98e0307a59fbab812b4d098330f33d882ec57695aa952e9f59e72ca0af7846a0bbc207a4b19a00a74cdd05"
+    },
+    {
+     "doc": "The generator's copy of core.money._quantise, so tests can carry exact expected values.",
+     "line": 123,
+     "name": "q",
+     "shape": "9d42a8432eb5d114",
+     "signature": "q(value: float) -> float",
+     "size": 49,
+     "sketch": "0434e00209c4d2b10e25fca712f36659158b9a251c576bb929baccba2a4c97162b7cea142f9afc6831f2d6e239cb4c563c12aa4c4d5fc0c4545837c655eac47a5fa8e118624190ac6bda8e866df861726ffed8f9767cc4ae772b204f80f13123815d4f6b85dbe9b78c8904379cee84a1a0c9f059a5e96183a9013c5aabf013d1"
+    },
+    {
+     "doc": "",
+     "line": 136,
+     "name": "Area.__init__",
+     "shape": "98aa0f469dd4a497",
+     "signature": "__init__(self, entry, index: int, seed: int, pocket: bool, prev: 'Area | None')",
+     "size": 319,
+     "sketch": "035a0d5e03a101f1043dff4504ccf07604fa5308057407a806bba2ce07381f9209e5c0680be62c110c4da3a70ce239e20d81db1b0ff7ce4213774a0a1579185116d349a91850f58318ca65681962c967198a23ae19c0d04c1bb25cdb1be269311bf56de11bfd3ffe1c0d1fe81c13ec3a1e23b6fc1e5658771edbd5641f554a10"
+    },
+    {
+     "doc": "",
+     "line": 169,
+     "name": "Area.n",
+     "shape": "a4bd287ae509a3fa",
+     "signature": "n(self, snake: str) -> str",
+     "size": 11,
+     "sketch": "04c56b9815a7a9921cd0a7e87fada8ad955883f59f3d61e9bd46efd1"
+    },
+    {
+     "doc": "",
+     "line": 172,
+     "name": "Area.fn",
+     "shape": "68cadcbea76e5762",
+     "signature": "fn(self) -> dict[str, str]",
+     "size": 158,
+     "sketch": "0bb40ec10d15fd3e194f21c81dd86b171ddde23a21e6714024d3ce6027f0e91b2e6f443c2fae213f30216dc5337546b53cbd2d013f8a00673fceda04424862d7466712b34780a80c55ebcd1f58125b0758980f21612c2a26729df5ca75663fe27a43047c827a280189faa03f8e18b7f88fddfb6b9807b5629bab04bb9dbece59"
+    },
+    {
+     "doc": "",
+     "line": 190,
+     "name": "Area.consts",
+     "shape": "faeebd9250055944",
+     "signature": "consts(self) -> dict[str, str]",
+     "size": 76,
+     "sketch": "0eb48bb10fd21ebf194f21c81cff0b4d24d3ce6027f0e91b30216dc537bc592a4c78c41858125b075b3dd3c0729df5ca7ecfcae2895d173989faa03f9379c2a79807b5629d7fda54b5ca15c7bdd21c48beeb604fcedbd0f6df0dc37de25558dfe6bab7cff1fb802dfd666a96"
+    },
+    {
+     "doc": "",
+     "line": 197,
+     "name": "Area.vars",
+     "shape": "6db754222f3c8576",
+     "signature": "vars(self) -> dict[str, str]",
+     "size": 232,
+     "sketch": "000d42e400364e77026cf2d8033216af033fae0e04f3ba1405a14f5906aaaa2f095cd9fa0be807660d19719d0e96756d0f77ae4f1457ed461589d63d181e2d0118a7f3b7190646d51a5697411a5ee6241b5cebaa1e0d3f4a1eebe6fe234476e123ae9d4926e361e32ae5042b2bc0fe102d47aeb22d9843e82fae213f30216dc5"
+    },
+    {
+     "doc": "",
+     "line": 219,
+     "name": "Area.base",
+     "shape": "7c5d86c764a60ef5",
+     "signature": "base(self, m: float, x: float) -> float",
+     "size": 42,
+     "sketch": "037d4a6f0594a9410e983c4316ba80ce1aaba2d12c519d9138413ec83bb30cd6459256d34aa38e134be2a13f4e9c141a57e7a8885a24330e6bdf15906e404e566e56c25b70c97f69746521957dc8e27982ffe8a28619d8df873220c78a4c343d937e26da93c989c4943fd38a944e39d6a8f48225c3e56cf6ced72142d5a56e52"
+    },
+    {
+     "doc": "",
+     "line": 225,
+     "name": "Area.surcharge",
+     "shape": "075f7fe24ff4bfeb",
+     "signature": "surcharge(self, m: float, x: float, busy: bool, days: int) -> float",
+     "size": 67,
+     "sketch": "019a474404eafba80a2bb73f0ba532010d81db1b10fa6e4f172b7b7e181173b5183497221870f3d221506bd92232a2bd22c055e622da63b82cd8e9342f1acd21310937423737d8b03df850304e9c141a51558c8a552481e75993d58464694c246582b425677c00ec698eecc77cc4f2ff7ff4c8fc82386e2b87a1a73c8ee0ebbd"
+    },
+    {
+     "doc": "",
+     "line": 235,
+     "name": "Area.handling",
+     "shape": "97c072f1b21a5006",
+     "signature": "handling(self, m: float) -> float",
+     "size": 20,
+     "sketch": "0ba532011e2fabc42575ffcf26c794be38927ef54e9c141a7be8f72582b78cec82ffe8a28d448eea8dc07829955883f59e8fdc3fa54d9f33ea29fbf3f1b6dde1"
+    },
+    {
+     "doc": "",
+     "line": 238,
+     "name": "Area.quote",
+     "shape": "7c8bc4d6f4ac9479",
+     "signature": "quote(self, m: float, x: float, busy: bool, days: int) -> float",
+     "size": 79,
+     "sketch": "01f79fb903c744740ba532010d81db1b0d963b860e502e730e983c430ff4b5b2161d8ff12224661722b5214922da63b823c501e623e63cb12710199b2b3ba42635caef5938413ec838df4afd4329b5a746b9c6a14e9c141a54cb4265584a767258a71b7358af79e159b513a95cf4da135dee01d663222717668d0dca6bc50460"
+    },
+    {
+     "doc": "",
+     "line": 253,
+     "name": "T",
+     "shape": "68313a0461b90d32",
+     "signature": "T(text: str, **vars) -> str",
+     "size": 14,
+     "sketch": "0597b61c16aba49e212c4ca051ca563e76cf31b0b7dc5c60c5c50d30ca071dbfdccdbae9f16e0739"
+    },
+    {
+     "doc": "",
+     "line": 257,
+     "name": "mid",
+     "shape": "0c617ebda09286f8",
+     "signature": "mid(module: str, qual: str) -> str",
+     "size": 13,
+     "sketch": "0b95a2ac3725a72e5d0b0e586bb4e4d571b83ef27b01e8b37ecfcae297cbd4fffd3efdea"
+    },
+    {
+     "doc": "",
+     "line": 1609,
+     "name": "Repo.__init__",
+     "shape": "3a19e075a9df7fa0",
+     "signature": "__init__(self, seed: int, size: str)",
+     "size": 100,
+     "sketch": "006af1f2013ee86302d5536c02e11ca6034b3b2e03b790a203ee111e05bb6ca306fa5ee40aa00ec00fb8162e1a9db81a1c660a731fd09aa820c77ff4274a2dc227c0d4e0289dfef32fcead1637ecbbed393600933b0d68213b376c613e8a926f3e9008484662d08446e5d6534781d9cc49e947814e8cbc3b4faf470e57ea8868"
+    },
+    {
+     "doc": "",
+     "line": 1622,
+     "name": "Repo.add",
+     "shape": "4e74843c53a2406f",
+     "signature": "add(self, path: str, text: str, kind: str, module: str, refs: list[str]=(), classes: list[str]=()) -> None",
+     "size": 48,
+     "sketch": "01ef68700216888c0d81db1b0eb86cdb0f6396e31350bfcf161d17fc171b306e2224f61c24ef9eb32b33ce2a2e306ca437321110437c0f95438beae45e4c62d866d9e24a671513ab6760a6e068d60177732a045d83ea416d893c5c7b8e4974be99a3a7e89caf042ea7521924afb73ed9b5b5b100b7fd6c68c3443bedc577e576"
+    },
+    {
+     "doc": "",
+     "line": 1628,
+     "name": "Repo.fn",
+     "shape": "d2cc7a40eda54fa6",
+     "signature": "fn(self, module: str, qual: str, calls: list[str]) -> str",
+     "size": 45,
+     "sketch": "003d4d5a12b1d0bd17a279252affe7d85029b814507f65c552758fd25b8910cc5e3daa1f66d09fe7673060606bb4e4d5727a8c54731b0e6c7580dccb76fa7f0677a7729077ea1e7a7cca31f38889ef368ef9f505937e26da97cbd4ff9b4a513b9c4f69f2a0a9f332a0b9f32faa8ba6c4b539a385b699386ab900f01ab965a686"
+    },
+    {
+     "doc": "`money:multiply` -> `harborline.core.money:multiply`; bare names resolve inside the given module.",
+     "line": 1635,
+     "name": "_core_ids",
+     "shape": "0caad9204a6314f0",
+     "signature": "_core_ids(short: list[str]) -> list[str]",
+     "size": 13,
+     "sketch": "0bce48b0269cd51c35f529796bb4e4d58c62a06d94ae0ccf97cbd4ffb98ae79ebf09d2fd"
+    },
+    {
+     "doc": "",
+     "line": 1640,
+     "name": "build",
+     "shape": "b1c8879f42f98c43",
+     "signature": "build(seed: int, size: str) -> Repo",
+     "size": 486,
+     "sketch": "0092b21b00f97223010328cb015a0d7101da667104fa530805d0ab0f0611c60307f1e9a8085c1067087a0f9408839849096ffff009bc08870a65846d0acf1a040ae7eb2c0b95a2ac0bce48b00c3dd3930dc26f4a0f249e65104498c6110d16ff1176663d1198ad8b11ee801312f32f43134a4cc713f107801457ed46166eb2dc"
+    },
+    {
+     "doc": "",
+     "line": 1705,
+     "name": "_camel_part",
+     "shape": "e053d0e5a60da24e",
+     "signature": "_camel_part(qual: str) -> bool",
+     "size": 22,
+     "sketch": "0bacc1df11d7fa00251cd55b4a364cf06b44e8566c2f2bd37a4283498192c3e283d3c02287ef375b9ac43a0aa187d1a1a28145adac01c179ade8e67bc7bbf776ea7b2e01ff11e042"
+    },
+    {
+     "doc": "",
+     "line": 1710,
+     "name": "_gen_area",
+     "shape": "0ecf83490605ca77",
+     "signature": "_gen_area(repo: Repo, area: Area, slots: tuple) -> None",
+     "size": 1731,
+     "sketch": "0038aa4200467d830049396500abf5ed00b0399f00b7d67800e7150c011a03b7017e2213020b37190308fe360339d01b033fae0e04056a49043c0831044df761045a977204dc44920569fe9406226311067c66c8075d3b3c07ab179f07f9deed0871fd0608792c520948b85f0991515109af159a0a0edc960a4066740a513cc8"
+    },
+    {
+     "doc": "",
+     "line": 1883,
+     "name": "_gen_cli",
+     "shape": "8319533666ef273b",
+     "signature": "_gen_cli(repo: Repo) -> None",
+     "size": 204,
+     "sketch": "00b7d6780611c6030b3ea1670ce169b60e0cd62910570c99149a1d061728fde11b24d9c31bdc87321ed21e1c21ca5d9f23122d582427be8124b1ed6b279c02552a5ec7ac2b7f3fc82ff3ac43301cd3df30216dc53233116b33e3286833f3472c34d8293f35eb98603739114f39b5ecfe39f9194e3a73b8493dadb0aa3e07e825"
+    },
+    {
+     "doc": "",
+     "line": 1920,
+     "name": "_gen_tests",
+     "shape": "b6a8e5126836b872",
+     "signature": "_gen_tests(repo: Repo, slots: tuple) -> None",
+     "size": 98,
+     "sketch": "050a41ce0611c6030a3e61f3134f992e1457ed46166df31f184b0cd01881ccf01921d79a1c2a636a1ee5cb361fe2d4932163d4b0216ab7b8264f3e422a1d21e62a5ec7ac2fbaa06e334dd96d3739114f37b51f8c424862d743371cd145ba142d47375f86499333a04b0494d64de89bb94ee5c0e84ef1144e50f2b5255169961a"
+    },
+    {
+     "doc": "",
+     "line": 1931,
+     "name": "_gen_area_test",
+     "shape": "4a1b5780a561483c",
+     "signature": "_gen_area_test(repo: Repo, area: Area, slots: tuple) -> None",
+     "size": 678,
+     "sketch": "0034c2e4007c15ca00b7d67800e13ccf019a4744022e7879033fae0e0374e07b04384875044df761069bbedc06dda3e507a4ba9008cae07409d324e20b647f640bb40ec10bbad8660ce169b60d1778bf0eb243520fb7a1861024f23210d7af0110fa6e4f10fc05d011b97bfd11f70f4712aafe291457ed4614b54363155fc5e9"
+    },
+    {
+     "doc": "",
+     "line": 1993,
+     "name": "write",
+     "shape": "da292b337c86a165",
+     "signature": "write(repo: Repo, out: Path) -> None",
+     "size": 60,
+     "sketch": "0092b21b024b47e6044b178a04e381b20ec0362a107336ab1e2237e822becf3528a6d9df295944372baed1092e3d092539f26b763cfe13db470df5dc4c9dfa8f4e6ed7a24f7222974faf3ddd551bcb115894cf7c5bd6626276a102497a2a740c7aa744ba85849e098a21dfd0942c764a95ae8f1e97d606a49d36e1b39d61d833"
+    },
+    {
+     "doc": "sha256 over sorted relative posix paths and file contents, skipping .git, caches and any map.",
+     "line": 2004,
+     "name": "tree_hash",
+     "shape": "eeb33b8963e8c1b0",
+     "signature": "tree_hash(root: Path) -> str",
+     "size": 89,
+     "sketch": "04508f3b0573b3fb06860e160cc9f7230e9ca78b0f2185cf0f230f1116a188d8183612a218f2972c1ab0fdb21bdc0aff1f4c1d152eeb62282f017bf131dfc87731fd366734959dd3350e24383c5082c13f9d446b3fc4d02045b4f79647dc9781486a10d34a388aed4af4a86b4f4706694f72229751bb5a6a612d2ecc621b0dec"
+    },
+    {
+     "doc": "The ground truth: modules, functions with line numbers and calls, references, the planted mess, counts.",
+     "line": 2016,
+     "name": "manifest_for",
+     "shape": "6788b605b43ddeae",
+     "signature": "manifest_for(repo: Repo, root: Path) -> dict",
+     "size": 546,
+     "sketch": "0092b21b00aa8cd601c38a4d01e2932101f94d70024b47e602f8efb104a0caeb04cdbe94051a478b06019e8706379c120717e805072ff4290738b36008a671dd09a439370a5d0ae40ad26e1b0ad7a9b80b69ef810b6b46090cb1f3710d81db1b0ecbbcd00f58d16a0fc48ffa102a690910d26a61117f471211c900781276476f"
+    },
+    {
+     "doc": "",
+     "line": 2078,
+     "name": "_Resolver.__init__",
+     "shape": "b11ff81adb951426",
+     "signature": "__init__(self, root: Path, package: str)",
+     "size": 387,
+     "sketch": "00ab87450188cf7401da6671024b47e602897106038ad64303a9ab0803b16db903b790a204b0b8a804cdbe9404d018bd05262f8d0535d5af0681850b0762c9050a1bb9010a73ecd10a8d1c640b6958cf0bb37bd30d34a3a50ef19f2b0ef7cee70fd34f37106581921091ece61170a7801252459113cd83591760ef7f1898d055"
+    },
+    {
+     "doc": "local name -> (\"module\", dotted) | (\"function\", id) | (\"class\", id)",
+     "line": 2120,
+     "name": "_Resolver._imports",
+     "shape": "ce265d85e51953be",
+     "signature": "_imports(self, module: str) -> dict[str, tuple[str, str]]",
+     "size": 217,
+     "sketch": "0092b21b01f94d700283cf3504a6fd420532d44805afc9a8095b033d0e94da08103489b2109ec61a1116ddfd11415083122eaaf3127a588112b993981442125014500ee1147865e717557cd21b777f711b7a86c21d28be821dfaac031ebf733e234edb0523bf62af23e909ef24355c3c253900b6268273e827e262da2838074c"
+    },
+    {
+     "doc": "(\"class\", id) for `Name`, (\"list\", id) for `list[Name]`, else None.",
+     "line": 2145,
+     "name": "_Resolver._class_of_annotation",
+     "shape": "aaf90f8bf58c9213",
+     "signature": "_class_of_annotation(self, ann, module: str) -> tuple[str, str | None] | None",
+     "size": 110,
+     "sketch": "000e6d2602c45c1a038ad64303b16db905b0127b09cf0d420d0575d20f73a36a1099274110ef8ee01116ddfd12dd5f3314500ee1154b71c915652b75157ff51c1f2fc8d720688dc9213824e8222d17df236c93b6290ecd6f2b20451732afd6b6379a95ff379e95cc3a3527143f91697144723c5b4912976c4a5a14b94a621c43"
+    },
+    {
+     "doc": "",
+     "line": 2161,
+     "name": "_Resolver._return_type",
+     "shape": "0d8bf3d750b2a5b9",
+     "signature": "_return_type(self, fid: str)",
+     "size": 32,
+     "sketch": "032f7aa810ef8ee01ecb121132d8040935c8f7bf3f9169714c78c41851c3b0385b9e937f5df9fef06d14eec770cc7a5a795902347af40c3a7ee4e6028fe198a5a0a76127af047b42b138dde1b3d9ec1ccac82989d4648406d675bea5e8b1be3aed7012ebf1d3648af80dad07ffe5f3c3"
+    },
+    {
+     "doc": "(resolved function id, unresolved attribute name) for one call.",
+     "line": 2166,
+     "name": "_Resolver._callee",
+     "shape": "55208ef5ed16e5c4",
+     "signature": "_callee(self, call: ast.Call, module: str, env: dict, cls: str | None) -> tuple[str | None, str | None]",
+     "size": 360,
+     "sketch": "02c45c1a02d236e803b16db9041672c2044c40a5061121f007cb77f20adafc710b2be0ff0d0575d20d3a122a0d81db1b100fe66f1099274110ce55e210ef8ee01116ddfd119f3a7a12dd5f331392914e14500ee11454ce4d151a6cee153ab14e15aa850d16f1358f18cfe5341c40b8c61c98ffe91d72bf151ddde23a1ec19deb"
+    },
+    {
+     "doc": "",
+     "line": 2205,
+     "name": "_Resolver._type_of",
+     "shape": "07c3a2e0fc68740d",
+     "signature": "_type_of(self, expr, module: str, env: dict, cls: str | None)",
+     "size": 275,
+     "sketch": "000e6d2603b16db90413662b041672c2064da4030735768609ec3bbd0b4061700c0c98720c1d44b60d2a72e60d67cda80d81db1b0e9500e40eb124880f4878ba1099274110ce55e210ef8ee01116ddfd12607371154b71c9160d76ed17f6308f17f9ccc11a520ac81c7431611c78d2cb1d4360791d99ff311fd1995120688dc9"
+    },
+    {
+     "doc": "(calls, references, suspects) inside one function or method.",
+     "line": 2231,
+     "name": "_Resolver.analyse_function",
+     "shape": "38b7e3ae2278e62e",
+     "signature": "analyse_function(self, module: str, qual: str) -> tuple[set[str], set[str], set[str]]",
+     "size": 71,
+     "sketch": "10ce55e212f32f4315652b75168b7f8c1b4c1b0d22c33dcf284a60342c41bddf2c7168fa2cefd82f2db13ba92e47a3d130ca73513313899133c299ba35ecf3f236f2f287399b53603b376c613f9169714136249042d7daf3436ba8bc452a3a6b45d32ae4517e352a5a24330e5fa8e1185ff8c2ed64489280650fa467656d0561"
+    },
+    {
+     "doc": "",
+     "line": 2242,
+     "name": "_Resolver._walk",
+     "shape": "2b800df00f620695",
+     "signature": "_walk(self, stmts, module: str, env: dict, cls: str | None) -> tuple[set[str], set[str], set[str]]",
+     "size": 429,
+     "sketch": "009c2e8800e7a1bf0139bfb302c45c1a03279c0103a9ab0803b16db90413662b041672c204b0b8a809cf0d4209ec3bbd0bb37bd30c2561940d0575d20d81db1b0f46ea3f100fe66f1099274110ce55e210ef8ee01116ddfd136cb99a1391333c143e723c14500ee1150d4321151a6cee15aa850d17a83b8d1808f70e18986cb7"
+    },
+    {
+     "doc": "(calls per function, every project function referenced by the module, suspects)",
+     "line": 2281,
+     "name": "_Resolver.analyse_module",
+     "shape": "0497c08e3b090b6e",
+     "signature": "analyse_module(self, module: str) -> tuple[dict[str, set[str]], set[str], set[str]]",
+     "size": 95,
+     "sketch": "0d43dc4e167e832d199dd2e619cc31731da156471e3a46121f5eddd124355c3c26383e6a26e29378284297412e8fc540301e4c7136f42c273a94f97d3ac42ac43f9169713fa69bb840528d61421bb09544f726eb45277168493c79364954eb524c78c4184f6bbf5e516be4c15ec0f2d060c5f46d632ad736663d92346d73c4ee"
+    },
+    {
+     "doc": "Every way the manifest could disagree with the code at `root`. Empty means it is accurate.",
+     "line": 2296,
+     "name": "verify_manifest",
+     "shape": "3e44bcb80dd82a7d",
+     "signature": "verify_manifest(root: Path, manifest: dict) -> list[str]",
+     "size": 1027,
+     "sketch": "002018f7003d4d5a008460d700b7d67800da8e02018e20d901c38a4d024b47e602db7b7e04d018bd04f08ed505b8eb440664efe606cba984072ff42907a2d606088ab99c08e17da908f1bad709b3d91b09eed1e20b6b46090ba806f40bacc1df0bed1d490ca0cb270d1ede3f0dd226ab0defa9b40df3b2480e072a7d0f910a5b"
+    },
+    {
+     "doc": "Write the repository to `out`, verify its manifest, write the manifest next to it. Returns the manifest.",
+     "line": 2403,
+     "name": "generate",
+     "shape": "b2af3cea95ee201d",
+     "signature": "generate(size: str, out: Path, seed: int=DEFAULT_SEED, manifest_path: Path | None=None) -> dict",
+     "size": 104,
+     "sketch": "00b6ce0d04d5359c0561d3f505c41ffe0dfbac3d0e1f0b161c76f82122143a3122becf35233d58732344e015254ac7da2767c5442aa975162e3d09252f4c28c432dd0485334cc3ee355ecee1359ea4e13776a59b383cc5c738cf0e893a3a335e3a3c44e23dc96690456e320147dc97814b169c5b4feffd375031d15652e74c36"
+    },
+    {
+     "doc": "",
+     "line": 2419,
+     "name": "load_pins",
+     "shape": "2f23828f60945c8c",
+     "signature": "load_pins() -> dict",
+     "size": 21,
+     "sketch": "0d984042140afa581890d2f62a06acfc2c215e8f311fc23c470110f975eaedd97660c64793599c369d97b880a9270482b5e88741c91c8b27dea76536ee748c12ff646fa4"
+    },
+    {
+     "doc": "Generate each size into a temporary folder and pin its hash and counts in synth.json and SYNTH.md.",
+     "line": 2424,
+     "name": "record",
+     "shape": "7c01b88d55945619",
+     "signature": "record(sizes=tuple(SIZES), seed: int=DEFAULT_SEED) -> dict",
+     "size": 129,
+     "sketch": "045ba60507e326110ce169b610ff5184112e580613bc2c641881ccf0197cc98b199c6df51a6966181b7885aa1c76f8211dbccd9f22143a31227eac0b233d58732344e01524d9750e259256af270c32f92767c544296688f92aa975162b91e8342e3d09252fae213f30216dc5343188ef38e38f3c3a3c44e23b60fc003c36979e"
+    },
+    {
+     "doc": "",
+     "line": 2440,
+     "name": "render_synth_md",
+     "shape": "3cc0bcd1a1c9021f",
+     "signature": "render_synth_md(pins: dict) -> str",
+     "size": 130,
+     "sketch": "00b7d67801f8d93e08c8235b0c735a400ef19f2b1311ad7a1457ed461a0365701a0e0c081bb208641dd86b171ed21e1c22e9e90730e5d49d314e234131f68dfd3233116b332163c839f9194e3f39043346f51eb0492fc48b4a66bcf94c45a67e4fde3abe5349c26b571f64f357b0dc5e57c396a35af38b5d600b1895612c2a26"
+    },
+    {
+     "doc": "Regenerate each pinned size and compare its tree hash with synth.json. Returns the mismatches.",
+     "line": 2486,
+     "name": "verify",
+     "shape": "7a19f6359ab90f9d",
+     "signature": "verify(sizes=None, seed: int | None=None) -> list[str]",
+     "size": 93,
+     "sketch": "035112fa045ba60504d018bd056ef76205a154fe09d9bc4d0baba3010cdcf24510ff5184112e5806114b28051457ed461743a7ec1881ccf0197cc98b1b7885aa1c76f8211dd86b17201ec18f227eac0b24df663624f23642254eca18270c32f9323ed3163370df2d3a4c75633e9f3cff3ee07eaf3f64062149eccd944ba7d378"
+    },
+    {
+     "doc": "The generated repository for an eval repos.json entry, at cache/<name>, regenerated whenever its tree hash does not match the pin. Raises if the fresh generation does not match either.",
+     "line": 2502,
+     "name": "ensure",
+     "shape": "f9b2e8f0a65b34b2",
+     "signature": "ensure(name: str, spec: dict, cache: Path) -> Path",
+     "size": 99,
+     "sketch": "00b7d6780220910504d018bd085a3b1e08bfe8d40aa2c19a0b1c501b0b88e6b90d3e7a3e123b80ab182e325d1d5de9551ed21e1c1f373da32129f86c222ba67f240c032c2737b9b628a9ebf2295944372fba8d6d39f9194e3b7abb043ee07eaf3fdd8a7b4624391546c2c522475082854c45a67e4fd9e2bc51d926d75350cf4c"
+    },
+    {
+     "doc": "",
+     "line": 2522,
+     "name": "_path_re",
+     "shape": "a08a00c078997320",
+     "signature": "_path_re(path: str) -> str",
+     "size": 38,
+     "sketch": "0617c39008e5f95315b7578b1dfa7cd02495fd142ba8a63935c8f7bf3957a60a4d5445f44db3f4dc501e5ce57a17113e847f269685c1928d92202b8392794d8693748a9a94b9141b984b48709b2d8e90a10d2512a28f1662a2f801b6a34d7f28a6e368a3abb960a1c798ed98ce389722cf97dc3dd1a15447e349b8c0f319efeb"
+    },
+    {
+     "doc": "Orientation tasks whose answers are exact facts of the manifest, in the tinyshop task format.",
+     "line": 2527,
+     "name": "derive_tasks",
+     "shape": "60dfc55a8249c282",
+     "signature": "derive_tasks(manifest: dict, repo_name: str) -> list[dict]",
+     "size": 1004,
+     "sketch": "001e54570092b21b00b7d678011672730117d753013c8a5e016d950f02d5536c0305ec520497fdd004d018bd0578ef7b05b8eb440617c390064409c0069198be08c8235b08f1bad70935e5ca093a3d9109a225e70a4e19220ae748c80b95a2ac0ce169b60d1793250d3cd3e60d84a73d0f58d16a108bc62d10b8da421202264d"
+    },
+    {
+     "doc": "",
+     "line": 2629,
+     "name": "write_tasks",
+     "shape": "e02358797073afb9",
+     "signature": "write_tasks(size: str, manifest: dict, tasks_dir: Path | None=None) -> list[Path]",
+     "size": 84,
+     "sketch": "00b7d678065a23f0092a77e50ae257680e59222c107336ab136896551457ed4618865d431a486f521aafd16122143a3122becf35233d58732344e015248f2334254ac7da2767c544299feea42aa975162bafca652c53a25e2e3d09253233116b32dd048538cf0e893a3c44e23bf995be445bafe946243915470df5dc4875ba38"
+    },
+    {
+     "doc": "",
+     "line": 2643,
+     "name": "main",
+     "shape": "85ea61b8258a0f7c",
+     "signature": "main(argv=None) -> int",
+     "size": 344,
+     "sketch": "00224b190076717d00b7d678015293fc0179734001da66710209b195023aea5b02d304a0038ad643043595f8045ba605046f76fb06138bfa06aeb91407658dc20853bc3c08c8235b09a35b3a0a1d300c0b0d62f90b7a8cfd0b88e6b90baba3010ef19f2b1042570110d465f110ff5184112e580611669b1f11ebbc531568edc7"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EVAL",
+     "signature": "EVAL"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PACKAGE",
+     "signature": "PACKAGE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "DOMAIN",
+     "signature": "DOMAIN"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "DEFAULT_SEED",
+     "signature": "DEFAULT_SEED"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SIZES",
+     "signature": "SIZES"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SLOTS",
+     "signature": "SLOTS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TEST_CMD",
+     "signature": "TEST_CMD"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "HASH_IGNORE",
+     "signature": "HASH_IGNORE"
+    },
+    {
+     "doc": "The generated repository and its manifest disagree, or a pin does not match.",
+     "kind": "class",
+     "methods": [],
+     "name": "SynthError",
+     "signature": "class SynthError(Exception)"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "POOL",
+     "signature": "POOL"
+    },
+    {
+     "doc": "snake_case to camelCase, keeping a leading underscore: `_set_status` -> `_setStatus`.",
+     "kind": "function",
+     "name": "camel",
+     "signature": "camel(name: str) -> str"
+    },
+    {
+     "doc": "The generator's copy of core.money._quantise, so tests can carry exact expected values.",
+     "kind": "function",
+     "name": "q",
+     "signature": "q(value: float) -> float"
+    },
+    {
+     "doc": "Everything the templates need to know about one area of work, drawn from the seed.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, entry, index: int, seed: int, pocket: bool, prev: 'Area | None')"
+      },
+      {
+       "doc": "",
+       "name": "n",
+       "signature": "n(self, snake: str) -> str"
+      },
+      {
+       "doc": "",
+       "name": "fn",
+       "signature": "fn(self) -> dict[str, str]"
+      },
+      {
+       "doc": "",
+       "name": "consts",
+       "signature": "consts(self) -> dict[str, str]"
+      },
+      {
+       "doc": "",
+       "name": "vars",
+       "signature": "vars(self) -> dict[str, str]"
+      },
+      {
+       "doc": "",
+       "name": "base",
+       "signature": "base(self, m: float, x: float) -> float"
+      },
+      {
+       "doc": "",
+       "name": "surcharge",
+       "signature": "surcharge(self, m: float, x: float, busy: bool, days: int) -> float"
+      },
+      {
+       "doc": "",
+       "name": "handling",
+       "signature": "handling(self, m: float) -> float"
+      },
+      {
+       "doc": "",
+       "name": "quote",
+       "signature": "quote(self, m: float, x: float, busy: bool, days: int) -> float"
+      }
+     ],
+     "name": "Area",
+     "signature": "class Area"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "T",
+     "signature": "T(text: str, **vars) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "mid",
+     "signature": "mid(module: str, qual: str) -> str"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CORE",
+     "signature": "CORE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CORE_DEAD",
+     "signature": "CORE_DEAD"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CORE_DEAD_MODULE",
+     "signature": "CORE_DEAD_MODULE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "MODELS",
+     "signature": "MODELS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RULES_HEAD",
+     "signature": "RULES_HEAD"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RULES_BODY",
+     "signature": "RULES_BODY"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SERVICE",
+     "signature": "SERVICE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ELAPSED",
+     "signature": "ELAPSED"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "REPORTS",
+     "signature": "REPORTS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RENDER",
+     "signature": "RENDER"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "FORMAT_TABLE",
+     "signature": "FORMAT_TABLE"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EXPORTS",
+     "signature": "EXPORTS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ALERTS",
+     "signature": "ALERTS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ALERT_LINES",
+     "signature": "ALERT_LINES"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "HISTORY",
+     "signature": "HISTORY"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "TRANSITIONS",
+     "signature": "TRANSITIONS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AUDIT",
+     "signature": "AUDIT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AREA_INIT",
+     "signature": "AREA_INIT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AREA_TESTS",
+     "signature": "AREA_TESTS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "HANDLING_TEST",
+     "signature": "HANDLING_TEST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "RANGE_TEST",
+     "signature": "RANGE_TEST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EXPORTS_TEST",
+     "signature": "EXPORTS_TEST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ALERTS_TEST",
+     "signature": "ALERTS_TEST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "HISTORY_TEST",
+     "signature": "HISTORY_TEST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AUDIT_TEST",
+     "signature": "AUDIT_TEST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CORE_TESTS",
+     "signature": "CORE_TESTS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "CLI_TEST",
+     "signature": "CLI_TEST"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "README",
+     "signature": "README"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SLOT_DESC",
+     "signature": "SLOT_DESC"
+    },
+    {
+     "doc": "The files of one generated repository and the manifest built alongside them.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, seed: int, size: str)"
+      },
+      {
+       "doc": "",
+       "name": "add",
+       "signature": "add(self, path: str, text: str, kind: str, module: str, refs: list[str]=(), classes: list[str]=()) -> None"
+      },
+      {
+       "doc": "",
+       "name": "fn",
+       "signature": "fn(self, module: str, qual: str, calls: list[str]) -> str"
+      }
+     ],
+     "name": "Repo",
+     "signature": "class Repo"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "build",
+     "signature": "build(seed: int, size: str) -> Repo"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "write",
+     "signature": "write(repo: Repo, out: Path) -> None"
+    },
+    {
+     "doc": "sha256 over sorted relative posix paths and file contents, skipping .git, caches and any map.",
+     "kind": "function",
+     "name": "tree_hash",
+     "signature": "tree_hash(root: Path) -> str"
+    },
+    {
+     "doc": "The ground truth: modules, functions with line numbers and calls, references, the planted mess, counts.",
+     "kind": "function",
+     "name": "manifest_for",
+     "signature": "manifest_for(repo: Repo, root: Path) -> dict"
+    },
+    {
+     "doc": "Every way the manifest could disagree with the code at `root`. Empty means it is accurate.",
+     "kind": "function",
+     "name": "verify_manifest",
+     "signature": "verify_manifest(root: Path, manifest: dict) -> list[str]"
+    },
+    {
+     "doc": "Write the repository to `out`, verify its manifest, write the manifest next to it. Returns the manifest.",
+     "kind": "function",
+     "name": "generate",
+     "signature": "generate(size: str, out: Path, seed: int=DEFAULT_SEED, manifest_path: Path | None=None) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_pins",
+     "signature": "load_pins() -> dict"
+    },
+    {
+     "doc": "Generate each size into a temporary folder and pin its hash and counts in synth.json and SYNTH.md.",
+     "kind": "function",
+     "name": "record",
+     "signature": "record(sizes=tuple(SIZES), seed: int=DEFAULT_SEED) -> dict"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "render_synth_md",
+     "signature": "render_synth_md(pins: dict) -> str"
+    },
+    {
+     "doc": "Regenerate each pinned size and compare its tree hash with synth.json. Returns the mismatches.",
+     "kind": "function",
+     "name": "verify",
+     "signature": "verify(sizes=None, seed: int | None=None) -> list[str]"
+    },
+    {
+     "doc": "The generated repository for an eval repos.json entry, at cache/<name>, regenerated whenever its tree hash does not match the pin. Raises if the fresh generation does not match either.",
+     "kind": "function",
+     "name": "ensure",
+     "signature": "ensure(name: str, spec: dict, cache: Path) -> Path"
+    },
+    {
+     "doc": "Orientation tasks whose answers are exact facts of the manifest, in the tinyshop task format.",
+     "kind": "function",
+     "name": "derive_tasks",
+     "signature": "derive_tasks(manifest: dict, repo_name: str) -> list[dict]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "write_tasks",
+     "signature": "write_tasks(size: str, manifest: dict, tasks_dir: Path | None=None) -> list[Path]"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(argv=None) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 2690,
+   "name": "eval.gen_synth",
+   "path": "eval/gen_synth.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Synthetic seed repositories for the evaluation suite. Standard library only.",
+   "responsibility_source": "docstring",
+   "sha": "007039d796b1f533",
+   "summary": "Synthetic seed repositories for the evaluation suite. Standard library only."
+  },
   "eval.run_eval": {
    "depends_on": {
     "vibeagent.layer": [
@@ -23,6 +891,7 @@
     "builtins",
     "csv",
     "datetime",
+    "gen_synth",
     "io",
     "json",
     "os",
@@ -39,7 +908,7 @@
    "functions": [
     {
      "doc": "",
-     "line": 65,
+     "line": 67,
      "name": "_git",
      "shape": "def62e2a223cba48",
      "signature": "_git(args: list[str], cwd: Path | None=None, binary: bool=False, timeout: int=600)",
@@ -48,7 +917,7 @@
     },
     {
      "doc": "",
-     "line": 74,
+     "line": 76,
      "name": "load_repos",
      "shape": "4525c25788980fbb",
      "signature": "load_repos() -> dict",
@@ -57,16 +926,16 @@
     },
     {
      "doc": "A local git checkout that contains the pinned commit, and that commit's id.",
-     "line": 78,
+     "line": 80,
      "name": "ensure_repo",
-     "shape": "8e03a179f4e6514d",
+     "shape": "6fe153befc7ecb20",
      "signature": "ensure_repo(name: str, source_dir: str='') -> tuple[Path, str]",
-     "size": 197,
-     "sketch": "00944b2000b7d67800bbe844025446ea0305ec5204903b6805d8d4ee06921f30092a77e50a4ea8060a5758ea0ae94cf20cb32d390ce169b60d53b8430ef6249d0f0c3c2f0fc9401413689655140a2c6a18e7581619965d651bebf38b1d2ed3d61dd86b171e2762a71ed21e1c21162af328a9ebf2296688f92b4acb072b7f3fc8"
+     "size": 324,
+     "sketch": "00944b2000b7d67800bbe844023822f2025446ea02b0c9ee0305ec5204903b6805d8d4ee06910bab06921f3006f536880755a4b108e6d09d092a77e50a4ea8060a5758ea0ae94cf20cb32d390ce169b60d53b8430d6843190da6b54b0e436d8d0ef6249d0f0c3c2f0fc9401411603c5011f32dc31368965513d6b44b140a2c6a"
     },
     {
      "doc": "Write the tree of `commit` into `dest`, with no .git folder and nothing uncommitted.",
-     "line": 110,
+     "line": 126,
      "name": "export",
      "shape": "f3706da8f77bd8af",
      "signature": "export(repo: Path, commit: str, dest: Path) -> None",
@@ -75,7 +944,7 @@
     },
     {
      "doc": "",
-     "line": 123,
+     "line": 139,
      "name": "_strip_pointer",
      "shape": "c2614380347732de",
      "signature": "_strip_pointer(path: Path, replacement: str='') -> None",
@@ -84,7 +953,7 @@
     },
     {
      "doc": "Remove every trace of the metadata layer, so all conditions start from the same plain repo.",
-     "line": 138,
+     "line": 154,
      "name": "strip_layer",
      "shape": "d79e9c79cfdbdb66",
      "signature": "strip_layer(dest: Path) -> None",
@@ -93,7 +962,7 @@
     },
     {
      "doc": "Apply exact-text replacements. A patch whose text is not found is an error, never a silent skip.",
-     "line": 147,
+     "line": 163,
      "name": "apply_patches",
      "shape": "ce165f2af7856242",
      "signature": "apply_patches(dest: Path, patches: list[dict]) -> None",
@@ -102,7 +971,7 @@
     },
     {
      "doc": "Size of the delivered metadata, at len(text) // 4: the .vibe Markdown files and README-AI.md.",
-     "line": 165,
+     "line": 181,
      "name": "layer_tokens",
      "shape": "b5d7ba3eda7c9d81",
      "signature": "layer_tokens(dest: Path) -> int",
@@ -111,7 +980,7 @@
     },
     {
      "doc": "Turn a plain sandbox into one condition. Returns (seconds to build the layer, its size in tokens).",
-     "line": 172,
+     "line": 188,
      "name": "build_condition",
      "shape": "1bfe7de3bd23c4b0",
      "signature": "build_condition(dest: Path, condition: str, agent_notes: str) -> tuple[float, int]",
@@ -120,7 +989,7 @@
     },
     {
      "doc": "",
-     "line": 207,
+     "line": 223,
      "name": "load_task",
      "shape": "ac0660c31c2521a6",
      "signature": "load_task(repo: str, task: str) -> dict",
@@ -129,7 +998,7 @@
     },
     {
      "doc": "",
-     "line": 216,
+     "line": 232,
      "name": "tasks_for",
      "shape": "db86ef198fb411c4",
      "signature": "tasks_for(repo: str) -> list[str]",
@@ -138,7 +1007,7 @@
     },
     {
      "doc": "",
-     "line": 236,
+     "line": 252,
      "name": "count_tests",
      "shape": "5e26592c1e4ce0ea",
      "signature": "count_tests(test_file: Path) -> int",
@@ -147,7 +1016,7 @@
     },
     {
      "doc": "Run a unittest file against the sandbox. Returns (passed, total, output). The file is read from where it lives, outside the sandbox, and never copied in.",
-     "line": 240,
+     "line": 256,
      "name": "run_tests",
      "shape": "845f356dd41559e3",
      "signature": "run_tests(dest: Path, test_file: Path, timeout: int=300) -> tuple[int, int, str]",
@@ -156,7 +1025,7 @@
     },
     {
      "doc": "How many recorded key facts the answer states. A fact is met when any of its `any_of` patterns matches (case-insensitive regular expressions); a `must_not` fact is met when none matches.",
-     "line": 257,
+     "line": 273,
      "name": "score_key_facts",
      "shape": "ebaa7108c2818171",
      "signature": "score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]",
@@ -165,7 +1034,7 @@
     },
     {
      "doc": "",
-     "line": 270,
+     "line": 286,
      "name": "find_agent",
      "shape": "831d8cd4cade9375",
      "signature": "find_agent() -> str | None",
@@ -174,7 +1043,7 @@
     },
     {
      "doc": "One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time.",
-     "line": 274,
+     "line": 290,
      "name": "run_agent",
      "shape": "a8c66c5121a2a0f5",
      "signature": "run_agent(dest: Path, prompt: str, model: str='', timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]",
@@ -183,7 +1052,7 @@
     },
     {
      "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
-     "line": 307,
+     "line": 323,
      "name": "shell_reads",
      "shape": "5e3206fe3287f165",
      "signature": "shell_reads(command: str, dest: Path) -> list[str]",
@@ -192,7 +1061,7 @@
     },
     {
      "doc": "Pull the measurements out of a stream-json transcript.",
-     "line": 324,
+     "line": 340,
      "name": "parse_transcript",
      "shape": "08f84365c9243f4b",
      "signature": "parse_transcript(events: list[dict], dest: Path) -> dict",
@@ -201,7 +1070,7 @@
     },
     {
      "doc": "Every function, method and class name defined in the sandbox, and the names of its modules.",
-     "line": 383,
+     "line": 399,
      "name": "_defined_names",
      "shape": "dd977ff510a1668d",
      "signature": "_defined_names(dest: Path) -> tuple[set[str], set[str]]",
@@ -210,7 +1079,7 @@
     },
     {
      "doc": "Files and functions the agent referred to that do not exist in the sandbox after the run.",
-     "line": 400,
+     "line": 416,
      "name": "hallucinated_refs",
      "shape": "641413c22bd757cd",
      "signature": "hallucinated_refs(dest: Path, answer: str, read_targets: list[str]) -> list[str]",
@@ -219,7 +1088,7 @@
     },
     {
      "doc": "",
-     "line": 437,
+     "line": 453,
      "name": "prepare_sandbox",
      "shape": "f20118eefcfd9a0f",
      "signature": "prepare_sandbox(repo: str, task: dict, condition: str, source_dir: str='') -> tuple[Path, str, float, int]",
@@ -228,7 +1097,7 @@
     },
     {
      "doc": "",
-     "line": 448,
+     "line": 464,
      "name": "_remove",
      "shape": "34a5167e73c525c9",
      "signature": "_remove(dest: Path) -> None",
@@ -237,7 +1106,7 @@
     },
     {
      "doc": "",
-     "line": 455,
+     "line": 471,
      "name": "run_once",
      "shape": "bc2e3240bb685175",
      "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False) -> dict",
@@ -246,7 +1115,7 @@
     },
     {
      "doc": "",
-     "line": 503,
+     "line": 519,
      "name": "append_row",
      "shape": "a648b3a3189d93e2",
      "signature": "append_row(path: Path, row: dict) -> None",
@@ -255,7 +1124,7 @@
     },
     {
      "doc": "Check the tasks, not an agent. For every code task: on the untouched sandbox the held-out tests must fail (the defect is live, or the feature is missing), and with the task's reference solution applied they must all pass and the repository's own tests must still pass. Returns the problems.",
-     "line": 515,
+     "line": 531,
      "name": "selfcheck",
      "shape": "6eb20c0640356a6f",
      "signature": "selfcheck(repo: str, source_dir: str='') -> list[str]",
@@ -264,12 +1133,12 @@
     },
     {
      "doc": "",
-     "line": 561,
+     "line": 577,
      "name": "main",
-     "shape": "7c71bcdc83e6d806",
+     "shape": "d64c3348804742d3",
      "signature": "main(argv=None) -> int",
-     "size": 397,
-     "sketch": "0076717d00b7d67801da66710209b195024b47e602d304a0038ad643043595f804903b680519fb5805904e6c05d8d4ee05f1ad670853bc3c08c8235b08d39f1c092a77e50985413309a35b3a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0efd213311ebbc5312450ee9150f49ab1528a0e1174a2ed517ddd96a18589ccb"
+     "size": 461,
+     "sketch": "0076717d00b7d67801da66710209b195024b47e602d304a0038ad643043595f804903b680519fb58058b3e0305904e6c05d8d4ee05f1ad670686f4840853bc3c08c8235b08d39f1c092a77e5094f6c6e0985413309a35b3a09f58e5a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0d3cd3e60efd213311ebbc5312450ee9"
     }
    ],
    "interface": [
@@ -474,7 +1343,7 @@
     }
    ],
    "kind": "source",
-   "lines": 610,
+   "lines": 633,
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
@@ -491,7 +1360,7 @@
    },
    "responsibility": "Vibe Agent evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
-   "sha": "e70226c56b7fa940",
+   "sha": "8a85f7f4b528e2ee",
    "summary": "Vibe Agent evaluation runner. Standard library only."
   },
   "evals.tinyshop.acceptance": {
@@ -2283,14 +3152,14 @@
      "doc": "",
      "line": 22,
      "name": "test_pinned_repos_are_recorded_consistently",
-     "shape": "24c5a3d983696301",
+     "shape": "118890eb3fc5cda2",
      "signature": "test_pinned_repos_are_recorded_consistently()",
-     "size": 109,
-     "sketch": "024b47e60337855a03823d91038ad64303c239b00634ecdb09b412540cb5b98e14dcde30183cd0191b92932b1c0527501dd86b1724bdfaff2cf10c9e2f1d12752f245d312f432c7e317602aa34c48ad836f76c2c3a8f5c09468fc48f49fda9664a1a796c5077040251678544537d710158e31cb65d27669564f251f36612d1bd"
+     "size": 209,
+     "sketch": "024b47e60337855a03823d91038ad64303c239b0046191b60634ecdb07d0d27309a6447009b412540a3bb8130cb5b98e0ce169b60e0f8e2c0ea007310fe6e05514c903f114dcde30174a2ed5183cd019194af63519d2adbd1a77f3a21b92932b1c0527501dd86b171e8cda5f228336a2236b61cd293180d12b5df79f2ba460a7"
     },
     {
      "doc": "",
-     "line": 34,
+     "line": 43,
      "name": "test_task_battery_is_complete_and_sound",
      "shape": "0e207d21cdd02c34",
      "signature": "test_task_battery_is_complete_and_sound(source)",
@@ -2299,7 +3168,7 @@
     },
     {
      "doc": "",
-     "line": 52,
+     "line": 61,
      "name": "test_conditions_differ_only_in_the_metadata",
      "shape": "63e4c77f7db0d69b",
      "signature": "test_conditions_differ_only_in_the_metadata(source)",
@@ -2308,7 +3177,7 @@
     },
     {
      "doc": "",
-     "line": 85,
+     "line": 94,
      "name": "test_dry_run_writes_one_marked_row_and_cleans_up",
      "shape": "d63ae2580c164e0b",
      "signature": "test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path)",
@@ -2317,7 +3186,7 @@
     },
     {
      "doc": "",
-     "line": 112,
+     "line": 121,
      "name": "test_transcript_measurements",
      "shape": "606b2ec8ab391287",
      "signature": "test_transcript_measurements(tmp_path)",
@@ -2326,7 +3195,7 @@
     },
     {
      "doc": "",
-     "line": 145,
+     "line": 154,
      "name": "test_hallucinated_references_and_key_facts",
      "shape": "79b79933c8d45f8b",
      "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
@@ -2385,7 +3254,7 @@
     }
    ],
    "kind": "test",
-   "lines": 163,
+   "lines": 172,
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
@@ -2402,8 +3271,189 @@
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",
-   "sha": "2b56c903a1786e31",
+   "sha": "e6a6ebb6adc34d39",
    "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
+  },
+  "tests.test_synth_repo": {
+   "depends_on": {
+    "vibeagent.functions": [],
+    "vibeagent.layer": [
+     "build"
+    ]
+   },
+   "external": [
+    "gen_synth",
+    "json",
+    "pathlib",
+    "pytest",
+    "run_eval",
+    "subprocess",
+    "sys"
+   ],
+   "functions": [
+    {
+     "doc": "Every size generated once, with its manifest.",
+     "line": 21,
+     "name": "generated",
+     "shape": "a27d1d90ea1921c6",
+     "signature": "generated(tmp_path_factory)",
+     "size": 40,
+     "sketch": "01f94d7004f82ff805afc9a81a50d5341afecb311d9e5c3b24dc5ad026d185f1283c401f4101022245187d6b46622a6a57f96eaa6104c56563e413e266693cae6b1d33ab6cb7d8337b2ab37e7c0f8e7a7d23f158801d089594fb8b1799a3a7e8a8dc6cd4b3a44354b835e3fdb8e3aa54c0a80000c3f05193cba37b01cdc17e7a"
+    },
+    {
+     "doc": "",
+     "line": 31,
+     "name": "test_generation_is_deterministic",
+     "shape": "3eb117d2c14984d5",
+     "signature": "test_generation_is_deterministic(tmp_path)",
+     "size": 149,
+     "sketch": "0066df650269dd2802d29bf704637a760574af4e05ccacc608acc0b909a136f510bb2b6e126e6cfe174a2ed518f2972c1938a4d01a9c92921b1815631bd417b51d55b4c01d9e5c3b1ecad75f1fc120d221729ee621d839ab253ea9a02a5006322cc4ea632e34963b2f656b0132c7a6d032d0910734a18bed3eee8b7741010222"
+    },
+    {
+     "doc": "",
+     "line": 43,
+     "name": "test_pinned_hashes_match_regeneration",
+     "shape": "7071ff51228718cc",
+     "signature": "test_pinned_hashes_match_regeneration(generated)",
+     "size": 99,
+     "sketch": "024b47e60337855a0620d433077c83f207d0d27308aade6508c8235b09b412540ef19f2b0fe6e05510ff085414dcde30159c89b7174a2ed51dd86b171e5de7b5236b61cd296ad7a62a300d0130ca73513327e63536f76c2c37ab5d92385619733c59f58b47688b0d49fda9664a3316f04ef1144e5787202b68044e566ab666d3"
+    },
+    {
+     "doc": "",
+     "line": 54,
+     "name": "test_sizes_scale_as_designed",
+     "shape": "2fd145919888cf3b",
+     "signature": "test_sizes_scale_as_designed(generated)",
+     "size": 136,
+     "sketch": "007df06101954a2e03c239b0046191b606e43e4c09eed1e20ad5d7680b204a0d0e70bdc7174a2ed51837d5f91a575dc31e0bea8d1f18802b1fff1538236b61cd24bdfaff264dd5ba277d983e28a497a63080210133ec6cab360f314037f3f15a38fc68833c59f58b4219f6cb42fbde724a3316f04ef1144e5077040255225a98"
+    },
+    {
+     "doc": "",
+     "line": 67,
+     "name": "test_generated_suites_pass_at_every_size",
+     "shape": "06c7987d045c3776",
+     "signature": "test_generated_suites_pass_at_every_size(generated)",
+     "size": 66,
+     "sketch": "023822f202a76f5103e12b5c04d018bd081fac3a13f107801dd86b171e5de7b51f73bfc3299c36822e2afd0237ab5d923a7f76283abab3bd4474b39f45531c3a4766ce0548e8cc1e4c45a67e4d466c204ef1144e569ae4cc5787202b59e546095b3b4a6e600419266eace04571b83ef2750dd4e182b2a26d82c8dc7f90759d0b"
+    },
+    {
+     "doc": "",
+     "line": 75,
+     "name": "test_manifest_matches_an_independent_ast_walk",
+     "shape": "8bd897607cc7b428",
+     "signature": "test_manifest_matches_an_independent_ast_walk(generated)",
+     "size": 192,
+     "sketch": "00af2b4d03c239b004262640046191b604d018bd04d895d308bc174909d9bc4d0e460c7c0ef19f2b0fe6e055108ed61e120e05c418370b3c1b0bb24d1b4e34021b6f8f0b1c7e273a1e5de7b51f18802b1f4cada91f72d505227eac0b23ff3396293180d12ba460a72ffb2bbb32c869b133e85fc834cd932b38fbe9fb3acd8cd5"
+    },
+    {
+     "doc": "",
+     "line": 97,
+     "name": "test_vibe_finds_exactly_the_planted_duplicates_and_maps_every_module",
+     "shape": "006ee1fcb59331a7",
+     "signature": "test_vibe_finds_exactly_the_planted_duplicates_and_maps_every_module(generated)",
+     "size": 174,
+     "sketch": "06f8077c0d3e331c0edc4c840ee0e4291038caf8132414c0174a2ed51a35427a1b052a871c10eda81cdc8a981e5de7b51e8cda5f20175c8321729ee621be7e1e221edb0722422b242313c6e4282d48e3293180d12a1747de2a5a318c2b5df79f2ba460a72d9259a82e5943bf2e801b8a2fb784e02ff43d643085f400369b17a7"
+    },
+    {
+     "doc": "",
+     "line": 113,
+     "name": "test_derived_tasks_are_committed_and_sound",
+     "shape": "078ffaf45938dc44",
+     "signature": "test_derived_tasks_are_committed_and_sound(generated)",
+     "size": 136,
+     "sketch": "0038104303fbf06b048cf1c8073371f80e50daf10ee0e42910c3ba5f1457ed46174a2ed51da156471ddde23a1e0bea8d1e5de7b5236b61cd2bb47df52c8b1bda2cc4ea632db4d0e32e13eac32f6c98c1349a7f68360f314037ab5d923c59f58b3c9c168c3e8e84df45bdf6b04633bb6449fda9664a3316f04b3cbbde4c78c418"
+    },
+    {
+     "doc": "",
+     "line": 127,
+     "name": "test_eval_harness_prepares_synthetic_repos",
+     "shape": "0921a5b2e5c65471",
+     "signature": "test_eval_harness_prepares_synthetic_repos(generated, tmp_path)",
+     "size": 320,
+     "sketch": "0092b21b00ae46ec04867fb404d018bd04f82ff806692a9806814ecd06e43e4c075a26c008dab0fd0ac7c6210d53b8430d74eb400ea3c9f50f13ff16101bdcfe103fc8c911d4fb91140a2c6a1457ed461596c805174a2ed518a7f3b718d2ac15196ecf371a3fc45e1a415c061bebf38b1beeea811c2855ba1d8033491da15647"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PINS",
+     "signature": "PINS"
+    },
+    {
+     "doc": "Every size generated once, with its manifest.",
+     "kind": "function",
+     "name": "generated",
+     "signature": "generated(tmp_path_factory)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_generation_is_deterministic",
+     "signature": "test_generation_is_deterministic(tmp_path)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_pinned_hashes_match_regeneration",
+     "signature": "test_pinned_hashes_match_regeneration(generated)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_sizes_scale_as_designed",
+     "signature": "test_sizes_scale_as_designed(generated)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_generated_suites_pass_at_every_size",
+     "signature": "test_generated_suites_pass_at_every_size(generated)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_manifest_matches_an_independent_ast_walk",
+     "signature": "test_manifest_matches_an_independent_ast_walk(generated)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_vibe_finds_exactly_the_planted_duplicates_and_maps_every_module",
+     "signature": "test_vibe_finds_exactly_the_planted_duplicates_and_maps_every_module(generated)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_derived_tasks_are_committed_and_sound",
+     "signature": "test_derived_tasks_are_committed_and_sound(generated)"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "test_eval_harness_prepares_synthetic_repos",
+     "signature": "test_eval_harness_prepares_synthetic_repos(generated, tmp_path)"
+    }
+   ],
+   "kind": "test",
+   "lines": 157,
+   "name": "tests.test_synth_repo",
+   "path": "tests/test_synth_repo.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Offline tests for the synthetic seed repositories in eval/gen_synth.py: determinism, the pinned hashes, the manifest against the code, the planted mess against vibe's own detector, and the derived tasks.",
+   "responsibility_source": "docstring",
+   "sha": "be25bd42a4947429",
+   "summary": "Offline tests for the synthetic seed repositories in eval/gen_synth.py: determinism, the pinned hashes, the manifest against the code, the planted mess against vibe's own detector, and the derived tasks."
   },
   "tests.test_vibe_api": {
    "depends_on": {

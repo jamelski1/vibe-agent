@@ -39,6 +39,8 @@ from pathlib import Path
 EVAL = Path(__file__).resolve().parent
 ROOT = EVAL.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(EVAL))
+import gen_synth  # noqa: E402
 from vibeagent import layer  # noqa: E402
 
 CONDITIONS = ("none", "map-only", "full")
@@ -88,6 +90,20 @@ def ensure_repo(name: str, source_dir: str = "") -> tuple[Path, str]:
     spec = repos[name]
     if spec.get("status") == "todo":
         raise EvalError(f"repo {name!r} is not pinned yet: {spec.get('note', '')}")
+    if spec.get("generated"):                               # a synthetic repository: generate, verify its hash, commit it
+        try:
+            path = gen_synth.ensure(name, spec, EVAL / "cache")
+        except gen_synth.SynthError as e:
+            raise EvalError(str(e)) from None
+        if not (path / ".git").exists():
+            _git(["init", "-q", "-b", "main"], path)
+            _git(["add", "-A"], path)
+            env = {**os.environ, "GIT_AUTHOR_DATE": "2026-01-01T00:00:00Z", "GIT_COMMITTER_DATE": "2026-01-01T00:00:00Z"}
+            p = subprocess.run(["git", *_GIT_ID, "commit", "-q", "-m", f"Generated {name} (seed {spec['generated']['seed']})"],
+                               cwd=str(path), capture_output=True, env=env)
+            if p.returncode != 0:
+                raise EvalError(f"{name}: could not commit the generated repository: {p.stderr.decode('utf-8', 'replace')[-300:]}")
+        return path, _git(["rev-parse", "HEAD"], path)
     if spec.get("path"):                                    # a repository already on this machine
         path = Path(spec["path"])
         if not (path / ".git").exists():
@@ -594,11 +610,18 @@ def main(argv=None) -> int:
             return 1 if problems else 0
         elif a.cmd == "prepare":
             path, commit = ensure_repo(a.repo, a.source_dir)
-            print(f"{a.repo}: {commit} is available at {path}")
+            spec = load_repos().get(a.repo, {})
+            if spec.get("generated"):
+                print(f"{a.repo}: generated and verified against tree hash {spec['generated']['tree_hash']}; "
+                      f"committed as {commit} at {path}")
+            else:
+                print(f"{a.repo}: {commit} is available at {path}")
         else:
             for name, spec in load_repos().items():
                 tasks = tasks_for(name) if (EVAL / "tasks" / name).is_dir() else []
-                print(f"{name} [{spec.get('size', '?')}] {spec.get('commit', 'not pinned')}: "
+                pin = spec.get("commit") or (f"tree {spec['generated']['tree_hash'][:12]}... (generated)"
+                                             if spec.get("generated") else "not pinned")
+                print(f"{name} [{spec.get('size', '?')}{', synthetic' if spec.get('generated') else ''}] {pin}: "
                       + (", ".join(tasks) if tasks else "no tasks yet"))
             print("agent: " + (find_agent() or "no `claude` command found; runs will be dry runs"))
     except EvalError as e:

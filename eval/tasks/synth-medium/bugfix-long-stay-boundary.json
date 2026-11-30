@@ -1,0 +1,36 @@
+{
+  "id": "bugfix-long-stay-boundary",
+  "repo": "synth-medium",
+  "kind": "bugfix",
+  "prompt": "Bug report from the harbour office: a berth that was occupied for exactly the long-stay threshold (BERTH_LONG_STAY_DAYS days) was quoted the full price with no long-stay discount, and the same berth did not appear on the overdue berths list that morning even though the threshold had been reached. Stays one day longer get the discount and the alert. A stay of exactly the threshold should count as a long stay everywhere the threshold is used in the berths area. Find the cause and fix it everywhere it occurs. Keep the existing tests passing.",
+  "setup": {
+    "patches": [
+      {
+        "file": "harborline/berths/rules.py",
+        "old": "    if days >= BERTH_LONG_STAY_DAYS:\n",
+        "new": "    if days > BERTH_LONG_STAY_DAYS:\n"
+      },
+      {
+        "file": "harborline/berths/alerts.py",
+        "old": "        if berth.status == STATUS_OCCUPIED and days >= rules.BERTH_LONG_STAY_DAYS:\n",
+        "new": "        if berth.status == STATUS_OCCUPIED and days > rules.BERTH_LONG_STAY_DAYS:\n"
+      }
+    ]
+  },
+  "scoring": {
+    "type": "hidden_tests",
+    "tests": "hidden/test_bugfix_long_stay_boundary.py"
+  },
+  "reference": [
+    {
+      "file": "harborline/berths/rules.py",
+      "old": "    if days > BERTH_LONG_STAY_DAYS:\n",
+      "new": "    if days >= BERTH_LONG_STAY_DAYS:\n"
+    },
+    {
+      "file": "harborline/berths/alerts.py",
+      "old": "        if berth.status == STATUS_OCCUPIED and days > rules.BERTH_LONG_STAY_DAYS:\n",
+      "new": "        if berth.status == STATUS_OCCUPIED and days >= rules.BERTH_LONG_STAY_DAYS:\n"
+    }
+  ]
+}

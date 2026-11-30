@@ -1,0 +1,42 @@
+{
+  "id": "orient-rate-constant",
+  "repo": "synth-small",
+  "kind": "orientation",
+  "prompt": "Do not change any files. In the `anchorage` area of this package: what is the value of the rate constant `ANCHORAGE_RATE_PER_DAY`, which file defines it, and which single function reads that constant directly? Answer in three short lines: value, file, function.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "value is 4.28",
+        "any_of": [
+          "\\b4\\.28\\b"
+        ]
+      },
+      {
+        "name": "defined in rules.py",
+        "any_of": [
+          "harborline[/\\\\]anchorage[/\\\\]rules\\.py"
+        ]
+      },
+      {
+        "name": "read by anchorage_unit_rate",
+        "any_of": [
+          "\\banchorage_unit_rate\\b"
+        ]
+      },
+      {
+        "name": "does not name anchorage_base_charge",
+        "must_not": [
+          "\\banchorage_base_charge\\b"
+        ]
+      },
+      {
+        "name": "does not name anchorage_eligible",
+        "must_not": [
+          "\\banchorage_eligible\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "4.28\nharborline/anchorage/rules.py\nanchorage_unit_rate"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "orient-quote-callers",
+  "repo": "synth-small",
+  "kind": "orientation",
+  "prompt": "Do not change any files. In this repository, which source files (not test files) contain a call to the function `quote_anchorage`, not counting the file that defines it? Answer with the file paths, one per line, and nothing else.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "harborline/anchorage/service.py calls it",
+        "any_of": [
+          "harborline[/\\\\]anchorage[/\\\\]service\\.py"
+        ]
+      },
+      {
+        "name": "does not list harborline/anchorage/reports.py",
+        "must_not": [
+          "harborline[/\\\\]anchorage[/\\\\]reports\\.py"
+        ]
+      },
+      {
+        "name": "does not list cli.py",
+        "must_not": [
+          "harborline[/\\\\]cli\\.py"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "harborline/anchorage/service.py"
+}

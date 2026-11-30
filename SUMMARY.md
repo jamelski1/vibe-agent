@@ -36,7 +36,7 @@ also registers the `vibeagent` package and pins pytest to `tests/`.
 `python -m pytest -q` runs 75 tests offline (2 of them skipped unless a test Postgres is supplied): the 2 existing
 Meta-Harness tests and 73 new ones
 (7 for the map, 6 for the function index, duplicates and demo repo, 4 for the web interface, 4 for
-automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 13 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 5 for the documentation, 6 for the evaluation suite's harness, 3 for the
+automatic maintenance, 6 for the commit hook, background watcher and settings, 4 for the GitHub workflow, 13 for the hosted site, 6 for its API and MCP endpoint, 9 for storage and restarts, 5 for the documentation, 6 for the evaluation suite's harness, 8 for the synthetic seed repositories, 3 for the
 evaluation scaffold). No API keys, no model calls, no new dependencies.
 
 ## Running the evaluation scaffold
@@ -255,9 +255,14 @@ The layout was checked in desktop screenshots in both themes and at one narrow w
 builds three conditions from one pinned commit (`none`, `map-only`, `full`), runs a real agent
 headlessly with a fresh context per run, scores code tasks with held-out tests and orientation
 questions against recorded facts, and appends one row per run to `eval/results/results.csv`.
-Three repositories are pinned (tinyshop, photo-albums-app, flask 3.1.0); only tinyshop has tasks,
-six of them. `python eval/run_eval.py selfcheck tinyshop` validates the tasks against reference
-solutions.
+Two tiers of repository. The real tier pins three public repositories by commit (tinyshop,
+photo-albums-app, flask 3.1.0); only tinyshop has tasks, six of them. The synthetic tier is
+Harborline, a fictional marina back office that `eval/gen_synth.py` generates deterministically from
+one seed at three sizes (16, 62 and 200 source modules), pinned by tree hash in `eval/SYNTH.md`, with
+planted duplicates, dead code and a camelCase pocket, and a manifest of every module, function and
+call edge that is verified against an AST walk of the output. Six orientation tasks per size are
+derived from that manifest, and synth-medium has a hand-written bug fix and feature task.
+`python eval/run_eval.py selfcheck <repo>` validates a battery against its reference solutions.
 
 A smoke run of one bug-fix task under `none` and `full` completed with a real agent. It is one
 run per condition and supports no conclusion. The experiment (5 or more runs per cell, across

@@ -1,0 +1,72 @@
+{
+  "id": "orient-dead-code",
+  "repo": "synth-medium",
+  "kind": "orientation",
+  "prompt": "Do not change any files. Which functions in the `harborline` package are never called or referenced from anywhere in the repository, tests included? List their names, one per line (a bare function name is enough), and nothing else. Do not list test functions, `__init__` methods or `main`.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "lists _checksum_v1",
+        "any_of": [
+          "\\b_checksum_v1\\b"
+        ]
+      },
+      {
+        "name": "lists legacy_money_string",
+        "any_of": [
+          "\\blegacy_money_string\\b"
+        ]
+      },
+      {
+        "name": "lists legacy_quote_anchorage",
+        "any_of": [
+          "\\blegacy_quote_anchorage\\b"
+        ]
+      },
+      {
+        "name": "lists legacy_quote_policy",
+        "any_of": [
+          "\\blegacy_quote_policy\\b"
+        ]
+      },
+      {
+        "name": "lists legacy_quote_vessel",
+        "any_of": [
+          "\\blegacy_quote_vessel\\b"
+        ]
+      },
+      {
+        "name": "lists old_id_format",
+        "any_of": [
+          "\\bold_id_format\\b"
+        ]
+      },
+      {
+        "name": "lists weeks_between",
+        "any_of": [
+          "\\bweeks_between\\b"
+        ]
+      },
+      {
+        "name": "lists wrap_legacy",
+        "any_of": [
+          "\\bwrap_legacy\\b"
+        ]
+      },
+      {
+        "name": "does not list quote_cargo",
+        "must_not": [
+          "\\bquote_cargo\\b"
+        ]
+      },
+      {
+        "name": "does not list render_table",
+        "must_not": [
+          "\\brender_table\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "_checksum_v1\nlegacy_money_string\nlegacy_quote_anchorage\nlegacy_quote_policy\nlegacy_quote_vessel\nold_id_format\nweeks_between\nwrap_legacy"
+}

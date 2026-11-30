@@ -1,0 +1,84 @@
+{
+  "id": "orient-service-interface",
+  "repo": "synth-medium",
+  "kind": "orientation",
+  "prompt": "Do not change any files. List the names of every function and method defined in `harborline/cargo/service.py` (include private ones and `__init__`, as bare names without the class). One name per line, nothing else.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "lists __init__",
+        "any_of": [
+          "\\b__init__\\b"
+        ]
+      },
+      {
+        "name": "lists _set_status",
+        "any_of": [
+          "\\b_set_status\\b"
+        ]
+      },
+      {
+        "name": "lists active",
+        "any_of": [
+          "\\bactive\\b"
+        ]
+      },
+      {
+        "name": "lists begin",
+        "any_of": [
+          "\\bbegin\\b"
+        ]
+      },
+      {
+        "name": "lists charge_for",
+        "any_of": [
+          "\\bcharge_for\\b"
+        ]
+      },
+      {
+        "name": "lists charge_for_period",
+        "any_of": [
+          "\\bcharge_for_period\\b"
+        ]
+      },
+      {
+        "name": "lists find",
+        "any_of": [
+          "\\bfind\\b"
+        ]
+      },
+      {
+        "name": "lists finish",
+        "any_of": [
+          "\\bfinish\\b"
+        ]
+      },
+      {
+        "name": "lists register",
+        "any_of": [
+          "\\bregister\\b"
+        ]
+      },
+      {
+        "name": "lists retire",
+        "any_of": [
+          "\\bretire\\b"
+        ]
+      },
+      {
+        "name": "lists demo_service",
+        "any_of": [
+          "\\bdemo_service\\b"
+        ]
+      },
+      {
+        "name": "does not list render_cargo_sheet",
+        "must_not": [
+          "\\brender_cargo_sheet\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "__init__\n_set_status\nactive\nbegin\ncharge_for\ncharge_for_period\nfind\nfinish\nregister\nretire\ndemo_service"
+}

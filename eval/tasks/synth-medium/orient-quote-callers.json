@@ -1,0 +1,36 @@
+{
+  "id": "orient-quote-callers",
+  "repo": "synth-medium",
+  "kind": "orientation",
+  "prompt": "Do not change any files. In this repository, which source files (not test files) contain a call to the function `quote_cargo`, not counting the file that defines it? Answer with the file paths, one per line, and nothing else.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "harborline/cargo/service.py calls it",
+        "any_of": [
+          "harborline[/\\\\]cargo[/\\\\]service\\.py"
+        ]
+      },
+      {
+        "name": "does not list harborline/cargo/alerts.py",
+        "must_not": [
+          "harborline[/\\\\]cargo[/\\\\]alerts\\.py"
+        ]
+      },
+      {
+        "name": "does not list harborline/cargo/exports.py",
+        "must_not": [
+          "harborline[/\\\\]cargo[/\\\\]exports\\.py"
+        ]
+      },
+      {
+        "name": "does not list cli.py",
+        "must_not": [
+          "harborline[/\\\\]cli\\.py"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "harborline/cargo/service.py"
+}

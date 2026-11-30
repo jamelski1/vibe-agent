@@ -1,0 +1,42 @@
+{
+  "id": "orient-rate-constant",
+  "repo": "synth-medium",
+  "kind": "orientation",
+  "prompt": "Do not change any files. In the `cargo` area of this package: what is the value of the rate constant `CARGO_RATE_PER_T`, which file defines it, and which single function reads that constant directly? Answer in three short lines: value, file, function.",
+  "scoring": {
+    "type": "key_facts",
+    "facts": [
+      {
+        "name": "value is 31.97",
+        "any_of": [
+          "\\b31\\.97\\b"
+        ]
+      },
+      {
+        "name": "defined in rules.py",
+        "any_of": [
+          "harborline[/\\\\]cargo[/\\\\]rules\\.py"
+        ]
+      },
+      {
+        "name": "read by cargo_unit_rate",
+        "any_of": [
+          "\\bcargo_unit_rate\\b"
+        ]
+      },
+      {
+        "name": "does not name cargo_base_charge",
+        "must_not": [
+          "\\bcargo_base_charge\\b"
+        ]
+      },
+      {
+        "name": "does not name cargo_eligible",
+        "must_not": [
+          "\\bcargo_eligible\\b"
+        ]
+      }
+    ]
+  },
+  "reference_answer": "31.97\nharborline/cargo/rules.py\ncargo_unit_rate"
+}

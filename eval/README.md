@@ -15,10 +15,16 @@ A factorial experiment. Each cell is run several times, because one agent run is
 | Factor | Levels |
 |---|---|
 | Condition | `none`, `map-only`, `full` |
-| Repository size | small (`tinyshop`), medium (`photo-albums-app`), large (`flask`) |
+| Repository size | small, medium, large, in two tiers: real (`tinyshop`, `photo-albums-app`, `flask`) and synthetic (`synth-small`, `synth-medium`, `synth-large`) |
 | Model tier | whatever tiers are being compared, passed with `--model` |
 | Task | the task battery for that repository |
 | Runs per cell | 5 or more for the real experiment |
+
+The synthetic tier exists so that the controlled claim about size can rest on repositories that
+differ *only* in size: the same invented package generated at three sizes with the same style, the
+same shared core and the same planted mess, each with a manifest that is exact ground truth. The real
+tier keeps the experiment honest about repositories nobody designed for it. See
+[Synthetic repositories](#synthetic-repositories) below and `SYNTH.md`.
 
 ### Conditions
 
@@ -113,6 +119,76 @@ at that rate. Larger repositories will cost more per run.
 | `bugfix-threshold` | Bug fix | Threshold reports drop orders exactly at the threshold; the defect is seeded in three copies of the same logic across two modules |
 | `feature-fixed-coupon` | Feature | A fixed-amount coupon code |
 | `feature-gift-wrap` | Feature | Optional gift wrap on checkout, shown on the receipt |
+
+## Synthetic repositories
+
+`gen_synth.py` generates **Harborline**, the back office of a fictional small marina and port, as a
+Python package with no dependencies: a shared core (money, ISO dates, record ids, validation, text
+tables, an in-memory registry), one frozen data class per area of work (berths, moorings, vessels,
+crew, fuel, tides, ...), and per area a rules module, a service class, reports and, at larger sizes,
+exports, alerts, history and an audit. Call chains run five or six modules deep
+(`cli.main` -> `render_<x>_sheet` -> `<x>_summary` -> `Service.charge_for` -> `quote_<x>` ->
+`<x>_base_charge` -> `money.multiply` -> `money.round_money` -> `money._quantise`), and every area
+after the first prices part of its charge from the area before it. Each repository ships with its own
+passing unittest suite.
+
+Everything comes from one seed and is byte-identical on regeneration, so the repositories are pinned
+by a hash of their tree rather than a commit. The three sizes share the same first areas: `synth-small`
+is the first two areas with three modules each, `synth-medium` nine areas with five, `synth-large`
+twenty-four with seven. Counts, hashes and the planted mess are recorded in `SYNTH.md` and
+`synth.json`.
+
+| | `synth-small` | `synth-medium` | `synth-large` |
+|---|---|---|---|
+| Source modules (excluding `__init__.py`) | 16 | 62 | 200 |
+| Functions + methods | 63 + 29 | 197 + 106 | 527 + 367 |
+| Call edges | 120 | 570 | 1,739 |
+| Code tokens (`len(text) // 4`, source only) | 7,174 | 26,980 | 87,365 |
+| Generated tests | 77 | 333 | 963 |
+
+**Planted mess**, recorded in each repository's manifest and checked against the code on every
+generation: three duplicated core helpers copied into other modules under new names (two exact,
+one lightly edited: exactly the three groups `vibe` reports, and no others, at every size), dead code
+that nothing calls or imports (three core functions, one whole core module, and a legacy quote in
+every fourth area), and one area whose functions and methods are camelCase in a snake_case package.
+
+**Ground truth.** The manifest (`eval/cache/synth-<size>.manifest.json`, next to the repository and
+never inside it) records every module, every function and method with its file, line and the project
+functions it calls, every reference, and the planted items. It is built from the generator's own
+specification and then verified against an independent static resolver that walks the generated
+AST: module and function sets, call sets per function, reference sets per module, that the dead
+code is unreferenced and everything else is referenced, that the copies really are copies, and that
+the naming pocket really is the only camelCase. A manifest that disagrees with the code is an error,
+so the orientation tasks derived from it and any hallucination scoring against it rest on facts.
+
+```bash
+python eval/gen_synth.py generate --size medium --out /tmp/synth-medium   # one repository and its manifest
+python eval/gen_synth.py verify                                            # regenerate every size; fail on a hash change
+python eval/gen_synth.py record                                            # re-pin after a deliberate generator change
+python eval/gen_synth.py tasks                                             # re-derive the orientation tasks
+python eval/run_eval.py prepare synth-medium                               # what a run does: generate, verify, commit
+```
+
+## Tasks for the synthetic repositories
+
+Six orientation tasks per size are derived from the manifest by `gen_synth.py tasks` (a test checks
+the committed files match a fresh derivation):
+
+| Task | What it asks |
+|---|---|
+| `orient-quote-callers` | Which source files call one area's `quote_<x>` function |
+| `orient-rate-constant` | The value of one area's rate constant, where it is defined, which function reads it |
+| `orient-service-interface` | Every function and method defined in one area's `service.py` |
+| `orient-duplicate-table` | Which function is the structural copy of `render_table`, and where |
+| `orient-dead-code` | Which functions nothing calls or references, tests included |
+| `orient-naming-pocket` | Which subpackage breaks the naming convention, and how |
+
+Two hand-written code tasks for `synth-medium`, with held-out tests in `tasks/synth-medium/hidden/`:
+
+| Task | Kind | What it asks |
+|---|---|---|
+| `bugfix-long-stay-boundary` | Bug fix | A stay of exactly the long-stay threshold gets no discount and no overdue alert; the defect is seeded in two modules of the berths area |
+| `feature-fleet-quote` | Feature | A fleet quote over several berths with a 5% discount from three chargeable berths |
 
 ### Adding a task
 
