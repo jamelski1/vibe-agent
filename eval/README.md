@@ -99,12 +99,82 @@ one is wanted. Re-verify when the CLI is upgraded: an alias can move, an exact i
 
 The runner does not call Claude directly. `agents.py` defines a small adapter interface and
 `agents.json` lists the adapters with their status; `run_eval.py run --agent <name>` picks one
-(default `claude-code`). An adapter provides `available()`, `version()`, `run(dest, prompt, model,
-extra_tools, timeout)` returning the raw transcript events and wall time, and `parse(events, dest)`
-returning the measurements the runner records. `claude-code` is the only implemented adapter; it is
-headless Claude Code with a stream-json transcript, no session persistence and no MCP servers. Asking
-for an adapter whose status is not `implemented` fails before anything is built, with a message
-naming it; nothing falls back to Claude.
+(default `claude-code`, or the agent a tier belongs to). An adapter provides `available()`,
+`version()`, `run(dest, prompt, model, extra_tools, timeout)` returning the raw transcript events and
+wall time, and `parse(events, dest)` returning the measurements the runner records. Two adapters are
+implemented: `claude-code` (headless Claude Code, stream-json transcript, no session persistence, no
+MCP servers) and `opencode` (below). Asking for an adapter whose status is not `implemented` fails
+before anything is built, with a message naming it; nothing falls back to another agent.
+
+#### The opencode adapter
+
+One harness for every non-Claude provider, so a comparison between a local model, OpenAI and Gemini
+is between models, not tools. It runs `opencode run --format json` in the sandbox with the model
+named as `provider/model` (for example `ollama/qwen3:14b`), and reads the JSON event stream.
+
+- **Isolation and fresh context.** OpenCode keeps its config in `$XDG_CONFIG_HOME/opencode/` and its
+  sessions in `$XDG_DATA_HOME/opencode/`. The adapter points both at a folder it creates next to the
+  sandbox, writes its own config there (one provider, the one pinned model, and the same tool rules
+  as the Claude adapter: read, edit, grep, glob and list allowed; shell limited to the test runner and
+  the vibe commands; subagents, web access and the rest denied), and strips provider API keys from
+  the environment. The user's own OpenCode config, plugins, MCP servers and sessions never take
+  part; every run starts with an empty session store; and no key the machine happens to hold can be
+  used by accident. The download cache (ripgrep for OpenCode's grep and glob, the public model
+  catalogue) is shared, because an empty one made OpenCode re-download ripgrep on every run, which
+  fails on this machine.
+- **Token accounting.** Every `step_finish` event carries `tokens` (`input`, `output`, `reasoning`,
+  `cache.read`, `cache.write`) and `cost`. The adapter records `input_tokens` as the sum over steps
+  of input plus cache reads plus cache writes, `output_tokens` as output plus reasoning, and
+  `peak_context_tokens` as the largest single step by the same sum: the same definitions as the
+  Claude adapter. For the local provider Ollama reports prompt and completion tokens through its
+  OpenAI-compatible endpoint, including cached prompt tokens, so these are real counts, not
+  estimates; cost is 0 for a local model. The exact model id is read back from the session export
+  (`opencode export`), which names the provider and model of every assistant message.
+- **Files and tools.** Tool events (`tool_use`) name the tool and its input, so files opened
+  (`read`, plus shell readers in `bash` commands), files edited (`write`, `edit`, `patch`),
+  searches, denied calls and read targets for the hallucination count are all derived the same way
+  as for Claude. No metric is left empty for opencode rows.
+- **Two quirks of this machine, both handled.** Headless runs that logged at `INFO` stalled before
+  creating their session, while runs with `--print-logs --log-level DEBUG` did not, so the adapter
+  always runs at DEBUG and keeps the log beside the run as provenance. OpenCode also took the shell's
+  inherited directory, not the sandbox, as its project until `--dir` and `PWD` were set explicitly.
+
+#### The local tier
+
+The local tier is `ollama/qwen3:14b` through the opencode adapter, served by the Ollama already
+installed on this machine (0.40.16; OpenCode 1.17.18 was installed too, so nothing new was installed
+for this). What was asked for, and what happened:
+
+| Model | Outcome |
+|---|---|
+| `qwen2.5-coder:32b` (about 19 GB) | Not attempted. The GPU is an NVIDIA GeForce RTX 5070 with 12 GB, with 16 GB of system RAM, not the 32 GB card assumed; a 19 GB model cannot be held on it |
+| `qwen2.5-coder:14b` (Q4_K_M, 8.99 GB) | Pulled and verified answering through Ollama's API and selectable from OpenCode as `ollama/qwen2.5-coder:14b`. But it cannot drive tools: Ollama returns its tool calls as plain text because the model omits the `<tool_call>` tags its template expects; a retemplated copy accepting bare JSON still failed under OpenCode's prompt because the model wraps the call in a ```` ```json ```` fence. Zero tools executed in every attempt |
+| `qwen3:14b` (Q4_K_M, 8.6 GB) | Already on the machine. Same size and speed as the 14b coder on this GPU (100% GPU at a 16k context, about 57 tokens/s generation, about 250 tokens/s prompt processing when warm), returns native tool calls directly and through OpenCode, and executed read and glob tools in a headless probe. **This is the local tier**, recorded in `models.json` with the deviation and the reason |
+
+Repairing Ollama was also needed: its model store is reached through a symlink (`~/.ollama` to
+`D:\AI\Ollama`) that the server could not read manifests through, so it listed no models at all. The
+app's model-location setting now names the real directory, and the user environment variable
+`OLLAMA_MODELS` was set to the same path. The server's context length is 16k (`OLLAMA_CONTEXT_LENGTH`),
+which bounds how much an agent can hold per step on this machine.
+
+#### Pending providers: OpenAI and Gemini
+
+`models.json` lists `openai` and `gemini` tiers with `status: needs_api_key` and no model id. No id is
+guessed and no key is asked for, accepted or stored by anything here; the adapter removes provider
+keys from OpenCode's environment, so even a key present on the machine is not used until a tier is
+completed on purpose. To complete one later:
+
+1. Create the key with the provider and make it available to the shell that runs the harness
+   (`OPENAI_API_KEY` or `GEMINI_API_KEY`), for that session only or in the user environment; it is
+   never written into this repository.
+2. Verify one exact model id with one call, as the Claude tiers were: a one-turn headless run such as
+   `opencode run --format json -m openai/<id> "Reply with exactly the word ok"` in a scratch folder,
+   with the adapter's isolation (`XDG_CONFIG_HOME` pointing at a config that names that provider and
+   model), accepted only when a `step_finish` arrives and `opencode export` reports the same id.
+3. Fill in `model` for the tier in `models.json`, remove `status`, and record the date, the OpenCode
+   version and how it was verified in `verified_with`; then `--tier openai` or `--tier gemini` runs
+   through the opencode adapter, which passes through only the key variable that provider needs
+   (`PROVIDER_KEYS` in `agents.py`) and still strips every other provider's key.
 
 #### Adding an agent adapter
 
@@ -403,6 +473,21 @@ same four files without the map and, with it, read `README-AI.md` and the invent
 before editing; it wrote two to three times as many output tokens, mostly a regression test it added
 to `tests/test_orders.py` in both runs, and read about a quarter more input in the `none` condition.
 One run each, no conclusion; the point is that the tier runs end to end and records its provenance.
+
+And once more with the `local` tier (`ollama/qwen3:14b` through the opencode adapter, on this
+machine's 12 GB GPU), to exercise the cross-provider harness:
+
+| Condition | Tests | Input tokens | Output tokens | Files opened before first edit | Visible suite | Peak context | Wall | Cost |
+|---|---|---|---|---|---|---|---|---|
+| `none` | 5 / 5 | 20,518 | 2,157 | 1 | 12 / 12 | 5,455 | 54.1 s | 0 (local) |
+| `full` | 5 / 5 | 26,314 | 2,037 | 1 | 12 / 12 | 5,808 | 55.8 s | 0 (local) |
+
+The local model fixed the bug under both conditions with the same four tool calls (two searches, one
+read of `tinyshop/inventory.py`, one edit) and did not read the map in the `full` condition at all,
+so the two rows differ mainly by the map's presence in the listing it searched. Its token counts are
+not comparable with the Claude rows: OpenCode's system prompt is a few thousand tokens where Claude
+Code's is tens of thousands, and the counts come from different tokenizers. Within the opencode rows
+they are comparable with each other, which is what the cross-provider design needs.
 
 Two earlier attempts are kept in `results/discarded/` because they exposed harness faults that
 would have biased the comparison, both now fixed:
