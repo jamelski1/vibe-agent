@@ -64,9 +64,70 @@ no saved session and no MCP servers. Nothing carries over between runs.
 | `visible_tests_passed`, `visible_tests_total` | The repository's own test suite, run in the sandbox after a code task: the whole suite where feasible, otherwise the labels the task names | Regression: did the change break what already worked. Empty for orientation tasks |
 | `peak_context_tokens` | The largest single turn in the transcript: fresh input plus cache reads plus cache writes for that turn | How much the model had to hold at once, which `input_tokens` (a sum over turns) hides |
 
-The last three columns were appended later. Rows recorded before then carry empty values for them
-(`python eval/run_eval.py migrate` rewrites an older file's header and pads its rows; it never
-changes existing values). Files under `results/discarded/` keep their original columns.
+| `agent`, `agent_version` | The agent harness that made the run and its own version string (`claude --version`) | Provenance: `model` alone does not say which harness drove it |
+
+Columns after `dry_run` were appended later. Rows recorded before a column existed carry empty values
+for it, except `agent`, which is `claude-code` for every older row because no other agent existed
+(`python eval/run_eval.py migrate` rewrites an older file's header and pads its rows this way; it never
+changes existing values). The first four rows, the tinyshop and Django smoke pairs, predate version
+capture: their `agent_version` is empty, and their `model` is the id the transcript reported, so it
+is exact. Files under `results/discarded/` keep their original columns.
+
+### Model provenance and tiers
+
+Every real run names its model exactly. `run_eval.py run` takes `--model <exact id>` or
+`--tier frontier|mid|small`, passes the id to the agent explicitly (the agent's own default is never
+used), and refuses to start without one; dry runs are exempt and marked as before. The `model`
+column records what the transcript reports having used, and a mismatch with the id asked for is
+printed as a warning and kept in the run's `summary.json` (`model_requested`, `tier`).
+
+`models.json` is the tier registry for the Claude adapter. Each tier names one exact id, verified on
+this machine with a one-turn headless call (`claude -p "Reply with exactly the word ok" --model <id>
+--output-format json --max-turns 1`), accepted only when the result is not an error and its
+`modelUsage` names the same id. Verified on 2026-11-30 with Claude Code 2.1.332:
+
+| Tier | Model id | Note |
+|---|---|---|
+| `frontier` | `claude-fable-5-2` | The model the first four rows recorded, so they belong to this tier exactly |
+| `mid` | `claude-sonnet-5-5` | The CLI alias `sonnet` resolves to this id here; runs pin the id, not the alias |
+| `small` | `claude-haiku-5-5` | The CLI alias `haiku` resolves to this id here |
+
+`claude-opus-5-5` was verified the same way and is listed under `also_verified` for a fourth tier if
+one is wanted. Re-verify when the CLI is upgraded: an alias can move, an exact id cannot.
+
+### Agent adapters
+
+The runner does not call Claude directly. `agents.py` defines a small adapter interface and
+`agents.json` lists the adapters with their status; `run_eval.py run --agent <name>` picks one
+(default `claude-code`). An adapter provides `available()`, `version()`, `run(dest, prompt, model,
+extra_tools, timeout)` returning the raw transcript events and wall time, and `parse(events, dest)`
+returning the measurements the runner records. `claude-code` is the only implemented adapter; it is
+headless Claude Code with a stream-json transcript, no session persistence and no MCP servers. Asking
+for an adapter whose status is not `implemented` fails before anything is built, with a message
+naming it; nothing falls back to Claude.
+
+#### Adding an agent adapter
+
+A new adapter is a class in `agents.py`, registered in `ADAPTERS`, with an entry in `agents.json`
+whose `status` becomes `implemented`. It must give the runner the same three things the measurements
+depend on:
+
+1. **A fresh context per run.** Each `run()` must start the agent with no memory of earlier runs (no
+   saved session, no shared scratch), in the sandbox directory, with the model named exactly and the
+   same tool permissions in every condition. Whatever the agent needs on its path (the `vibe`
+   launcher, the sandbox on `PYTHONPATH`) is set up the way `ClaudeCodeAgent.run` does.
+2. **Token accounting.** `parse()` must report `input_tokens` as everything the model read over the
+   run (fresh input plus cache reads plus cache writes, summed over turns), `output_tokens`,
+   `peak_context_tokens` as the largest single turn by the same sum, `cost_usd` when the agent reports
+   it, and `model` as the exact id the agent reports having used.
+3. **Transcript access.** `parse()` must see every tool call, so it can count files displayed before
+   the first edit (through the file tool *and* shell readers such as `cat`), the files edited, the
+   searches, the permission denials, and the paths the read tool was pointed at (for the hallucination
+   count). Write the raw transcript to the run folder so the measurements can be re-derived later.
+
+A model tier registry for the new agent goes in its own file or a second top-level key, with the
+same verification record as `models.json`. Until the adapter exists, runs asking for it fail by
+name, which is the intended behaviour.
 
 Per-run detail (transcript, the diff the agent made, held-out test output, files opened and edited,
 refused commands, cost in dollars) is written to `results/runs/`, which is not committed.

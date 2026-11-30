@@ -1,0 +1,20 @@
+{
+  "agent": "claude-code",
+  "verified_on": "2026-11-30",
+  "verified_with": "Claude Code 2.1.332; one-turn headless call per id (`claude -p \"Reply with exactly the word ok\" --model <id> --output-format json --max-turns 1`), accepted when the result is not an error and its modelUsage names the same id",
+  "tiers": {
+    "frontier": {
+      "model": "claude-fable-5-2",
+      "notes": "The model the first four rows of results.csv recorded (from the transcript's modelUsage), so the frontier tier matches them exactly."
+    },
+    "mid": {
+      "model": "claude-sonnet-5-5",
+      "notes": "The alias `sonnet` resolves to this id on this machine; the exact id is what runs are pinned to."
+    },
+    "small": {
+      "model": "claude-haiku-5-5",
+      "notes": "The alias `haiku` resolves to this id on this machine; the exact id is what runs are pinned to."
+    }
+  },
+  "also_verified": ["claude-opus-5-5"]
+}
