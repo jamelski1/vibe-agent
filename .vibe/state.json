@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "2a8f900c7fda8bdb810104ade24188222c03a337",
+ "head": "ec89bae9b18b9c569917cb9b18445f7f1ef7b005",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -372,9 +372,15 @@
    "name": "eval.agents",
    "path": "eval/agents.py",
    "provenance": {
-    "commits": 1,
+    "commits": 2,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "cf2d57b",
+      "what": "Add the opencode adapter and the local model tier",
+      "why": "OpenCodeAgent runs headless OpenCode (`opencode run --format json`) in the sandbox as the one harness for every non-Claude provider: an isolated XDG config, data and state home per run, a config of its own naming one provider and one model with the same tool rules as the Claude adapter, provider key"
+     },
      {
       "date": "2026-11-29",
       "hash": "5ab134e",
@@ -1833,9 +1839,15 @@
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
-    "commits": 5,
+    "commits": 6,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "cf2d57b",
+      "what": "Add the opencode adapter and the local model tier",
+      "why": "OpenCodeAgent runs headless OpenCode (`opencode run --format json`) in the sandbox as the one harness for every non-Claude provider: an isolated XDG config, data and state home per run, a config of its own naming one provider and one model with the same tool rules as the Claude adapter, provider key"
+     },
      {
       "date": "2026-11-29",
       "hash": "5ab134e",
@@ -3844,9 +3856,15 @@
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
-    "commits": 5,
+    "commits": 6,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "cf2d57b",
+      "what": "Add the opencode adapter and the local model tier",
+      "why": "OpenCodeAgent runs headless OpenCode (`opencode run --format json`) in the sandbox as the one harness for every non-Claude provider: an isolated XDG config, data and state home per run, a config of its own naming one provider and one model with the same tool rules as the Claude adapter, provider key"
+     },
      {
       "date": "2026-11-29",
       "hash": "5ab134e",

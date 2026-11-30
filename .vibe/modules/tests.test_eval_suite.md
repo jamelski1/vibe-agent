@@ -39,8 +39,9 @@ _No test module imports this module._
 
 ## Change history
 
-5 commit(s) since 2026-11-29. Most recent first:
+6 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `cf2d57b` Add the opencode adapter and the local model tier — OpenCodeAgent runs headless OpenCode (`opencode run --format json`) in the sandbox as the one harness for every non-Claude provider: an isolated XDG config, data and state home per run, a config of its own naming one provider and one model with the same tool rules as the Claude adapter, provider key
 - 2026-11-29 `5ab134e` Pin the model per run, record agent provenance, factor an agent adapter — Every real run now names its model exactly (--model <id> or --tier from models.json) and the id is passed to the agent explicitly; a run with no model is refused, dry runs excepted. Two provenance columns are appended to results.csv: agent (the harness) and agent_version (its own version string); mo
 - 2026-11-29 `862e3cb` Record visible-suite regression and peak context for every run — After a code task the runner now runs the repository's own test suite in the sandbox (its test_cmd, or for Django the labels the task names) and records how many pass, and it takes the largest single-turn context from the transcript (fresh input plus cache reads and writes for that turn). Three colu
 - 2026-11-29 `000c2c7` Add the extreme-scale tier: Django 5.2, two subsystem tasks, a smoke pair — Django is pinned as a full clone at tag 5.2 (2,818 Python files, about 4.5 million code tokens, 33,380 commits) to ask what happens past any context window, a different question from the controlled size effect; the README states the purpose and the training-data caveat. Sandboxes for heavy repositor

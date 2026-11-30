@@ -59,8 +59,9 @@ _No test module imports this module._
 
 ## Change history
 
-1 commit(s) since 2026-11-29. Most recent first:
+2 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-29 `cf2d57b` Add the opencode adapter and the local model tier — OpenCodeAgent runs headless OpenCode (`opencode run --format json`) in the sandbox as the one harness for every non-Claude provider: an isolated XDG config, data and state home per run, a config of its own naming one provider and one model with the same tool rules as the Claude adapter, provider key
 - 2026-11-29 `5ab134e` Pin the model per run, record agent provenance, factor an agent adapter — Every real run now names its model exactly (--model <id> or --tier from models.json) and the id is passed to the agent explicitly; a run with no model is refused, dry runs excepted. Two provenance columns are appended to results.csv: agent (the harness) and agent_version (its own version string); mo
 
 ## Notes
