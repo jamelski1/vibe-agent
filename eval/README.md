@@ -645,8 +645,10 @@ are kept rather than deleted.
   that still have no run, and writes three figures to `results/figures/` as PNG and PDF: `fig_time`
   (input tokens and wall time per run against repository size, per condition, with a fitted slope
   once a condition has runs on three repository sizes), `fig_space` (layer size against code size,
-  and peak context per run), and `fig_breakeven` (cumulative tokens over sessions with the map
-  charged once). Re-execute it with
+  and peak context per run), `fig_breakeven` (cumulative tokens over sessions with the map
+  charged once), and `fig_harness_overhead` (the tinyshop bug-fix task's input tokens under `none`
+  and `full` per harness and model pair, with the overhead of the map in percent above each pair).
+  Re-execute it with
   `python -m jupyter nbconvert --to notebook --execute --inplace eval/analysis.ipynb`; it needs
   `matplotlib`, `numpy` and Jupyter, which are analysis tools, not dependencies of this project.
 - **Local model tier.** A slot for a model running on the laptop when it arrives. `run_agent` in
