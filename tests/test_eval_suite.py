@@ -251,7 +251,8 @@ def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):
     # the frontier tier is the model the first rows recorded
     rows = list(csv.DictReader(open(ROOT / "eval" / "results" / "results.csv", encoding="utf-8", newline="")))
     assert {r["model"] for r in rows[:4]} == {models["tiers"]["frontier"]["model"]}
-    assert all(r["agent"] == "claude-code" for r in rows) and all(r["agent_version"] == "" for r in rows[:4])
+    assert {r["agent"] for r in rows} <= {"claude-code", "opencode"} and all(r["agent_version"] == "" for r in rows[:4])
+    assert all(r["agent_version"] for r in rows[4:])                              # every later row records its agent version
 
     # a real run with the agent present but no model stops before any sandbox is built
     monkeypatch.setattr(agents.ClaudeCodeAgent, "available", lambda self: True)

@@ -3738,14 +3738,14 @@
      "doc": "The adapter registry fails by name for anything not implemented, tiers resolve to exact ids, and a real run refuses to start without a model while a dry run does not need one.",
      "line": 212,
      "name": "test_agent_adapters_and_model_pinning",
-     "shape": "1a701069bab8c74f",
+     "shape": "525252b056bc1b50",
      "signature": "test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch)",
-     "size": 513,
+     "size": 526,
      "sketch": "001c11db01954a2e038ad6430485cc6804871f2d04a0caeb0634ecdb064ed10908acc0b908f03b030d663b840d84a73d0f65ca8e0fb406351181e3c112d8c4111315c5ba131afe1c13ae2c6814e9305615bab81e173678c2174a2ed517923fa517fa3a0a18370b3c183cd0191a15de4b1a3fc45e1a7968221ae95b911b3d880a"
     },
     {
      "doc": "The opencode adapter without OpenCode or a model: its per-run config carries one provider, one model and the same tool rules as the Claude adapter; its parser turns the JSON event stream into the runner's metrics.",
-     "line": 266,
+     "line": 267,
      "name": "test_opencode_adapter_config_and_parsing",
      "shape": "b78a769287b427c9",
      "signature": "test_opencode_adapter_config_and_parsing(tmp_path)",
@@ -3754,7 +3754,7 @@
     },
     {
      "doc": "",
-     "line": 315,
+     "line": 316,
      "name": "test_transcript_measurements",
      "shape": "04926d88460d5a29",
      "signature": "test_transcript_measurements(tmp_path)",
@@ -3763,7 +3763,7 @@
     },
     {
      "doc": "",
-     "line": 355,
+     "line": 356,
      "name": "test_hallucinated_references_and_key_facts",
      "shape": "79b79933c8d45f8b",
      "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
@@ -3852,7 +3852,7 @@
     }
    ],
    "kind": "test",
-   "lines": 373,
+   "lines": 374,
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
@@ -3899,7 +3899,7 @@
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",
-   "sha": "15d1e8654c56c91d",
+   "sha": "cab18109709bc9df",
    "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
   },
   "tests.test_synth_repo": {
