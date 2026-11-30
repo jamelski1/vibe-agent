@@ -5,6 +5,271 @@
  },
  "head": "2099797a9338f13d4d858e9df556853424e8a0c8",
  "modules": {
+  "eval.agents": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "shlex",
+    "shutil",
+    "subprocess",
+    "time"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 56,
+     "name": "Agent.available",
+     "shape": "13ab98a8e2ce70fb",
+     "signature": "available(self) -> bool",
+     "size": 4,
+     "sketch": "1e940dee"
+    },
+    {
+     "doc": "",
+     "line": 59,
+     "name": "Agent.version",
+     "shape": "13ab98a8e2ce70fb",
+     "signature": "version(self) -> str",
+     "size": 4,
+     "sketch": "1e940dee"
+    },
+    {
+     "doc": "",
+     "line": 62,
+     "name": "Agent.run",
+     "shape": "24e1d7ccf4cdf931",
+     "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]",
+     "size": 11,
+     "sketch": "0d81db1b240c1c815fcf94c370c2c6dbccb79509d7b95525"
+    },
+    {
+     "doc": "",
+     "line": 66,
+     "name": "Agent.parse",
+     "shape": "b6ddefe8b7d875cc",
+     "signature": "parse(self, events: list[dict], dest: Path) -> dict",
+     "size": 6,
+     "sketch": "3021db97bc44aaa1"
+    },
+    {
+     "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
+     "line": 83,
+     "name": "shell_reads",
+     "shape": "5e3206fe3287f165",
+     "signature": "shell_reads(command: str, dest: Path) -> list[str]",
+     "size": 98,
+     "sketch": "0092b21b024ed80a03b16db90db5fd7d130b562d132c39dc13d6b44b1948bd6028a6d9df2a3ef8ce2b6a9b832d39265c30bcb18a31068c4a323da1de35c1fa1d3adcf0f63b1aaede3dcf110a3f3070ed40436fb74173b58842a821a242ec6d7143f3065644444c104524aa1c4848195448da4fc94a3316f04ecd07c84fbe210b"
+    },
+    {
+     "doc": "",
+     "line": 106,
+     "name": "ClaudeCodeAgent.available",
+     "shape": "4110058bd9a7f089",
+     "signature": "available(self) -> bool",
+     "size": 11,
+     "sketch": "062be77d4f7032215ff199309a22f827b3b66b64bb6e03b3ea3dbf4b"
+    },
+    {
+     "doc": "",
+     "line": 109,
+     "name": "ClaudeCodeAgent.version",
+     "shape": "cce4bf549e2d4d88",
+     "signature": "version(self) -> str",
+     "size": 55,
+     "sketch": "0311ca820bc8c34b1f73bfc31fd22afe229dee3e268713ec26ef7f092fd91b0d38d6333d3a4599123a7f192c3f939c304053e6be45531c3a461111a6474993cb4777f6894e65df945111f43756205a21579dce8f57afe4dc606010d5610286616301eb5963f40ec76dc2609e6f05c53075d4e41f769f78267bfc6a538a91d939"
+    },
+    {
+     "doc": "One invocation in the sandbox with a fresh context. Returns its transcript events and wall time.",
+     "line": 116,
+     "name": "ClaudeCodeAgent.run",
+     "shape": "b5fd1d49ecaa7edf",
+     "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]",
+     "size": 222,
+     "sketch": "016f3a84023822f20397064e03e12b5c086793fd090f42e40d53b8430d81db1b1253899a139f772413cedfc7158f771e193d97211b1566f21b68e0d61c3a31cf1e45fa261f73bfc32046b6be20d7fb3121d70620227fac84228336a223c06fd7245ee819259256af25ca829f26e4a9a6284ddf8e2d5337032eb89b022fae213f"
+    },
+    {
+     "doc": "Pull the measurements out of a stream-json transcript.",
+     "line": 152,
+     "name": "ClaudeCodeAgent.parse",
+     "shape": "0502e03c07335e5d",
+     "signature": "parse(self, events: list[dict], dest: Path) -> dict",
+     "size": 480,
+     "sketch": "015d638e01e0220801e293210209587303c1bc7e0472637b04903b6805a154fe0632e0a406a3ffa80775b63a0848e71b0864a88a08e6d09d094f6c6e0badab7e0c31fc5e0c8705e80da021b20dbdbdb20e28ddd10ed85d361032251410b8da421299b01e14500ee11619414016cd15ae174a2ed51795c88c199dd2e61ac5f8c4"
+    },
+    {
+     "doc": "",
+     "line": 213,
+     "name": "load_registry",
+     "shape": "fc384211bb50f16d",
+     "signature": "load_registry(path: Path=REGISTRY) -> dict",
+     "size": 14,
+     "sketch": "48ef0da891c8e9da93599c3696a5f1d2ab01ed8baeade95db7be2efdc03958c1e8c842bfef12247f"
+    },
+    {
+     "doc": "The adapter for an agent listed in agents.json. Anything not implemented fails here, by name.",
+     "line": 217,
+     "name": "get_agent",
+     "shape": "e4b6fc6ed14ce125",
+     "signature": "get_agent(name: str, registry: dict | None=None) -> Agent",
+     "size": 108,
+     "sketch": "01ff8f920225959e02d1e4f104903b6805a154fe05d8d4ee069bbedc0a4ea8060c8240460f20debf0fb1a55c102f0fec19965d651aff38c71b431de71dd86b171ecb1211228336a228a9ebf22dde34152ebf848c30b74bba323ed3163a9c5b4d3fe0519141de56934233287d426c7492438d0f5b440e7b7d474993cb47c1dca6"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EVAL",
+     "signature": "EVAL"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ROOT",
+     "signature": "ROOT"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "REGISTRY",
+     "signature": "REGISTRY"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AGENT_TIMEOUT",
+     "signature": "AGENT_TIMEOUT"
+    },
+    {
+     "doc": "The agent cannot be used as asked; the message says why.",
+     "kind": "class",
+     "methods": [],
+     "name": "AgentError",
+     "signature": "class AgentError(Exception)"
+    },
+    {
+     "doc": "What every adapter provides. `parse` must return a dict with at least these keys:",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "available",
+       "signature": "available(self) -> bool"
+      },
+      {
+       "doc": "",
+       "name": "version",
+       "signature": "version(self) -> str"
+      },
+      {
+       "doc": "",
+       "name": "run",
+       "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]"
+      },
+      {
+       "doc": "",
+       "name": "parse",
+       "signature": "parse(self, events: list[dict], dest: Path) -> dict"
+      }
+     ],
+     "name": "Agent",
+     "signature": "class Agent"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AGENT_TOOLS",
+     "signature": "AGENT_TOOLS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "AGENT_BLOCKED",
+     "signature": "AGENT_BLOCKED"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EDIT_TOOLS",
+     "signature": "EDIT_TOOLS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "SHELL_READERS",
+     "signature": "SHELL_READERS"
+    },
+    {
+     "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
+     "kind": "function",
+     "name": "shell_reads",
+     "signature": "shell_reads(command: str, dest: Path) -> list[str]"
+    },
+    {
+     "doc": "Headless Claude Code: `claude -p` with a stream-json transcript, no session persistence, no MCP.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "available",
+       "signature": "available(self) -> bool"
+      },
+      {
+       "doc": "",
+       "name": "version",
+       "signature": "version(self) -> str"
+      },
+      {
+       "doc": "One invocation in the sandbox with a fresh context. Returns its transcript events and wall time.",
+       "name": "run",
+       "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]"
+      },
+      {
+       "doc": "Pull the measurements out of a stream-json transcript.",
+       "name": "parse",
+       "signature": "parse(self, events: list[dict], dest: Path) -> dict"
+      }
+     ],
+     "name": "ClaudeCodeAgent",
+     "signature": "class ClaudeCodeAgent(Agent)"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "ADAPTERS",
+     "signature": "ADAPTERS"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "load_registry",
+     "signature": "load_registry(path: Path=REGISTRY) -> dict"
+    },
+    {
+     "doc": "The adapter for an agent listed in agents.json. Anything not implemented fails here, by name.",
+     "kind": "function",
+     "name": "get_agent",
+     "signature": "get_agent(name: str, registry: dict | None=None) -> Agent"
+    }
+   ],
+   "kind": "source",
+   "lines": 232,
+   "name": "eval.agents",
+   "path": "eval/agents.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Agent adapters for the evaluation runner. Standard library only.",
+   "responsibility_source": "docstring",
+   "sha": "ee4192f65aa0b3c9",
+   "summary": "Agent adapters for the evaluation runner. Standard library only."
+  },
   "eval.gen_synth": {
    "depends_on": {},
    "external": [
@@ -893,6 +1158,7 @@
    },
    "external": [
     "__future__",
+    "agents",
     "argparse",
     "ast",
     "builtins",
@@ -904,7 +1170,6 @@
     "os",
     "pathlib",
     "re",
-    "shlex",
     "shutil",
     "subprocess",
     "sys",
@@ -915,7 +1180,7 @@
    "functions": [
     {
      "doc": "",
-     "line": 71,
+     "line": 65,
      "name": "_git",
      "shape": "def62e2a223cba48",
      "signature": "_git(args: list[str], cwd: Path | None=None, binary: bool=False, timeout: int=600)",
@@ -924,7 +1189,7 @@
     },
     {
      "doc": "",
-     "line": 80,
+     "line": 74,
      "name": "load_repos",
      "shape": "4525c25788980fbb",
      "signature": "load_repos() -> dict",
@@ -933,7 +1198,7 @@
     },
     {
      "doc": "A local git checkout that contains the pinned commit, and that commit's id.",
-     "line": 84,
+     "line": 78,
      "name": "ensure_repo",
      "shape": "98830eb2a13d009d",
      "signature": "ensure_repo(name: str, source_dir: str='') -> tuple[Path, str]",
@@ -942,7 +1207,7 @@
     },
     {
      "doc": "Write the tree of `commit` into `dest`, with no .git folder and nothing uncommitted.",
-     "line": 130,
+     "line": 124,
      "name": "export",
      "shape": "f3706da8f77bd8af",
      "signature": "export(repo: Path, commit: str, dest: Path) -> None",
@@ -951,7 +1216,7 @@
     },
     {
      "doc": "A sandbox for a heavy repository: a clone that borrows the cache's object store (`--shared`, no object copying) and checks out `commit` detached, so the map sees the real history. The cache is never written to: the sandbox has its own index, working tree and refs, and only reads objects from the cache.",
-     "line": 141,
+     "line": 135,
      "name": "clone_shared",
      "shape": "7f5b3666091bea26",
      "signature": "clone_shared(repo: Path, commit: str, dest: Path) -> None",
@@ -960,7 +1225,7 @@
     },
     {
      "doc": "Remove held-out files from the sandbox; a missing one is an error, never a silent skip.",
-     "line": 150,
+     "line": 144,
      "name": "remove_files",
      "shape": "26fb0bc98ae84f2f",
      "signature": "remove_files(dest: Path, paths: list[str]) -> None",
@@ -969,7 +1234,7 @@
     },
     {
      "doc": "",
-     "line": 161,
+     "line": 155,
      "name": "_strip_pointer",
      "shape": "c2614380347732de",
      "signature": "_strip_pointer(path: Path, replacement: str='') -> None",
@@ -978,7 +1243,7 @@
     },
     {
      "doc": "Remove every trace of the metadata layer, so all conditions start from the same plain repo.",
-     "line": 176,
+     "line": 170,
      "name": "strip_layer",
      "shape": "d79e9c79cfdbdb66",
      "signature": "strip_layer(dest: Path) -> None",
@@ -987,7 +1252,7 @@
     },
     {
      "doc": "Apply exact-text replacements. A patch whose text is not found is an error, never a silent skip.",
-     "line": 185,
+     "line": 179,
      "name": "apply_patches",
      "shape": "ce165f2af7856242",
      "signature": "apply_patches(dest: Path, patches: list[dict]) -> None",
@@ -996,7 +1261,7 @@
     },
     {
      "doc": "Size of the delivered metadata, at len(text) // 4: the .vibe Markdown files and README-AI.md.",
-     "line": 203,
+     "line": 197,
      "name": "layer_tokens",
      "shape": "b5d7ba3eda7c9d81",
      "signature": "layer_tokens(dest: Path) -> int",
@@ -1005,7 +1270,7 @@
     },
     {
      "doc": "Turn a plain sandbox into one condition. Returns (seconds to build the layer, its size in tokens).",
-     "line": 210,
+     "line": 204,
      "name": "build_condition",
      "shape": "26010690455fc607",
      "signature": "build_condition(dest: Path, condition: str, agent_notes: str, allowed: tuple=CONDITIONS) -> tuple[float, int]",
@@ -1014,7 +1279,7 @@
     },
     {
      "doc": "",
-     "line": 248,
+     "line": 242,
      "name": "load_task",
      "shape": "ac0660c31c2521a6",
      "signature": "load_task(repo: str, task: str) -> dict",
@@ -1023,7 +1288,7 @@
     },
     {
      "doc": "",
-     "line": 257,
+     "line": 251,
      "name": "tasks_for",
      "shape": "db86ef198fb411c4",
      "signature": "tasks_for(repo: str) -> list[str]",
@@ -1032,7 +1297,7 @@
     },
     {
      "doc": "",
-     "line": 277,
+     "line": 271,
      "name": "count_tests",
      "shape": "5e26592c1e4ce0ea",
      "signature": "count_tests(test_file: Path) -> int",
@@ -1041,7 +1306,7 @@
     },
     {
      "doc": "Run a unittest file against the sandbox. Returns (passed, total, output). The file is read from where it lives, outside the sandbox, and never copied in.",
-     "line": 281,
+     "line": 275,
      "name": "run_tests",
      "shape": "845f356dd41559e3",
      "signature": "run_tests(dest: Path, test_file: Path, timeout: int=300) -> tuple[int, int, str]",
@@ -1050,7 +1315,7 @@
     },
     {
      "doc": "(passed, total) from a unittest-style run (`python -m unittest`, Django's `runtests.py`). Failures and errors count against; skips do not. When the suite did not even run (import error, no \"Ran N tests\" line) every expected test counts as failed.",
-     "line": 302,
+     "line": 296,
      "name": "parse_django_result",
      "shape": "a21c4486f28a2930",
      "signature": "parse_django_result(output: str, expected: int) -> tuple[int, int]",
@@ -1059,7 +1324,7 @@
     },
     {
      "doc": "Score with a Django test module held out of the sandbox: copy it in at `scoring['dest']` only now, run it with Django's own `tests/runtests.py` on the agent's edited code, then take it out again.",
-     "line": 320,
+     "line": 314,
      "name": "run_django_tests",
      "shape": "3e8e53075a48492c",
      "signature": "run_django_tests(dest: Path, test_file: Path, scoring: dict, timeout: int=1800) -> tuple[int, int, str]",
@@ -1068,7 +1333,7 @@
     },
     {
      "doc": "The repository's own test suite: its `test_cmd`, or for a repository whose whole suite is too large the labels the task names (`visible_tests`, run with Django's `tests/runtests.py`). Empty when neither.",
-     "line": 343,
+     "line": 337,
      "name": "visible_test_cmd",
      "shape": "7669f3ff7af35004",
      "signature": "visible_test_cmd(spec: dict, task: dict) -> list[str]",
@@ -1077,7 +1342,7 @@
     },
     {
      "doc": "Run the repository's own tests in the sandbox after the agent is done: (passed, total, output). This is the regression check: the same suite passes in the fresh sandbox. Empty values when the repository has no visible suite the harness knows how to run.",
-     "line": 351,
+     "line": 345,
      "name": "run_visible_tests",
      "shape": "bd7e629bf501877d",
      "signature": "run_visible_tests(dest: Path, spec: dict, task: dict, timeout: int=1800) -> tuple[int | str, int | str, str]",
@@ -1086,7 +1351,7 @@
     },
     {
      "doc": "Run a task's held-out tests against the sandbox, whichever kind they are.",
-     "line": 369,
+     "line": 363,
      "name": "score_tests",
      "shape": "f419b2b45673f220",
      "signature": "score_tests(dest: Path, task: dict) -> tuple[int, int, str]",
@@ -1095,7 +1360,7 @@
     },
     {
      "doc": "How many recorded key facts the answer states. A fact is met when any of its `any_of` patterns matches (case-insensitive regular expressions); a `must_not` fact is met when none matches.",
-     "line": 378,
+     "line": 372,
      "name": "score_key_facts",
      "shape": "ebaa7108c2818171",
      "signature": "score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]",
@@ -1103,44 +1368,26 @@
      "sketch": "0092b21b06c627670b6b46090f4f93d1108ed61e18dc2641208e65da2dcbb27a300974d631fd4d9b3b7d145842080fbb487b775a4e5ae7d156a50fd9584c465958578d395990e1315b60f838622e40ed62c046f06322271763aaca6c6608041e67f4e72768d0b37a6ce972506e953caf6ee0bd65711c147d762e4bef76f21c19"
     },
     {
-     "doc": "",
-     "line": 391,
+     "doc": "The agent's command on this machine, or None; kept for the dry-run decision and `list`.",
+     "line": 385,
      "name": "find_agent",
-     "shape": "831d8cd4cade9375",
-     "signature": "find_agent() -> str | None",
-     "size": 6,
-     "sketch": "59de52d8bd1bbc67"
+     "shape": "fd9881330f1fd354",
+     "signature": "find_agent(name: str='claude-code') -> str | None",
+     "size": 26,
+     "sketch": "13d6b44b1c63825134619dd335996b623b5dc2063be1bc09469dedf454e1afbb714e869775e9223381d4db788dd734999465548594fa8ece9b5b46599fd2155fa1d7b709c38f5866c9a28785e07c4fd0ea3dbf4bfa2481f2"
     },
     {
-     "doc": "One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time.",
-     "line": 395,
-     "name": "run_agent",
-     "shape": "dae9c5488230fe95",
-     "signature": "run_agent(dest: Path, prompt: str, model: str='', timeout: int=AGENT_TIMEOUT, extra_tools: list[str]=()) -> tuple[list[dict], float]",
-     "size": 213,
-     "sketch": "016f3a84023822f20397064e03e12b5c086793fd0a1a51cf0d53b8430d81db1b11de2ba31253899a139f7724158f771e193d972119b13d8a1a3908e61b1566f21b68e0d61c3a31cf1d009ff21e45fa261f73bfc32046b6be20d7fb3121d70620227fac84228336a22381d1f7245ee81925ca829f264bd74a26e4a9a62d533703"
-    },
-    {
-     "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
-     "line": 431,
-     "name": "shell_reads",
-     "shape": "5e3206fe3287f165",
-     "signature": "shell_reads(command: str, dest: Path) -> list[str]",
-     "size": 98,
-     "sketch": "0092b21b024ed80a03b16db90db5fd7d130b562d132c39dc13d6b44b1948bd6028a6d9df2a3ef8ce2b6a9b832d39265c30bcb18a31068c4a323da1de35c1fa1d3adcf0f63b1aaede3dcf110a3f3070ed40436fb74173b58842a821a242ec6d7143f3065644444c104524aa1c4848195448da4fc94a3316f04ecd07c84fbe210b"
-    },
-    {
-     "doc": "Pull the measurements out of a stream-json transcript.",
-     "line": 448,
+     "doc": "The claude-code adapter's transcript parser (the adapters live in agents.py).",
+     "line": 394,
      "name": "parse_transcript",
-     "shape": "70b2a13aae83e485",
+     "shape": "f2b2178197591527",
      "signature": "parse_transcript(events: list[dict], dest: Path) -> dict",
-     "size": 477,
-     "sketch": "015d638e01e0220801e293210209587303c1bc7e0472637b04903b6805a154fe0632e0a406a3ffa80775b63a0848e71b0864a88a08e6d09d094f6c6e0badab7e0c31fc5e0c8705e80da021b20dbdbdb20e28ddd10ed85d361032251410b8da421299b01e14500ee11619414016cd15ae174a2ed51795c88c199dd2e61ac5f8c4"
+     "size": 11,
+     "sketch": "0a7c16e3655e68606fb2e666b56f0d63c1da7ef2dccdbae9e40e0c74"
     },
     {
      "doc": "Every function, method and class name defined in the sandbox, and the names of its modules.",
-     "line": 512,
+     "line": 409,
      "name": "_defined_names",
      "shape": "dd977ff510a1668d",
      "signature": "_defined_names(dest: Path) -> tuple[set[str], set[str]]",
@@ -1149,7 +1396,7 @@
     },
     {
      "doc": "Files and functions the agent referred to that do not exist in the sandbox after the run.",
-     "line": 529,
+     "line": 426,
      "name": "hallucinated_refs",
      "shape": "9a3243c36447c2b2",
      "signature": "hallucinated_refs(dest: Path, answer: str, read_targets: list[str], held_out: list[str]=()) -> list[str]",
@@ -1158,7 +1405,7 @@
     },
     {
      "doc": "",
-     "line": 568,
+     "line": 465,
      "name": "prepare_sandbox",
      "shape": "3166c5f278fa376d",
      "signature": "prepare_sandbox(repo: str, task: dict, condition: str, source_dir: str='') -> tuple[Path, str, float, int]",
@@ -1167,7 +1414,7 @@
     },
     {
      "doc": "",
-     "line": 585,
+     "line": 482,
      "name": "_remove",
      "shape": "34a5167e73c525c9",
      "signature": "_remove(dest: Path) -> None",
@@ -1176,25 +1423,43 @@
     },
     {
      "doc": "",
-     "line": 592,
-     "name": "run_once",
-     "shape": "17a5b9fd7298d90a",
-     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False) -> dict",
-     "size": 488,
-     "sketch": "004235350071c7e300bbe84401621c0502d9418505b99c9e06921f3007c6916d08f00458092a77e5094f6c6e09dfb2000a2f549e0a66d38d0a824eb70b0dcdf80bc5fce70c2c9bd80ce169b60d81db1b0df30dd50e7f878d0ffa3094101143971024f232105a03191097261a115dd4961368965513e6acea1551307d15edb22a"
+     "line": 489,
+     "name": "load_models",
+     "shape": "28816db71a3c05cc",
+     "signature": "load_models() -> dict",
+     "size": 13,
+     "sketch": "065e3e5e2b5df79f63990e838d06855a93599c36b7be2efdbbb7b407e2813a5afd0fad2f"
     },
     {
-     "doc": "Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad every existing row with empty values for the new columns. Existing values are not touched. Returns whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error.",
-     "line": 648,
-     "name": "migrate_results",
-     "shape": "d6a183280e8a9fd4",
-     "signature": "migrate_results(path: Path) -> bool",
-     "size": 119,
-     "sketch": "097cc7350dce3d8a0ec0362a0fb0181b1869e98218fb10d4199cbf441c76f8211d27279022becf35233d5873247dc44e26bad9ce2a0da7fc2ac869d62c39fb202e3d092530cb7d3e3556ca1735b433ba37f4cf8e4286d5a1493af4084b1551754fbe210b4fe39fa652ae1f1557d5bad0590103f65b3dd3c060231bde6134ba16"
+     "doc": "The exact model id for a run: `model` as given, or the id a tier in models.json names.",
+     "line": 493,
+     "name": "resolve_model",
+     "shape": "8dc57cd562c995a2",
+     "signature": "resolve_model(model: str='', tier: str='') -> str",
+     "size": 48,
+     "sketch": "19965d651dd86b17334340213c3e3cc63eaa5d0041518f3a46e538474a3a10014bbf2f5f4e2e051f5b14f4655e9e9dfc5eefc8166582d4df66923de468d7df8a71b83ef272fe65e0775ecf9f7a1b87027ac4cd0591f07958926658ad9ae3b3a39c2c5d879f7966d09fbfbb799fca3568a32f8e37b06ffb9ab1550b82c4c152df"
     },
     {
      "doc": "",
-     "line": 670,
+     "line": 505,
+     "name": "run_once",
+     "shape": "03ae1ff29db22304",
+     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False, agent_name: str='claude-code', tier: str='') -> dict",
+     "size": 569,
+     "sketch": "004235350071c7e300bbe8440160f52201621c050242bdb102d9418505b99c9e06921f3008f00458092a77e5094f6c6e0a2f549e0a66d38d0a824eb70ab5e91a0b0dcdf80bc5fce70c2c9bd80ce169b60d81db1b0db5fd7d0df30dd50e7f878d0ffa3094101143971024f232105a03191097261a115dd4961368965514500ee1"
+    },
+    {
+     "doc": "Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad every existing row with empty values for the new columns. Existing values are not touched. Returns whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error.",
+     "line": 573,
+     "name": "migrate_results",
+     "shape": "064ed12c8626df12",
+     "signature": "migrate_results(path: Path) -> bool",
+     "size": 121,
+     "sketch": "097cc7350ab53fb20dce3d8a0ec0362a0fb0181b163bca6d1869e98218fb10d41c76f8211d27279022becf35233d5873247dc44e26bad9ce2a0da7fc2c39fb202e3d092530cb7d3e3556ca1735b433ba37f4cf8e41702d0c4286d5a1472f9b6a4b1551754fbe210b52ae1f1557d5bad0590103f65b3dd3c060231bde6134ba16"
+    },
+    {
+     "doc": "",
+     "line": 595,
      "name": "append_row",
      "shape": "34a6bc46e1c995d2",
      "signature": "append_row(path: Path, row: dict) -> None",
@@ -1203,7 +1468,7 @@
     },
     {
      "doc": "Check the tasks, not an agent. For every code task: on the untouched sandbox the held-out tests must fail (the defect is live, or the feature is missing), and with the task's reference solution applied they must all pass and the repository's own tests must still pass. Returns the problems.",
-     "line": 683,
+     "line": 608,
      "name": "selfcheck",
      "shape": "d60c60da556fdc00",
      "signature": "selfcheck(repo: str, source_dir: str='') -> list[str]",
@@ -1212,12 +1477,12 @@
     },
     {
      "doc": "",
-     "line": 730,
+     "line": 655,
      "name": "main",
-     "shape": "1e0227a75d4c95a1",
+     "shape": "252656f177fdfdca",
      "signature": "main(argv=None) -> int",
-     "size": 515,
-     "sketch": "0076717d00b7d67801da66710209b195024b47e602d304a0038ad643043595f804903b680519fb58058b3e0305904e6c05d8d4ee05f1ad670686f4840853bc3c08c8235b08d39f1c092a77e5094f6c6e0985413309a35b3a09f58e5a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0d3cd3e60efd2133100c894511ebbc53"
+     "size": 595,
+     "sketch": "0076717d00b7d67801da667101f8d93e0209b195024b47e602d304a0038ad643043595f804903b680519fb58058b3e0305904e6c05d8d4ee05f1ad670686f4840853bc3c08c8235b08d39f1c092a77e5094f6c6e0985413309a35b3a09f58e5a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0d3cd3e60ef19f2b0efd2133"
     }
    ],
    "interface": [
@@ -1248,32 +1513,8 @@
     {
      "doc": "",
      "kind": "constant",
-     "name": "AGENT_TOOLS",
-     "signature": "AGENT_TOOLS"
-    },
-    {
-     "doc": "",
-     "kind": "constant",
-     "name": "AGENT_BLOCKED",
-     "signature": "AGENT_BLOCKED"
-    },
-    {
-     "doc": "",
-     "kind": "constant",
-     "name": "AGENT_TIMEOUT",
-     "signature": "AGENT_TIMEOUT"
-    },
-    {
-     "doc": "",
-     "kind": "constant",
-     "name": "EDIT_TOOLS",
-     "signature": "EDIT_TOOLS"
-    },
-    {
-     "doc": "",
-     "kind": "constant",
-     "name": "SHELL_READERS",
-     "signature": "SHELL_READERS"
+     "name": "COLUMN_DEFAULTS",
+     "signature": "COLUMN_DEFAULTS"
     },
     {
      "doc": "",
@@ -1403,25 +1644,13 @@
      "signature": "score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]]"
     },
     {
-     "doc": "",
+     "doc": "The agent's command on this machine, or None; kept for the dry-run decision and `list`.",
      "kind": "function",
      "name": "find_agent",
-     "signature": "find_agent() -> str | None"
+     "signature": "find_agent(name: str='claude-code') -> str | None"
     },
     {
-     "doc": "One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time.",
-     "kind": "function",
-     "name": "run_agent",
-     "signature": "run_agent(dest: Path, prompt: str, model: str='', timeout: int=AGENT_TIMEOUT, extra_tools: list[str]=()) -> tuple[list[dict], float]"
-    },
-    {
-     "doc": "Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox. Agents often read with the shell instead of the Read tool, and those reads must count too.",
-     "kind": "function",
-     "name": "shell_reads",
-     "signature": "shell_reads(command: str, dest: Path) -> list[str]"
-    },
-    {
-     "doc": "Pull the measurements out of a stream-json transcript.",
+     "doc": "The claude-code adapter's transcript parser (the adapters live in agents.py).",
      "kind": "function",
      "name": "parse_transcript",
      "signature": "parse_transcript(events: list[dict], dest: Path) -> dict"
@@ -1441,8 +1670,20 @@
     {
      "doc": "",
      "kind": "function",
+     "name": "load_models",
+     "signature": "load_models() -> dict"
+    },
+    {
+     "doc": "The exact model id for a run: `model` as given, or the id a tier in models.json names.",
+     "kind": "function",
+     "name": "resolve_model",
+     "signature": "resolve_model(model: str='', tier: str='') -> str"
+    },
+    {
+     "doc": "",
+     "kind": "function",
      "name": "run_once",
-     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False) -> dict"
+     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False, agent_name: str='claude-code', tier: str='') -> dict"
     },
     {
      "doc": "Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad every existing row with empty values for the new columns. Existing values are not touched. Returns whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error.",
@@ -1470,7 +1711,7 @@
     }
    ],
    "kind": "source",
-   "lines": 792,
+   "lines": 722,
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
@@ -1505,7 +1746,7 @@
    },
    "responsibility": "Vibe Agent evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
-   "sha": "6731ab7f6b98259b",
+   "sha": "c1d11131c0dd536d",
    "summary": "Vibe Agent evaluation runner. Standard library only."
   },
   "evals.tinyshop.acceptance": {
@@ -3275,6 +3516,7 @@
   "tests.test_eval_suite": {
    "depends_on": {},
    "external": [
+    "agents",
     "csv",
     "json",
     "make_demo_repo",
@@ -3333,23 +3575,23 @@
      "doc": "",
      "line": 118,
      "name": "test_dry_run_writes_one_marked_row_and_cleans_up",
-     "shape": "c285e7553bab5ac2",
+     "shape": "b4227bdb6d4f540d",
      "signature": "test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path)",
-     "size": 329,
-     "sketch": "0092b21b016beac302de44460343255a0593dbe805c18ecc067ce33107d0d27308f03b030a0541c50a5758ea0cbe7be70ce169b60ecbddce10eb95b2174a2ed5180265a11830872e1b2e15b11c9764b01ca40dc01da156471ede205f212e938421729ee62239c15f223f5c00228336a22313c6e4236b61cd259256af265033c7"
+     "size": 352,
+     "sketch": "0092b21b016beac302de44460343255a0593dbe805c18ecc067ce33107d0d27308f03b030a0541c50a5758ea0cbe7be70ce169b60ecbddce10eb95b2174a2ed5180265a11830872e1b2e15b11c9764b01ca40dc01da156471e0bea8d1ede205f212e938421729ee62239c15f223f5c00228336a22313c6e4236b61cd259256af"
     },
     {
      "doc": "A results file from before the appended columns gets the new header and padded rows, values untouched.",
-     "line": 151,
+     "line": 152,
      "name": "test_results_csv_migrates_from_the_older_header",
-     "shape": "00d661ddc673d8d3",
+     "shape": "e278b55d7077b6c9",
      "signature": "test_results_csv_migrates_from_the_older_header(tmp_path)",
-     "size": 258,
-     "sketch": "0192e703077138b808acc0b908f03b030c3db0350ec0362a0f3863bc0f65ca8e1251dc3a128380af13dbb5ed1563f269170932491715571417f1f6bb1b33f9011d79188d1e7f08c91ea0d39e20add6b0220fe35e22becf35233d5873233f7894236b61cd24b1ed6b28493e3d28cd4d9c2b32ceae2c39fb202d3e992c2e3d0925"
+     "size": 287,
+     "sketch": "0192e703077138b807947dd108acc0b9096204c40c3db0350dd591a90ec0362a0f3863bc0f65ca8e1251dc3a128380af13dbb5ed1563f26917093249171557141b33f9011d79188d1e7f08c91ea0d39e20add6b0220fe35e22becf35233d5873233f7894236b61cd24b1ed6b28493e3d28cd4d9c2b32ceae2b7f3fc82c39fb20"
     },
     {
      "doc": "The pieces the extreme tier relies on, exercised offline on the small fixture: a shared clone that keeps history and never writes to the cache, held-out file removal, per-repository conditions, and the parsing of Django's test runner output.",
-     "line": 178,
+     "line": 182,
      "name": "test_heavy_repo_support",
      "shape": "d997f13f4e5faad5",
      "signature": "test_heavy_repo_support(source, tmp_path)",
@@ -3357,8 +3599,17 @@
      "sketch": "0092b21b00d4588102d29bf702efa834044f1c3b04637a760579b255057e8b6408e6d09d096ffff00ac80c000d53b8430e402b0d0f65ca8e104c83c1107336ab12468e00140a2c6a18f2972c1a3fc45e1ba36b241bd6b70f1d55b4c01ea21b551ed6b8dd1f6a9d782125a7462197d2db21d839ab2313c6e42345a731256acec0"
     },
     {
+     "doc": "The adapter registry fails by name for anything not implemented, tiers resolve to exact ids, and a real run refuses to start without a model while a dry run does not need one.",
+     "line": 212,
+     "name": "test_agent_adapters_and_model_pinning",
+     "shape": "28c1966efe086f77",
+     "signature": "test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch)",
+     "size": 382,
+     "sketch": "001c11db02f00894038ad6430485cc6804871f2d04aa7c8d0634ecdb0726d27c08acc0b908f03b030b26c61d0f65ca8e0fb406350fe6e0551293d8ea12d8c4111315c5ba131afe1c14e9305615bab81e173678c2174a2ed517923fa518370b3c1a15de4b1a3fc45e1a7968221b3d880a1b92932b1bebf38b1c0527501c8d3c70"
+    },
+    {
      "doc": "",
-     "line": 208,
+     "line": 253,
      "name": "test_transcript_measurements",
      "shape": "04926d88460d5a29",
      "signature": "test_transcript_measurements(tmp_path)",
@@ -3367,7 +3618,7 @@
     },
     {
      "doc": "",
-     "line": 248,
+     "line": 293,
      "name": "test_hallucinated_references_and_key_facts",
      "shape": "79b79933c8d45f8b",
      "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
@@ -3431,6 +3682,12 @@
      "signature": "test_heavy_repo_support(source, tmp_path)"
     },
     {
+     "doc": "The adapter registry fails by name for anything not implemented, tiers resolve to exact ids, and a real run refuses to start without a model while a dry run does not need one.",
+     "kind": "function",
+     "name": "test_agent_adapters_and_model_pinning",
+     "signature": "test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch)"
+    },
+    {
      "doc": "",
      "kind": "function",
      "name": "test_transcript_measurements",
@@ -3444,7 +3701,7 @@
     }
    ],
    "kind": "test",
-   "lines": 266,
+   "lines": 311,
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
@@ -3479,7 +3736,7 @@
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",
-   "sha": "2f13ff8e23198195",
+   "sha": "22f62365dfcbfc05",
    "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
   },
   "tests.test_synth_repo": {

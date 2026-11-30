@@ -1,0 +1,16 @@
+{
+  "claude-code": {
+    "status": "implemented",
+    "adapter": "ClaudeCodeAgent",
+    "command": "claude",
+    "notes": "Headless Claude Code (`claude -p`, stream-json transcript, no session persistence, no MCP). Models are the tiers in models.json or any id the CLI accepts; the model is always passed explicitly."
+  },
+  "local-model": {
+    "status": "not configured",
+    "notes": "Slot for the model running on the laptop (the local tier in README.md, Phase 2). Needs an adapter that gives a fresh context per run, reports token usage, and exposes a transcript the runner can count files opened and peak context from."
+  },
+  "codex-cli": {
+    "status": "not configured",
+    "notes": "Slot for a non-Claude coding agent, so the layer's effect can be compared across agent harnesses as well as model tiers. Same requirements as above."
+  }
+}

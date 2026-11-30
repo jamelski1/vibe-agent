@@ -126,7 +126,7 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
             "timestamp", "repo", "commit", "task", "condition", "model", "run", "tests_passed", "tests_total",
             "input_tokens", "output_tokens", "files_opened_before_first_edit", "hallucinated_refs",
             "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run",
-            "visible_tests_passed", "visible_tests_total", "peak_context_tokens"]
+            "visible_tests_passed", "visible_tests_total", "peak_context_tokens", "agent", "agent_version"]
         written = list(reader)
     assert [(r["condition"], r["run"], r["dry_run"]) for r in written] == [("none", "1", "true"), ("full", "2", "true"), ("none", "1", "true")]
     first, second, question = written
@@ -139,6 +139,7 @@ def test_dry_run_writes_one_marked_row_and_cleans_up(source, tmp_path):
     assert (question["visible_tests_passed"], question["visible_tests_total"]) == ("", "")
     assert first["peak_context_tokens"] == question["peak_context_tokens"] == ""  # no agent, no context
     assert (Path(rows[0]["_run_dir"]) / "visible_tests.txt").exists()
+    assert first["agent"] == "claude-code" and first["agent_version"] == "" and first["model"] == ""  # dry: no model needed
     for row in rows:
         detail = json.loads((Path(row["_run_dir"]) / "summary.json").read_text(encoding="utf-8"))
         assert detail["dry_run"] == "true" and (Path(row["_run_dir"]) / "hidden_tests.txt").exists()
@@ -161,13 +162,16 @@ def test_results_csv_migrates_from_the_older_header(tmp_path):
     assert run_eval.migrate_results(path) is False                                # idempotent
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f))
-    assert rows[0] == run_eval.COLUMNS and rows[1] == old_rows[0] + ["", "", ""]
+    # padding: empty for the metric columns, but an older row's agent is known to have been Claude Code
+    assert rows[0] == run_eval.COLUMNS and rows[1] == old_rows[0] + ["", "", "", "claude-code", ""]
     run_eval.append_row(path, {**dict(zip(run_eval.COLUMNS, old_rows[0])), "run": "2",
-                               "visible_tests_passed": 12, "visible_tests_total": 12, "peak_context_tokens": 54321})
+                               "visible_tests_passed": 12, "visible_tests_total": 12, "peak_context_tokens": 54321,
+                               "agent": "claude-code", "agent_version": "2.1.332 (Claude Code)"})
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     assert [r["run"] for r in rows] == ["1", "2"] and rows[1]["peak_context_tokens"] == "54321"
     assert rows[0]["visible_tests_total"] == "" and rows[0]["input_tokens"] == "111484"
+    assert (rows[0]["agent"], rows[0]["agent_version"], rows[1]["agent_version"]) == ("claude-code", "", "2.1.332 (Claude Code)")
     with open(path, "w", encoding="utf-8", newline="") as f:
         csv.writer(f).writerow(["timestamp", "something_else"])
     with pytest.raises(run_eval.EvalError, match="cannot extend"):
@@ -203,6 +207,47 @@ def test_heavy_repo_support(source, tmp_path):
     failed = "Ran 12 tests in 0.1s\n\nFAILED (failures=2, errors=1, skipped=1)\n"
     assert run_eval.parse_django_result(failed, 12) == (9, 12)
     assert run_eval.parse_django_result("ImportError: cannot import name 'x'", 12) == (0, 12)
+
+
+def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):
+    """The adapter registry fails by name for anything not implemented, tiers resolve to exact ids, and a real
+    run refuses to start without a model while a dry run does not need one."""
+    import agents
+    registry = agents.load_registry()
+    assert registry["claude-code"]["status"] == "implemented"
+    agent = agents.get_agent("claude-code")
+    assert agent.name == "claude-code" and isinstance(agent, agents.ClaudeCodeAgent)
+    assert [n for n, e in registry.items() if e["status"] != "implemented"]          # slots exist for other agents
+    with pytest.raises(agents.AgentError, match="not configured"):
+        agents.get_agent("local-model")
+    with pytest.raises(agents.AgentError, match="unknown agent"):
+        agents.get_agent("gpt-shell")
+    with pytest.raises(agents.AgentError, match="model must be named"):
+        agent.run(tmp_path, "do nothing", model="")
+
+    models = run_eval.load_models()
+    assert set(models["tiers"]) == {"frontier", "mid", "small"} and models["agent"] == "claude-code"
+    ids = [t["model"] for t in models["tiers"].values()]
+    assert len(set(ids)) == 3 and all(i.startswith("claude-") and "-" in i[7:] for i in ids)
+    assert run_eval.resolve_model(tier="small") == models["tiers"]["small"]["model"]
+    assert run_eval.resolve_model(model="claude-x-1") == "claude-x-1" and run_eval.resolve_model() == ""
+    with pytest.raises(run_eval.EvalError, match="unknown tier"):
+        run_eval.resolve_model(tier="huge")
+    with pytest.raises(run_eval.EvalError, match="not both"):
+        run_eval.resolve_model(model="a", tier="small")
+    # the frontier tier is the model the first rows recorded
+    rows = list(csv.DictReader(open(ROOT / "eval" / "results" / "results.csv", encoding="utf-8", newline="")))
+    assert {r["model"] for r in rows[:4]} == {models["tiers"]["frontier"]["model"]}
+    assert all(r["agent"] == "claude-code" for r in rows) and all(r["agent_version"] == "" for r in rows[:4])
+
+    # a real run with the agent present but no model stops before any sandbox is built
+    monkeypatch.setattr(agents.ClaudeCodeAgent, "available", lambda self: True)
+    with pytest.raises(run_eval.EvalError, match="model named exactly"):
+        run_eval.run_once("tinyshop", "bugfix-last-unit", "none", source_dir=source, results=tmp_path / "r.csv")
+    with pytest.raises(SystemExit, match="not configured"):
+        run_eval.main(["run", "--repo", "tinyshop", "--task", "bugfix-last-unit", "--condition", "none",
+                       "--agent", "codex-cli", "--model", "x", "--source-dir", source, "--results", str(tmp_path / "r.csv")])
+    assert not (tmp_path / "r.csv").exists()
 
 
 def test_transcript_measurements(tmp_path):

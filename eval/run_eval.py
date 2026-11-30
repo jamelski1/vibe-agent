@@ -3,7 +3,7 @@
 One invocation is one run: a fresh sandbox, one condition, one headless agent call with a fresh
 context, one row appended to the results file.
 
-    python eval/run_eval.py run --repo tinyshop --task bugfix-last-unit --condition full --run 1
+    python eval/run_eval.py run --repo tinyshop --task bugfix-last-unit --condition full --run 1 --tier small
     python eval/run_eval.py selfcheck tinyshop     # are the tasks themselves sound?
     python eval/run_eval.py prepare flask          # fetch and verify a pinned repository
     python eval/run_eval.py list
@@ -27,7 +27,6 @@ import io
 import json
 import os
 import re
-import shlex
 import shutil
 import subprocess
 import sys
@@ -40,6 +39,7 @@ EVAL = Path(__file__).resolve().parent
 ROOT = EVAL.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(EVAL))
+import agents  # noqa: E402
 import gen_synth  # noqa: E402
 from vibeagent import layer  # noqa: E402
 
@@ -48,17 +48,11 @@ COLUMNS = ["timestamp", "repo", "commit", "task", "condition", "model", "run", "
            "input_tokens", "output_tokens", "files_opened_before_first_edit", "hallucinated_refs",
            "map_build_seconds", "map_build_tokens", "wall_seconds", "dry_run",
            # appended later; older rows carry empty values for them (see append_row)
-           "visible_tests_passed", "visible_tests_total", "peak_context_tokens"]
-# The same permissions in every condition. The vibe commands are allowed because README-AI.md tells the agent to
-# run them after a change; refusing them would charge the treatment for the harness's own obstruction.
-AGENT_TOOLS = ["Read", "Edit", "Write", "Grep", "Glob", "Bash(python -m unittest:*)",
-               "Bash(python -m vibeagent:*)", "Bash(vibe:*)",
-               # on Windows the agent may reach for its PowerShell tool instead of Bash; same commands, same rules
-               "PowerShell(python -m unittest:*)", "PowerShell(python -m vibeagent:*)", "PowerShell(vibe:*)"]
-AGENT_BLOCKED = ["Task", "Agent", "WebSearch", "WebFetch"]
-AGENT_TIMEOUT = 900
-EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
-SHELL_READERS = {"cat", "head", "tail", "less", "more", "nl", "sed", "awk", "bat", "type"}
+           "visible_tests_passed", "visible_tests_total", "peak_context_tokens",
+           # provenance: the agent harness and its version; `model` holds the exact model id
+           "agent", "agent_version"]
+# what an older row gets for a column that did not exist when it was written, where "" would be wrong
+COLUMN_DEFAULTS = {"agent": "claude-code"}      # every run before the column existed was a Claude Code run
 MAP_ONLY_POINTER = ("> **AI agents:** an architecture map of this repository is at `.vibe/MAP.md`. "
                     "Read it before changing code.")
 _GIT_ID = ["-c", "user.name=vibe-eval", "-c", "user.email=vibe-eval@example.invalid", "-c", "core.autocrlf=false"]
@@ -388,119 +382,22 @@ def score_key_facts(answer: str, facts: list[dict]) -> tuple[int, int, list[str]
 
 # ------------------------------------------------------------------------- agent
 
-def find_agent() -> str | None:
-    return shutil.which("claude")
-
-
-def run_agent(dest: Path, prompt: str, model: str = "", timeout: int = AGENT_TIMEOUT,
-              extra_tools: list[str] = ()) -> tuple[list[dict], float]:
-    """One headless Claude Code invocation in the sandbox. Returns its transcript events and wall time."""
-    cmd = [find_agent(), "-p", "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
-           "--strict-mcp-config", "--no-session-persistence", "--allowedTools", *AGENT_TOOLS, *extra_tools,
-           "--disallowedTools", *AGENT_BLOCKED]
-    if model:
-        cmd += ["--model", model]
-    # `vibe` and `python -m vibeagent` must work inside the sandbox, as README-AI.md assumes: this checkout goes on
-    # the module path, and a small `vibe` launcher on PATH. Both live outside the repository the agent sees.
-    bin_dir = dest.parent / "bin"
-    bin_dir.mkdir(exist_ok=True)
-    (bin_dir / "vibe").write_bytes(b'#!/bin/sh\nexec python -m vibeagent "$@"\n')
-    (bin_dir / "vibe").chmod(0o755)
-    (bin_dir / "vibe.cmd").write_bytes(b"@python -m vibeagent %*\r\n")
-    # The sandbox itself is on the module path too, so a repository's own test runner (Django's
-    # `python tests/runtests.py`) finds the package without an install step, in every condition alike.
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(x for x in (str(dest), str(ROOT), os.environ.get("PYTHONPATH", "")) if x),
-           "PATH": str(bin_dir) + os.pathsep + os.environ.get("PATH", "")}
-    start = time.perf_counter()
+def find_agent(name: str = "claude-code") -> str | None:
+    """The agent's command on this machine, or None; kept for the dry-run decision and `list`."""
     try:
-        p = subprocess.run(cmd, input=prompt, cwd=str(dest), capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", timeout=timeout, env=env)
-        out = p.stdout
-    except subprocess.TimeoutExpired as e:
-        out = (e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-    wall = round(time.perf_counter() - start, 1)
-    events = []
-    for line in out.splitlines():
-        try:
-            events.append(json.loads(line))
-        except ValueError:
-            continue
-    return events, wall
-
-
-def shell_reads(command: str, dest: Path) -> list[str]:
-    """Files a shell command displays: arguments of cat, head, sed -n and the like that are files in the sandbox.
-    Agents often read with the shell instead of the Read tool, and those reads must count too."""
-    out = []
-    for part in re.split(r"[;&|\n]+", command or ""):
-        try:
-            words = shlex.split(part)
-        except ValueError:
-            words = part.split()
-        if not words or Path(words[0]).name not in SHELL_READERS or (words[0] == "sed" and "-i" in words):
-            continue
-        for word in words[1:]:
-            if not word.startswith("-") and (dest / word).is_file():
-                out.append((dest / word).resolve().relative_to(dest.resolve()).as_posix())
-    return out
+        agent = agents.get_agent(name)
+    except agents.AgentError:
+        return None
+    return shutil.which(agent.command) if agent.available() else None
 
 
 def parse_transcript(events: list[dict], dest: Path) -> dict:
-    """Pull the measurements out of a stream-json transcript."""
-    calls, texts, result, peak = [], [], {}, 0
-    for ev in events:
-        if ev.get("type") == "assistant":
-            # one turn's context is everything the model read for it: fresh input plus cache reads and writes
-            u = (ev.get("message") or {}).get("usage") or {}
-            peak = max(peak, sum(int(u.get(k) or 0) for k in
-                                 ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")))
-            for block in (ev.get("message") or {}).get("content") or []:
-                if block.get("type") == "tool_use":
-                    calls.append({"tool": block.get("name", ""), "input": block.get("input") or {}})
-                elif block.get("type") == "text":
-                    texts.append(block.get("text", ""))
-        elif ev.get("type") == "result":
-            result = ev
+    """The claude-code adapter's transcript parser (the adapters live in agents.py)."""
+    return agents.ClaudeCodeAgent().parse(events, dest)
 
-    def rel(path: str) -> str:
-        try:
-            return Path(path).resolve().relative_to(dest.resolve()).as_posix()
-        except (ValueError, OSError):
-            return str(path).replace("\\", "/")
 
-    opened, edited, first_edit = [], [], None
-    for n, call in enumerate(calls):
-        target = call["input"].get("file_path") or call["input"].get("notebook_path") or ""
-        if call["tool"] in EDIT_TOOLS:
-            first_edit = n if first_edit is None else first_edit
-            if target and rel(target) not in edited:
-                edited.append(rel(target))
-        elif call["tool"] == "Read" and target:
-            opened.append((n, rel(target)))
-        elif call["tool"] == "Bash":
-            opened += [(n, path) for path in shell_reads(call["input"].get("command", ""), dest)]
-    before = {path for n, path in opened if first_edit is None or n < first_edit}
-    searches = sum(1 for n, c in enumerate(calls) if c["tool"] in ("Grep", "Glob") and (first_edit is None or n < first_edit))
-    usage = result.get("usage") or {}
-    models = sorted((result.get("modelUsage") or {}).keys())
-    return {
-        "answer": result.get("result") or "\n".join(texts),
-        "input_tokens": sum(int(usage.get(k) or 0) for k in
-                            ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
-        "output_tokens": int(usage.get("output_tokens") or 0),
-        "peak_context_tokens": peak,
-        "model": ", ".join(models),
-        "files_opened": sorted({path for _, path in opened}),
-        "files_edited": edited,
-        "files_opened_before_first_edit": len(before),
-        "tool_calls": len(calls),
-        "searches_before_first_edit": searches,
-        "cost_usd": result.get("total_cost_usd"),
-        "permission_denials": len(result.get("permission_denials") or []),
-        "turns": result.get("num_turns"),
-        "finished": bool(result) and not result.get("is_error"),
-        "read_targets": [rel(c["input"]["file_path"]) for c in calls if c["tool"] == "Read" and c["input"].get("file_path")],
-    }
+shell_reads = agents.shell_reads
+AGENT_TOOLS, AGENT_BLOCKED, AGENT_TIMEOUT = agents.AGENT_TOOLS, agents.AGENT_BLOCKED, agents.AGENT_TIMEOUT
 
 
 # ---------------------------------------------------------------- hallucinations
@@ -589,12 +486,35 @@ def _remove(dest: Path) -> None:
     shutil.rmtree(dest.parent, onerror=force)
 
 
+def load_models() -> dict:
+    return json.loads((EVAL / "models.json").read_text(encoding="utf-8"))
+
+
+def resolve_model(model: str = "", tier: str = "") -> str:
+    """The exact model id for a run: `model` as given, or the id a tier in models.json names."""
+    if model and tier:
+        raise EvalError("give --model or --tier, not both")
+    if tier:
+        tiers = load_models()["tiers"]
+        if tier not in tiers:
+            raise EvalError(f"unknown tier {tier!r}; models.json has: {', '.join(tiers)}")
+        return tiers[tier]["model"]
+    return model
+
+
 def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int = 1, dry_run: bool = False,
-             source_dir: str = "", results: Path | None = None, keep: bool = False) -> dict:
+             source_dir: str = "", results: Path | None = None, keep: bool = False, agent_name: str = "claude-code",
+             tier: str = "") -> dict:
+    model = resolve_model(model, tier)
+    agent = agents.get_agent(agent_name) if not dry_run else None   # an unconfigured agent fails here, by name
+    dry = dry_run or not agent.available()
+    if not dry and not model:
+        raise EvalError("an agent run needs the model named exactly: pass --model <id> or --tier <frontier|mid|small> "
+                        "(dry runs are exempt)")
+    agent_version = agent.version() if not dry else ""
     task = load_task(repo, task_id)
     spec = load_repos().get(repo, {})
     dest, commit, build_seconds, build_tokens = prepare_sandbox(repo, task, condition, source_dir)
-    dry = dry_run or find_agent() is None
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     run_dir = (results or EVAL / "results" / "results.csv").parent / "runs" / \
         f"{stamp.replace(':', '')}-{repo}-{task_id}-{condition}-{run}"
@@ -604,10 +524,13 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
                   "files_opened_before_first_edit": "", "peak_context_tokens": ""}
         wall = 0.0
         if not dry:
-            events, wall = run_agent(dest, task["prompt"], model, extra_tools=spec.get("agent_tools_extra", []))
+            events, wall = agent.run(dest, task["prompt"], model, extra_tools=spec.get("agent_tools_extra", []))
             with open(run_dir / "transcript.jsonl", "w", encoding="utf-8") as f:
                 f.writelines(json.dumps(e) + "\n" for e in events)
-            parsed = parse_transcript(events, dest)
+            parsed = agent.parse(events, dest)
+            # the model column is what the agent reports having used; a mismatch with the pin is recorded, not hidden
+            if parsed["model"] and parsed["model"] != model:
+                print(f"warning: asked for model {model!r}, transcript reports {parsed['model']!r}", file=sys.stderr)
             parsed["model"] = parsed["model"] or model
         scoring = task["scoring"]
         visible: tuple = ("", "", "")
@@ -632,9 +555,11 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
                "hallucinated_refs": "" if dry else len(refs),
                "map_build_seconds": build_seconds, "map_build_tokens": build_tokens,
                "wall_seconds": wall, "dry_run": "true" if dry else "false",
+               "agent": agent_name, "agent_version": agent_version,
                "visible_tests_passed": visible[0], "visible_tests_total": visible[1],
                "peak_context_tokens": parsed["peak_context_tokens"] if not dry else ""}
         detail = {**row, "kind": task["kind"], "missed_facts": missed, "hallucinated": refs,
+                  "model_requested": model, "tier": tier,
                   **{k: parsed.get(k) for k in ("files_opened", "files_edited", "tool_calls", "searches_before_first_edit",
                                          "permission_denials", "cost_usd", "turns", "finished", "answer")}}
         (run_dir / "summary.json").write_text(json.dumps(detail, indent=2), encoding="utf-8")
@@ -663,7 +588,7 @@ def migrate_results(path: Path) -> bool:
         writer = csv.writer(f)
         writer.writerow(COLUMNS)
         for row in rows:
-            writer.writerow(row + [""] * (len(COLUMNS) - len(row)))
+            writer.writerow(row + [COLUMN_DEFAULTS.get(c, "") for c in COLUMNS[len(row):]])
     return True
 
 
@@ -734,7 +659,9 @@ def main(argv=None) -> int:
     p.add_argument("--repo", required=True)
     p.add_argument("--task", required=True)
     p.add_argument("--condition", required=True, choices=CONDITIONS)
-    p.add_argument("--model", default="", help="model for the agent; empty uses the CLI's default")
+    p.add_argument("--model", default="", help="exact model id for the agent (required for a real run unless --tier)")
+    p.add_argument("--tier", default="", choices=["", "frontier", "mid", "small"], help="a tier from models.json instead of --model")
+    p.add_argument("--agent", default="claude-code", help="an agent listed in agents.json (default claude-code)")
     p.add_argument("--run", type=int, default=1)
     p.add_argument("--dry-run", action="store_true", help="do everything except call the agent")
     p.add_argument("--source-dir", default="", help="use this local repository's HEAD instead of the pin (testing only)")
@@ -756,7 +683,7 @@ def main(argv=None) -> int:
             return 0
         if a.cmd == "run":
             row = run_once(a.repo, a.task, a.condition, a.model, a.run, a.dry_run, a.source_dir,
-                           Path(a.results) if a.results else None, a.keep_sandbox)
+                           Path(a.results) if a.results else None, a.keep_sandbox, a.agent, a.tier)
             print(",".join(COLUMNS))
             print(",".join(str(row[c]) for c in COLUMNS))
             if row["dry_run"] == "true":
@@ -783,7 +710,10 @@ def main(argv=None) -> int:
                 print(f"{name} [{spec.get('size', '?')}{', synthetic' if spec.get('generated') else ''}] {pin}: "
                       + (", ".join(tasks) if tasks else "no tasks yet"))
             print("agent: " + (find_agent() or "no `claude` command found; runs will be dry runs"))
-    except EvalError as e:
+            for name, entry in agents.load_registry().items():
+                print(f"  {name}: {entry['status']}")
+            print("model tiers (models.json): " + ", ".join(f"{t} = {v['model']}" for t, v in load_models()["tiers"].items()))
+    except (EvalError, agents.AgentError) as e:
         raise SystemExit(f"error: {e}")
     return 0
 
