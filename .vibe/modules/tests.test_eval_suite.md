@@ -39,8 +39,9 @@ _No test module imports this module._
 
 ## Change history
 
-8 commit(s) since 2026-11-29. Most recent first:
+9 commit(s) since 2026-11-29. Most recent first:
 
+- 2026-11-30 `e10514a` Complete the gemini tier with the verified model — The gemini tier is google/gemini-3.6-flash through the opencode adapter: verified with a newly stored user-level key by listing the account's models, direct calls per Flash id, and one headless OpenCode run whose export names the same id. gemini-3.8-flash is the intended current Flash model but answ
 - 2026-11-30 `3109470` Verify and record the openai tier, and its tinyshop smoke pair — The openai tier is openai/gpt-5.4-mini-2026-03-17 through the opencode adapter: the current mini-tier chat model on the account, verified with the key already in the user environment by listing the account's models and one headless OpenCode run whose export names the same id. The adapter now reads a
 - 2026-11-29 `2784ec2` Let the provenance test accept opencode rows
 - 2026-11-29 `cf2d57b` Add the opencode adapter and the local model tier — OpenCodeAgent runs headless OpenCode (`opencode run --format json`) in the sandbox as the one harness for every non-Claude provider: an isolated XDG config, data and state home per run, a config of its own naming one provider and one model with the same tool rules as the Claude adapter, provider key
@@ -48,7 +49,6 @@ _No test module imports this module._
 - 2026-11-29 `862e3cb` Record visible-suite regression and peak context for every run — After a code task the runner now runs the repository's own test suite in the sandbox (its test_cmd, or for Django the labels the task names) and records how many pass, and it takes the largest single-turn context from the transcript (fresh input plus cache reads and writes for that turn). Three colu
 - 2026-11-29 `000c2c7` Add the extreme-scale tier: Django 5.2, two subsystem tasks, a smoke pair — Django is pinned as a full clone at tag 5.2 (2,818 Python files, about 4.5 million code tokens, 33,380 commits) to ask what happens past any context window, a different question from the controlled size effect; the README states the purpose and the training-data caveat. Sandboxes for heavy repositor
 - 2026-11-29 `a0cb80c` Add synthetic seed repositories to the evaluation suite — eval/gen_synth.py generates Harborline, a fictional marina back-office package, deterministically from one seed at three sizes (16, 62 and 200 source modules) with a shared core, per-area rules/service/reports and, at larger sizes, exports, alerts, history and audit modules, plus its own passing uni
-- 2026-11-29 `e9f0a26` Add the evaluation suite: harness, tinyshop tasks and a smoke run — eval/ measures whether the map helps a real coding agent. The runner builds three conditions (none, map-only, full) from one pinned commit, calls Claude Code headlessly with a fresh context per run, scores code tasks with held-out tests and orientation questions against recorded facts, and appends o
 
 ## Notes
 
