@@ -366,8 +366,18 @@ are now excluded from that count.
 
 - **Medium and large tasks.** `photo-albums-app` and `flask` are pinned and fetchable but have no
   tasks. Each needs its own battery and held-out tests; see `REPOS.md`.
-- **The full experiment.** 5 or more runs per cell across conditions, repositories and model tiers,
-  and the analysis of `results.csv`. No analysis script exists yet.
+- **The full experiment.** 5 or more runs per cell across conditions, repositories and model tiers.
+  The analysis exists and runs on whatever `results.csv` holds: `analysis.ipynb` is the companion
+  notebook to the report. It reads `results/results.csv`, `repos.json`, `synth.json` and
+  `results/layer_sizes.csv` (code tokens, layer tokens and map build time per repository, measured
+  through the harness by the notebook's own `refresh_layer_sizes()`), lists the cells of the design
+  that still have no run, and writes three figures to `results/figures/` as PNG and PDF: `fig_time`
+  (input tokens and wall time per run against repository size, per condition, with a fitted slope
+  once a condition has runs on three repository sizes), `fig_space` (layer size against code size,
+  and peak context per run), and `fig_breakeven` (cumulative tokens over sessions with the map
+  charged once). Re-execute it with
+  `python -m jupyter nbconvert --to notebook --execute --inplace eval/analysis.ipynb`; it needs
+  `matplotlib`, `numpy` and Jupyter, which are analysis tools, not dependencies of this project.
 - **Local model tier.** A slot for a model running on the laptop when it arrives. `run_agent` in
   `run_eval.py` is the one place that calls an agent; a second backend goes there.
 - **MCP-delivered treatment.** Delivering the map through the site's MCP server instead of as files
