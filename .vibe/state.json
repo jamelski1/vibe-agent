@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "ec89bae9b18b9c569917cb9b18445f7f1ef7b005",
+ "head": "2784ec2abb0a742f036bd87a2c688d476ea159f4",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -3856,9 +3856,15 @@
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
-    "commits": 6,
+    "commits": 7,
     "first": "2026-11-29",
     "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "2784ec2",
+      "what": "Let the provenance test accept opencode rows",
+      "why": ""
+     },
      {
       "date": "2026-11-29",
       "hash": "cf2d57b",
