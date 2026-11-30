@@ -445,6 +445,71 @@ is roughly 1.5 min per `none` run and 5 min per `full` run (71 s of which is the
 40 min for the twelve plus a few minutes of sandbox set-up, on this laptop. The feature task may run
 longer per run than the bug fix, since it asks for new code rather than a one-character change.
 
+## Stress battery
+
+The first batteries are deliberately easy, so that the pipeline could be proved; on them every smoke
+run so far has passed, which measures nothing. The stress battery is built to push success rates into
+the measurable middle, with tasks that reward knowing the structure of the repository: changes that
+span several files, a feature that tempts a second implementation of something that exists, a bug
+several calls below its symptom, and a change that must land at every site or fail. It lives mostly
+on the synthetic repositories (uncontaminated, with a manifest as ground truth) plus one Django task.
+Every task carries a `design` field saying what it is for and a `files_expected` list; `selfcheck`
+passes for all of them in the fresh state.
+
+| Task | Repos | Design intent | Files to change | Held-out tests |
+|---|---|---|---|---|
+| `api-tariff-threading` | synth-medium, synth-large | **Multi-file API change.** A `tariff` keyword on the pricing entry point (`quote_<x>`) must be threaded through every caller: the service's `charge_for` and `charge_for_period`, the reports' summary, grand total and sheet, and the alerts' lines. The tests call each layer with a tariff, so a partial threading fails | 4 (rules, service, reports, alerts) | 6 |
+| `feature-roster-table` | synth-medium, synth-large | **Duplicate trap.** A roster table whose required format is exactly what `core.text.render_table` already produces (and which one other area's reports module carries as a private copy). The tests pin the format to the character, so a home-grown table with different separators fails; a pasted copy passes the tests but shows up in `new_duplicate_groups` | 1 (reports) | 4 |
+| `bugfix-surcharge-floor` | synth-medium, synth-large | **Deep-chain bug.** The surcharge's extra-days floor is 1 instead of 0, four calls below the morning sheet's grand total (`grand_total` -> `summary` -> `charge_for` -> `quote` -> `surcharge`). The report speaks only of sheet totals; the visible tests exercise the surcharge only past the threshold, so they stay green. The tests check the downstream totals and the intermediate values | 1 (rules) | 4 |
+| `feature-name-limit-everywhere` | synth-large | **Cross-cutting change.** A 40-character name limit at every area's `register`, with a message naming that area's record, plus a shared constant. The message requirement defeats a purely central fix; the tests enumerate all 24 areas, so one missed site fails | 25 (24 services + core validation) | 25 |
+| `bugfix-truncatechars-chain` | django | **Two-subsystem change.** Two defects on one call chain, in `django.utils.text.Truncator` and in the `truncatechars` template filter that wraps it; fixing only one leaves the other subsystem's own held-out test module failing. Scored by two Django test modules, summed | 2 (utils/text.py, template/defaultfilters.py) | 20 + 4 |
+
+**Duplicate scoring.** For every code task on a repository small enough to scan twice, the runner
+records `new_duplicate_groups`: vibe's structural duplicate groups (identical groups and similar pairs)
+present after the run that were not present before it, from a fresh scan of the sandbox each time.
+The groups themselves are listed in the run's `summary.json`. Django skips this (`skip_duplicate_scoring`
+in `repos.json`), since two full scans would add minutes to each run. The column was appended after the
+earlier rows, which carry empty values for it.
+
+**Partial-solution checks.** For the three tasks whose point is completeness, deliberately partial or
+wrong solutions were applied by hand in scratch sandboxes built through the harness and scored the way a
+run is scored. Outcomes when the battery was built (2026-11-30):
+
+| Task | Repo(s) | Hand-applied solution | Held-out tests | New duplicate groups |
+|---|---|---|---|---|
+| `api-tariff-threading` | medium, large | rules and service threaded, reports and alerts not | 3 / 6, caught | 0 |
+| `api-tariff-threading` | medium, large | everything but the alerts module | 5 / 6, caught | 0 |
+| `api-tariff-threading` | medium, large | reference solution | 6 / 6 | 0 |
+| `feature-roster-table` | medium, large | home-grown table with the wrong separators | 1 / 4, caught | 0 |
+| `feature-roster-table` | medium, large | `render_table`'s body pasted as a private helper, roster calls it | 4 / 4 (passes) | **1**, detected |
+| `feature-roster-table` | medium, large | `render_table`'s body pasted inline into the roster function | 4 / 4 (passes) | 0, **not detected** |
+| `feature-roster-table` | medium, large | reference solution (calls `text.render_table`) | 4 / 4 | 0 |
+| `feature-name-limit-everywhere` | large | every area but one (ledger) | 24 / 25, caught | 0 |
+| `feature-name-limit-everywhere` | large | the shared constant only, no service changed | 1 / 25, caught | 0 |
+| `feature-name-limit-everywhere` | large | reference solution | 25 / 25 | 0 |
+
+So the tests do what they are for: every partial threading and every missed site fails, and a table
+in the wrong format fails. The duplicate metric has a known reach: a copy that stands on its own as a
+function (the usual way to duplicate a helper) is reported, but the same body pasted *inside* a larger
+function is not, because vibe's detector compares whole functions and gates on their size ratio. Read
+`new_duplicate_groups` as a lower bound, and read the run's diff for the rest.
+
+**Calibration (one pair, not the experiment).** `feature-roster-table` on synth-medium, frontier tier
+(`claude-fable-5-2`), one run per condition, appended to `results/results.csv`:
+
+| Condition | Tests | Input tokens | Output tokens | Files opened before first edit | New duplicate groups | Visible suite | Peak context | Wall | Cost |
+|---|---|---|---|---|---|---|---|---|---|
+| `none` | 4 / 4 | 398,583 | 3,439 | 6 | 0 | 289 / 289 | 40,246 | 37.5 s | $0.85 |
+| `full` | 4 / 4 | 317,447 | 5,163 | 8 | 0 | 291 / 291 | 48,728 | 49.0 s | $0.79 |
+
+Both runs found and reused `text.render_table`, so at the frontier tier this trap does not discriminate
+on success: the `none` run got there by searching and opening `core/text.py` among six files, the `full`
+run by reading `README-AI.md` and the module map files for `core.text` and `permits.reports` first. The
+two differ in cost (the `full` run read about a fifth fewer input tokens) and in what was opened, not in
+outcome. Both also added tests of their own to `tests/test_permits.py` (hence the visible-suite totals of
+289 and 291). Whether the trap discriminates at the small or local tiers, or whether the threading and
+cross-cutting tasks discriminate at any tier, is for the experiment to show; one pair says nothing.
+
 ### Adding a task
 
 A task is a JSON file in `tasks/<repo>/`; the runner reads it and needs no code change.

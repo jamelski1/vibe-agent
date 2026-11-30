@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `eval.agents` | `eval/agents.py` | Agent adapters for the evaluation runner. Standard library only. | - |
 | `eval.gen_synth` | `eval/gen_synth.py` | Synthetic seed repositories for the evaluation suite. Standard library only. | - |
-| `eval.run_eval` | `eval/run_eval.py` | Vibe Agent evaluation runner. Standard library only. | `vibeagent.layer` |
+| `eval.run_eval` | `eval/run_eval.py` | Vibe Agent evaluation runner. Standard library only. | `vibeagent.functions`, `vibeagent.layer` |
 | `evals.tinyshop.acceptance` | `evals/tinyshop/acceptance.py` | Decides whether the tax-rate task succeeded. Run with the workspace as the current directory. | - |
 | `metaharness` | `metaharness/__init__.py` | Operational Meta-Harness (after Lee et al., arXiv:2603.28052). | - |
 | `metaharness.cli` | `metaharness/cli.py` | mh — command line for the Meta-Harness search loop. | `metaharness.domains`, `metaharness.engine` |
