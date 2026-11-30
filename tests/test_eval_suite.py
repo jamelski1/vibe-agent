@@ -226,11 +226,24 @@ def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):
         agent.run(tmp_path, "do nothing", model="")
 
     models = run_eval.load_models()
-    assert set(models["tiers"]) == {"frontier", "mid", "small"} and models["agent"] == "claude-code"
-    ids = [t["model"] for t in models["tiers"].values()]
-    assert len(set(ids)) == 3 and all(i.startswith("claude-") and "-" in i[7:] for i in ids)
-    assert run_eval.resolve_model(tier="small") == models["tiers"]["small"]["model"]
-    assert run_eval.resolve_model(model="claude-x-1") == "claude-x-1" and run_eval.resolve_model() == ""
+    tiers = models["tiers"]
+    assert set(tiers) == {"frontier", "mid", "small", "local", "openai", "gemini"}
+    claude_ids = [tiers[t]["model"] for t in ("frontier", "mid", "small")]
+    assert len(set(claude_ids)) == 3 and all(i.startswith("claude-") and "-" in i[7:] for i in claude_ids)
+    assert all(tiers[t]["agent"] == "claude-code" for t in ("frontier", "mid", "small"))
+    assert tiers["local"]["agent"] == "opencode" and tiers["local"]["model"].startswith("ollama/")
+    assert tiers["local"]["requested_but_not_usable"]["qwen2.5-coder:32b"]        # the deviation is on record
+    for pending in ("openai", "gemini"):                                       # no guessed ids, no keys
+        assert tiers[pending]["model"] is None and tiers[pending]["status"] == "needs_api_key"
+        with pytest.raises(run_eval.EvalError, match="no verified model yet"):
+            run_eval.resolve_model(tier=pending)
+    assert run_eval.resolve_model(tier="small") == (tiers["small"]["model"], "claude-code")
+    assert run_eval.resolve_model(tier="local") == (tiers["local"]["model"], "opencode")
+    assert run_eval.resolve_model(model="claude-x-1") == ("claude-x-1", "claude-code")
+    assert run_eval.resolve_model(model="ollama/x", agent_name="opencode") == ("ollama/x", "opencode")
+    assert run_eval.resolve_model() == ("", "claude-code")
+    with pytest.raises(run_eval.EvalError, match="runs through agent"):
+        run_eval.resolve_model(tier="local", agent_name="claude-code")
     with pytest.raises(run_eval.EvalError, match="unknown tier"):
         run_eval.resolve_model(tier="huge")
     with pytest.raises(run_eval.EvalError, match="not both"):
@@ -244,10 +257,59 @@ def test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch):
     monkeypatch.setattr(agents.ClaudeCodeAgent, "available", lambda self: True)
     with pytest.raises(run_eval.EvalError, match="model named exactly"):
         run_eval.run_once("tinyshop", "bugfix-last-unit", "none", source_dir=source, results=tmp_path / "r.csv")
-    with pytest.raises(SystemExit, match="not configured"):
+    with pytest.raises(SystemExit, match="not configured|superseded"):
         run_eval.main(["run", "--repo", "tinyshop", "--task", "bugfix-last-unit", "--condition", "none",
-                       "--agent", "codex-cli", "--model", "x", "--source-dir", source, "--results", str(tmp_path / "r.csv")])
+                       "--agent", "local-model", "--model", "x", "--source-dir", source, "--results", str(tmp_path / "r.csv")])
     assert not (tmp_path / "r.csv").exists()
+
+
+def test_opencode_adapter_config_and_parsing(tmp_path):
+    """The opencode adapter without OpenCode or a model: its per-run config carries one provider, one model and
+    the same tool rules as the Claude adapter; its parser turns the JSON event stream into the runner's metrics."""
+    import agents
+    agent = agents.get_agent("opencode")
+    assert isinstance(agent, agents.OpenCodeAgent)
+    cfg = agent.config_for("ollama", "qwen2.5-coder:14b-tools", ["python tests/runtests.py*"])
+    assert cfg["model"] == "ollama/qwen2.5-coder:14b-tools" and list(cfg["provider"]) == ["ollama"]
+    assert cfg["provider"]["ollama"]["options"]["baseURL"].startswith("http://127.0.0.1:11434")
+    assert cfg["permission"]["bash"]["*"] == "deny" and cfg["permission"]["bash"]["python -m unittest*"] == "allow"
+    assert cfg["permission"]["bash"]["python tests/runtests.py*"] == "allow" and cfg["permission"]["webfetch"] == "deny"
+    with pytest.raises(agents.AgentError, match="provider/model"):
+        agent.run(tmp_path, "x", model="qwen-without-provider")
+    with pytest.raises(agents.AgentError, match="unknown provider"):
+        agent.config_for("mystery", "m")
+
+    dest = tmp_path / "repo"
+    (dest / "pkg").mkdir(parents=True)
+    for name in ("a.py", "b.py"):
+        (dest / "pkg" / name).write_text("x = 1\n", encoding="utf-8")
+    step = lambda inp, out, read=0, write=0, cost=0: {"type": "step_finish", "part": {
+        "tokens": {"input": inp, "output": out, "reasoning": 0, "cache": {"read": read, "write": write}}, "cost": cost}}
+    tool = lambda name, **inp: {"type": "tool_use", "part": {"type": "tool", "tool": name, "state": {"status": "completed", "input": inp, "output": "ok"}}}
+    events = [
+        {"type": "step_start", "sessionID": "ses_1", "part": {}},
+        tool("read", filePath=str(dest / "pkg" / "a.py")),
+        tool("bash", command="cat pkg/b.py"),
+        tool("grep", pattern="x"),
+        step(10000, 50, read=500),
+        tool("edit", filePath=str(dest / "pkg" / "a.py"), oldString="1", newString="2"),
+        tool("read", filePath=str(dest / "pkg" / "missing.py")),
+        {"type": "tool_use", "part": {"type": "tool", "tool": "bash", "state": {"status": "error", "input": {"command": "rm -rf x"}, "error": "permission denied"}}},
+        step(12000, 80, read=600, write=10),
+        {"type": "text", "part": {"text": "Done."}},
+        step(9000, 5),
+        {"type": "harness", "agent": "opencode", "model_requested": "ollama/m", "timed_out": False, "session_id": "ses_1",
+         "export": {"messages": [{"info": {"role": "user"}, "parts": []},
+                                 {"info": {"role": "assistant", "providerID": "ollama", "modelID": "m"}, "parts": []}]}},
+    ]
+    m = agent.parse(events, dest)
+    assert m["input_tokens"] == 10500 + 12610 + 9000 and m["output_tokens"] == 135 and m["peak_context_tokens"] == 12610
+    assert m["files_opened_before_first_edit"] == 2 and m["files_opened"] == ["pkg/a.py", "pkg/b.py", "pkg/missing.py"]
+    assert m["files_edited"] == ["pkg/a.py"] and m["searches_before_first_edit"] == 1
+    assert m["read_targets"] == ["pkg/a.py", "pkg/missing.py"] and m["permission_denials"] == 1
+    assert (m["turns"], m["tool_calls"], m["finished"], m["model"], m["cost_usd"], m["answer"]) == (3, 6, True, "ollama/m", 0.0, "Done.")
+    empty = agent.parse([{"type": "harness", "timed_out": True}], dest)
+    assert empty["finished"] is False and empty["input_tokens"] == 0 and empty["cost_usd"] is None
 
 
 def test_transcript_measurements(tmp_path):

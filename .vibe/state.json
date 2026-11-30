@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "126828590a7fea3b4a4ee92a9fd680a334b6a5dc",
+ "head": "2a8f900c7fda8bdb810104ade24188222c03a337",
  "modules": {
   "eval.agents": {
    "depends_on": {},
@@ -102,7 +102,61 @@
     },
     {
      "doc": "",
-     "line": 213,
+     "line": 249,
+     "name": "OpenCodeAgent.available",
+     "shape": "4110058bd9a7f089",
+     "signature": "available(self) -> bool",
+     "size": 11,
+     "sketch": "062be77d4f7032215ff199309a22f827b3b66b64bb6e03b3ea3dbf4b"
+    },
+    {
+     "doc": "",
+     "line": 252,
+     "name": "OpenCodeAgent.version",
+     "shape": "89b32fad4653a8d4",
+     "signature": "version(self) -> str",
+     "size": 67,
+     "sketch": "0311ca8213cedfc71f73bfc31fd22afe268713ec26db29b326ef7f092fd91b0d2ffd75a338d6333d3a4599123a7f192c4053e6be45531c3a461111a6474993cb4777f6894b5500194d69a8d34e65df945111f43751ba128b53e2e60856205a21579dce8f57afe4dc606010d56102866163f40ec76dc2609e6f05c53075746dc6"
+    },
+    {
+     "doc": "The OpenCode config written for one run: one provider, one model, fixed permissions.",
+     "line": 259,
+     "name": "OpenCodeAgent.config_for",
+     "shape": "8468ed3943c740c2",
+     "signature": "config_for(self, provider: str, model: str, extra_bash: list[str]=()) -> dict",
+     "size": 108,
+     "sketch": "0163833604ba3bdb0e712e1e15c451d317bfb6e8180dc987192d400819f80a9f1ac4db921af2929b1cbd711f1dd86b171ddde23a20632b4e20733802230cebab25225aaf25b3db3a261a9b042651e7b92deacb4c2ec05b502eeb62282f93d2c12fae213f30216dc5348e76e03508a00836ff002f3759358937ccba9a3b548ca2"
+    },
+    {
+     "doc": "",
+     "line": 275,
+     "name": "OpenCodeAgent.run",
+     "shape": "80b50aa06c51c99b",
+     "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]",
+     "size": 466,
+     "sketch": "01195030016f3a8401bc1afb023822f2035359920397064e03dd219b03e12b5c06378c6e0735b54007f6b74408acc0b908e6d09d090f42e4093c445f0d1fb9060d53b8430d663b840d81db1b0e7f878d0fe7d5301049ee4f104ffa891102e58911684ee71253899a12b93ba5139f772413cedfc71427828816f14622187c891e"
+    },
+    {
+     "doc": "The session as OpenCode stores it, for the model id it reports and per-message token counts.",
+     "line": 333,
+     "name": "OpenCodeAgent._export",
+     "shape": "12b6a5982aa5222d",
+     "signature": "_export(self, session_id: str, env: dict, dest: Path) -> dict | None",
+     "size": 76,
+     "sketch": "0bfbb97f13c9a6ed13cedfc716aa03ec1f73bfc326db29b326ef7f09283e79fe2fd91b0d2ffd75a331e76e293382cf0b36b5d44838d6333d48e8cc1e499ca82249e601e74b3948b44e65df9450a17b04534aba8b5509c7cd595bc4195a180f2260640223608e226a630dcd626b4ebb736b6757856c55d0176cfccdd36e69eb97"
+    },
+    {
+     "doc": "",
+     "line": 344,
+     "name": "OpenCodeAgent.parse",
+     "shape": "d00ab900f8155bfd",
+     "signature": "parse(self, events: list[dict], dest: Path) -> dict",
+     "size": 643,
+     "sketch": "015d638e01e2932102054009020958730297009102e30db302f8467003b186cc042ebe480471292a04903b6804e381b205a154fe05cd436b05d8d4ee0629ae830632e0a406cafe2a0775b63a07cc707c07eca5400848e71b08e6d09d094f6c6e097b03b20981610c0b074a540c31fc5e0c83d1680c8705e80d81db1b0dbdbdb2"
+    },
+    {
+     "doc": "",
+     "line": 414,
      "name": "load_registry",
      "shape": "fc384211bb50f16d",
      "signature": "load_registry(path: Path=REGISTRY) -> dict",
@@ -111,7 +165,7 @@
     },
     {
      "doc": "The adapter for an agent listed in agents.json. Anything not implemented fails here, by name.",
-     "line": 217,
+     "line": 418,
      "name": "get_agent",
      "shape": "e4b6fc6ed14ce125",
      "signature": "get_agent(name: str, registry: dict | None=None) -> Agent",
@@ -240,6 +294,63 @@
     {
      "doc": "",
      "kind": "constant",
+     "name": "OPENCODE_EDIT_TOOLS",
+     "signature": "OPENCODE_EDIT_TOOLS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "OPENCODE_SEARCH_TOOLS",
+     "signature": "OPENCODE_SEARCH_TOOLS"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PROVIDER_KEY_ENV",
+     "signature": "PROVIDER_KEY_ENV"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "PROVIDER_KEYS",
+     "signature": "PROVIDER_KEYS"
+    },
+    {
+     "doc": "Headless OpenCode (`opencode run --format json`): one harness for every non-Claude provider, so a comparison between a local model, OpenAI and Gemini is between models, not tools.",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "available",
+       "signature": "available(self) -> bool"
+      },
+      {
+       "doc": "",
+       "name": "version",
+       "signature": "version(self) -> str"
+      },
+      {
+       "doc": "The OpenCode config written for one run: one provider, one model, fixed permissions.",
+       "name": "config_for",
+       "signature": "config_for(self, provider: str, model: str, extra_bash: list[str]=()) -> dict"
+      },
+      {
+       "doc": "",
+       "name": "run",
+       "signature": "run(self, dest: Path, prompt: str, model: str, extra_tools: list[str]=(), timeout: int=AGENT_TIMEOUT) -> tuple[list[dict], float]"
+      },
+      {
+       "doc": "",
+       "name": "parse",
+       "signature": "parse(self, events: list[dict], dest: Path) -> dict"
+      }
+     ],
+     "name": "OpenCodeAgent",
+     "signature": "class OpenCodeAgent(Agent)"
+    },
+    {
+     "doc": "",
+     "kind": "constant",
      "name": "ADAPTERS",
      "signature": "ADAPTERS"
     },
@@ -257,7 +368,7 @@
     }
    ],
    "kind": "source",
-   "lines": 232,
+   "lines": 433,
    "name": "eval.agents",
    "path": "eval/agents.py",
    "provenance": {
@@ -274,7 +385,7 @@
    },
    "responsibility": "Agent adapters for the evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
-   "sha": "ee4192f65aa0b3c9",
+   "sha": "975258671b9b7c16",
    "summary": "Agent adapters for the evaluation runner. Standard library only."
   },
   "eval.gen_synth": {
@@ -1438,26 +1549,26 @@
      "sketch": "065e3e5e2b5df79f63990e838d06855a93599c36b7be2efdbbb7b407e2813a5afd0fad2f"
     },
     {
-     "doc": "The exact model id for a run: `model` as given, or the id a tier in models.json names.",
+     "doc": "(exact model id, agent) for a run: `model` as given, or what a tier in models.json names. A tier that belongs to another agent (the `local` tier runs through opencode) selects that agent; naming a different one explicitly is an error, never a silent switch. A tier whose key is still pending cannot be run.",
      "line": 493,
      "name": "resolve_model",
-     "shape": "8dc57cd562c995a2",
-     "signature": "resolve_model(model: str='', tier: str='') -> str",
-     "size": 48,
-     "sketch": "19965d651dd86b17334340213c3e3cc63eaa5d0041518f3a46e538474a3a10014bbf2f5f4e2e051f5b14f4655e9e9dfc5eefc8166582d4df66923de468d7df8a71b83ef272fe65e0775ecf9f7a1b87027ac4cd0591f07958926658ad9ae3b3a39c2c5d879f7966d09fbfbb799fca3568a32f8e37b06ffb9ab1550b82c4c152df"
+     "shape": "f6a19199dde25906",
+     "signature": "resolve_model(model: str='', tier: str='', agent_name: str='') -> tuple[str, str]",
+     "size": 121,
+     "sketch": "0305ec5204903b68054b636705d8d4ee0a4ea8060c83d16815751aea180de53d19965d651c541ce71d2ed3d61dd86b171ecb121120688dc9218b1837228336a22380644c28a9ebf22ebf848c3343402137dbf0d23936c8583b9ff53c3c3e3cc63eaa5d003fe0519141518f3a44e0289d457f180347c1dca64bbf2f5f4dfaa8ae"
     },
     {
      "doc": "",
-     "line": 505,
+     "line": 514,
      "name": "run_once",
-     "shape": "03ae1ff29db22304",
-     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False, agent_name: str='claude-code', tier: str='') -> dict",
-     "size": 569,
-     "sketch": "004235350071c7e300bbe8440160f52201621c050242bdb102d9418505b99c9e06921f3008f00458092a77e5094f6c6e0a2f549e0a66d38d0a824eb70ab5e91a0b0dcdf80bc5fce70c2c9bd80ce169b60d81db1b0db5fd7d0df30dd50e7f878d0ffa3094101143971024f232105a03191097261a115dd4961368965514500ee1"
+     "shape": "e62df22bcb831d2e",
+     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False, agent_name: str='', tier: str='') -> dict",
+     "size": 607,
+     "sketch": "004235350071c7e300bbe84400c98a7b0160f52201621c050242bdb102d9418505b99c9e06921f3008acc0b908df8fac08f00458092a77e5094f6c6e0a2f549e0a5758ea0a66d38d0a824eb70ab5e91a0b0dcdf80bc5fce70c2c9bd80ce169b60d81db1b0db5fd7d0df30dd50e7f878d0ffa3094101143971024f232105a0319"
     },
     {
      "doc": "Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad every existing row with empty values for the new columns. Existing values are not touched. Returns whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error.",
-     "line": 573,
+     "line": 585,
      "name": "migrate_results",
      "shape": "064ed12c8626df12",
      "signature": "migrate_results(path: Path) -> bool",
@@ -1466,7 +1577,7 @@
     },
     {
      "doc": "",
-     "line": 595,
+     "line": 607,
      "name": "append_row",
      "shape": "34a6bc46e1c995d2",
      "signature": "append_row(path: Path, row: dict) -> None",
@@ -1475,7 +1586,7 @@
     },
     {
      "doc": "Check the tasks, not an agent. For every code task: on the untouched sandbox the held-out tests must fail (the defect is live, or the feature is missing), and with the task's reference solution applied they must all pass and the repository's own tests must still pass. Returns the problems.",
-     "line": 608,
+     "line": 620,
      "name": "selfcheck",
      "shape": "d60c60da556fdc00",
      "signature": "selfcheck(repo: str, source_dir: str='') -> list[str]",
@@ -1484,12 +1595,12 @@
     },
     {
      "doc": "",
-     "line": 655,
+     "line": 667,
      "name": "main",
-     "shape": "252656f177fdfdca",
+     "shape": "b80cf5bc0e234a5c",
      "signature": "main(argv=None) -> int",
-     "size": 595,
-     "sketch": "0076717d00b7d67801da667101f8d93e0209b195024b47e602d304a0038ad643043595f804903b680519fb58058b3e0305904e6c05d8d4ee05f1ad670686f4840853bc3c08c8235b08d39f1c092a77e5094f6c6e0985413309a35b3a09f58e5a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0d3cd3e60ef19f2b0efd2133"
+     "size": 616,
+     "sketch": "0076717d00b7d67801da66710209b195024b47e602d304a0038ad643043595f804903b680519fb58058b3e0305904e6c05d8d4ee05f1ad670686f4840853bc3c08c8235b08d39f1c092a77e5094f6c6e0985413309a35b3a09f58e5a0a4320940a4ea8060a992ddb0b7a8cfd0d3a122a0d3cd3e60ef19f2b0efd2133100c8945"
     }
    ],
    "interface": [
@@ -1681,16 +1792,16 @@
      "signature": "load_models() -> dict"
     },
     {
-     "doc": "The exact model id for a run: `model` as given, or the id a tier in models.json names.",
+     "doc": "(exact model id, agent) for a run: `model` as given, or what a tier in models.json names. A tier that belongs to another agent (the `local` tier runs through opencode) selects that agent; naming a different one explicitly is an error, never a silent switch. A tier whose key is still pending cannot be run.",
      "kind": "function",
      "name": "resolve_model",
-     "signature": "resolve_model(model: str='', tier: str='') -> str"
+     "signature": "resolve_model(model: str='', tier: str='', agent_name: str='') -> tuple[str, str]"
     },
     {
      "doc": "",
      "kind": "function",
      "name": "run_once",
-     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False, agent_name: str='claude-code', tier: str='') -> dict"
+     "signature": "run_once(repo: str, task_id: str, condition: str, model: str='', run: int=1, dry_run: bool=False, source_dir: str='', results: Path | None=None, keep: bool=False, agent_name: str='', tier: str='') -> dict"
     },
     {
      "doc": "Bring a results file written with an older, shorter header up to COLUMNS: rewrite the header and pad every existing row with empty values for the new columns. Existing values are not touched. Returns whether anything changed. The older header must be a prefix of COLUMNS; anything else is an error.",
@@ -1718,7 +1829,7 @@
     }
    ],
    "kind": "source",
-   "lines": 722,
+   "lines": 736,
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
@@ -1759,7 +1870,7 @@
    },
    "responsibility": "Vibe Agent evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
-   "sha": "c1d11131c0dd536d",
+   "sha": "f828999f70c07670",
    "summary": "Vibe Agent evaluation runner. Standard library only."
   },
   "evals.tinyshop.acceptance": {
@@ -3615,14 +3726,23 @@
      "doc": "The adapter registry fails by name for anything not implemented, tiers resolve to exact ids, and a real run refuses to start without a model while a dry run does not need one.",
      "line": 212,
      "name": "test_agent_adapters_and_model_pinning",
-     "shape": "28c1966efe086f77",
+     "shape": "1a701069bab8c74f",
      "signature": "test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch)",
-     "size": 382,
-     "sketch": "001c11db02f00894038ad6430485cc6804871f2d04aa7c8d0634ecdb0726d27c08acc0b908f03b030b26c61d0f65ca8e0fb406350fe6e0551293d8ea12d8c4111315c5ba131afe1c14e9305615bab81e173678c2174a2ed517923fa518370b3c1a15de4b1a3fc45e1a7968221b3d880a1b92932b1bebf38b1c0527501c8d3c70"
+     "size": 513,
+     "sketch": "001c11db01954a2e038ad6430485cc6804871f2d04a0caeb0634ecdb064ed10908acc0b908f03b030d663b840d84a73d0f65ca8e0fb406351181e3c112d8c4111315c5ba131afe1c13ae2c6814e9305615bab81e173678c2174a2ed517923fa517fa3a0a18370b3c183cd0191a15de4b1a3fc45e1a7968221ae95b911b3d880a"
+    },
+    {
+     "doc": "The opencode adapter without OpenCode or a model: its per-run config carries one provider, one model and the same tool rules as the Claude adapter; its parser turns the JSON event stream into the runner's metrics.",
+     "line": 266,
+     "name": "test_opencode_adapter_config_and_parsing",
+     "shape": "b78a769287b427c9",
+     "signature": "test_opencode_adapter_config_and_parsing(tmp_path)",
+     "size": 508,
+     "sketch": "01195030014ae6ca02d5536c03800ddb05ae71cd05d0e6ba0657534808a5fd2a08f03b030ba563da0bbf137a0c1422180c958e420cbe7be70ce169b60ce6ae870d53b8430e41c7a40e4490210e829e250f9e7c8411a49bd21403e0bd140a2c6a1585998d1646300f171f6bd6174a2ed51a15de4b1a75f7e11ab21dac1b5f6a95"
     },
     {
      "doc": "",
-     "line": 253,
+     "line": 315,
      "name": "test_transcript_measurements",
      "shape": "04926d88460d5a29",
      "signature": "test_transcript_measurements(tmp_path)",
@@ -3631,7 +3751,7 @@
     },
     {
      "doc": "",
-     "line": 293,
+     "line": 355,
      "name": "test_hallucinated_references_and_key_facts",
      "shape": "79b79933c8d45f8b",
      "signature": "test_hallucinated_references_and_key_facts(tmp_path)",
@@ -3701,6 +3821,12 @@
      "signature": "test_agent_adapters_and_model_pinning(source, tmp_path, monkeypatch)"
     },
     {
+     "doc": "The opencode adapter without OpenCode or a model: its per-run config carries one provider, one model and the same tool rules as the Claude adapter; its parser turns the JSON event stream into the runner's metrics.",
+     "kind": "function",
+     "name": "test_opencode_adapter_config_and_parsing",
+     "signature": "test_opencode_adapter_config_and_parsing(tmp_path)"
+    },
+    {
      "doc": "",
      "kind": "function",
      "name": "test_transcript_measurements",
@@ -3714,7 +3840,7 @@
     }
    ],
    "kind": "test",
-   "lines": 311,
+   "lines": 373,
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
@@ -3755,7 +3881,7 @@
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",
-   "sha": "22f62365dfcbfc05",
+   "sha": "15d1e8654c56c91d",
    "summary": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py."
   },
   "tests.test_synth_repo": {

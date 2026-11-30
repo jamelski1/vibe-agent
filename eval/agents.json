@@ -5,12 +5,14 @@
     "command": "claude",
     "notes": "Headless Claude Code (`claude -p`, stream-json transcript, no session persistence, no MCP). Models are the tiers in models.json or any id the CLI accepts; the model is always passed explicitly."
   },
-  "local-model": {
-    "status": "not configured",
-    "notes": "Slot for the model running on the laptop (the local tier in README.md, Phase 2). Needs an adapter that gives a fresh context per run, reports token usage, and exposes a transcript the runner can count files opened and peak context from."
+  "opencode": {
+    "status": "implemented",
+    "adapter": "OpenCodeAgent",
+    "command": "opencode",
+    "notes": "Headless OpenCode (`opencode run --format json`), the one harness for every non-Claude provider so comparisons are between models, not tools. Models are `provider/model`: `ollama/...` for the local tier (served by the local Ollama), `openai/...` and `google/...` once a key exists. Runs in an isolated XDG home with the harness's own config and permissions; provider keys are stripped from its environment."
   },
-  "codex-cli": {
-    "status": "not configured",
-    "notes": "Slot for a non-Claude coding agent, so the layer's effect can be compared across agent harnesses as well as model tiers. Same requirements as above."
+  "local-model": {
+    "status": "superseded",
+    "notes": "The local tier runs through the opencode adapter (models.json, tier `local`); no separate adapter is needed."
   }
 }

@@ -490,22 +490,31 @@ def load_models() -> dict:
     return json.loads((EVAL / "models.json").read_text(encoding="utf-8"))
 
 
-def resolve_model(model: str = "", tier: str = "") -> str:
-    """The exact model id for a run: `model` as given, or the id a tier in models.json names."""
+def resolve_model(model: str = "", tier: str = "", agent_name: str = "") -> tuple[str, str]:
+    """(exact model id, agent) for a run: `model` as given, or what a tier in models.json names. A tier that
+    belongs to another agent (the `local` tier runs through opencode) selects that agent; naming a different
+    one explicitly is an error, never a silent switch. A tier whose key is still pending cannot be run."""
     if model and tier:
         raise EvalError("give --model or --tier, not both")
-    if tier:
-        tiers = load_models()["tiers"]
-        if tier not in tiers:
-            raise EvalError(f"unknown tier {tier!r}; models.json has: {', '.join(tiers)}")
-        return tiers[tier]["model"]
-    return model
+    if not tier:
+        return model, agent_name or "claude-code"
+    tiers = load_models()["tiers"]
+    if tier not in tiers:
+        raise EvalError(f"unknown tier {tier!r}; models.json has: {', '.join(tiers)}")
+    entry = tiers[tier]
+    if entry.get("status") == "needs_api_key" or not entry.get("model"):
+        raise EvalError(f"tier {tier!r} has no verified model yet ({entry.get('status', 'no model')}); "
+                        "see README.md, 'Pending providers'")
+    tier_agent = entry.get("agent", "claude-code")
+    if agent_name and agent_name != tier_agent:
+        raise EvalError(f"tier {tier!r} runs through agent {tier_agent!r}, not {agent_name!r}")
+    return entry["model"], tier_agent
 
 
 def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int = 1, dry_run: bool = False,
-             source_dir: str = "", results: Path | None = None, keep: bool = False, agent_name: str = "claude-code",
+             source_dir: str = "", results: Path | None = None, keep: bool = False, agent_name: str = "",
              tier: str = "") -> dict:
-    model = resolve_model(model, tier)
+    model, agent_name = resolve_model(model, tier, agent_name)
     agent = agents.get_agent(agent_name) if not dry_run else None   # an unconfigured agent fails here, by name
     dry = dry_run or not agent.available()
     if not dry and not model:
@@ -527,6 +536,9 @@ def run_once(repo: str, task_id: str, condition: str, model: str = "", run: int 
             events, wall = agent.run(dest, task["prompt"], model, extra_tools=spec.get("agent_tools_extra", []))
             with open(run_dir / "transcript.jsonl", "w", encoding="utf-8") as f:
                 f.writelines(json.dumps(e) + "\n" for e in events)
+            for ev in events:                                   # an adapter's own log lives with the sandbox; keep it
+                if ev.get("type") == "harness" and ev.get("log_path") and Path(ev["log_path"]).is_file():
+                    shutil.copyfile(ev["log_path"], run_dir / "agent.log")
             parsed = agent.parse(events, dest)
             # the model column is what the agent reports having used; a mismatch with the pin is recorded, not hidden
             if parsed["model"] and parsed["model"] != model:
@@ -660,8 +672,8 @@ def main(argv=None) -> int:
     p.add_argument("--task", required=True)
     p.add_argument("--condition", required=True, choices=CONDITIONS)
     p.add_argument("--model", default="", help="exact model id for the agent (required for a real run unless --tier)")
-    p.add_argument("--tier", default="", choices=["", "frontier", "mid", "small"], help="a tier from models.json instead of --model")
-    p.add_argument("--agent", default="claude-code", help="an agent listed in agents.json (default claude-code)")
+    p.add_argument("--tier", default="", help="a tier from models.json instead of --model (frontier, mid, small, local, ...)")
+    p.add_argument("--agent", default="", help="an agent listed in agents.json (default claude-code, or the tier's agent)")
     p.add_argument("--run", type=int, default=1)
     p.add_argument("--dry-run", action="store_true", help="do everything except call the agent")
     p.add_argument("--source-dir", default="", help="use this local repository's HEAD instead of the pin (testing only)")
@@ -712,7 +724,9 @@ def main(argv=None) -> int:
             print("agent: " + (find_agent() or "no `claude` command found; runs will be dry runs"))
             for name, entry in agents.load_registry().items():
                 print(f"  {name}: {entry['status']}")
-            print("model tiers (models.json): " + ", ".join(f"{t} = {v['model']}" for t, v in load_models()["tiers"].items()))
+            print("model tiers (models.json): " + ", ".join(
+                f"{t} = {v['model'] or '(' + v.get('status', 'pending') + ')'}" + (f" via {v['agent']}" if v.get("agent") else "")
+                for t, v in load_models()["tiers"].items()))
     except (EvalError, agents.AgentError) as e:
         raise SystemExit(f"error: {e}")
     return 0

@@ -207,7 +207,208 @@ class ClaudeCodeAgent(Agent):
         }
 
 
-ADAPTERS = {"ClaudeCodeAgent": ClaudeCodeAgent}
+# --------------------------------------------------------------------- opencode
+
+OPENCODE_EDIT_TOOLS = {"write", "edit", "patch", "multiedit"}
+OPENCODE_SEARCH_TOOLS = {"grep", "glob", "list"}
+# Keys that could point OpenCode at a paid provider. They are removed from its environment, except the one(s)
+# the provider named for the run needs, so the only model it can reach is the one named explicitly.
+PROVIDER_KEY_ENV = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY",
+                    "GOOGLE_GENERATIVE_AI_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY", "MISTRAL_API_KEY",
+                    "XAI_API_KEY", "DEEPSEEK_API_KEY", "TOGETHER_API_KEY", "FIREWORKS_API_KEY", "AZURE_OPENAI_API_KEY")
+PROVIDER_KEYS = {"openai": ("OPENAI_API_KEY",), "google": ("GEMINI_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"),
+                 "gemini": ("GEMINI_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"), "ollama": ()}
+
+
+class OpenCodeAgent(Agent):
+    """Headless OpenCode (`opencode run --format json`): one harness for every non-Claude provider, so a
+    comparison between a local model, OpenAI and Gemini is between models, not tools.
+
+    Isolation. OpenCode reads its config from `$XDG_CONFIG_HOME/opencode/` and keeps sessions in
+    `$XDG_DATA_HOME/opencode/`. The adapter points both at folders it creates next to the sandbox, writes a
+    config of its own there (the provider and the one pinned model, the same tool permissions as the Claude
+    adapter's allow-list), and strips provider API keys from the environment. So the user's own OpenCode
+    config, plugins, MCP servers and sessions never take part, every run starts from an empty session store
+    (a fresh context), and no key the machine happens to hold can be used by accident.
+
+    Models are named `provider/model`, e.g. `ollama/qwen2.5-coder:14b`. The `ollama` provider is served by
+    the local Ollama's OpenAI-compatible endpoint; `openai` and `gemini` need a key and are configured in
+    models.json only when one exists (see README.md).
+    """
+
+    name = "opencode"
+    command = "opencode"
+    OLLAMA_URL = "http://127.0.0.1:11434/v1"
+    PERMISSION = {
+        "read": "allow", "edit": "allow", "glob": "allow", "grep": "allow", "list": "allow",
+        "bash": {"*": "deny", "python -m unittest*": "allow", "python -m vibeagent*": "allow", "vibe *": "allow"},
+        "task": "deny", "webfetch": "deny", "websearch": "deny", "todowrite": "deny", "question": "deny",
+        "external_directory": "deny", "lsp": "deny", "skill": "deny",
+    }
+
+    def available(self) -> bool:
+        return shutil.which(self.command) is not None
+
+    def version(self) -> str:
+        p = subprocess.run([shutil.which(self.command) or self.command, "--version"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=60)
+        if p.returncode != 0:
+            raise AgentError(f"`{self.command} --version` failed: {p.stderr.strip()[-200:]}")
+        return "opencode " + p.stdout.strip().splitlines()[-1]        # e.g. "opencode 1.17.18"
+
+    def config_for(self, provider: str, model: str, extra_bash: list[str] = ()) -> dict:
+        """The OpenCode config written for one run: one provider, one model, fixed permissions."""
+        if provider == "ollama":
+            prov = {"npm": "@ai-sdk/openai-compatible", "name": "Ollama (eval harness)",
+                    "options": {"baseURL": self.OLLAMA_URL},
+                    "models": {model: {"name": model, "tools": True, "limit": {"context": 16384, "output": 4096}}}}
+        elif provider in ("openai", "google", "gemini"):
+            prov = {"models": {model: {"name": model}}}         # built-in providers; the key comes from the environment
+        else:
+            raise AgentError(f"opencode adapter: unknown provider {provider!r} in model {provider}/{model}")
+        bash = dict(self.PERMISSION["bash"])
+        for pattern in extra_bash:
+            bash[pattern] = "allow"
+        return {"$schema": "https://opencode.ai/config.json", "provider": {provider: prov}, "model": f"{provider}/{model}",
+                "permission": {**self.PERMISSION, "bash": bash}, "autoupdate": False, "share": "disabled"}
+
+    def run(self, dest: Path, prompt: str, model: str, extra_tools: list[str] = (),
+            timeout: int = AGENT_TIMEOUT) -> tuple[list[dict], float]:
+        if not model or "/" not in model:
+            raise AgentError("opencode needs the model as provider/model, e.g. ollama/qwen2.5-coder:14b")
+        provider, model_id = model.split("/", 1)
+        home = dest.parent / "opencode-home"                 # outside the repository the agent sees
+        for sub in ("config/opencode", "data", "state"):
+            (home / sub).mkdir(parents=True, exist_ok=True)
+        # the same shell allowances as the Claude adapter's Bash(...) rules, expressed as OpenCode bash patterns
+        extra_bash = [t[len("Bash("):-len(":*)")] + "*" for t in extra_tools if t.startswith("Bash(") and t.endswith(":*)")]
+        config = self.config_for(provider, model_id, extra_bash)
+        with open(home / "config" / "opencode" / "opencode.json", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(config, f, indent=1)
+        bin_dir = dest.parent / "bin"
+        bin_dir.mkdir(exist_ok=True)
+        (bin_dir / "vibe").write_bytes(b'#!/bin/sh\nexec python -m vibeagent "$@"\n')
+        (bin_dir / "vibe").chmod(0o755)
+        (bin_dir / "vibe.cmd").write_bytes(b"@python -m vibeagent %*\r\n")
+        # Config, sessions and state are isolated per run. The cache is not: it holds only OpenCode's downloaded
+        # helpers (ripgrep for its grep/glob tools) and the public model catalogue, and an empty cache made it
+        # re-download ripgrep on every run, which fails on this machine. PWD is set too, because OpenCode
+        # otherwise took the inherited shell directory, not the sandbox, as the project.
+        keep = set(PROVIDER_KEYS.get(provider, ()))
+        env = {k: v for k, v in os.environ.items() if k not in PROVIDER_KEY_ENV or k in keep}
+        env.update({
+            "XDG_CONFIG_HOME": str(home / "config"), "XDG_DATA_HOME": str(home / "data"),
+            "XDG_STATE_HOME": str(home / "state"), "PWD": str(dest),
+            "PYTHONPATH": os.pathsep.join(x for x in (str(dest), str(ROOT), os.environ.get("PYTHONPATH", "")) if x),
+            "PATH": str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+        })
+        # --print-logs at DEBUG: the log is kept as provenance, and on this machine headless runs that logged at
+        # INFO stalled before creating their session while DEBUG runs did not (see README.md, adapter notes)
+        cmd = [shutil.which(self.command) or self.command, "run", "--format", "json", "--print-logs", "--log-level", "DEBUG",
+               "--dir", str(dest), "--model", model, "--title", "vibe-eval", prompt]
+        start = time.perf_counter()
+        timed_out = False
+        try:
+            p = subprocess.run(cmd, cwd=str(dest), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               timeout=timeout, env=env, stdin=subprocess.DEVNULL)
+            out, err = p.stdout, p.stderr
+        except subprocess.TimeoutExpired as e:
+            timed_out = True
+            dec = lambda b: (b.decode("utf-8", "replace") if isinstance(b, bytes) else (b or ""))
+            out, err = dec(e.stdout), dec(e.stderr)
+        wall = round(time.perf_counter() - start, 1)
+        (home / "opencode.log").write_text(err, encoding="utf-8")
+        events = []
+        for line in out.splitlines():
+            try:
+                events.append(json.loads(line))
+            except ValueError:
+                continue
+        session_id = next((e.get("sessionID") for e in events if e.get("sessionID")), None)
+        exported = self._export(session_id, env, dest) if session_id else None
+        events.append({"type": "harness", "agent": self.name, "model_requested": model, "timed_out": timed_out,
+                       "session_id": session_id, "export": exported, "log_path": str(home / "opencode.log")})
+        return events, wall
+
+    def _export(self, session_id: str, env: dict, dest: Path) -> dict | None:
+        """The session as OpenCode stores it, for the model id it reports and per-message token counts."""
+        try:
+            p = subprocess.run([shutil.which(self.command) or self.command, "export", session_id], cwd=str(dest), env=env,
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+                               stdin=subprocess.DEVNULL)
+            text = p.stdout[p.stdout.index("{"):] if "{" in p.stdout else ""
+            return json.loads(text) if text else None
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            return None
+
+    def parse(self, events: list[dict], dest: Path) -> dict:
+        def rel(path: str) -> str:
+            p = Path(path)
+            if not p.is_absolute():                        # OpenCode tools accept paths relative to the project
+                p = dest / p
+            try:
+                return p.resolve().relative_to(dest.resolve()).as_posix()
+            except (ValueError, OSError):
+                return str(path).replace("\\", "/")
+
+        harness = next((e for e in events if e.get("type") == "harness"), {})
+        calls, texts = [], []
+        input_tokens = output_tokens = peak = steps = 0
+        cost = 0.0
+        for ev in events:
+            part = ev.get("part") or {}
+            kind = ev.get("type")
+            if kind == "text":
+                texts.append(part.get("text", ""))
+            elif kind in ("tool_use", "tool") or part.get("type") == "tool":
+                state = part.get("state") or {}
+                calls.append({"tool": part.get("tool", ""), "input": state.get("input") or {},
+                              "status": state.get("status", ""),
+                              "output": str(state.get("output") or state.get("error") or "")[:500]})
+            elif kind == "step_finish":
+                t = part.get("tokens") or {}
+                cache = t.get("cache") or {}
+                turn = int(t.get("input") or 0) + int(cache.get("read") or 0) + int(cache.get("write") or 0)
+                input_tokens += turn
+                output_tokens += int(t.get("output") or 0) + int(t.get("reasoning") or 0)
+                peak = max(peak, turn)
+                cost += float(part.get("cost") or 0)
+                steps += 1
+        opened, edited, first_edit = [], [], None
+        for n, call in enumerate(calls):
+            target = call["input"].get("filePath") or call["input"].get("path") or ""
+            if call["tool"] in OPENCODE_EDIT_TOOLS:
+                first_edit = n if first_edit is None else first_edit
+                if target and rel(target) not in edited:
+                    edited.append(rel(target))
+            elif call["tool"] == "read" and target:
+                opened.append((n, rel(target)))
+            elif call["tool"] == "bash":
+                opened += [(n, path) for path in shell_reads(call["input"].get("command", ""), dest)]
+        before = {path for n, path in opened if first_edit is None or n < first_edit}
+        searches = sum(1 for n, c in enumerate(calls) if c["tool"] in OPENCODE_SEARCH_TOOLS and (first_edit is None or n < first_edit))
+        denied = sum(1 for c in calls if c["status"] == "error"
+                     and ("permission" in c["output"].lower() or "denied" in c["output"].lower()))
+        export = harness.get("export") or {}
+        infos = [m.get("info", m) for m in export.get("messages", []) or [] if isinstance(m, dict)]
+        models = sorted({f"{i.get('providerID')}/{i.get('modelID')}" for i in infos
+                         if i.get("role") == "assistant" and i.get("modelID")})
+        # with no cost reported for a local model, cost stays 0.0; None means "not reported at all"
+        return {
+            "answer": "\n".join(t for t in texts if t),
+            "input_tokens": input_tokens, "output_tokens": output_tokens, "peak_context_tokens": peak,
+            "model": ", ".join(models) if models else "",
+            "files_opened": sorted({path for _, path in opened}), "files_edited": edited,
+            "files_opened_before_first_edit": len(before),
+            "tool_calls": len(calls), "searches_before_first_edit": searches,
+            "cost_usd": cost if steps else None,
+            "permission_denials": denied, "turns": steps,
+            "finished": steps > 0 and not harness.get("timed_out", False),
+            "read_targets": [rel(c["input"]["filePath"]) for c in calls if c["tool"] == "read" and c["input"].get("filePath")],
+        }
+
+
+ADAPTERS = {"ClaudeCodeAgent": ClaudeCodeAgent, "OpenCodeAgent": OpenCodeAgent}
 
 
 def load_registry(path: Path = REGISTRY) -> dict:
