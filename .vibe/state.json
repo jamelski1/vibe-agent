@@ -3,7 +3,7 @@
   "identical": [],
   "similar": []
  },
- "head": "24815d149f07c04556fc064b0d978ff53c99dddd",
+ "head": "e9f0a26c74e6edbcf600ed48a8d3375b95c02711",
  "modules": {
   "eval.run_eval": {
    "depends_on": {
@@ -478,9 +478,16 @@
    "name": "eval.run_eval",
    "path": "eval/run_eval.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "e9f0a26",
+      "what": "Add the evaluation suite: harness, tinyshop tasks and a smoke run",
+      "why": "eval/ measures whether the map helps a real coding agent. The runner builds three conditions (none, map-only, full) from one pinned commit, calls Claude Code headlessly with a fresh context per run, scores code tasks with held-out tests and orientation questions against recorded facts, and appends o"
+     }
+    ]
    },
    "responsibility": "Vibe Agent evaluation runner. Standard library only.",
    "responsibility_source": "docstring",
@@ -2382,9 +2389,16 @@
    "name": "tests.test_eval_suite",
    "path": "tests/test_eval_suite.py",
    "provenance": {
-    "commits": 0,
-    "first": "",
-    "recent": []
+    "commits": 1,
+    "first": "2026-11-29",
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "hash": "e9f0a26",
+      "what": "Add the evaluation suite: harness, tinyshop tasks and a smoke run",
+      "why": "eval/ measures whether the map helps a real coding agent. The runner builds three conditions (none, map-only, full) from one pinned commit, calls Claude Code headlessly with a fresh context per run, scores code tasks with held-out tests and orientation questions against recorded facts, and appends o"
+     }
+    ]
    },
    "responsibility": "Offline tests for the evaluation harness in eval/. No agent is ever called and nothing is fetched: the pinned tinyshop is replaced by the same project built locally by scripts/make_demo_repo.py.",
    "responsibility_source": "docstring",

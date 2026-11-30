@@ -60,7 +60,9 @@ _No test module imports this module._
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-29. Most recent first:
+
+- 2026-11-29 `e9f0a26` Add the evaluation suite: harness, tinyshop tasks and a smoke run — eval/ measures whether the map helps a real coding agent. The runner builds three conditions (none, map-only, full) from one pinned commit, calls Claude Code headlessly with a fresh context per run, scores code tasks with held-out tests and orientation questions against recorded facts, and appends o
 
 ## Notes
 
