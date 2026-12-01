@@ -1305,6 +1305,193 @@
    "sha": "007039d796b1f533",
    "summary": "Synthetic seed repositories for the evaluation suite. Standard library only."
   },
+  "eval.grid": {
+   "depends_on": {},
+   "external": [
+    "__future__",
+    "argparse",
+    "datetime",
+    "json",
+    "pathlib",
+    "run_eval",
+    "subprocess",
+    "sys",
+    "time"
+   ],
+   "functions": [
+    {
+     "doc": "",
+     "line": 38,
+     "name": "stamp_now",
+     "shape": "31cdf38ca0784ce2",
+     "signature": "stamp_now() -> str",
+     "size": 12,
+     "sketch": "0a66d38d3bb1b698468143c44da7a29468f22053abe3c7cdd847499fdf8422ba"
+    },
+    {
+     "doc": "",
+     "line": 43,
+     "name": "Grid.__init__",
+     "shape": "efe72caf8ccf5006",
+     "signature": "__init__(self, args, stamp: str)",
+     "size": 136,
+     "sketch": "0133b081052382f2068a15c4092a77e50d1b8f320e91cae5112e5806118b2df213350795136896551396a0821777e62c1a29cb851dd86b171e5726c720d2092221a24b8222b2e7ef23997d9a255eaf5c259256af25aef6ff26692a092831694729ececa02a5eadff2c2a77ac2caf2d6f2e93051130216dc5329c2b0934bac90d"
+    },
+    {
+     "doc": "",
+     "line": 60,
+     "name": "Grid.log",
+     "shape": "21060c806a0d75b9",
+     "signature": "log(self, msg: str) -> None",
+     "size": 41,
+     "sketch": "0092b21b0238f6df04fe5d3c0ec0362a10a74b732f379a6031d5f2b7436b2f9f5018ca215078443051ebd8f35894cf7c5bd662625c4fd9c56131fdca66eba09468f2205373f321237a8fcc1880fb1f4582ac069d8e43373093231617942f67c0a266d8fcc31a3d26dd8cdcafdf8422bae21fb335e2f5f6b0ed7abb89edb87338"
+    },
+    {
+     "doc": "",
+     "line": 66,
+     "name": "Grid.save",
+     "shape": "360ec73d5bf0df2c",
+     "signature": "save(self) -> None",
+     "size": 16,
+     "sketch": "073d16075699452c5824280b6da2e51a756db02875f60a778eb6d22fac9e6b76b564aa1dc709995fd631d1e2dd9d9406"
+    },
+    {
+     "doc": "",
+     "line": 69,
+     "name": "Grid.key",
+     "shape": "2b30d2b431ba6a05",
+     "signature": "key(self, cell, rep) -> str",
+     "size": 15,
+     "sketch": "45334a5e50ab1c5753895f257d74afb78f98a5a0b1d24cd6d8ec965cdb14b089f28ba8d0f9756be2fef73a14"
+    },
+    {
+     "doc": "",
+     "line": 72,
+     "name": "Grid.is_claude",
+     "shape": "51b68eadfc29e139",
+     "signature": "is_claude(self, tier: str) -> bool",
+     "size": 15,
+     "sketch": "04759cbe2f1bf94c468fc48f733bdcf579610305b53d6a72d6ec458dde31b40de557b237f916cf06fd9ba104"
+    },
+    {
+     "doc": "",
+     "line": 75,
+     "name": "Grid.run_one",
+     "shape": "817975f78160bc6c",
+     "signature": "run_one(self, cell, rep) -> None",
+     "size": 414,
+     "sketch": "00b7d67800e16b9402d5536c03e70b8604aa1998050aae0f0544d10b0945d0e4094f6c6e09a05de50a5758ea0adcfff80ca7c36f0d1e9daa0d81db1b0db5fd7d0e854b710eef64840f69fed20f86963c10c39033110df35613718e941452646b1457ed4615d5b696174a2ed517829b48192c570519e2ddf41a831e571af7e6ab"
+    },
+    {
+     "doc": "",
+     "line": 121,
+     "name": "Grid.commit_round",
+     "shape": "84f79dc2588906ac",
+     "signature": "commit_round(self, rep: int) -> None",
+     "size": 209,
+     "sketch": "0092b21b00e16b94064a58730c3cf0630d0b68030f86963c110df3561429ed5a1457ed4618bc8e211bb208641dd86b171e6da9701f73bfc31fe998b72142f15f22305d5223954d3e24010d762500fe4b2591e2d3259256af260b49c929d163af2b7f3fc82ff40dfa30216dc5314eabee35cc78fd366d5e8d3cf126ea3e7f92a2"
+    },
+    {
+     "doc": "",
+     "line": 147,
+     "name": "Grid.run",
+     "shape": "eafe6876226bd7dc",
+     "signature": "run(self) -> None",
+     "size": 136,
+     "sketch": "0138ac37084c8bcf087bf71b0930f64309b3d91b0eb870790f86963c112e58061457ed4617eaf0341a5dece11bb208641bca97d82062723c2c56c3f02caf2d6f2cb5c4e42ff40dfa3072f3423415c27638ee33623cf126ea3e7f92a2434087c74419874c46b4607249ba464855f56b6856acc73657b0dc5e588de45459120c02"
+    },
+    {
+     "doc": "",
+     "line": 162,
+     "name": "main",
+     "shape": "35d3b67d21bf47bc",
+     "signature": "main(argv=None) -> int",
+     "size": 110,
+     "sketch": "0076717d02d304a003634a1e03dbaf5a08c1291f0a992ddb113ec11a1754b7b918589ccb1c7d57c8221b4f0a233540c227bf8cfc28776f902baf28c52e3f01892e7d0bdb30b36b83359d52a73776d63c3869a4613e89c6ee3ffd54de43a99d5644be6bd34777c30b4d4049f1542b2d675571ea3756f0ba1958c25a1f5b6a5ab8"
+    }
+   ],
+   "interface": [
+    {
+     "doc": "",
+     "kind": "constant",
+     "name": "EVAL",
+     "signature": "EVAL"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "stamp_now",
+     "signature": "stamp_now() -> str"
+    },
+    {
+     "doc": "",
+     "kind": "class",
+     "methods": [
+      {
+       "doc": "",
+       "name": "__init__",
+       "signature": "__init__(self, args, stamp: str)"
+      },
+      {
+       "doc": "",
+       "name": "log",
+       "signature": "log(self, msg: str) -> None"
+      },
+      {
+       "doc": "",
+       "name": "save",
+       "signature": "save(self) -> None"
+      },
+      {
+       "doc": "",
+       "name": "key",
+       "signature": "key(self, cell, rep) -> str"
+      },
+      {
+       "doc": "",
+       "name": "is_claude",
+       "signature": "is_claude(self, tier: str) -> bool"
+      },
+      {
+       "doc": "",
+       "name": "run_one",
+       "signature": "run_one(self, cell, rep) -> None"
+      },
+      {
+       "doc": "",
+       "name": "commit_round",
+       "signature": "commit_round(self, rep: int) -> None"
+      },
+      {
+       "doc": "",
+       "name": "run",
+       "signature": "run(self) -> None"
+      }
+     ],
+     "name": "Grid",
+     "signature": "class Grid"
+    },
+    {
+     "doc": "",
+     "kind": "function",
+     "name": "main",
+     "signature": "main(argv=None) -> int"
+    }
+   ],
+   "kind": "source",
+   "lines": 178,
+   "name": "eval.grid",
+   "path": "eval/grid.py",
+   "provenance": {
+    "commits": 0,
+    "first": "",
+    "recent": []
+   },
+   "responsibility": "Run a grid of evaluation cells unattended. Standard library only.",
+   "responsibility_source": "docstring",
+   "sha": "b78bd2c9802929b9",
+   "summary": "Run a grid of evaluation cells unattended. Standard library only."
+  },
   "eval.run_eval": {
    "depends_on": {
     "vibeagent.functions": [
