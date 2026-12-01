@@ -38,7 +38,9 @@ _No test module imports this module._
 
 ## Change history
 
-_No committed history for this file._
+1 commit(s) since 2026-11-30. Most recent first:
+
+- 2026-11-30 `ce8e3b5` Add a grid driver for unattended batches of evaluation runs — Cells are task x tier x condition, interleaved by repetition so a night that ends early still leaves every cell with balanced partial data. Each row is appended as it completes; the results file is committed and pushed after every completed round. Guardrails: a running budget for Claude-tier runs fr
 
 ## Notes
 
